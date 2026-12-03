@@ -24,6 +24,7 @@ describe("builtInThemes", () => {
 			"catppuccin-latte",
 			"solarized-light",
 			"vellum",
+			"solumflow-light",
 		]);
 	});
 });

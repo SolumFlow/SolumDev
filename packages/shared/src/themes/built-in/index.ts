@@ -4,6 +4,8 @@ import { darkTheme } from "./ember";
 import { lightTheme } from "./light";
 import { monokaiTheme } from "./monokai";
 import { solarizedLightTheme } from "./solarized-light";
+import { solumflowDarkTheme } from "./solumflow-dark";
+import { solumflowLightTheme } from "./solumflow-light";
 import { vellumTheme } from "./vellum";
 /**
  * All built-in themes
@@ -15,6 +17,8 @@ export const builtInThemes: Theme[] = [
 	catppuccinLatteTheme,
 	solarizedLightTheme,
 	vellumTheme,
+	solumflowLightTheme,
+	solumflowDarkTheme,
 ];
 
 /**
@@ -36,5 +40,7 @@ export {
 	lightTheme,
 	monokaiTheme,
 	solarizedLightTheme,
+	solumflowDarkTheme,
+	solumflowLightTheme,
 	vellumTheme,
 };

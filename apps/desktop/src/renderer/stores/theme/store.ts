@@ -23,8 +23,8 @@ import {
 export const SYSTEM_THEME_ID = "system";
 
 /** Built-in fallback theme IDs for system mode */
-const DEFAULT_LIGHT_THEME_ID = "light";
-const DEFAULT_DARK_THEME_ID = "dark";
+const DEFAULT_LIGHT_THEME_ID = "solumflow-light";
+const DEFAULT_DARK_THEME_ID = "solumflow-dark";
 
 interface ThemeState {
 	/** Current active theme ID (can be "system" or a specific theme ID) */
@@ -216,7 +216,7 @@ export const useThemeStore = create<ThemeState>()(
 	devtools(
 		persist(
 			(set, get) => ({
-				activeThemeId: DEFAULT_THEME_ID,
+				activeThemeId: SYSTEM_THEME_ID,
 				customThemes: [],
 				systemLightThemeId: DEFAULT_LIGHT_THEME_ID,
 				systemDarkThemeId: DEFAULT_DARK_THEME_ID,
