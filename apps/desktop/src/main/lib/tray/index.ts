@@ -13,7 +13,6 @@ import { loadToken } from "lib/trpc/routers/auth/utils/auth-functions";
 import { env } from "main/env.main";
 import { focusMainWindow, quitApp } from "main/index";
 import { getAppDisplayName } from "main/lib/app-display-name";
-import { checkForUpdatesInteractive } from "main/lib/auto-updater";
 import {
 	getHostServiceCoordinator,
 	type HostServiceStatus,
@@ -271,16 +270,6 @@ async function updateTrayMenu(): Promise<void> {
 		{
 			label: i18n._(msg({ message: "Settings" })),
 			click: openSettings,
-		},
-		{
-			label: i18n._(
-				msg({
-					message: "Check for Updates",
-				}),
-			),
-			click: () => {
-				checkForUpdatesInteractive();
-			},
 		},
 		{ type: "separator" },
 		{

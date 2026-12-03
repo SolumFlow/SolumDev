@@ -190,30 +190,6 @@ export const actionsProvider: CommandProvider = {
 				run: (ctx) => ctx.navigate("/settings/keyboard"),
 			},
 			{
-				id: "actions.checkUpdates",
-				title: msg({
-					message: "Check for updates",
-				}),
-				section: "actions",
-				icon: RefreshCwIcon,
-				keywords: ["update", "upgrade"],
-				run: async () => {
-					try {
-						await electronTrpcClient.autoUpdate.checkInteractive.mutate();
-					} catch (error) {
-						const message = errorMessage(error);
-						toast.error(
-							i18n._({
-								...msg({
-									message: "Failed to check for updates: {message}",
-								}),
-								values: { message },
-							}),
-						);
-					}
-				},
-			},
-			{
 				id: "actions.newWindow",
 				title: msg({
 					message: "New window",
