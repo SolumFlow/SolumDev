@@ -1,4 +1,4 @@
-const NAME: string = "Paradev";
+const NAME: string = "Solumdev";
 const FORMER_NAME: string = "Superset";
 
 function introName(name: string, formerName: string): string {

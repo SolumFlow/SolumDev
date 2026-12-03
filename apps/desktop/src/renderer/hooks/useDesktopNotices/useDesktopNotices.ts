@@ -13,11 +13,7 @@ import { useAppVersionHistoryStore } from "renderer/stores/app-version-history";
 import { useDesktopNoticeDismissalsStore } from "renderer/stores/desktop-notice-dismissals";
 import { useDesktopNoticePreviewStore } from "renderer/stores/desktop-notice-preview";
 import { lt, prerelease } from "semver";
-import {
-	BRAND_RENAME_NOTICE_ID,
-	createBrandRenameNotice,
-	shouldShowBrandRenameNotice,
-} from "./utils/brandRenameNotice";
+import { BRAND_RENAME_NOTICE_ID } from "./utils/brandRenameNotice";
 
 const REFETCH_INTERVAL_MS = 30 * 60 * 1000;
 
@@ -106,17 +102,6 @@ export function useDesktopNotices(): UseDesktopNoticesResult {
 				},
 				dismissible: false,
 			});
-		}
-
-		if (
-			shouldShowBrandRenameNotice({
-				name: BRAND.NAME,
-				formerName: BRAND.FORMER_NAME,
-				previousVersion,
-				isDismissed,
-			})
-		) {
-			notices.push(createBrandRenameNotice());
 		}
 
 		return filterApplicableNotices(notices, {
