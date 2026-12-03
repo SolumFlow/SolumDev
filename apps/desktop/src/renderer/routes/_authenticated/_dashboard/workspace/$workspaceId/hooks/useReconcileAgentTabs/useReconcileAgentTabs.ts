@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { useWorkspaceConnectionRefresh } from "renderer/hooks/host-service/useWorkspaceConnectionRefresh";
 import { useWorkspaceEvent } from "renderer/hooks/host-service/useWorkspaceEvent";
+import { useAcpChatEnabled } from "renderer/hooks/useAcpChatEnabled";
 import { useCloudWorkspaces } from "renderer/hooks/useCloudWorkspaces";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { logStressEvent } from "renderer/lib/performance/stress-instrumentation";
@@ -35,10 +36,11 @@ export function useReconcileAgentTabs({
 	const cloudUtils = cloudTrpc.useUtils();
 	const [sync] = useState(createAgentTabSync);
 	const stores = { main: store, linked: linkedStores };
+	const showChats = useAcpChatEnabled();
 
 	const hostKey = useMemo(
-		() => ["chat-v3", hostUrl, "agentTabs", workspaceId],
-		[hostUrl, workspaceId],
+		() => ["chat-v3", hostUrl, "agentTabs", workspaceId, showChats],
+		[hostUrl, workspaceId, showChats],
 	);
 	const host = useQuery({
 		queryKey: hostKey,
@@ -47,6 +49,7 @@ export function useReconcileAgentTabs({
 				stores,
 				workspaceId,
 				signal,
+				showChats,
 				read: async () => {
 					const [chats, terminals] = await Promise.allSettled([
 						transport.listSessions({ workspaceId, limit: CHAT_SESSIONS_LIMIT }),
@@ -91,12 +94,13 @@ export function useReconcileAgentTabs({
 	const { workspaces: cloudWorkspaces = [] } = useCloudWorkspaces();
 	const isCloud = cloudWorkspaces.some((row) => row.id === workspaceId);
 	useQuery({
-		queryKey: ["chat-v3", hostUrl, "storedAgentTabs", workspaceId],
+		queryKey: ["chat-v3", hostUrl, "storedAgentTabs", workspaceId, showChats],
 		queryFn: async ({ signal }) => {
 			await showStoredChats(sync, {
 				stores,
 				workspaceId,
 				signal,
+				showChats,
 				read: async () =>
 					storedChatsAsListed(
 						await cloudUtils.chatHistory.ofWorkspace.fetch(

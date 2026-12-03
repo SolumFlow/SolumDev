@@ -1,4 +1,8 @@
 import type { WorkspaceStore } from "@superset/panes";
+import {
+	useAcpChatEnabled,
+	useAcpChatSettled,
+} from "renderer/hooks/useAcpChatEnabled";
 import type { StoreApi } from "zustand/vanilla";
 import { useClearActivePaneAttention } from "../../hooks/useClearActivePaneAttention";
 import { useRemoveChatPanes } from "../../hooks/useRemoveChatPanes";
@@ -21,7 +25,9 @@ export function WorkspaceAgentEffects({
 }: WorkspaceAgentEffectsProps) {
 	useClearActivePaneAttention({ store });
 	useClearActivePaneAttention({ store: rightStore });
-	useRemoveChatPanes(store);
-	useRemoveChatPanes(rightStore);
+	const chatEnabled = useAcpChatEnabled();
+	const chatOff = useAcpChatSettled() && !chatEnabled;
+	useRemoveChatPanes(store, chatOff);
+	useRemoveChatPanes(rightStore, chatOff);
 	return null;
 }

@@ -59,11 +59,13 @@ const sync = (
 	stores: WorkspacePaneStores,
 	lists: HostLists,
 	signal = live,
+	showChats = true,
 ) =>
 	syncWithHost(state, {
 		stores,
 		workspaceId,
 		signal,
+		showChats,
 		read: async () => lists,
 	});
 
@@ -76,6 +78,7 @@ const stored = (
 		stores,
 		workspaceId,
 		signal: live,
+		showChats: true,
 		read: async () => chats,
 	});
 
@@ -84,39 +87,68 @@ const fileTab: { panes: [CreatePaneInput<PaneViewerData>] } = {
 };
 
 describe("agentTabSync", () => {
-	it("opens no chat tab for a chat the host lists, but still opens its terminals", async () => {
+	it("a workspace that opened empty selects its newest chat, even when setup tabs land while the host is read", async () => {
 		const stores = workspace();
-		await sync(createAgentTabSync(), stores, {
-			chats: [
-				chat("older", { updatedAt: 1 }),
-				chat("newest", { updatedAt: 2 }),
-			],
-			terminals: [{ terminalId: "setup" }],
+		await syncWithHost(createAgentTabSync(), {
+			stores,
+			workspaceId,
+			signal: live,
+			showChats: true,
+			read: async () => {
+				stores.main.getState().addTab({
+					panes: [{ kind: "terminal", data: { terminalId: "setup" } }],
+				});
+				return {
+					chats: [
+						chat("older", { updatedAt: 1 }),
+						chat("newest", { updatedAt: 2 }),
+					],
+					terminals: [{ terminalId: "setup" }],
+				};
+			},
 		});
+		expect(selectedSession(stores)).toBe("newest");
+	});
+
+	it("opens no chat tab when chat is off, but still opens the terminals", async () => {
+		const stores = workspace();
+		await sync(
+			createAgentTabSync(),
+			stores,
+			{ chats: [chat("newest")], terminals: [{ terminalId: "setup" }] },
+			live,
+			false,
+		);
 		expect(shownSessions(stores)).toEqual([]);
-		expect(selectedSession(stores)).toBeNull();
 		expect(stores.main.getState().tabs).toHaveLength(1);
 	});
 
-	it("keeps the user's tab when the host lists chats", async () => {
+	it("keeps the user's tab once the host has listed a chat", async () => {
 		const stores = workspace();
 		const state = createAgentTabSync();
+		await sync(state, stores, { chats: [chat("first")] });
 		stores.main.getState().addTab(fileTab);
 		const mine = stores.main.getState().activeTabId;
 		await sync(state, stores, {
 			chats: [chat("first"), chat("second", { updatedAt: 2 })],
 		});
-		expect(shownSessions(stores)).toEqual([]);
+		expect(shownSessions(stores)).toEqual(["first", "second"]);
 		expect(stores.main.getState().activeTabId).toBe(mine);
 	});
 
-	it("does not show a cloud workspace's stored chats", async () => {
+	it("shows a cloud workspace's stored chats once, and the box's list closes the ones it closed", async () => {
 		const stores = workspace();
-		await stored(createAgentTabSync(), stores, [
+		const state = createAgentTabSync();
+		await stored(state, stores, [
 			chat("kept", { live: false }),
 			chat("gone", { live: false }),
 		]);
-		expect(shownSessions(stores)).toEqual([]);
+		await stored(state, stores, [chat("again")]);
+		expect(shownSessions(stores)).toEqual(["kept", "gone"]);
+		await sync(state, stores, {
+			chats: [chat("kept"), chat("gone", { live: false, closedAt: 5 })],
+		});
+		expect(shownSessions(stores)).toEqual(["kept"]);
 	});
 
 	it("does not show stored chats in a workspace that opened with tabs, or after the box answered", async () => {

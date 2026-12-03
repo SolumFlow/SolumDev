@@ -17,10 +17,11 @@ export function removeChatPanes(store: PaneStore): void {
 	}
 }
 
-/** This build has no chat interface: agents run in terminals only. */
-export function useRemoveChatPanes(store: PaneStore): void {
+/** Keeps chat panes out of the layout while the user has the chat interface turned off. */
+export function useRemoveChatPanes(store: PaneStore, chatOff: boolean): void {
 	useEffect(() => {
+		if (!chatOff) return;
 		removeChatPanes(store);
 		return store.subscribe(() => removeChatPanes(store));
-	}, [store]);
+	}, [store, chatOff]);
 }
