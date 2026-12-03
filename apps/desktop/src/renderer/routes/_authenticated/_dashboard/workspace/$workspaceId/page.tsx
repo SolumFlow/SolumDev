@@ -725,18 +725,26 @@ function WorkspaceContent() {
 									{rightPaneMode === "expanded" && <HostConnectionPill />}
 								</>
 							) : (
-								<WorkspaceSidebar
-									workspaceId={workspaceId}
-									runButton={workspaceRunButton}
-									onSelectFile={openFilePaneFromTreeClick}
-									onSelectDiffFile={openDiffPane}
-									onOpenComment={openCommentPane}
-									onOpenPullRequest={openPullRequestPane}
-									onSearch={handleQuickOpen}
-									selectedFilePath={selectedFilePath}
-									selectedDiffTarget={diffPaneTarget}
-									pendingReveal={pendingReveal}
-								/>
+								<div
+									className={cn(
+										"flex h-full w-full min-h-0 min-w-0",
+										isParadevShell &&
+											"overflow-hidden rounded-[10px] border border-border bg-background",
+									)}
+								>
+									<WorkspaceSidebar
+										workspaceId={workspaceId}
+										runButton={workspaceRunButton}
+										onSelectFile={openFilePaneFromTreeClick}
+										onSelectDiffFile={openDiffPane}
+										onOpenComment={openCommentPane}
+										onOpenPullRequest={openPullRequestPane}
+										onSearch={handleQuickOpen}
+										selectedFilePath={selectedFilePath}
+										selectedDiffTarget={diffPaneTarget}
+										pendingReveal={pendingReveal}
+									/>
+								</div>
 							)
 						}
 					>
