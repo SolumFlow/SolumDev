@@ -1,4 +1,4 @@
-/** On for everyone. Callers still branch on it until the old layout is deleted. */
+/** Off in this build: the workspace keeps the fixed Changes/Files/Review sidebar. */
 export function useRightPaneAreaEnabled(): boolean {
-	return true;
+	return false;
 }
