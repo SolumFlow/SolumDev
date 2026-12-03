@@ -303,15 +303,8 @@ function WorkspaceContent() {
 		enabled: isRightPaneAreaEnabled && isRightLayoutReady,
 	});
 	const launcher = useTerminalLauncher();
-	const {
-		createNewAgentSession,
-		openAgentChat,
-		openNewChat,
-		focusAgentTerminal,
-	} = useAgentSessionLauncher({ workspaceId, store });
-	const addChatTab = useCallback(() => {
-		void openNewChat();
-	}, [openNewChat]);
+	const { createNewAgentSession, openAgentChat, focusAgentTerminal } =
+		useAgentSessionLauncher({ workspaceId, store });
 	const {
 		matchedPresets,
 		newTabPresets,
@@ -622,7 +615,6 @@ function WorkspaceContent() {
 		activeAreaRef,
 	});
 	useHotkey("QUICK_OPEN", handleQuickOpen);
-	useHotkey("NEW_CHAT", addChatTab);
 	useHotkey("RUN_WORKSPACE_COMMAND", () => {
 		void workspaceRun.toggleWorkspaceRun();
 	});
@@ -793,7 +785,6 @@ function WorkspaceContent() {
 											<AddTabMenu
 												onAddTerminal={addTerminalTab}
 												runAfterClose={runAfterClose}
-												onAddChat={addChatTab}
 												onAddBrowser={
 													isRightPaneAreaEnabled ? undefined : addBrowserTab
 												}
@@ -860,7 +851,6 @@ function WorkspaceContent() {
 												<WorkspaceEmptyState
 													onOpenBrowser={addBrowserTab}
 													onOpenChanges={openChanges}
-													onOpenChat={addChatTab}
 													onOpenQuickOpen={handleQuickOpen}
 													onOpenTerminal={addTerminalTab}
 												/>

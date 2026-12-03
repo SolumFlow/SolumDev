@@ -1,6 +1,7 @@
 import type { WorkspaceStore } from "@superset/panes";
 import type { StoreApi } from "zustand/vanilla";
 import { useClearActivePaneAttention } from "../../hooks/useClearActivePaneAttention";
+import { useRemoveChatPanes } from "../../hooks/useRemoveChatPanes";
 import type { PaneViewerData } from "../../types";
 
 type PaneStore = StoreApi<WorkspaceStore<PaneViewerData>>;
@@ -20,5 +21,7 @@ export function WorkspaceAgentEffects({
 }: WorkspaceAgentEffectsProps) {
 	useClearActivePaneAttention({ store });
 	useClearActivePaneAttention({ store: rightStore });
+	useRemoveChatPanes(store);
+	useRemoveChatPanes(rightStore);
 	return null;
 }
