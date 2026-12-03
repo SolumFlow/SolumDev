@@ -1,12 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
-import { FEATURE_FLAGS } from "@superset/shared/constants";
 import { toast } from "@superset/ui/sonner";
 import { createFileRoute } from "@tanstack/react-router";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Redirect } from "renderer/components/Redirect";
-import { env } from "renderer/env.renderer";
 import { usePluginCatalog } from "renderer/hooks/usePluginCatalog";
+import { usePluginsEnabled } from "renderer/hooks/usePluginsEnabled";
 import { useInstallAfterConnect } from "renderer/routes/_authenticated/_dashboard/hooks/useInstallAfterConnect";
 import { isTrueSearchParam } from "renderer/routes/_authenticated/_dashboard/utils/isTrueSearchParam";
 import { PluginDetail } from "./components/PluginDetail";
@@ -83,7 +81,7 @@ function useConnectOutcome(plugin: string, onConnected: () => void) {
 
 function PluginDetailPage() {
 	const { pluginName } = Route.useParams();
-	const isEnabled = useFeatureFlagEnabled(FEATURE_FLAGS.PLUGINS);
+	const isEnabled = usePluginsEnabled();
 	const { plugins, isLoading } = usePluginCatalog();
 	const plugin = plugins.find((entry) => entry.name === pluginName);
 	const { connect } = Route.useSearch();
@@ -116,10 +114,7 @@ function PluginDetailPage() {
 		if (connect) void navigate({ search: {}, replace: true });
 	}, [connect, navigate]);
 
-	if (env.NODE_ENV !== "development") {
-		if (isEnabled === undefined) return null;
-		if (!isEnabled) return <Redirect to="/workspaces" />;
-	}
+	if (!isEnabled) return <Redirect to="/workspaces" />;
 	if (isLoading) return null;
 	if (!plugin) return <Redirect to="/plugins" />;
 

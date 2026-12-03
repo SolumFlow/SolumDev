@@ -1,9 +1,7 @@
-import { FEATURE_FLAGS } from "@superset/shared/constants";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import { useEffect, useState } from "react";
-import { env } from "renderer/env.renderer";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { usePluginCatalog } from "renderer/hooks/usePluginCatalog";
+import { usePluginsEnabled } from "renderer/hooks/usePluginsEnabled";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { managedPluginsKey } from "./utils/managedPluginsKey";
 import { retryDelay } from "./utils/retryDelay";
@@ -11,9 +9,7 @@ import { retryDelay } from "./utils/retryDelay";
 let lastSyncedKey: string | null = null;
 
 export function OrganizationPluginSync() {
-	const isFlagEnabled = useFeatureFlagEnabled(FEATURE_FLAGS.PLUGINS);
-	const isEnabled = env.NODE_ENV === "development" || isFlagEnabled === true;
-	return isEnabled ? <SyncOnCatalogChange /> : null;
+	return usePluginsEnabled() ? <SyncOnCatalogChange /> : null;
 }
 
 function SyncOnCatalogChange() {
