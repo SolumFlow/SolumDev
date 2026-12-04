@@ -73,16 +73,11 @@ function isPrereleaseBuild(): boolean {
 }
 
 const IS_PRERELEASE = isPrereleaseBuild();
-// Built from a fork: the update feed would replace this build with the official app.
-const IS_AUTO_UPDATE_PLATFORM = false;
+const IS_AUTO_UPDATE_PLATFORM = PLATFORM.IS_MAC;
 
-// Use explicit feed URLs to ensure we always fetch platform-specific manifests
-// (for example latest-mac.yml and latest-linux.yml) from the correct release.
-// - Stable: fetches from /releases/latest/download/ (latest non-prerelease)
-// - Canary: fetches from /releases/download/desktop-canary/ (rolling canary tag)
-const UPDATE_FEED_URL = IS_PRERELEASE
-	? "https://github.com/paradevai/paradev/releases/download/desktop-canary"
-	: "https://github.com/paradevai/paradev/releases/latest/download";
+// Updates come from the fork's own releases, not from the official feed.
+const UPDATE_FEED_URL =
+	"https://github.com/ascensie/Paradev/releases/latest/download";
 
 export type { AutoUpdateStatusEvent } from "shared/auto-update";
 

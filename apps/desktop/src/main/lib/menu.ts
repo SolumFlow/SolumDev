@@ -7,6 +7,7 @@ import { safeOpenExternal } from "main/lib/safe-url";
 import { resetTerminalStateDev } from "main/lib/terminal/dev-reset";
 import { getAppDisplayName } from "./app-display-name";
 import {
+	checkForUpdatesInteractive,
 	simulateDownloading,
 	simulateError,
 	simulateUpdateReady,
@@ -77,6 +78,12 @@ export function createApplicationMenu() {
 								accelerator: openSettingsAccelerator,
 								click: () => {
 									menuEmitter.emit("open-settings");
+								},
+							},
+							{
+								label: i18n._(msg({ message: "Check for Updates..." })),
+								click: () => {
+									checkForUpdatesInteractive();
 								},
 							},
 							{ type: "separator" },
@@ -301,6 +308,16 @@ export function createApplicationMenu() {
 					accelerator: openSettingsAccelerator,
 					click: () => {
 						menuEmitter.emit("open-settings");
+					},
+				},
+				{
+					label: i18n._(
+						msg({
+							message: "Check for Updates...",
+						}),
+					),
+					click: () => {
+						checkForUpdatesInteractive();
 					},
 				},
 				{ type: "separator" },
