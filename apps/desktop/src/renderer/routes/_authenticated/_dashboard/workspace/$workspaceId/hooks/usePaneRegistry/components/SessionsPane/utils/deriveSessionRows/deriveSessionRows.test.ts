@@ -297,3 +297,32 @@ test("links the row to the terminal whose agent reported last", () => {
 	expect(row?.agentTerminalId).toBe("new");
 	expect(derive([workspace("b")])[0]?.agentTerminalId).toBeNull();
 });
+
+test("open questions sort first and sent answers read as continuing", () => {
+	const rows = deriveSessionRows(
+		{
+			projectId: "crm-test",
+			workspaces: [
+				workspace("you", { agentStatus: "permission" }),
+				workspace("asks", { agentStatus: "failed" }),
+				workspace("answered", { agentStatus: "permission" }),
+			],
+			statuses: new Map(),
+			portsByWorkspaceId: new Map(),
+			questionCounts: new Map([["asks", 2]]),
+			continuing: new Set(["answered"]),
+		},
+		NOW,
+	);
+	expect(rows.map((row) => row.workspaceId)).toEqual([
+		"you",
+		"asks",
+		"answered",
+	]);
+	expect(rows[1]?.waitingOn).toEqual({
+		kind: "questions",
+		count: 2,
+		failed: true,
+	});
+	expect(rows[2]?.waitingOn).toEqual({ kind: "continuing" });
+});

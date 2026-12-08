@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Checkbox } from "@superset/ui/checkbox";
 import { cn } from "@superset/ui/utils";
 import { useId, useState } from "react";
+import { QuestionCards } from "./components/QuestionCards";
 import { SessionRow } from "./components/SessionRow";
 import { SessionsSummary } from "./components/SessionsSummary";
 import {
@@ -18,7 +19,7 @@ interface SessionsPaneProps {
 
 export function SessionsPane({ workspaceId }: SessionsPaneProps) {
 	const { t } = useLingui();
-	const { projectName, rows, statusState, now } =
+	const { projectName, rows, statusState, now, questions } =
 		useSessionsOverview(workspaceId);
 	const actions = useSessionActions();
 	const showIdleId = useId();
@@ -68,6 +69,16 @@ export function SessionsPane({ workspaceId }: SessionsPaneProps) {
 							missing. Agent status and ports stay live.
 						</Trans>
 					</output>
+				)}
+
+				{rows.length > 0 && (
+					<QuestionCards
+						rows={rows}
+						sets={questions.sets}
+						now={now}
+						onAnswer={questions.answer}
+						onWithdraw={questions.withdraw}
+					/>
 				)}
 
 				{rows.length === 0 ? (

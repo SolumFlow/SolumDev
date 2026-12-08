@@ -1,0 +1,101 @@
+import { create } from "zustand";
+
+export const ANSWER_UNDO_MS = 8_000;
+export const SENT_NOTICE_MS = 30_000;
+
+export type AnswerSendResult =
+	| { status: "sent" }
+	| { status: "session-gone"; message: string };
+
+interface AnswerEntry {
+	setId: string;
+	workspaceId: string;
+	/** The question headers, so undelivered answers can still be copied with context. */
+	headers: string[];
+	answers: string[];
+}
+
+export type QueuedAnswer = AnswerEntry &
+	(
+		| { status: "pending" | "sending" | "sent" }
+		| { status: "session-gone" | "failed"; message: string }
+	);
+
+interface QuestionAnswersState {
+	bySetId: Readonly<Record<string, QueuedAnswer>>;
+	/** Waits `delayMs` so the answers can be taken back, then calls `send`. */
+	queue: (
+		entry: AnswerEntry,
+		send: () => Promise<AnswerSendResult>,
+		delayMs?: number,
+	) => void;
+	undo: (setId: string) => void;
+	dismiss: (setId: string) => void;
+}
+
+const timers = new Map<string, ReturnType<typeof setTimeout>>();
+
+function clearTimer(setId: string) {
+	const timer = timers.get(setId);
+	if (timer !== undefined) clearTimeout(timer);
+	timers.delete(setId);
+}
+
+function errorText(error: unknown): string {
+	return error instanceof Error ? error.message : String(error);
+}
+
+/**
+ * Answers that wait out their undo window, are on their way, or just went.
+ * Module scope, so closing the Sessions tab does not drop a queued answer.
+ */
+export const useQuestionAnswersStore = create<QuestionAnswersState>()(
+	(set, get) => {
+		const put = (entry: QueuedAnswer) =>
+			set((state) => ({ bySetId: { ...state.bySetId, [entry.setId]: entry } }));
+		const remove = (setId: string) => {
+			clearTimer(setId);
+			set((state) => {
+				const { [setId]: _removed, ...rest } = state.bySetId;
+				return { bySetId: rest };
+			});
+		};
+		return {
+			bySetId: {},
+			queue: (entry, send, delayMs = ANSWER_UNDO_MS) => {
+				clearTimer(entry.setId);
+				put({ ...entry, status: "pending" });
+				timers.set(
+					entry.setId,
+					setTimeout(async () => {
+						timers.delete(entry.setId);
+						if (get().bySetId[entry.setId]?.status !== "pending") return;
+						put({ ...entry, status: "sending" });
+						try {
+							const result = await send();
+							if (result.status === "sent") {
+								put({ ...entry, status: "sent" });
+								timers.set(
+									entry.setId,
+									setTimeout(() => remove(entry.setId), SENT_NOTICE_MS),
+								);
+							} else {
+								put({
+									...entry,
+									status: "session-gone",
+									message: result.message,
+								});
+							}
+						} catch (error) {
+							put({ ...entry, status: "failed", message: errorText(error) });
+						}
+					}, delayMs),
+				);
+			},
+			undo: (setId) => {
+				if (get().bySetId[setId]?.status === "pending") remove(setId);
+			},
+			dismiss: remove,
+		};
+	},
+);

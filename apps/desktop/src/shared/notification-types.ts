@@ -10,4 +10,6 @@ export type NotificationSource =
 export interface NotificationSourceFocusTarget {
 	workspaceId: string;
 	source: NotificationSource;
+	/** Open this view of the workspace instead of focusing the source. */
+	view?: "sessions";
 }

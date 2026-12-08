@@ -28,6 +28,7 @@ import { AppMenuButton } from "renderer/routes/_authenticated/_dashboard/compone
 import { NavigationControls } from "renderer/routes/_authenticated/_dashboard/components/NavigationControls";
 import { OfflineBadge } from "renderer/routes/_authenticated/_dashboard/components/OfflineBadge";
 import { PortsDropdown } from "renderer/routes/_authenticated/_dashboard/components/PortsDropdown";
+import { QuestionsBell } from "renderer/routes/_authenticated/_dashboard/components/QuestionsBell";
 import { SidebarToggle } from "renderer/routes/_authenticated/_dashboard/components/SidebarToggle";
 import {
 	WINDOW_CHROME_BAND_CLASS,
@@ -368,6 +369,7 @@ export function DashboardSidebarHeader({
 					<NavigationControls />
 					{/* Lives here (persistent chrome) rather than the workspace tab
 					    bar, which remounts on every navigation. */}
+					<QuestionsBell />
 					<PortsDropdown align="start" />
 					<OfflineBadge />
 				</ZoomStable>

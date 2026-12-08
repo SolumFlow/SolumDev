@@ -5,6 +5,7 @@ import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { HiChevronRight, HiMiniPlus } from "react-icons/hi2";
 import { ProjectThumbnail } from "renderer/routes/_authenticated/components/ProjectThumbnail";
 import { RenameInput } from "renderer/screens/main/components/WorkspaceSidebar/RenameInput";
+import { DashboardSidebarQuestionCount } from "../../../DashboardSidebarQuestionCount";
 
 interface DashboardSidebarProjectRowProps
 	extends ComponentPropsWithoutRef<"div"> {
@@ -22,6 +23,8 @@ interface DashboardSidebarProjectRowProps
 	onStartRename?: () => void;
 	onToggleCollapse: () => void;
 	onNewWorkspace: () => void;
+	/** Workspaces whose open questions the row counts. */
+	workspaceIds?: readonly string[];
 }
 
 export const DashboardSidebarProjectRow = forwardRef<
@@ -43,6 +46,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 			onStartRename,
 			onToggleCollapse,
 			onNewWorkspace,
+			workspaceIds,
 			className,
 			...props
 		},
@@ -103,6 +107,9 @@ export const DashboardSidebarProjectRow = forwardRef<
 						/>
 					) : (
 						<span className="truncate">{projectName}</span>
+					)}
+					{!isRenaming && workspaceIds && (
+						<DashboardSidebarQuestionCount workspaceIds={workspaceIds} />
 					)}
 				</div>
 

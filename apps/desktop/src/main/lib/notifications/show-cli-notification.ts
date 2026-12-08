@@ -22,6 +22,7 @@ export function showCliNotification(input: DesktopNotification): boolean {
 		notificationsEmitter.emit(NOTIFICATION_EVENTS.FOCUS_NOTIFICATION_SOURCE, {
 			workspaceId: input.target.workspaceId,
 			source: { type: "terminal", id: input.target.terminalId },
+			view: input.target.view,
 		});
 	});
 	notification.show();

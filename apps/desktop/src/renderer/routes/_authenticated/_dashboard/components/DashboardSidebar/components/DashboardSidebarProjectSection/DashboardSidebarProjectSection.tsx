@@ -40,6 +40,13 @@ export function DashboardSidebarProjectSection({
 		() => getProjectChildrenWorkspaces(project.children),
 		[project.children],
 	);
+	const collapsedWorkspaceIds = useMemo(
+		() =>
+			project.isCollapsed
+				? flattenedCollapsedWorkspaces.map((workspace) => workspace.id)
+				: undefined,
+		[project.isCollapsed, flattenedCollapsedWorkspaces],
+	);
 
 	const hidesActiveWorkspace = useHidesActiveWorkspace(
 		project.isCollapsed,
@@ -166,6 +173,7 @@ export function DashboardSidebarProjectSection({
 					onStartRename={isCloudRepo ? undefined : startRename}
 					onToggleCollapse={() => onToggleCollapse(project.id)}
 					onNewWorkspace={handleNewWorkspace}
+					workspaceIds={collapsedWorkspaceIds}
 					{...(dragHandleAttributes ?? {})}
 					{...(dragHandleListeners ?? {})}
 				/>

@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatCompactRelativeTime } from "@superset/i18n/format";
 import type { ReactNode } from "react";
@@ -38,6 +39,30 @@ export function WaitLabel({
 	let chip: ReactNode;
 	let note: string | null = null;
 	switch (waitingOn.kind) {
+		case "questions":
+			chip = waitingOn.failed ? (
+				<Chip tone="bad">
+					<Trans>Failed · waiting on you</Trans>
+				</Chip>
+			) : (
+				<Chip tone="you">
+					<Trans>Waiting on you</Trans>
+				</Chip>
+			);
+			note = t({
+				message: plural(waitingOn.count, {
+					one: "# question",
+					other: "# questions",
+				}),
+			});
+			break;
+		case "continuing":
+			chip = (
+				<Chip tone="go">
+					<Trans>Continuing</Trans>
+				</Chip>
+			);
+			break;
 		case "you":
 			chip = (
 				<Chip tone="you">

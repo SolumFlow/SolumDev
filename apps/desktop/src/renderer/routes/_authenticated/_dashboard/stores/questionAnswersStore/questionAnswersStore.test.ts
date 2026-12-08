@@ -1,0 +1,64 @@
+import { afterEach, describe, expect, test } from "bun:test";
+import {
+	type AnswerSendResult,
+	useQuestionAnswersStore,
+} from "./questionAnswersStore";
+
+const entry = {
+	setId: "s1",
+	workspaceId: "w1",
+	headers: ["Limit"],
+	answers: ["50"],
+};
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+afterEach(() => useQuestionAnswersStore.getState().dismiss("s1"));
+
+describe("question answers store", () => {
+	test("sends after the undo window and marks the answers sent", async () => {
+		let calls = 0;
+		const send = async (): Promise<AnswerSendResult> => {
+			calls++;
+			return { status: "sent" };
+		};
+		useQuestionAnswersStore.getState().queue(entry, send, 0);
+		expect(useQuestionAnswersStore.getState().bySetId.s1?.status).toBe(
+			"pending",
+		);
+		await flush();
+		await flush();
+		expect(calls).toBe(1);
+		expect(useQuestionAnswersStore.getState().bySetId.s1?.status).toBe("sent");
+	});
+
+	test("undo within the window sends nothing", async () => {
+		let calls = 0;
+		useQuestionAnswersStore.getState().queue(
+			entry,
+			async () => {
+				calls++;
+				return { status: "sent" };
+			},
+			0,
+		);
+		useQuestionAnswersStore.getState().undo("s1");
+		await flush();
+		expect(calls).toBe(0);
+		expect(useQuestionAnswersStore.getState().bySetId.s1).toBeUndefined();
+	});
+
+	test("keeps the answers when the session is gone", async () => {
+		useQuestionAnswersStore
+			.getState()
+			.queue(
+				entry,
+				async () => ({ status: "session-gone", message: "No agent" }),
+				0,
+			);
+		await flush();
+		await flush();
+		const queued = useQuestionAnswersStore.getState().bySetId.s1;
+		expect(queued?.status).toBe("session-gone");
+		expect(queued?.answers).toEqual(["50"]);
+	});
+});

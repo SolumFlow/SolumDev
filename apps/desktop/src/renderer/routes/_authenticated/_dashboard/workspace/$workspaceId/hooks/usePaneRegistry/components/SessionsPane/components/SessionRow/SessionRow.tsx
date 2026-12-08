@@ -10,6 +10,7 @@ import type { SessionActions } from "../../hooks/useSessionActions";
 import type { SessionRow as SessionRowData } from "../../utils/deriveSessionRows";
 import { CheckBadges } from "../CheckBadges";
 import { PortButton } from "../PortButton";
+import { focusQuestionCard } from "../QuestionCards";
 import { SessionDetail } from "../SessionDetail";
 import { WaitLabel } from "../WaitLabel";
 import { ActivityCell } from "./components/ActivityCell";
@@ -75,6 +76,18 @@ export function SessionRow({
 						lastAgentEventAt={row.lastAgentEventAt}
 						now={now}
 					/>
+					{row.waitingOn.kind === "questions" && (
+						<button
+							type="button"
+							onClick={(event) => {
+								event.stopPropagation();
+								focusQuestionCard(row.workspaceId);
+							}}
+							className="shrink-0 rounded-md px-1.5 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+						>
+							<Trans>Answer</Trans>
+						</button>
+					)}
 					{needsYou && (
 						<button
 							type="button"

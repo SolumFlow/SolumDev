@@ -31,6 +31,8 @@ export interface SessionSourceWorkspace {
 export type SessionCheck = ChecksStatus["checks"][number];
 
 export type WaitingOn =
+	| { kind: "questions"; count: number; failed: boolean }
+	| { kind: "continuing" }
 	| { kind: "you" }
 	| { kind: "failed" }
 	| { kind: "no-step"; sinceMs: number }
@@ -68,6 +70,7 @@ export interface SessionRow {
 }
 
 const WAITING_ORDER: Record<WaitingOn["kind"], number> = {
+	questions: 0,
 	you: 0,
 	failed: 1,
 	"no-step": 2,
@@ -75,14 +78,24 @@ const WAITING_ORDER: Record<WaitingOn["kind"], number> = {
 	"check-running": 3,
 	review: 4,
 	working: 5,
+	continuing: 5,
 	idle: 6,
 };
 
 function deriveWaitingOn(
 	workspace: SessionSourceWorkspace,
 	checks: SessionCheck[],
+	questions: { open: number; continuing: boolean },
 	now: number,
 ): WaitingOn {
+	if (questions.open > 0) {
+		return {
+			kind: "questions",
+			count: questions.open,
+			failed: workspace.agentStatus === "failed",
+		};
+	}
+	if (questions.continuing) return { kind: "continuing" };
 	if (workspace.agentStatus === "permission") return { kind: "you" };
 	if (workspace.agentStatus === "failed") return { kind: "failed" };
 	const queued = checks.find((check) => check.state === "queued");
@@ -141,6 +154,10 @@ export function deriveSessionRows(
 		workspaces: SessionSourceWorkspace[];
 		statuses: Map<string, WorkspaceSessionStatus>;
 		portsByWorkspaceId: Map<string, DashboardSidebarPort[]>;
+		/** Open questions per workspace. */
+		questionCounts?: Map<string, number>;
+		/** Workspaces whose answers were just sent. */
+		continuing?: ReadonlySet<string>;
 	},
 	now: number,
 ): SessionRow[] {
@@ -163,7 +180,15 @@ export function deriveSessionRows(
 				agentStatus: workspace.agentStatus,
 				lastAgentEventAt: workspace.lastAgentEventAt,
 				agentTerminalId: latestTerminalId(workspace.seenMarks.terminals),
-				waitingOn: deriveWaitingOn(workspace, checks, now),
+				waitingOn: deriveWaitingOn(
+					workspace,
+					checks,
+					{
+						open: input.questionCounts?.get(workspace.id) ?? 0,
+						continuing: input.continuing?.has(workspace.id) ?? false,
+					},
+					now,
+				),
 				activity: deriveActivity(status?.session, now),
 				checks: !checksFile
 					? null

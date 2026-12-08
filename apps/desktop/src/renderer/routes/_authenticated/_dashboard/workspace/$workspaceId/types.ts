@@ -184,7 +184,8 @@ export type WorkspaceSearchKey =
 	| "subagentType"
 	| "openUrl"
 	| "openUrlTarget"
-	| "openUrlRequestId";
+	| "openUrlRequestId"
+	| "openSessionsRequestId";
 
 /**
  * Drops the search params a deep link arrived with, once the hook that owns

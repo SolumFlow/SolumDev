@@ -143,6 +143,35 @@ describe("eventBus", () => {
 		expect(received).toEqual([["ws-1", { occurredAt: 2 }]]);
 	});
 
+	it("delivers questions:changed of every workspace to a * listener", async () => {
+		const host = makeHostServer();
+		const bus = getEventBus(host.hostUrl, () => "tok");
+		const received: Array<[string, unknown]> = [];
+		cleanups.push(
+			bus.on("questions:changed", "*", (workspaceId, payload) =>
+				received.push([workspaceId, payload]),
+			),
+		);
+		cleanups.push(() => host.server.stop(true));
+
+		await waitFor(() => host.clientCount() === 1);
+		host.push({
+			type: "questions:changed",
+			workspaceId: "ws-1",
+			occurredAt: 1,
+		});
+		host.push({
+			type: "questions:changed",
+			workspaceId: "ws-2",
+			occurredAt: 2,
+		});
+		await waitFor(() => received.length === 2);
+		expect(received).toEqual([
+			["ws-1", { occurredAt: 1 }],
+			["ws-2", { occurredAt: 2 }],
+		]);
+	});
+
 	it("shares one connection per hostUrl across handles", async () => {
 		const host = makeHostServer();
 		const busA = getEventBus(host.hostUrl, () => "tok");

@@ -1,0 +1,78 @@
+import { Trans, useLingui } from "@lingui/react/macro";
+import { Button } from "@superset/ui/button";
+import { LuCircleAlert, LuCircleCheck } from "react-icons/lu";
+import type { QueuedAnswer } from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
+
+interface AnswerNoticeProps {
+	entry: QueuedAnswer;
+	sessionName: string;
+	onUndo: () => void;
+	onDismiss: () => void;
+	onWithdraw: () => void;
+}
+
+export function AnswerNotice({
+	entry,
+	sessionName,
+	onUndo,
+	onDismiss,
+	onWithdraw,
+}: AnswerNoticeProps) {
+	const { t } = useLingui();
+	if (entry.status === "session-gone" || entry.status === "failed") {
+		const copy = () => {
+			const lines = entry.answers.map((answer, index) =>
+				entry.headers[index] ? `${entry.headers[index]}: ${answer}` : answer,
+			);
+			void navigator.clipboard.writeText(lines.join("\n"));
+		};
+		return (
+			<div
+				role="alert"
+				className="flex flex-wrap items-center gap-2.5 rounded-[10px] border border-destructive/40 bg-destructive/5 px-3.5 py-2.5 text-xs"
+			>
+				<LuCircleAlert className="size-3.5 shrink-0 text-destructive" />
+				<span className="min-w-0 flex-1">
+					{entry.status === "session-gone" ? (
+						<Trans>
+							<b>{sessionName}</b> has stopped, so the answers did not arrive.
+						</Trans>
+					) : (
+						t({ message: `Sending to ${sessionName} failed: ${entry.message}` })
+					)}
+				</span>
+				<Button size="xs" variant="outline" onClick={copy}>
+					<Trans>Copy answers</Trans>
+				</Button>
+				{entry.status === "session-gone" ? (
+					<Button size="xs" variant="ghost" onClick={onWithdraw}>
+						<Trans>Withdraw questions</Trans>
+					</Button>
+				) : (
+					<Button size="xs" variant="ghost" onClick={onDismiss}>
+						<Trans>Back to the questions</Trans>
+					</Button>
+				)}
+			</div>
+		);
+	}
+	return (
+		<output className="flex items-center gap-2.5 rounded-[10px] border border-green-600/40 bg-green-600/10 px-3.5 py-2.5 text-xs">
+			<LuCircleCheck className="size-3.5 shrink-0 text-green-700 dark:text-green-400" />
+			<span className="min-w-0 flex-1">
+				{t({
+					message: `Sent to ${sessionName}: ${entry.answers.length} answers. The session continues.`,
+				})}
+			</span>
+			{entry.status === "pending" && (
+				<button
+					type="button"
+					onClick={onUndo}
+					className="shrink-0 font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+				>
+					<Trans>Undo</Trans>
+				</button>
+			)}
+		</output>
+	);
+}

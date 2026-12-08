@@ -6,6 +6,7 @@ import { COLLAPSED_WORKSPACE_SIDEBAR_WIDTH } from "renderer/stores/workspace-sid
 import { NavigationControls } from "../NavigationControls";
 import { OfflineBadge } from "../OfflineBadge";
 import { PortsDropdown } from "../PortsDropdown";
+import { QuestionsBell } from "../QuestionsBell";
 import { SidebarToggle } from "../SidebarToggle";
 import {
 	WINDOW_CONTROLS_ROW_HEIGHT,
@@ -46,6 +47,7 @@ export function WindowChrome({ className }: { className?: string }) {
 				<ZoomStable enabled={isMac} className="flex items-center gap-1">
 					<SidebarToggle />
 					<NavigationControls />
+					<QuestionsBell />
 					<PortsDropdown align="start" />
 					<OfflineBadge />
 				</ZoomStable>

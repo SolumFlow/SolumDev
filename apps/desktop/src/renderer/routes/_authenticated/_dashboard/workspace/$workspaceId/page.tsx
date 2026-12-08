@@ -69,6 +69,7 @@ import { WorkspaceToolbar } from "./components/WorkspaceToolbar";
 import { useAgentSessionLauncher } from "./hooks/useAgentSessionLauncher";
 import { useCloseRightPaneAreaWhenEmpty } from "./hooks/useCloseRightPaneAreaWhenEmpty";
 import { useConsumeAutomationRunLink } from "./hooks/useConsumeAutomationRunLink";
+import { useConsumeOpenSessionsRequest } from "./hooks/useConsumeOpenSessionsRequest";
 import { useConsumeOpenUrlRequest } from "./hooks/useConsumeOpenUrlRequest";
 import { useConsumeSubagentLink } from "./hooks/useConsumeSubagentLink";
 import { useCreatePendingMigratedTerminals } from "./hooks/useCreatePendingMigratedTerminals";
@@ -141,6 +142,8 @@ interface WorkspaceSearch {
 	openUrl?: string;
 	openUrlTarget?: WorkspaceUrlOpenTarget;
 	openUrlRequestId?: string;
+	/** A question notification or the questions bell asks for the Sessions tab. */
+	openSessionsRequestId?: string;
 }
 
 function parseOpenUrlTarget(
@@ -166,6 +169,7 @@ export const Route = createFileRoute(
 		openUrl: parseNonEmptyString(raw.openUrl),
 		openUrlTarget: parseOpenUrlTarget(raw.openUrlTarget),
 		openUrlRequestId: parseNonEmptyString(raw.openUrlRequestId),
+		openSessionsRequestId: parseNonEmptyString(raw.openSessionsRequestId),
 	}),
 });
 
@@ -215,6 +219,7 @@ function WorkspaceContent() {
 		openUrl,
 		openUrlTarget,
 		openUrlRequestId,
+		openSessionsRequestId,
 	} = Route.useSearch();
 	const { workspace } = useWorkspace();
 	const workspaceId = workspace.id;
@@ -383,6 +388,12 @@ function WorkspaceContent() {
 		url: openUrl,
 		target: openUrlTarget,
 		requestId: openUrlRequestId,
+		consumeSearch,
+	});
+	useConsumeOpenSessionsRequest({
+		viewer: viewerTarget,
+		workspaceId,
+		requestId: openSessionsRequestId,
 		consumeSearch,
 	});
 

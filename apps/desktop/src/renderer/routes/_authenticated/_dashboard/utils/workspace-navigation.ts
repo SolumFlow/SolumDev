@@ -83,6 +83,7 @@ export interface WorkspaceSearchParams extends SubagentLinkSearchParams {
 	openUrl?: string;
 	openUrlTarget?: "current-tab" | "new-tab";
 	openUrlRequestId?: string;
+	openSessionsRequestId?: string;
 }
 
 type WorkspaceNavigationOptions = Omit<
