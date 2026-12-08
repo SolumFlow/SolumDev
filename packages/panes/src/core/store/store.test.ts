@@ -1041,3 +1041,99 @@ describe("pane keys", () => {
 		expect(store.getState().focusRequest).toBeNull();
 	});
 });
+
+describe("tab appearance and names", () => {
+	it("keeps a pane's default title through addTab and replacePane", () => {
+		const store = makeStore();
+		store.getState().addTab({
+			id: "t1",
+			panes: [{ ...tp("p1"), defaultTitle: "Claude" }],
+		});
+		expect(store.getState().getPane("p1")?.pane.defaultTitle).toBe("Claude");
+
+		store.getState().replacePane({
+			tabId: "t1",
+			paneId: "p1",
+			newPane: { ...tp("p2"), defaultTitle: "Codex" },
+		});
+		expect(store.getState().getPane("p2")?.pane.defaultTitle).toBe("Codex");
+	});
+
+	it("sets and clears a pane's default title", () => {
+		const store = makeStore();
+		store.getState().addTab({ id: "t1", panes: [tp("p1")] });
+
+		store.getState().setPaneDefaultTitle({
+			tabId: "t1",
+			paneId: "p1",
+			defaultTitle: "Claude",
+		});
+		expect(store.getState().getPane("p1")?.pane.defaultTitle).toBe("Claude");
+
+		store.getState().setPaneDefaultTitle({ tabId: "t1", paneId: "p1" });
+		expect(store.getState().getPane("p1")?.pane).not.toHaveProperty(
+			"defaultTitle",
+		);
+	});
+
+	it("sets, keeps and clears the user's color and emoji", () => {
+		const store = makeStore();
+		store.getState().addTab({ id: "t1", panes: [tp("p1")] });
+
+		store
+			.getState()
+			.setTabAppearance({ tabId: "t1", color: "blue", emoji: "🐛" });
+		store.getState().setTabAppearance({ tabId: "t1", color: "green" });
+		expect(store.getState().getTab("t1")).toMatchObject({
+			color: "green",
+			emoji: "🐛",
+		});
+
+		store.getState().setTabAppearance({ tabId: "t1", emoji: null });
+		const tab = store.getState().getTab("t1");
+		expect(tab?.color).toBe("green");
+		expect(tab).not.toHaveProperty("emoji");
+	});
+
+	it("keeps the agent's label apart from the user's values", () => {
+		const store = makeStore();
+		store.getState().addTab({ id: "t1", panes: [tp("p1")] });
+		store.getState().setTabAppearance({ tabId: "t1", color: "blue" });
+
+		store.getState().setTabAgentLabel({
+			tabId: "t1",
+			title: "Proef",
+			color: "red",
+			emoji: "🧪",
+		});
+		expect(store.getState().getTab("t1")).toMatchObject({
+			color: "blue",
+			agentLabel: { title: "Proef", color: "red", emoji: "🧪" },
+		});
+
+		store.getState().setTabAgentLabel({ tabId: "t1", color: null });
+		expect(store.getState().getTab("t1")?.agentLabel).toEqual({
+			title: "Proef",
+			emoji: "🧪",
+		});
+
+		store
+			.getState()
+			.setTabAgentLabel({ tabId: "t1", title: null, emoji: null });
+		expect(store.getState().getTab("t1")).not.toHaveProperty("agentLabel");
+	});
+
+	it("does not carry color or emoji to a tab split off from it", () => {
+		const store = makeStore();
+		store.getState().addTab({ id: "t1", panes: [tp("p1"), tp("p2")] });
+		store
+			.getState()
+			.setTabAppearance({ tabId: "t1", color: "blue", emoji: "🐛" });
+
+		store.getState().movePaneToNewTab({ paneId: "p2" });
+
+		const newTab = store.getState().tabs.find((t) => t.id !== "t1");
+		expect(newTab?.color).toBeUndefined();
+		expect(newTab?.emoji).toBeUndefined();
+	});
+});

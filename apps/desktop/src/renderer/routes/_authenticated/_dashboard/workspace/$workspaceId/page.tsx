@@ -118,6 +118,7 @@ import {
 import { findVisiblePullRequestNumber } from "./utils/openPullRequestPaneInStore";
 import { openSubagentPaneInStore } from "./utils/openSubagentPaneInStore";
 import type { WorkspaceUrlOpenTarget } from "./utils/openUrlInWorkspace";
+import { renderTabEmojiPicker } from "./utils/renderTabEmojiPicker";
 
 const QUICK_OPEN_SEARCH_LIMIT = 50;
 const CENTER_KEPT_TABS = 2;
@@ -783,6 +784,7 @@ function WorkspaceContent() {
 										contextMenuActions={centerContextMenuActions}
 										onPaneError={reportRendererError}
 										renderTabIcon={renderBrowserTabIcon}
+										renderTabEmojiPicker={renderTabEmojiPicker}
 										onTabRenamed={onTabRenamed}
 										renderTabAccessory={(tab) => (
 											<NotificationStatusIndicator

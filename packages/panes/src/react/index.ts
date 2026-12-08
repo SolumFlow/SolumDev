@@ -1,5 +1,7 @@
 export {
+	resolveTabAppearance,
 	resolveTabTitle,
+	type TabAppearance,
 	useTabTitle,
 	Workspace,
 } from "./components/Workspace";

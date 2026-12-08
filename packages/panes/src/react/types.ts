@@ -159,6 +159,11 @@ export interface WorkspaceProps<TData> {
 	isPreviewTab?: (tab: Tab<TData>) => boolean;
 	/** Defaults to true. When false, tabs can't be renamed. */
 	renameTabs?: boolean;
+	/** Shows the emoji picker for a tab. Without it the tab menu offers no emoji. */
+	renderTabEmojiPicker?: (args: {
+		onPick: (emoji: string) => void;
+		onClose: () => void;
+	}) => ReactNode;
 	/** Runs after the user renames a tab. `tab` is the tab as it was before. */
 	onTabRenamed?: (tab: Tab<TData>, title: string | undefined) => void;
 	/** Runs when a tab is clicked, after it is selected. */

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import type { Pane, Tab } from "../../../../types";
 import type { PaneRegistry } from "../../../types";
+import { resolveTabAppearance } from "./resolveTabAppearance";
 import { resolveTabTitle } from "./resolveTabTitle";
 
 interface TestData {
@@ -27,6 +28,7 @@ function pane(id: string, kind: string, label?: string): Pane<TestData> {
 function tab(args: {
 	id: string;
 	titleOverride?: string;
+	agentLabel?: Tab<TestData>["agentLabel"];
 	activePaneId: string | null;
 	panes: Pane<TestData>[];
 }): Tab<TestData> {
@@ -35,6 +37,7 @@ function tab(args: {
 	return {
 		id: args.id,
 		titleOverride: args.titleOverride,
+		agentLabel: args.agentLabel,
 		createdAt: 0,
 		activePaneId: args.activePaneId,
 		layout: { type: "pane", paneId: args.panes[0]?.id ?? "" },
@@ -130,5 +133,74 @@ describe("resolveTabTitle", () => {
 		expect(resolveTabTitle(t2, [t1, t2], registry, untitled)).toBe(
 			"Untitled 2",
 		);
+	});
+});
+
+describe("resolveTabTitle precedence", () => {
+	const named = (overrides: Partial<Pane<TestData>> = {}) => ({
+		...pane("p1", "titled", "registry"),
+		defaultTitle: "Claude",
+		...overrides,
+	});
+
+	it("puts the user's tab name above the agent's", () => {
+		const t = tab({
+			id: "t1",
+			titleOverride: "Mine",
+			agentLabel: { title: "Agent" },
+			activePaneId: "p1",
+			panes: [named({ titleOverride: "Pane" })],
+		});
+		expect(resolveTabTitle(t, [t], registry, untitled, "live")).toBe("Mine");
+	});
+
+	it("puts the agent's name above the user's pane name and the live title", () => {
+		const t = tab({
+			id: "t1",
+			agentLabel: { title: "Agent" },
+			activePaneId: "p1",
+			panes: [named({ titleOverride: "Pane" })],
+		});
+		expect(resolveTabTitle(t, [t], registry, untitled, "live")).toBe("Agent");
+	});
+
+	it("puts the user's pane name above the live title", () => {
+		const t = tab({
+			id: "t1",
+			activePaneId: "p1",
+			panes: [named({ titleOverride: "Pane" })],
+		});
+		expect(resolveTabTitle(t, [t], registry, untitled, "live")).toBe("Pane");
+	});
+
+	it("lets a live title replace the starting name", () => {
+		const t = tab({ id: "t1", activePaneId: "p1", panes: [named()] });
+		expect(resolveTabTitle(t, [t], registry, untitled, "Websiterelease")).toBe(
+			"Websiterelease",
+		);
+	});
+
+	it("shows the starting name until a live title arrives", () => {
+		const t = tab({ id: "t1", activePaneId: "p1", panes: [named()] });
+		expect(resolveTabTitle(t, [t], registry, untitled)).toBe("Claude");
+	});
+});
+
+describe("resolveTabAppearance", () => {
+	it("prefers the user's color and emoji over the agent's", () => {
+		const t = {
+			...tab({ id: "t1", activePaneId: null, panes: [] }),
+			color: "blue" as const,
+			agentLabel: { color: "red" as const, emoji: "🧪" },
+		};
+		expect(resolveTabAppearance(t)).toEqual({ color: "blue", emoji: "🧪" });
+	});
+
+	it("shows nothing for a tab without either", () => {
+		const t = tab({ id: "t1", activePaneId: null, panes: [] });
+		expect(resolveTabAppearance(t)).toEqual({
+			color: undefined,
+			emoji: undefined,
+		});
 	});
 });

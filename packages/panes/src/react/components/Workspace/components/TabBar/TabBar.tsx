@@ -31,7 +31,12 @@ import type { Tab } from "../../../../../types";
 import { usePaneAppearance } from "../../../../hooks/usePaneAppearance";
 import type { AddTabMenuActions, PaneRegistry } from "../../../../types";
 import { PANE_DRAG_TYPE } from "../Tab/components/Pane/components/PaneHeader";
-import { TAB_DRAG_TYPE, TabItem } from "./components/TabItem";
+import {
+	TAB_DRAG_TYPE,
+	type TabAppearanceChange,
+	type TabEmojiPickerRenderer,
+	TabItem,
+} from "./components/TabItem";
 import {
 	ADD_TAB_SLOT_WIDTH,
 	computeInsertIndex,
@@ -69,6 +74,8 @@ interface TabBarProps<TData> {
 	onCloseOtherTabs: (tabId: string) => void;
 	onCloseAllTabs: () => void;
 	onRenameTab?: (tabId: string, title: string | undefined) => void;
+	onChangeTabAppearance?: (tabId: string, change: TabAppearanceChange) => void;
+	renderTabEmojiPicker?: TabEmojiPickerRenderer;
 	onTabClick?: (tab: Tab<TData>) => void;
 	isPreviewTab?: (tab: Tab<TData>) => boolean;
 	onReorderTab: (tabId: string, toIndex: number) => void;
@@ -157,6 +164,8 @@ export function TabBar<TData>({
 	onCloseOtherTabs,
 	onCloseAllTabs,
 	onRenameTab,
+	onChangeTabAppearance,
+	renderTabEmojiPicker,
 	onTabClick,
 	isPreviewTab,
 	onReorderTab,
@@ -444,6 +453,12 @@ export function TabBar<TData>({
 								isPreview={isPreviewTab?.(tab) ?? false}
 								icon={renderTabIcon?.(tab)}
 								accessory={renderTabAccessory?.(tab)}
+								onAppearanceChange={
+									onChangeTabAppearance
+										? (change) => onChangeTabAppearance(tab.id, change)
+										: undefined
+								}
+								renderEmojiPicker={renderTabEmojiPicker}
 							/>
 						</div>
 					))}

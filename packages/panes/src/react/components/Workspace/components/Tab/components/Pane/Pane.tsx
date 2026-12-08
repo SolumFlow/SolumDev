@@ -310,7 +310,10 @@ export function Pane<TData>({
 	}
 
 	const title = definition
-		? (pane.titleOverride ?? definition.getTitle?.(pane) ?? pane.id)
+		? (pane.titleOverride ??
+			pane.defaultTitle ??
+			definition.getTitle?.(pane) ??
+			pane.id)
 		: t({ message: "Unknown pane" });
 	const paneKind = pane.kind;
 	const icon = definition?.getIcon?.(context);

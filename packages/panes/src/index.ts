@@ -42,7 +42,9 @@ export type {
 } from "./react";
 export {
 	PaneAreaFocusedContext,
+	resolveTabAppearance,
 	resolveTabTitle,
+	type TabAppearance,
 	TabVisibilityContext,
 	useIsTabVisible,
 	usePaneAppearance,
@@ -59,5 +61,7 @@ export type {
 	SplitPath,
 	SplitPosition,
 	Tab,
+	TabAgentLabel,
+	TabColor,
 	WorkspaceState,
 } from "./types";

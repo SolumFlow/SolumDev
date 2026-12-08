@@ -35,6 +35,7 @@ export function Workspace<TData>({
 	renderTabIcon,
 	isPreviewTab,
 	renameTabs = true,
+	renderTabEmojiPicker,
 	onTabRenamed,
 	onTabClick,
 	renderEmptyState,
@@ -192,6 +193,13 @@ export function Workspace<TData>({
 						}
 					: undefined
 			}
+			onChangeTabAppearance={
+				renameTabs
+					? (tabId, change) =>
+							store.getState().setTabAppearance({ tabId, ...change })
+					: undefined
+			}
+			renderTabEmojiPicker={renderTabEmojiPicker}
 			onTabClick={onTabClick}
 			isPreviewTab={isPreviewTab}
 			onReorderTab={(tabId, toIndex) =>

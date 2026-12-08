@@ -5,6 +5,8 @@ import type {
 	SplitPath,
 	SplitPosition,
 	Tab,
+	TabAgentLabel,
+	TabColor,
 	WorkspaceState,
 } from "../../types";
 import {
@@ -28,9 +30,24 @@ function buildPane<TData>(args: CreatePaneInput<TData>): Pane<TData> {
 		id: args.id ?? generateId("pane"),
 		kind: args.kind,
 		titleOverride: args.titleOverride,
+		defaultTitle: args.defaultTitle,
 		pinned: args.pinned,
 		data: args.data,
 	};
+}
+
+/** Sets each present key; `null` drops it, so a cleared value is not saved as a key. */
+function withOptionalValues<T extends object>(
+	target: T,
+	values: { [K in keyof T]?: T[K] | null },
+): T {
+	const next = { ...target } as Record<string, unknown>;
+	for (const [key, value] of Object.entries(values)) {
+		if (value === undefined) continue;
+		if (value === null) delete next[key];
+		else next[key] = value;
+	}
+	return next as T;
 }
 
 function buildBalancedTree(
@@ -98,6 +115,7 @@ export type CreatePaneInput<TData> = {
 	id?: string;
 	kind: string;
 	titleOverride?: string;
+	defaultTitle?: string;
 	pinned?: boolean;
 	data: TData;
 };
@@ -156,6 +174,19 @@ export interface WorkspaceStore<TData> extends WorkspaceState<TData> {
 		tabId: string;
 		titleOverride?: string;
 	}) => void;
+	/** The user's color and emoji. `null` clears a value; an absent key leaves it. */
+	setTabAppearance: (args: {
+		tabId: string;
+		color?: TabColor | null;
+		emoji?: string | null;
+	}) => void;
+	/** What an agent set. `null` clears a value; an absent key leaves it. */
+	setTabAgentLabel: (args: {
+		tabId: string;
+		title?: string | null;
+		color?: TabColor | null;
+		emoji?: string | null;
+	}) => void;
 	getTab: (tabId: string) => Tab<TData> | null;
 	getActiveTab: () => Tab<TData> | null;
 
@@ -177,6 +208,11 @@ export interface WorkspaceStore<TData> extends WorkspaceState<TData> {
 		tabId: string;
 		paneId: string;
 		titleOverride?: string;
+	}) => void;
+	setPaneDefaultTitle: (args: {
+		tabId: string;
+		paneId: string;
+		defaultTitle?: string;
 	}) => void;
 	setPanePinned: (args: { paneId: string; pinned: boolean }) => void;
 	replacePane: (args: {
@@ -475,6 +511,30 @@ export function createWorkspaceStore<TData>(
 			}));
 		},
 
+		setTabAppearance: ({ tabId, ...values }) => {
+			set((s) => ({
+				tabs: s.tabs.map((t) =>
+					t.id === tabId ? withOptionalValues(t, values) : t,
+				),
+			}));
+		},
+
+		setTabAgentLabel: ({ tabId, ...values }) => {
+			set((s) => ({
+				tabs: s.tabs.map((t) => {
+					if (t.id !== tabId) return t;
+					const agentLabel = withOptionalValues<TabAgentLabel>(
+						t.agentLabel ?? {},
+						values,
+					);
+					const { agentLabel: _, ...rest } = t;
+					return Object.keys(agentLabel).length > 0
+						? { ...rest, agentLabel }
+						: rest;
+				}),
+			}));
+		},
+
 		getTab: (tabId) => get().tabs.find((t) => t.id === tabId) ?? null,
 
 		getActiveTab: () => {
@@ -607,6 +667,25 @@ export function createWorkspaceStore<TData>(
 										},
 									},
 								}
+							: t,
+					),
+				};
+			});
+		},
+
+		setPaneDefaultTitle: (args) => {
+			set((s) => {
+				const tab = s.tabs.find((t) => t.id === args.tabId);
+				const pane = tab?.panes[args.paneId];
+				if (!tab || !pane) return s;
+				const { defaultTitle: _, ...rest } = pane;
+				const next = args.defaultTitle
+					? { ...rest, defaultTitle: args.defaultTitle }
+					: rest;
+				return {
+					tabs: s.tabs.map((t) =>
+						t.id === args.tabId
+							? { ...t, panes: { ...t.panes, [args.paneId]: next } }
 							: t,
 					),
 				};
