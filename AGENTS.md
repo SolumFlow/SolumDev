@@ -168,6 +168,11 @@ paradev schema | jq '.commands[] | select(.path==["terminals"]) | .commands[] | 
 
 Pass `--json` for parsable output; it's on by default under agent environments.
 
+To ask the user a decision without blocking on the terminal, pipe up to four multiple-choice
+questions as JSON into `paradev questions ask` (run it without input to see an example),
+then end your turn. The user answers in the desktop app, and all answers arrive in your terminal
+as one new message. `paradev questions cancel ID` withdraws questions you no longer need.
+
 ## Internationalization
 
 User-facing strings use Lingui macros with the English text as the message id —
