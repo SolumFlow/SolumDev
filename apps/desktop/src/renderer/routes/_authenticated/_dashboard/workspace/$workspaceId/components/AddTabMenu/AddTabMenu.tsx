@@ -6,7 +6,11 @@ import {
 	DropdownMenuSeparator,
 } from "@superset/ui/dropdown-menu";
 import { BsTerminalPlus } from "react-icons/bs";
-import { LuGitCompareArrows, LuMessageSquare } from "react-icons/lu";
+import {
+	LuGitCompareArrows,
+	LuLayoutList,
+	LuMessageSquare,
+} from "react-icons/lu";
 import { TbDeviceDesktop, TbWorld } from "react-icons/tb";
 import { HotkeyMenuShortcut } from "renderer/components/HotkeyMenuShortcut";
 import type { RightPaneKind, RightPaneOption } from "../RightPaneNewTab";
@@ -18,6 +22,7 @@ interface AddTabMenuProps {
 	onAddBrowser?: (() => void) | undefined;
 	onAddChanges?: (() => void) | undefined;
 	onAddDesktop?: (() => void) | undefined;
+	onAddSessions?: (() => void) | undefined;
 	rightPaneOptions?: RightPaneOption[];
 	onOpenInRightPane?: (kind: RightPaneKind) => void;
 	showPresetsBar: boolean;
@@ -31,6 +36,7 @@ export function AddTabMenu({
 	onAddBrowser,
 	onAddChanges,
 	onAddDesktop,
+	onAddSessions,
 	rightPaneOptions = [],
 	onOpenInRightPane,
 	showPresetsBar,
@@ -83,6 +89,14 @@ export function AddTabMenu({
 						<Trans>Desktop</Trans>
 					</span>
 					<HotkeyMenuShortcut hotkeyId="SPLIT_WITH_DESKTOP" />
+				</DropdownMenuItem>
+			)}
+			{onAddSessions && (
+				<DropdownMenuItem className="gap-2" onClick={onAddSessions}>
+					<LuLayoutList className="size-4" />
+					<span>
+						<Trans>Sessions</Trans>
+					</span>
 				</DropdownMenuItem>
 			)}
 			{onOpenInRightPane && rightPaneOptions.length > 0 && (

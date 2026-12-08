@@ -23,6 +23,9 @@ export interface SessionSourceWorkspace {
 	hostType: string;
 	agentStatus: PaneStatus;
 	lastAgentEventAt: number | null;
+	seenMarks: {
+		terminals: ReadonlyArray<{ terminalId: string; lastEventAt: number }>;
+	};
 }
 
 export type SessionCheck = ChecksStatus["checks"][number];
@@ -55,6 +58,8 @@ export interface SessionRow {
 	branch: string;
 	agentStatus: PaneStatus;
 	lastAgentEventAt: number | null;
+	/** The terminal whose agent reported last. */
+	agentTerminalId: string | null;
 	waitingOn: WaitingOn;
 	activity: SessionActivity | null;
 	checks: SessionCheck[] | "unreadable" | null;
@@ -116,6 +121,16 @@ function deriveActivity(
 	};
 }
 
+function latestTerminalId(
+	terminals: SessionSourceWorkspace["seenMarks"]["terminals"],
+): string | null {
+	let latest: (typeof terminals)[number] | null = null;
+	for (const terminal of terminals) {
+		if (!latest || terminal.lastEventAt > latest.lastEventAt) latest = terminal;
+	}
+	return latest?.terminalId ?? null;
+}
+
 /**
  * One row per local workspace of the given project, most urgent first and,
  * within the same urgency, the most recently active first.
@@ -147,6 +162,7 @@ export function deriveSessionRows(
 				branch: workspace.branch,
 				agentStatus: workspace.agentStatus,
 				lastAgentEventAt: workspace.lastAgentEventAt,
+				agentTerminalId: latestTerminalId(workspace.seenMarks.terminals),
 				waitingOn: deriveWaitingOn(workspace, checks, now),
 				activity: deriveActivity(status?.session, now),
 				checks: !checksFile

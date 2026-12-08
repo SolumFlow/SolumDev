@@ -22,6 +22,7 @@ function workspace(
 		hostType: "local-device",
 		agentStatus: "idle",
 		lastAgentEventAt: NOW - 60_000,
+		seenMarks: { terminals: [] },
 		...overrides,
 	};
 }
@@ -280,4 +281,19 @@ test("sorts by urgency, then by the most recent agent event", () => {
 		"working-old",
 		"idle",
 	]);
+});
+
+test("links the row to the terminal whose agent reported last", () => {
+	const [row] = derive([
+		workspace("a", {
+			seenMarks: {
+				terminals: [
+					{ terminalId: "old", lastEventAt: NOW - 600_000 },
+					{ terminalId: "new", lastEventAt: NOW - 1_000 },
+				],
+			},
+		}),
+	]);
+	expect(row?.agentTerminalId).toBe("new");
+	expect(derive([workspace("b")])[0]?.agentTerminalId).toBeNull();
 });

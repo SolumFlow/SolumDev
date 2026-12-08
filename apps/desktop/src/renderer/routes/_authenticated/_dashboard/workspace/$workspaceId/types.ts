@@ -146,6 +146,10 @@ export interface ReviewPaneData {
 	kind: "review";
 }
 
+export interface SessionsPaneData {
+	kind: "sessions";
+}
+
 export interface PagesListPaneData {
 	kind: "pages-list";
 	page?: PagePaneData;
@@ -212,5 +216,6 @@ export type PaneViewerData =
 	| ChangesListPaneData
 	| ReviewPaneData
 	| PagesListPaneData
+	| SessionsPaneData
 	| NewTabPaneData
 	| SubagentPaneData;

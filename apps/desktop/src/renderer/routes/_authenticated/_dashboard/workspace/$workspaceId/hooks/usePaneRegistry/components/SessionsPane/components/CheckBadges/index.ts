@@ -1,0 +1,1 @@
+export { CheckBadges } from "./CheckBadges";

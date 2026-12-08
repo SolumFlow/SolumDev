@@ -537,6 +537,12 @@ function WorkspaceContent() {
 			panes: [{ kind: "desktop", data: { kind: "desktop" } }],
 		});
 	}, [viewerTarget]);
+	const addSessionsTab = useCallback(() => {
+		viewerTarget.reveal();
+		viewerTarget.store.getState().addTab({
+			panes: [{ kind: "sessions", data: { kind: "sessions" } }],
+		});
+	}, [viewerTarget]);
 	const browserUrl = useDefaultBrowserUrl();
 	const rightPaneOptions = useMemo(
 		() =>
@@ -817,6 +823,7 @@ function WorkspaceContent() {
 														? addDesktopTab
 														: undefined
 												}
+												onAddSessions={addSessionsTab}
 												rightPaneOptions={rightPaneOptions}
 												onOpenInRightPane={openInRightPane}
 												showPresetsBar={showPresetsBar}

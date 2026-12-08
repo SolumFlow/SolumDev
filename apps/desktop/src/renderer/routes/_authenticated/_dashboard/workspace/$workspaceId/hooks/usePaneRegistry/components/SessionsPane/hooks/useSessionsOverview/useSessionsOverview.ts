@@ -9,14 +9,16 @@ import {
 	deriveSessionRows,
 	type SessionRow,
 } from "../../utils/deriveSessionRows";
-import { useSessionStatus } from "../useSessionStatus";
+import { type SessionStatusState, useSessionStatus } from "../useSessionStatus";
 
-const CLOCK_TICK_MS = 60_000;
+const CLOCK_TICK_MS = 30_000;
 
 /** The sessions of the project that the given workspace belongs to. */
 export function useSessionsOverview(currentWorkspaceId: string): {
 	projectName: string | null;
 	rows: SessionRow[];
+	statusState: SessionStatusState;
+	now: number;
 } {
 	const { activeHostUrl } = useLocalHostService();
 	const { all } = useAccessibleWorkspaces({ liveState: "status" });
@@ -43,7 +45,10 @@ export function useSessionsOverview(currentWorkspaceId: string): {
 						.map((workspace) => workspace.id),
 		[all, projectId],
 	);
-	const statuses = useSessionStatus(activeHostUrl, projectWorkspaceIds);
+	const { statuses, state: statusState } = useSessionStatus(
+		activeHostUrl,
+		projectWorkspaceIds,
+	);
 	const portsByWorkspaceId = useMemo(
 		() =>
 			new Map<string, DashboardSidebarPort[]>(
@@ -60,5 +65,10 @@ export function useSessionsOverview(currentWorkspaceId: string): {
 			),
 		[projectId, all, statuses, portsByWorkspaceId, now],
 	);
-	return { projectName: current?.projectName ?? null, rows };
+	return {
+		projectName: current?.projectName ?? null,
+		rows,
+		statusState,
+		now,
+	};
 }

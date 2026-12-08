@@ -10,13 +10,18 @@ export type WorkspaceSessionStatus =
 
 const SESSION_STATUS_REFETCH_INTERVAL_MS = 10_000;
 
+export type SessionStatusState = "loading" | "ready" | "unavailable";
+
 /** Status files and worktree counts per workspace, polled while mounted. */
 export function useSessionStatus(
 	hostUrl: string | null,
 	workspaceIds: string[],
-): Map<string, WorkspaceSessionStatus> {
+): {
+	statuses: Map<string, WorkspaceSessionStatus>;
+	state: SessionStatusState;
+} {
 	const sortedIds = useMemo(() => [...workspaceIds].sort(), [workspaceIds]);
-	const { data } = useQuery({
+	const { data, isError } = useQuery({
 		queryKey: ["session-status", hostUrl, sortedIds] as const,
 		enabled: !!hostUrl && sortedIds.length > 0,
 		queryFn: () => {
@@ -28,11 +33,14 @@ export function useSessionStatus(
 		refetchInterval: SESSION_STATUS_REFETCH_INTERVAL_MS,
 		placeholderData: (previous) => previous,
 	});
-	return useMemo(
+	const statuses = useMemo(
 		() =>
 			new Map(
 				(data?.workspaces ?? []).map((status) => [status.workspaceId, status]),
 			),
 		[data],
 	);
+	const state: SessionStatusState =
+		!hostUrl || isError ? "unavailable" : data ? "ready" : "loading";
+	return { statuses, state };
 }
