@@ -5,7 +5,7 @@ import { useState } from "react";
 import {
 	SKIN_TONES,
 	withSkinTone,
-} from "renderer/routes/_authenticated/_dashboard/channels/$channelId/utils/slackEmoji";
+} from "renderer/components/EmojiPicker/utils/slackEmoji";
 
 const HAND = "✋";
 

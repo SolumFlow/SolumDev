@@ -1,5 +1,5 @@
 import type { EmojiItem } from "@tiptap/extension-emoji";
-import { slackNames } from "renderer/routes/_authenticated/_dashboard/channels/$channelId/utils/slackEmoji";
+import { slackNames } from "renderer/components/EmojiPicker/utils/slackEmoji";
 import { EmojiGlyph } from "../EmojiGlyph";
 import { SkinTonePicker } from "../SkinTonePicker";
 

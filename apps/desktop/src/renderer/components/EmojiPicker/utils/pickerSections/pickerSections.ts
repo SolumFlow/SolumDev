@@ -1,5 +1,5 @@
 import type { EmojiItem } from "@tiptap/extension-emoji";
-import { emojiForSlackName } from "renderer/routes/_authenticated/_dashboard/channels/$channelId/utils/slackEmoji";
+import { emojiForSlackName } from "renderer/components/EmojiPicker/utils/slackEmoji";
 
 export type CategoryId =
 	| "people"

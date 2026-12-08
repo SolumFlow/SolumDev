@@ -1,12 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
 import { type EmojiItem, emojis } from "@tiptap/extension-emoji";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { rankEmoji } from "renderer/routes/_authenticated/_dashboard/channels/$channelId/utils/rankEmoji";
+import { rankEmoji } from "renderer/components/EmojiPicker/utils/rankEmoji";
 import {
 	slackReactionName,
 	supportsSkinTone,
 	withSkinTone,
-} from "renderer/routes/_authenticated/_dashboard/channels/$channelId/utils/slackEmoji";
+} from "renderer/components/EmojiPicker/utils/slackEmoji";
 import { CategoryTabs } from "./components/CategoryTabs";
 import { EmojiGrid, type GridSection } from "./components/EmojiGrid";
 import { PickerFooter } from "./components/PickerFooter";

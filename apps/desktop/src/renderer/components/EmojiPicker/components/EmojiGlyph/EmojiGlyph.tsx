@@ -3,7 +3,7 @@ import type { EmojiItem } from "@tiptap/extension-emoji";
 import {
 	supportsSkinTone,
 	withSkinTone,
-} from "renderer/routes/_authenticated/_dashboard/channels/$channelId/utils/slackEmoji";
+} from "renderer/components/EmojiPicker/utils/slackEmoji";
 
 interface EmojiGlyphProps {
 	item: EmojiItem;
