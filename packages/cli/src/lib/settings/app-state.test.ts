@@ -86,6 +86,8 @@ describe("theme state", () => {
 			"catppuccin-latte",
 			"solarized-light",
 			"vellum",
+			"solumflow-light",
+			"solumflow-dark",
 			"dracula",
 		]);
 	});

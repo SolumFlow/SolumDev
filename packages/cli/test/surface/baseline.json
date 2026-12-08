@@ -3310,6 +3310,65 @@
 				}
 			]
 		},
+		"questions": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"questions ask": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "asked-by",
+					"aliases": [],
+					"type": "string",
+					"required": false,
+					"enum": ["agent", "voorman"]
+				},
+				{
+					"name": "file",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "terminal",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "workspace",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"questions cancel": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
 		"schema": {
 			"runnable": true,
 			"options": [],
