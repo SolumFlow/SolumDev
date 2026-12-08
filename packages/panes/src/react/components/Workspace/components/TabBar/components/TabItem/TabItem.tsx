@@ -168,6 +168,8 @@ export function TabItem<TData>({
 												: "border border-transparent border-b-border text-muted-foreground/70 hover:bg-muted/40 hover:text-muted-foreground",
 										),
 								isActive && !isAreaFocused && "text-muted-foreground",
+								colorClasses &&
+									(isActive ? colorClasses.fillActive : colorClasses.fill),
 								isPaneOver && "bg-primary/5",
 								isDragging && "opacity-30",
 							)}
@@ -179,26 +181,6 @@ export function TabItem<TData>({
 								onClick?.();
 							}}
 						>
-							{colorClasses && (
-								<>
-									{isActive && (
-										<span
-											aria-hidden
-											className={cn(
-												"pointer-events-none absolute inset-0 rounded-[inherit]",
-												colorClasses.tint,
-											)}
-										/>
-									)}
-									<span
-										aria-hidden
-										className={cn(
-											"pointer-events-none absolute inset-x-2 top-0 h-0.5 rounded-b-full",
-											colorClasses.solid,
-										)}
-									/>
-								</>
-							)}
 							{isEditing ? (
 								<div className="flex h-full w-full shrink-0 items-center px-2">
 									<TabRenameInput

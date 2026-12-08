@@ -1,20 +1,54 @@
 import type { TabColor } from "../../../../../../../../../types";
 
 interface TabColorClasses {
-	/** Solid: the bar on top of the tab and the dot in the menu. */
-	solid: string;
-	/** Faint wash behind the active tab. */
-	tint: string;
+	/** The swatch in the menu. */
+	dot: string;
+	/** Background of a tab that is not selected. */
+	fill: string;
+	/** Background of the selected tab. */
+	fillActive: string;
 }
 
 /** Full class names, so Tailwind finds them in the source. */
 export const TAB_COLOR_CLASSES: Record<TabColor, TabColorClasses> = {
-	red: { solid: "bg-red-500", tint: "bg-red-500/10" },
-	orange: { solid: "bg-orange-500", tint: "bg-orange-500/10" },
-	yellow: { solid: "bg-yellow-500", tint: "bg-yellow-500/10" },
-	green: { solid: "bg-green-500", tint: "bg-green-500/10" },
-	teal: { solid: "bg-teal-500", tint: "bg-teal-500/10" },
-	blue: { solid: "bg-blue-500", tint: "bg-blue-500/10" },
-	purple: { solid: "bg-purple-500", tint: "bg-purple-500/10" },
-	pink: { solid: "bg-pink-500", tint: "bg-pink-500/10" },
+	red: {
+		dot: "bg-red-500",
+		fill: "bg-red-500/20 hover:bg-red-500/30",
+		fillActive: "bg-red-500/35",
+	},
+	orange: {
+		dot: "bg-orange-500",
+		fill: "bg-orange-500/20 hover:bg-orange-500/30",
+		fillActive: "bg-orange-500/35",
+	},
+	yellow: {
+		dot: "bg-yellow-500",
+		fill: "bg-yellow-500/20 hover:bg-yellow-500/30",
+		fillActive: "bg-yellow-500/35",
+	},
+	green: {
+		dot: "bg-green-500",
+		fill: "bg-green-500/20 hover:bg-green-500/30",
+		fillActive: "bg-green-500/35",
+	},
+	teal: {
+		dot: "bg-teal-500",
+		fill: "bg-teal-500/20 hover:bg-teal-500/30",
+		fillActive: "bg-teal-500/35",
+	},
+	blue: {
+		dot: "bg-blue-500",
+		fill: "bg-blue-500/20 hover:bg-blue-500/30",
+		fillActive: "bg-blue-500/35",
+	},
+	purple: {
+		dot: "bg-purple-500",
+		fill: "bg-purple-500/20 hover:bg-purple-500/30",
+		fillActive: "bg-purple-500/35",
+	},
+	pink: {
+		dot: "bg-pink-500",
+		fill: "bg-pink-500/20 hover:bg-pink-500/30",
+		fillActive: "bg-pink-500/35",
+	},
 };

@@ -65,7 +65,7 @@ export function TabAppearanceMenuItems({
 								aria-hidden
 								className={cn(
 									"size-2.5 rounded-full",
-									TAB_COLOR_CLASSES[option].solid,
+									TAB_COLOR_CLASSES[option].dot,
 								)}
 							/>
 							{colorNames[option]}
