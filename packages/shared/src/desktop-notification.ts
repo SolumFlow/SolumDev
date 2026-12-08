@@ -5,7 +5,11 @@ export const desktopNotificationSchema = z.object({
 	body: z.string().max(2000).optional(),
 	sound: z.boolean().default(false),
 	target: z
-		.object({ workspaceId: z.string().min(1), terminalId: z.string().min(1) })
+		.object({
+			workspaceId: z.string().min(1),
+			terminalId: z.string().min(1),
+			view: z.enum(["sessions"]).optional(),
+		})
 		.optional(),
 });
 

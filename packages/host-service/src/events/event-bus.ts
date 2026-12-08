@@ -320,6 +320,15 @@ export class EventBus {
 		this.broadcast({ type: "chat:sessions-changed", ...message });
 	}
 
+	broadcastQuestionsChanged(
+		message: Omit<
+			Extract<ServerMessage, { type: "questions:changed" }>,
+			"type"
+		>,
+	): void {
+		this.broadcast({ type: "questions:changed", ...message });
+	}
+
 	broadcastPageWatchChanged(
 		message: Omit<
 			Extract<ServerMessage, { type: "page-watch:changed" }>,

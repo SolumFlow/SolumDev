@@ -266,6 +266,13 @@ export interface ChatSessionsChangedMessage {
 	occurredAt: number;
 }
 
+/** A session asked, answered or withdrew questions; refetch `sessionQuestions.list`. */
+export interface QuestionsChangedMessage {
+	type: "questions:changed";
+	workspaceId: string;
+	occurredAt: number;
+}
+
 export type ServerMessage =
 	| FsEventsMessage
 	| GitChangedMessage
@@ -280,6 +287,7 @@ export type ServerMessage =
 	| TagFoldersChangedMessage
 	| PageWatchChangedMessage
 	| ChatSessionsChangedMessage
+	| QuestionsChangedMessage
 	| EventBusErrorMessage
 	| EventBusPongMessage;
 

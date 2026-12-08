@@ -1,0 +1,297 @@
+import { randomUUID } from "node:crypto";
+import { TRPCError } from "@trpc/server";
+import { eq, isNull } from "drizzle-orm";
+import { z } from "zod";
+import { workspaces } from "../../../db/schema";
+import type { TerminalSessionErrorKind } from "../../../terminal/terminal";
+import { sendToAgent } from "../../../terminal-agents/send-to-agent";
+import type { HostServiceContext } from "../../../types";
+import { protectedProcedure, queryProcedure, router } from "../../index";
+import { showDesktopNotification } from "../notifications/show-desktop-notification";
+import { resolveGitDir } from "../session-status/read-status-files";
+import { toTerminalSessionError } from "../terminal/errors";
+import { formatAnswerMessage } from "./format-answer-message";
+import {
+	askedBySchema,
+	type QuestionSet,
+	questionsFilePath,
+	questionsSchema,
+	readQuestionSets,
+	recommendedFirst,
+	updateQuestionSets,
+} from "./questions-file";
+
+const SESSION_GONE_KINDS = new Set<TerminalSessionErrorKind>([
+	"SESSION_NOT_FOUND",
+	"SESSION_EXITED",
+	"SESSION_NOT_ACTIVE",
+	"WORKSPACE_NOT_FOUND",
+	"WORKTREE_GONE",
+]);
+
+type AnswerResult =
+	| { status: "sent" }
+	| { status: "session-gone"; message: string };
+
+function liveWorkspaces(ctx: HostServiceContext) {
+	return ctx.db
+		.select({
+			id: workspaces.id,
+			worktreePath: workspaces.worktreePath,
+		})
+		.from(workspaces)
+		.where(isNull(workspaces.archivedAt))
+		.all();
+}
+
+async function questionsPathFor(
+	ctx: HostServiceContext,
+	workspaceId: string,
+): Promise<string> {
+	let root: string;
+	try {
+		root = ctx.runtime.filesystem.resolveWorkspaceRoot(workspaceId);
+	} catch {
+		throw new TRPCError({
+			code: "NOT_FOUND",
+			message: `Workspace not found: ${workspaceId}`,
+		});
+	}
+	const gitDir = await resolveGitDir(root);
+	if (!gitDir) {
+		throw new TRPCError({
+			code: "NOT_FOUND",
+			message: `The workspace has no git directory: ${root}`,
+		});
+	}
+	return questionsFilePath(gitDir);
+}
+
+/** Each questions file once: local workspaces share their project's git dir. */
+async function allQuestionFiles(
+	ctx: HostServiceContext,
+): Promise<{ path: string; workspaceIds: Set<string> }[]> {
+	const byPath = new Map<string, Set<string>>();
+	for (const workspace of liveWorkspaces(ctx)) {
+		const gitDir = await resolveGitDir(workspace.worktreePath);
+		if (!gitDir) continue;
+		const path = questionsFilePath(gitDir);
+		const ids = byPath.get(path) ?? new Set<string>();
+		ids.add(workspace.id);
+		byPath.set(path, ids);
+	}
+	return [...byPath].map(([path, workspaceIds]) => ({ path, workspaceIds }));
+}
+
+async function findQuestionSetPath(
+	ctx: HostServiceContext,
+	id: string,
+): Promise<string> {
+	for (const { path, workspaceIds } of await allQuestionFiles(ctx)) {
+		const sets = await readQuestionSets(path);
+		if (sets?.some((set) => set.id === id && workspaceIds.has(set.workspaceId)))
+			return path;
+	}
+	throw new TRPCError({
+		code: "NOT_FOUND",
+		message: `No questions with id ${id}`,
+	});
+}
+
+function replaceSet(sets: QuestionSet[], next: QuestionSet): QuestionSet[] {
+	return sets.map((set) => (set.id === next.id ? next : set));
+}
+
+function openSet(sets: QuestionSet[], id: string): QuestionSet {
+	const set = sets.find((candidate) => candidate.id === id);
+	if (!set) {
+		throw new TRPCError({
+			code: "NOT_FOUND",
+			message: `No questions with id ${id}`,
+		});
+	}
+	if (set.status !== "open") {
+		throw new TRPCError({
+			code: "CONFLICT",
+			message: `These questions are already ${set.status}`,
+		});
+	}
+	return set;
+}
+
+function isSessionActive(ctx: HostServiceContext, terminalId: string): boolean {
+	const binding = ctx.terminalAgentStore.getChatOrTerminalAgent(terminalId);
+	return binding !== undefined && binding.endedAt === undefined;
+}
+
+async function notifyQuestion(
+	ctx: HostServiceContext,
+	set: QuestionSet,
+): Promise<boolean> {
+	const workspace = ctx.db
+		.select({ name: workspaces.name, branch: workspaces.branch })
+		.from(workspaces)
+		.where(eq(workspaces.id, set.workspaceId))
+		.get();
+	const from = workspace?.name || workspace?.branch || "a session";
+	const [first, ...rest] = set.questions;
+	const more = rest.length > 0 ? ` (+${rest.length} more)` : "";
+	try {
+		const { shown } = await showDesktopNotification(ctx, {
+			title: `Question from ${from}`.slice(0, 200),
+			body: `${first?.question ?? ""}${more}`.slice(0, 2000),
+			sound: true,
+			target: {
+				workspaceId: set.workspaceId,
+				terminalId: set.terminalId,
+				view: "sessions",
+			},
+		});
+		return shown;
+	} catch {
+		return false;
+	}
+}
+
+export const sessionQuestionsRouter = router({
+	/** A session asks its questions; the answers come back as one message in its terminal. */
+	ask: protectedProcedure
+		.input(
+			z.object({
+				workspaceId: z.string().min(1),
+				terminalId: z.string().min(1),
+				askedBy: askedBySchema.optional(),
+				questions: questionsSchema,
+			}),
+		)
+		.mutation(async ({ ctx, input }) => {
+			const path = await questionsPathFor(ctx, input.workspaceId);
+			const set: QuestionSet = {
+				id: randomUUID(),
+				workspaceId: input.workspaceId,
+				terminalId: input.terminalId,
+				askedAt: Date.now(),
+				askedBy: input.askedBy ?? "agent",
+				status: "open",
+				questions: input.questions.map(recommendedFirst),
+			};
+			await updateQuestionSets(path, async (sets) => ({
+				sets: [...sets, set],
+				result: undefined,
+			}));
+			ctx.eventBus.broadcastQuestionsChanged({
+				workspaceId: set.workspaceId,
+				occurredAt: set.askedAt,
+			});
+			const notified = await notifyQuestion(ctx, set);
+			return { id: set.id, notified };
+		}),
+
+	/** Open questions of every local workspace, oldest first. */
+	list: queryProcedure.query(async ({ ctx }) => {
+		const open: (QuestionSet & { sessionActive: boolean })[] = [];
+		for (const { path, workspaceIds } of await allQuestionFiles(ctx)) {
+			for (const set of (await readQuestionSets(path)) ?? []) {
+				if (set.status !== "open" || !workspaceIds.has(set.workspaceId))
+					continue;
+				open.push({
+					...set,
+					sessionActive: isSessionActive(ctx, set.terminalId),
+				});
+			}
+		}
+		return { sets: open.sort((a, b) => a.askedAt - b.askedAt) };
+	}),
+
+	/**
+	 * Sends all answers as one message to the asking terminal. When that
+	 * session is gone the questions stay open, so the app can offer a copy.
+	 */
+	answer: protectedProcedure
+		.input(
+			z.object({
+				id: z.string().min(1),
+				answers: z.array(z.string().trim().min(1).max(1000)).min(1).max(4),
+			}),
+		)
+		.mutation(async ({ ctx, input }) => {
+			const path = await findQuestionSetPath(ctx, input.id);
+			const { outcome, workspaceId } = await updateQuestionSets(
+				path,
+				async (sets) => {
+					const set = openSet(sets, input.id);
+					if (input.answers.length !== set.questions.length) {
+						throw new TRPCError({
+							code: "BAD_REQUEST",
+							message: `Expected ${set.questions.length} answers, got ${input.answers.length}`,
+						});
+					}
+					const gone = (message: string) => ({
+						sets,
+						result: {
+							outcome: { status: "session-gone", message } as AnswerResult,
+							workspaceId: set.workspaceId,
+						},
+					});
+					if (!isSessionActive(ctx, set.terminalId)) {
+						return gone("No agent is running in this terminal any more");
+					}
+					const sent = await sendToAgent({
+						terminalId: set.terminalId,
+						workspaceId: set.workspaceId,
+						text: formatAnswerMessage(set.questions, input.answers),
+						submit: true,
+						db: ctx.db,
+						eventBus: ctx.eventBus,
+						terminalAgentStore: ctx.terminalAgentStore,
+						chatRuntime: () => ctx.runtime.chat?.(),
+					});
+					if ("error" in sent) {
+						if (SESSION_GONE_KINDS.has(sent.kind)) return gone(sent.error);
+						throw toTerminalSessionError(sent);
+					}
+					const answered: QuestionSet = {
+						...set,
+						status: "answered",
+						answers: input.answers,
+						closedAt: Date.now(),
+					};
+					return {
+						sets: replaceSet(sets, answered),
+						result: {
+							outcome: { status: "sent" } as AnswerResult,
+							workspaceId: set.workspaceId,
+						},
+					};
+				},
+			);
+			if (outcome.status === "sent") {
+				ctx.eventBus.broadcastQuestionsChanged({
+					workspaceId,
+					occurredAt: Date.now(),
+				});
+			}
+			return outcome;
+		}),
+
+	/** Withdraws open questions, for an agent that no longer needs them or the foreman. */
+	cancel: protectedProcedure
+		.input(z.object({ id: z.string().min(1) }))
+		.mutation(async ({ ctx, input }) => {
+			const path = await findQuestionSetPath(ctx, input.id);
+			const workspaceId = await updateQuestionSets(path, async (sets) => {
+				const set = openSet(sets, input.id);
+				const cancelled: QuestionSet = {
+					...set,
+					status: "cancelled",
+					closedAt: Date.now(),
+				};
+				return { sets: replaceSet(sets, cancelled), result: set.workspaceId };
+			});
+			ctx.eventBus.broadcastQuestionsChanged({
+				workspaceId,
+				occurredAt: Date.now(),
+			});
+			return { cancelled: true as const };
+		}),
+});
