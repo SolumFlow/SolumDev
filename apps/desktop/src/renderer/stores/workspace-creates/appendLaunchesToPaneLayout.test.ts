@@ -12,9 +12,12 @@ describe("appendLaunchesToPaneLayout", () => {
 		});
 
 		expect(state.tabs.map((tab) => tab.titleOverride)).toEqual([
-			"Claude",
+			undefined,
 			"Workspace Setup",
 		]);
+		expect(
+			Object.values(state.tabs[0].panes).map((pane) => pane.defaultTitle),
+		).toEqual(["Claude"]);
 		expect(state.activeTabId).toBe(state.tabs[0].id);
 	});
 
@@ -28,7 +31,10 @@ describe("appendLaunchesToPaneLayout", () => {
 		});
 
 		expect(state.tabs).toHaveLength(1);
-		expect(state.tabs[0].titleOverride).toBe("Workspace Setup");
+		expect(state.tabs[0].titleOverride).toBeUndefined();
+		expect(
+			Object.values(state.tabs[0].panes).map((pane) => pane.defaultTitle),
+		).toEqual(["Workspace Setup"]);
 	});
 
 	it("skips failed agent launches", () => {

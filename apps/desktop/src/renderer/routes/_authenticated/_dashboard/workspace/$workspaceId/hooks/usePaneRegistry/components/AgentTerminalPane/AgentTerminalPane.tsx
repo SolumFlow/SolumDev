@@ -53,6 +53,9 @@ export function AgentTerminalPane({
 				...(ctx.pane.titleOverride
 					? { titleOverride: ctx.pane.titleOverride }
 					: {}),
+				...(ctx.pane.defaultTitle
+					? { defaultTitle: ctx.pane.defaultTitle }
+					: {}),
 				data: { ...chat, sessionId: acpSessionId ?? null } as ChatPaneData,
 			},
 		});
@@ -63,6 +66,7 @@ export function AgentTerminalPane({
 		ctx.tab.id,
 		ctx.pane.id,
 		ctx.pane.titleOverride,
+		ctx.pane.defaultTitle,
 		ctx.pane.pinned,
 	]);
 

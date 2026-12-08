@@ -186,7 +186,7 @@ export function useAgentSessionLauncher({
 				const state = store.getState();
 				const pane = {
 					kind: "terminal" as const,
-					titleOverride: result.label,
+					defaultTitle: result.label,
 					data: { terminalId } as TerminalPaneData,
 				};
 				if (input.placement === "split-pane" && state.activeTabId) {

@@ -15,7 +15,7 @@ export function useForkChatIntoChat(
 	const { sessionId } = data;
 	if (!sessionId) return undefined;
 	const { store } = context;
-	const titleOverride = context.pane.titleOverride;
+	const { titleOverride, defaultTitle } = context.pane;
 
 	return () => {
 		void forkChatSession(sessionId).then((forked) => {
@@ -25,6 +25,7 @@ export function useForkChatIntoChat(
 					{
 						kind: "chat-v3",
 						...(titleOverride ? { titleOverride } : {}),
+						...(defaultTitle ? { defaultTitle } : {}),
 						data: forkedChatPaneData(data, forked),
 					},
 				],

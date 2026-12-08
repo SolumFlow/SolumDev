@@ -146,6 +146,9 @@ export function useSurfaceFork(
 							...(ctx.pane.titleOverride
 								? { titleOverride: ctx.pane.titleOverride }
 								: {}),
+							...(ctx.pane.defaultTitle
+								? { defaultTitle: ctx.pane.defaultTitle }
+								: {}),
 							data: {
 								terminalId,
 								sessionId: forked.sessionId,

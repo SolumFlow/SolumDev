@@ -28,12 +28,15 @@ export function getTerminalSessionListRefetchInterval(
 
 export function getTerminalDisplayTitle({
 	titleOverride,
+	defaultTitle,
 	customTitle,
 	agentLabel,
 	runtimeTitle,
 	sessionTitle,
 }: {
 	titleOverride?: string;
+	/** The pane's starting name, such as the agent that was launched in it. */
+	defaultTitle?: string;
 	customTitle?: string | null;
 	agentLabel?: string;
 	runtimeTitle?: string | null;
@@ -48,6 +51,7 @@ export function getTerminalDisplayTitle({
 	return (
 		titleOverride ??
 		liveTitle ??
+		defaultTitle ??
 		sessionTitle ??
 		i18n._(
 			msg({

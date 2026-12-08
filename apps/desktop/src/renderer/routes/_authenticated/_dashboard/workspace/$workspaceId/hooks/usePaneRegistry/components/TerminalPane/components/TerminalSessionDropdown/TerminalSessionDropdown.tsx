@@ -99,6 +99,7 @@ interface TerminalPaneLocation {
 	tabId: string;
 	paneId: string;
 	titleOverride?: string;
+	defaultTitle?: string;
 }
 
 const EMPTY_TERMINAL_PANE_LOCATIONS = new Map<string, TerminalPaneLocation[]>();
@@ -128,6 +129,7 @@ function getTerminalPaneLocations(
 					tabId: tab.id,
 					paneId: pane.id,
 					titleOverride: pane.titleOverride,
+					defaultTitle: pane.defaultTitle,
 				});
 				locations.set(data.terminalId, terminalLocations);
 			}
@@ -280,6 +282,10 @@ export function TerminalSessionDropdown({
 			paneId: context.pane.id,
 			titleOverride: undefined,
 		});
+		state.setPaneDefaultTitle({
+			tabId: context.tab.id,
+			paneId: context.pane.id,
+		});
 		setIsOpen(false);
 	};
 
@@ -397,6 +403,10 @@ export function TerminalSessionDropdown({
 			paneId: context.pane.id,
 			titleOverride: undefined,
 		});
+		state.setPaneDefaultTitle({
+			tabId: context.tab.id,
+			paneId: context.pane.id,
+		});
 		void utils.terminal.list.invalidate({ workspaceId });
 		setIsOpen(false);
 	};
@@ -420,6 +430,7 @@ export function TerminalSessionDropdown({
 	}, [hostTitle, watchesForName, isOpen, utils, workspaceId]);
 	const triggerTitle = getTerminalDisplayTitle({
 		titleOverride,
+		defaultTitle: context.pane.defaultTitle,
 		customTitle: currentSession?.customTitle,
 		agentLabel: binding ? AGENT_IDENTITY_LABELS[binding.agentId] : undefined,
 		runtimeTitle: hostTitle,
@@ -564,6 +575,7 @@ export function TerminalSessionDropdown({
 										? triggerTitle
 										: getTerminalDisplayTitle({
 												titleOverride: location?.titleOverride,
+												defaultTitle: location?.defaultTitle,
 												sessionTitle: session.title,
 											});
 

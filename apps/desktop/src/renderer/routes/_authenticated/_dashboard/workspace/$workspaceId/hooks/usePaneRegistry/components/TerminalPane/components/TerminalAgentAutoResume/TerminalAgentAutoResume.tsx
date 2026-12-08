@@ -96,10 +96,10 @@ export function TerminalAgentAutoResume({
 				paneId: ctx.pane.id,
 				data: { terminalId: resumedTerminalId } satisfies TerminalPaneData,
 			});
-			state.setPaneTitleOverride({
+			state.setPaneDefaultTitle({
 				tabId: ctx.tab.id,
 				paneId: ctx.pane.id,
-				titleOverride: label,
+				defaultTitle: label,
 			});
 			if (existing && existing.paneId !== ctx.pane.id) {
 				state.closePane(existing);

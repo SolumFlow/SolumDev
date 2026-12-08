@@ -7,9 +7,11 @@ import {
 	type Tab,
 	type WorkspaceState,
 } from "@superset/panes";
+import { TAB_COLORS } from "@superset/shared/tab-colors";
 import { tagFolderScopeInputSchema } from "@superset/shared/workspace-tags";
 import type { inferRouterInputs } from "@trpc/server";
 import { z } from "zod";
+import { agentNamesToDefaultTitles } from "./agentNamesToDefaultTitles";
 
 const persistedDateSchema = z
 	.union([z.string(), z.date()])
@@ -76,13 +78,28 @@ const paneNodeSchema = z.object({
 	id: z.string(),
 	kind: z.string(),
 	titleOverride: z.string().optional(),
+	defaultTitle: z.string().optional(),
 	pinned: z.boolean().optional(),
 	data: z.unknown(),
 });
 
+// An unknown color or a malformed label drops that value, not the whole tab.
+const tabColorSchema = z.enum(TAB_COLORS).optional().catch(undefined);
+const tabEmojiSchema = z.string().optional().catch(undefined);
+
 const tabNodeSchema = z.object({
 	id: z.string(),
 	titleOverride: z.string().optional(),
+	color: tabColorSchema,
+	emoji: tabEmojiSchema,
+	agentLabel: z
+		.object({
+			title: z.string().optional().catch(undefined),
+			color: tabColorSchema,
+			emoji: tabEmojiSchema,
+		})
+		.optional()
+		.catch(undefined),
 	createdAt: z.number(),
 	activePaneId: z.string().nullable(),
 	layout: layoutNodeSchema,
@@ -267,6 +284,9 @@ export const workspaceLocalStateSchema = z.object({
 	// v2 workspace page drains this once on first open (see
 	// useRunPendingChatHandoff) and clears it before running.
 	pendingChatHandoff: pendingChatHandoffSchema.nullable().default(null),
+	// Rows stored before launchers kept an agent's name as a starting name
+	// lack this; their layouts move those names once (see heal below).
+	agentNamesAreDefaultTitles: z.boolean().default(true),
 });
 
 // Defaults for fields heal can synthesize. Identity fields (workspaceId,
@@ -596,16 +616,25 @@ export function healWorkspaceLocalState(raw: unknown): WorkspaceLocalStateRow {
 	const sidebar = (
 		r.sidebarState && typeof r.sidebarState === "object" ? r.sidebarState : {}
 	) as Partial<WorkspaceLocalStateRow["sidebarState"]>;
+	// Kept with the moved layout in the same row, so the move is saved with
+	// the next write or redone from the same data on the next read.
+	const readLayout = (layout: unknown) => {
+		const healed = sanitizePaneLayout(layout);
+		return r.agentNamesAreDefaultTitles
+			? healed
+			: agentNamesToDefaultTitles(healed);
+	};
 	return {
 		...r,
 		// Heal a malformed/legacy persisted layout so consumers never render an
 		// undefined node. Passed through untouched before, which white-screened
 		// the workspace view on a corrupt layout.
-		paneLayout: sanitizePaneLayout(r.paneLayout),
+		paneLayout: readLayout(r.paneLayout),
 		rightPaneLayout:
 			r.rightPaneLayout === undefined
 				? undefined
-				: sanitizePaneLayout(r.rightPaneLayout),
+				: readLayout(r.rightPaneLayout),
+		agentNamesAreDefaultTitles: true,
 		viewedFiles:
 			r.viewedFiles ?? WORKSPACE_LOCAL_STATE_OPTIONAL_DEFAULTS.viewedFiles,
 		recentlyViewedFiles:

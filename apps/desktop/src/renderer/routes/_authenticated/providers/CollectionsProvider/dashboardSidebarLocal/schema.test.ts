@@ -623,3 +623,94 @@ describe("dashboardSidebarSectionSchema (Sessions scope)", () => {
 		).toThrow();
 	});
 });
+
+describe("tab names, colors and emoji in a stored layout", () => {
+	const stored = (
+		paneLayout: unknown,
+		extra: Record<string, unknown> = {},
+	) => ({
+		workspaceId: "0f8b3c1e-2d4a-4b6c-8e9f-1a2b3c4d5e6f",
+		createdAt: new Date("2026-01-01T00:00:00.000Z"),
+		paneLayout,
+		sidebarState: { projectId: "7c6d5e4f-3a2b-4c1d-9e8f-0a1b2c3d4e5f" },
+		...extra,
+	});
+	const claudeTab = (extra: Record<string, unknown> = {}) => ({
+		version: 1,
+		activeTabId: "tab-1",
+		tabs: [
+			{
+				id: "tab-1",
+				createdAt: 0,
+				activePaneId: "pane-1",
+				layout: { type: "pane", paneId: "pane-1" },
+				panes: { "pane-1": { id: "pane-1", kind: "terminal", data: {} } },
+				titleOverride: "Claude",
+				...extra,
+			},
+		],
+	});
+
+	it("keeps a starting name, color, emoji and agent label", () => {
+		const layout = sanitizePaneLayout({
+			version: 1,
+			activeTabId: "tab-1",
+			tabs: [
+				{
+					id: "tab-1",
+					createdAt: 0,
+					activePaneId: "pane-1",
+					layout: { type: "pane", paneId: "pane-1" },
+					panes: {
+						"pane-1": {
+							id: "pane-1",
+							kind: "terminal",
+							defaultTitle: "Claude",
+							data: {},
+						},
+					},
+					color: "blue",
+					emoji: "🐛",
+					agentLabel: { title: "Proef", color: "green", emoji: "🧪" },
+				},
+			],
+		});
+		expect(layout.tabs[0]).toMatchObject({
+			color: "blue",
+			emoji: "🐛",
+			agentLabel: { title: "Proef", color: "green", emoji: "🧪" },
+		});
+		expect(layout.tabs[0]?.panes["pane-1"]?.defaultTitle).toBe("Claude");
+	});
+
+	it("drops an unknown color but keeps the tab", () => {
+		const layout = sanitizePaneLayout(
+			claudeTab({ color: "chartreuse", agentLabel: { color: 7 } }),
+		);
+		expect(layout.tabs).toHaveLength(1);
+		expect(layout.tabs[0]?.color).toBeUndefined();
+		expect(layout.tabs[0]?.agentLabel?.color).toBeUndefined();
+	});
+
+	it("moves an agent's name to a starting name in a row stored before", () => {
+		const healed = healWorkspaceLocalState(stored(claudeTab()));
+		const [tab] = healed.paneLayout.tabs;
+		expect(tab?.titleOverride).toBeUndefined();
+		expect(tab?.panes["pane-1"]?.defaultTitle).toBe("Claude");
+		expect(healed.agentNamesAreDefaultTitles).toBe(true);
+	});
+
+	it("keeps a name the user chose after the move", () => {
+		const healed = healWorkspaceLocalState(
+			stored(claudeTab(), { agentNamesAreDefaultTitles: true }),
+		);
+		expect(healed.paneLayout.tabs[0]?.titleOverride).toBe("Claude");
+	});
+
+	it("marks a new row as already moved", () => {
+		const parsed = workspaceLocalStateSchema.parse(
+			stored({ version: 1, tabs: [], activeTabId: null }),
+		);
+		expect(parsed.agentNamesAreDefaultTitles).toBe(true);
+	});
+});

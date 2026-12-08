@@ -41,6 +41,7 @@ interface AppendArgs {
 interface PaneLaunch {
 	sessionId: string;
 	chatSessionId?: string;
+	/** A fixed tab name, such as a setup terminal's. */
 	label?: string;
 	pane: CreatePaneInput<PaneViewerData>;
 }
@@ -56,6 +57,18 @@ function terminalLaunch(terminalId: string, label?: string): PaneLaunch {
 	};
 }
 
+/** The agent's label is only a starting name: the title the agent sets replaces it. */
+function agentTerminalLaunch(terminalId: string, label: string): PaneLaunch {
+	return {
+		sessionId: terminalId,
+		pane: {
+			kind: "terminal",
+			defaultTitle: label,
+			data: { terminalId } satisfies TerminalPaneData,
+		},
+	};
+}
+
 export function appendLaunchesToPaneLayout({
 	existing,
 	linked = [],
@@ -66,16 +79,14 @@ export function appendLaunchesToPaneLayout({
 		terminals.map((entry) => [entry.terminalId, entry.label]),
 	);
 	// A wait-for-setup chained agent reuses the setup terminal, so its result
-	// carries the same session id — it gets one tab with the setup label.
+	// carries the same session id — it gets one tab that starts with the setup label.
 	const agentLaunches = agents.flatMap((entry): PaneLaunch[] => {
 		if (!entry.ok) return [];
 		if (!entry.chatSessionId) {
 			return [
-				terminalLaunch(
+				agentTerminalLaunch(
 					entry.sessionId,
-					terminalLabels.has(entry.sessionId)
-						? terminalLabels.get(entry.sessionId)
-						: entry.label,
+					terminalLabels.get(entry.sessionId) ?? entry.label,
 				),
 			];
 		}

@@ -203,7 +203,11 @@ export function useUndoableChatClose({
 				slot:
 					tab && Object.keys(tab.panes).length === 1 ? { tab, index } : null,
 				sessionId,
-				title: pane.titleOverride ?? data.chatTitle ?? t({ message: "Chat" }),
+				title:
+					pane.titleOverride ??
+					data.chatTitle ??
+					pane.defaultTitle ??
+					t({ message: "Chat" }),
 				reopen: () => {
 					reopenSession();
 					reopenTerminal();

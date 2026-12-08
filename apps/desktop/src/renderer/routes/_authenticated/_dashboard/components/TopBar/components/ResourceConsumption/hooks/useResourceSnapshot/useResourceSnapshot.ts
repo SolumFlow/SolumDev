@@ -33,10 +33,11 @@ function getTerminalTitleOverrides(
 		for (const tab of layout.tabs) {
 			if (!tab.panes || typeof tab.panes !== "object") continue;
 			for (const pane of Object.values(tab.panes)) {
-				if (pane.kind !== "terminal" || !pane.titleOverride) continue;
+				const name = pane.titleOverride ?? pane.defaultTitle;
+				if (pane.kind !== "terminal" || !name) continue;
 				const terminalId = getTerminalIdFromPaneData(pane.data);
 				if (terminalId && !overrides.has(terminalId)) {
-					overrides.set(terminalId, pane.titleOverride);
+					overrides.set(terminalId, name);
 				}
 			}
 		}
