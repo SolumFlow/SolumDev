@@ -111,6 +111,10 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 		["sidebar-lane-order"],
 	],
 	[
+		"src/renderer/components/EmojiPicker/hooks/useSkinTone/useSkinTone.ts",
+		["emoji-skin-tone"],
+	],
+	[
 		"src/renderer/stores/sidebar-sections-collapse.ts",
 		["sidebar-workspaces-collapse"],
 	],
