@@ -1,0 +1,38 @@
+import type { AppRouter } from "@superset/host-service";
+import { useQuery } from "@tanstack/react-query";
+import type { inferRouterOutputs } from "@trpc/server";
+import { useMemo } from "react";
+import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+
+type RouterOutputs = inferRouterOutputs<AppRouter>;
+export type WorkspaceSessionStatus =
+	RouterOutputs["sessionStatus"]["getAll"]["workspaces"][number];
+
+const SESSION_STATUS_REFETCH_INTERVAL_MS = 10_000;
+
+/** Status files and worktree counts per workspace, polled while mounted. */
+export function useSessionStatus(
+	hostUrl: string | null,
+	workspaceIds: string[],
+): Map<string, WorkspaceSessionStatus> {
+	const sortedIds = useMemo(() => [...workspaceIds].sort(), [workspaceIds]);
+	const { data } = useQuery({
+		queryKey: ["session-status", hostUrl, sortedIds] as const,
+		enabled: !!hostUrl && sortedIds.length > 0,
+		queryFn: () => {
+			if (!hostUrl) return { workspaces: [] };
+			return getHostServiceClientByUrl(hostUrl).sessionStatus.getAll.query({
+				workspaceIds: sortedIds,
+			});
+		},
+		refetchInterval: SESSION_STATUS_REFETCH_INTERVAL_MS,
+		placeholderData: (previous) => previous,
+	});
+	return useMemo(
+		() =>
+			new Map(
+				(data?.workspaces ?? []).map((status) => [status.workspaceId, status]),
+			),
+		[data],
+	);
+}
