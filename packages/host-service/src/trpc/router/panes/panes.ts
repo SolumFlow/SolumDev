@@ -4,7 +4,10 @@ import {
 	PANE_AREAS,
 	PANE_SPLIT_DIRECTIONS,
 	SIDEBAR_TOOLS,
+	TAB_LABEL_EMOJI_MAX_LENGTH,
+	TAB_LABEL_TITLE_MAX_LENGTH,
 } from "@superset/shared/pane-layout-ops";
+import { TAB_COLORS } from "@superset/shared/tab-colors";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -269,6 +272,53 @@ export const panesRouter = router({
 				path: resolvedPath,
 				line: input.line,
 				background: input.background,
+			});
+		}),
+
+	/**
+	 * An agent names its own tab. The user's own name, color and emoji stay on
+	 * top; `null` or `clear` removes what the agent set before.
+	 */
+	label: protectedProcedure
+		.input(
+			z.object({
+				workspaceId: z.string(),
+				/** Exactly one of `terminalId` and `paneId`. */
+				terminalId: z.string().min(1).optional(),
+				paneId: z.string().min(1).optional(),
+				title: z
+					.string()
+					.trim()
+					.min(1)
+					.max(TAB_LABEL_TITLE_MAX_LENGTH)
+					.nullable()
+					.optional(),
+				color: z.enum(TAB_COLORS).nullable().optional(),
+				emoji: z
+					.string()
+					.trim()
+					.min(1)
+					.max(TAB_LABEL_EMOJI_MAX_LENGTH)
+					.nullable()
+					.optional(),
+				clear: z.boolean().optional(),
+			}),
+		)
+		.mutation(({ ctx, input }) => {
+			if (!input.terminalId === !input.paneId) {
+				throw new TRPCError({
+					code: "BAD_REQUEST",
+					message: "Pass a terminalId or a paneId, not both",
+				});
+			}
+			const values = input.clear
+				? { title: null, color: null, emoji: null }
+				: { title: input.title, color: input.color, emoji: input.emoji };
+			return applyOp(ctx, input.workspaceId, {
+				type: "setTabLabel",
+				terminalId: input.terminalId,
+				paneId: input.paneId,
+				...values,
 			});
 		}),
 

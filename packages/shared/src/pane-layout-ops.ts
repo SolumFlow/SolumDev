@@ -1,11 +1,15 @@
 import { z } from "zod";
 import type { AgentRunState } from "./agent-status";
+import { TAB_COLORS, type TabColor } from "./tab-colors";
 
 export const PANE_SPLIT_DIRECTIONS = ["right", "left", "down", "up"] as const;
 export type PaneSplitDirection = (typeof PANE_SPLIT_DIRECTIONS)[number];
 
 /** `main` is the center of the workspace; `sidebar` is the right sidebar. */
 export const PANE_AREAS = ["main", "sidebar"] as const;
+
+export const TAB_LABEL_TITLE_MAX_LENGTH = 60;
+export const TAB_LABEL_EMOJI_MAX_LENGTH = 16;
 export type PaneArea = (typeof PANE_AREAS)[number];
 
 export const SIDEBAR_TOOLS = [
@@ -82,6 +86,28 @@ export const paneLayoutOpSchema = z.discriminatedUnion("type", [
 		open: z.boolean(),
 		fullScreen: z.boolean().optional(),
 	}),
+	/** An agent's name, color and emoji for the tab holding its pane. `null` clears a value; an absent key leaves it. The user's own values still win. */
+	z.object({
+		type: z.literal("setTabLabel"),
+		/** Exactly one of `terminalId` and `paneId`. */
+		terminalId: z.string().min(1).optional(),
+		paneId: paneId.optional(),
+		title: z
+			.string()
+			.trim()
+			.min(1)
+			.max(TAB_LABEL_TITLE_MAX_LENGTH)
+			.nullable()
+			.optional(),
+		color: z.enum(TAB_COLORS).nullable().optional(),
+		emoji: z
+			.string()
+			.trim()
+			.min(1)
+			.max(TAB_LABEL_EMOJI_MAX_LENGTH)
+			.nullable()
+			.optional(),
+	}),
 ]);
 
 export type PaneLayoutOp = z.infer<typeof paneLayoutOpSchema>;
@@ -123,7 +149,11 @@ export interface PaneLayoutPane {
 
 export interface PaneLayoutTab {
 	id: string;
+	/** The name the user or an agent gave the tab; null when it follows its pane. */
 	title: string | null;
+	/** Absent when the tab has none, and from desktop apps older than tab labels. */
+	color?: TabColor;
+	emoji?: string;
 	active: boolean;
 	activePaneId: string | null;
 	layout: PaneLayoutNode;

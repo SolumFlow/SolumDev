@@ -1,4 +1,10 @@
-import type { LayoutNode, Pane, WorkspaceState } from "@superset/panes";
+import {
+	type LayoutNode,
+	type Pane,
+	resolveTabAppearance,
+	type Tab,
+	type WorkspaceState,
+} from "@superset/panes";
 import type {
 	PaneLayoutNode,
 	PaneLayoutPane,
@@ -19,7 +25,12 @@ function paneTitle(pane: Pane<unknown>): string | null {
 		const value = readString(pane.data, key);
 		if (value) return value;
 	}
-	return null;
+	return pane.defaultTitle ?? null;
+}
+
+function definedAppearance<TData>(tab: Tab<TData>) {
+	const { color, emoji } = resolveTabAppearance(tab);
+	return { ...(color && { color }), ...(emoji && { emoji }) };
 }
 
 function describeNode(node: LayoutNode): PaneLayoutNode {
@@ -45,7 +56,8 @@ export function describePaneLayout<TData>(
 		activeTabId: state.activeTabId,
 		tabs: state.tabs.map((tab) => ({
 			id: tab.id,
-			title: tab.titleOverride ?? null,
+			title: tab.titleOverride ?? tab.agentLabel?.title ?? null,
+			...definedAppearance(tab),
 			active: tab.id === state.activeTabId,
 			activePaneId: tab.activePaneId,
 			layout: describeNode(tab.layout),

@@ -54,6 +54,7 @@ export interface PaneLayoutOpOutcome {
 }
 
 type OpenOp = Extract<PaneLayoutOp, { type: "open" }>;
+type SetTabLabelOp = Extract<PaneLayoutOp, { type: "setTabLabel" }>;
 type NewTabOp = Extract<PaneLayoutOp, { type: "newTab" }>;
 
 const SPLIT_POSITIONS: Record<PaneSplitDirection, SplitPosition> = {
@@ -79,6 +80,31 @@ function locatePane(areas: PaneAreas, paneId: string): Located {
 	throw new PaneLayoutOpError(
 		"NOT_FOUND",
 		`No pane ${paneId} in this workspace`,
+	);
+}
+
+/** Terminal and chat panes both keep their session's terminal id in `data`. */
+function locateTerminal(areas: PaneAreas, terminalId: string): Located {
+	for (const area of ["main", "sidebar"] as const) {
+		for (const tab of areas[area].tabs) {
+			for (const pane of Object.values(tab.panes)) {
+				if ((pane.data as { terminalId?: unknown }).terminalId === terminalId)
+					return { area, tab, pane };
+			}
+		}
+	}
+	throw new PaneLayoutOpError(
+		"NOT_FOUND",
+		`No tab with terminal ${terminalId} in this workspace`,
+	);
+}
+
+function locateLabelTarget(areas: PaneAreas, op: SetTabLabelOp): Located {
+	if (op.paneId && !op.terminalId) return locatePane(areas, op.paneId);
+	if (op.terminalId && !op.paneId) return locateTerminal(areas, op.terminalId);
+	throw new PaneLayoutOpError(
+		"BAD_REQUEST",
+		"Pass exactly one of terminalId and paneId",
 	);
 }
 
@@ -552,6 +578,19 @@ export function applyPaneLayoutOp(
 				tabIdOf(next, paneId),
 				!!op.focus && area === "sidebar",
 			);
+		}
+
+		case "setTabLabel": {
+			const { area, tab, pane } = locateLabelTarget(areas, op);
+			const next = inArea(area, (store) =>
+				store.setTabAgentLabel({
+					tabId: tab.id,
+					title: op.title,
+					color: op.color,
+					emoji: op.emoji,
+				}),
+			);
+			return done(next, pane.id, tab.id);
 		}
 
 		case "swap": {

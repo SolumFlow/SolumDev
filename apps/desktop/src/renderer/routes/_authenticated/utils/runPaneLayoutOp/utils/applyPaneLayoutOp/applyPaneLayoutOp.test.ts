@@ -529,3 +529,83 @@ describe("applyPaneLayoutOp", () => {
 		});
 	});
 });
+
+describe("setTabLabel", () => {
+	test("labels the tab that holds the terminal", () => {
+		const { areas, paneId, tabId } = applyPaneLayoutOp(fixture(), {
+			type: "setTabLabel",
+			terminalId: "term-b",
+			title: "Proef",
+			color: "green",
+			emoji: "🧪",
+		});
+		expect(paneId).toBe("b");
+		expect(tabId).toBe("tab-1");
+		expect(areas.main.tabs[0]?.agentLabel).toEqual({
+			title: "Proef",
+			color: "green",
+			emoji: "🧪",
+		});
+		expect(areas.main.tabs[1]?.agentLabel).toBeUndefined();
+	});
+
+	test("finds a chat pane by its session's terminal", () => {
+		const areas = fixture();
+		const [first, second] = areas.main.tabs;
+		if (!first || !second) throw new Error("fixture has two tabs");
+		areas.main.tabs = [
+			first,
+			{
+				...second,
+				panes: {
+					c: {
+						id: "c",
+						kind: "chat-v3",
+						data: { terminalId: "chat-term", sessionId: null },
+					},
+				},
+			},
+		];
+		const { tabId } = applyPaneLayoutOp(areas, {
+			type: "setTabLabel",
+			terminalId: "chat-term",
+			emoji: "🐛",
+		});
+		expect(tabId).toBe("tab-2");
+	});
+
+	test("leaves the user's own color in place", () => {
+		const areas = fixture();
+		areas.main.tabs = areas.main.tabs.map((tab) =>
+			tab.id === "tab-1" ? { ...tab, color: "blue" } : tab,
+		);
+		const { areas: next } = applyPaneLayoutOp(areas, {
+			type: "setTabLabel",
+			paneId: "a",
+			color: "red",
+		});
+		expect(next.main.tabs[0]?.color).toBe("blue");
+		expect(next.main.tabs[0]?.agentLabel?.color).toBe("red");
+	});
+
+	test("refuses an unknown terminal and an ambiguous target", () => {
+		expectError(
+			() =>
+				applyPaneLayoutOp(fixture(), {
+					type: "setTabLabel",
+					terminalId: "nope",
+					title: "x",
+				}),
+			"NOT_FOUND",
+		);
+		expectError(
+			() =>
+				applyPaneLayoutOp(fixture(), {
+					type: "setTabLabel",
+					terminalId: "term-a",
+					paneId: "a",
+				}),
+			"BAD_REQUEST",
+		);
+	});
+});

@@ -46,7 +46,12 @@ function formatNode(
 
 function formatTabs(tabs: PaneLayoutTab[]): string[] {
 	return tabs.flatMap((tab) => [
-		[`tab ${tab.id}`, tab.title ?? "", tab.active ? "(active)" : ""]
+		[
+			`tab ${tab.id}`,
+			[tab.emoji, tab.title].filter(Boolean).join(" "),
+			tab.color ? `[${tab.color}]` : "",
+			tab.active ? "(active)" : "",
+		]
 			.filter(Boolean)
 			.join("\t"),
 		...formatNode(tab.layout, tab, 1),
