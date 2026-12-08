@@ -161,7 +161,7 @@ const CHECKOUT_REFUSALS = {
 	},
 } as const;
 
-function runStatusSnapshot(
+export function runStatusSnapshot(
 	ctx: Parameters<typeof resolveWorktreePath>[0] &
 		Pick<HostServiceContext, "credentials" | "eventBus">,
 	input: {
