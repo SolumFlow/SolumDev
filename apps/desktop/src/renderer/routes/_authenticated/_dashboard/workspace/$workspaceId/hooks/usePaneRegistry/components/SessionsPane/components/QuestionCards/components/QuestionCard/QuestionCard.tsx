@@ -118,7 +118,8 @@ export function QuestionCard({
 				<span className="flex flex-1 gap-[3px]">
 					{set.questions.map((item, index) => (
 						<button
-							key={item.header}
+							// biome-ignore lint/suspicious/noArrayIndexKey: headers may repeat and the list never reorders
+							key={index}
 							type="button"
 							onClick={() => setState((current) => goTo(current, index))}
 							aria-label={

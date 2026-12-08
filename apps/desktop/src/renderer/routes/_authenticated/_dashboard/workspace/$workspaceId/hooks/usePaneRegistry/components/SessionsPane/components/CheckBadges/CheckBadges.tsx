@@ -7,7 +7,7 @@ const CHECK_TONE: Record<SessionCheck["state"], SessionTone> = {
 	passed: "ok",
 	failed: "bad",
 	queued: "info",
-	running: "go",
+	running: "info",
 };
 
 const CHECK_MARK: Partial<Record<SessionCheck["state"], string>> = {

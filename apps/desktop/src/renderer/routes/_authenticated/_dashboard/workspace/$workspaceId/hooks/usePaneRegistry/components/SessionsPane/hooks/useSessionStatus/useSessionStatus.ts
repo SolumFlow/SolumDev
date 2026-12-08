@@ -41,6 +41,10 @@ export function useSessionStatus(
 		[data],
 	);
 	const state: SessionStatusState =
-		!hostUrl || isError ? "unavailable" : data ? "ready" : "loading";
+		!hostUrl || isError
+			? "unavailable"
+			: data || sortedIds.length === 0
+				? "ready"
+				: "loading";
 	return { statuses, state };
 }

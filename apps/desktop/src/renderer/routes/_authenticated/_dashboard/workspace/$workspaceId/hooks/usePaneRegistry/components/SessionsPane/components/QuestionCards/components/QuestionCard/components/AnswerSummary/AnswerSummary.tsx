@@ -20,7 +20,8 @@ export function AnswerSummary({
 			</span>
 			<ol className="m-0 flex list-none flex-col gap-1 p-0">
 				{questions.map((question, index) => (
-					<li key={question.header}>
+					// biome-ignore lint/suspicious/noArrayIndexKey: headers may repeat and the list never reorders
+					<li key={index}>
 						<button
 							type="button"
 							onClick={() => onEdit(index)}

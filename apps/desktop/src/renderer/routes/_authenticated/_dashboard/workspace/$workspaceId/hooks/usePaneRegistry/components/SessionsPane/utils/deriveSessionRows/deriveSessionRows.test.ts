@@ -326,3 +326,17 @@ test("open questions sort first and sent answers read as continuing", () => {
 	});
 	expect(rows[2]?.waitingOn).toEqual({ kind: "continuing" });
 });
+
+test("a session that fails after its answers were sent shows the failure", () => {
+	const rows = deriveSessionRows(
+		{
+			projectId: "crm-test",
+			workspaces: [workspace("answered", { agentStatus: "failed" })],
+			statuses: new Map(),
+			portsByWorkspaceId: new Map(),
+			continuing: new Set(["answered"]),
+		},
+		NOW,
+	);
+	expect(rows[0]?.waitingOn).toEqual({ kind: "failed" });
+});

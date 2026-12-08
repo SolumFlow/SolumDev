@@ -95,9 +95,9 @@ function deriveWaitingOn(
 			failed: workspace.agentStatus === "failed",
 		};
 	}
+	if (workspace.agentStatus === "failed") return { kind: "failed" };
 	if (questions.continuing) return { kind: "continuing" };
 	if (workspace.agentStatus === "permission") return { kind: "you" };
-	if (workspace.agentStatus === "failed") return { kind: "failed" };
 	const queued = checks.find((check) => check.state === "queued");
 	if (queued) return { kind: "queued", check: queued };
 	const running = checks.find((check) => check.state === "running");
