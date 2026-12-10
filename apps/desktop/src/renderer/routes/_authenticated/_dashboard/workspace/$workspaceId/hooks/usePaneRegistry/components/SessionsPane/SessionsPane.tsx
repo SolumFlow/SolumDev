@@ -36,7 +36,7 @@ export function SessionsPane({ workspaceId }: SessionsPaneProps) {
 		});
 
 	return (
-		<div className="@container h-full overflow-y-auto">
+		<div className="@container h-full min-w-0 flex-1 overflow-y-auto">
 			<div className="flex flex-col gap-4 p-4 text-[13px]">
 				<header className="flex flex-wrap items-center gap-x-3 gap-y-2">
 					<h1 className="m-0 text-base font-semibold">
