@@ -17,6 +17,7 @@ import {
 	buildForYouModel,
 	type ForYouModel,
 } from "../../utils/buildForYouModel";
+import type { RunWorkspaceCandidate } from "../../utils/chooseRunWorkspace";
 
 type RouterOutputs = inferRouterOutputs<AppRouter>;
 export type PlanProgressResult = RouterOutputs["planProgress"]["list"];
@@ -31,6 +32,7 @@ export type ForYouData = {
 	asOf: PlanProgressResult["asOf"];
 	plansState: "loading" | "ready" | "unavailable";
 	workspaceNames: ReadonlyMap<string, string>;
+	workspaces: RunWorkspaceCandidate[];
 	now: number;
 	questions: ReturnType<typeof useSessionQuestions>;
 	actions: ReturnType<typeof useForYouActions>;
@@ -111,6 +113,7 @@ export function useForYouData(currentWorkspaceId: string): ForYouData {
 				? "ready"
 				: "loading",
 		workspaceNames,
+		workspaces: all,
 		now,
 		questions,
 		actions,

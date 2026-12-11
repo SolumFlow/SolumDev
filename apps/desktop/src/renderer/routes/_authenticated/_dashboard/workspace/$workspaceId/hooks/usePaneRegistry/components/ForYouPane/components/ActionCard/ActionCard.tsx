@@ -104,6 +104,27 @@ export function ActionCard({ action, now, children }: ActionCardProps) {
 					</Button>
 				</div>
 			)}
+			{action.status !== "open" && (
+				<footer className="flex flex-col gap-0.5 border-border border-t pt-2 text-xs text-muted-foreground">
+					<span>
+						{action.status === "done"
+							? t({ message: "Done" })
+							: t({ message: "No longer needed" })}
+						{action.closedAt
+							? ` · ${formatRelativeTime(action.closedAt, now)}`
+							: ""}
+						{action.note ? ` · ${action.note}` : ""}
+					</span>
+					{action.delivered === false && (
+						<span className="text-amber-700 dark:text-amber-400">
+							<Trans>
+								The session that asked is no longer running. The voorman picks
+								it up.
+							</Trans>
+						</span>
+					)}
+				</footer>
+			)}
 			{children}
 		</article>
 	);

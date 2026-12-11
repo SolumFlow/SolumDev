@@ -1,13 +1,18 @@
 import { Trans } from "@lingui/react/macro";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import { focusQuestionCard, QuestionCard } from "../QuestionCard";
-import { ActionCard, actionCardId } from "./components/ActionCard";
+import { actionCardId } from "./components/ActionCard";
+import {
+	type ActionMutations,
+	ForYouActionCard,
+} from "./components/ForYouActionCard";
 import { ForYouOverview } from "./components/ForYouOverview";
 import { PlanDetail } from "./components/PlanDetail";
 import { useForYouData } from "./hooks/useForYouData";
 import type { FirstThing } from "./utils/buildForYouModel";
+import { chooseRunWorkspace } from "./utils/chooseRunWorkspace";
 
 const FOCUS_DELAY_MS = 50;
 
@@ -35,9 +40,39 @@ export function ForYouPane({ workspaceId, plan, onOpenPlan }: ForYouPaneProps) {
 			model.plans.find((entry) => entry.plan.title === plan))
 		: undefined;
 
+	const { client, refresh } = data.actions;
+	const mutations = useMemo<ActionMutations | null>(
+		() =>
+			client
+				? {
+						ready: (id) => client.ready.mutate({ id }),
+						complete: (input) => client.complete.mutate(input),
+						cancel: (input) => client.cancel.mutate(input),
+						storeSecret: (input) => client.storeSecret.mutate(input),
+						refresh: () => void refresh(),
+					}
+				: null,
+		[client, refresh],
+	);
 	const renderAction = useCallback(
-		(action: ForYouAction) => <ActionCard action={action} now={now} />,
-		[now],
+		(action: ForYouAction) => {
+			const planWorkspaceId =
+				model.plans.find((entry) => entry.plan.key === action.plan)
+					?.workspaceId ?? null;
+			return mutations ? (
+				<ForYouActionCard
+					action={action}
+					now={now}
+					runWorkspace={chooseRunWorkspace(
+						action,
+						planWorkspaceId,
+						data.workspaces,
+					)}
+					mutations={mutations}
+				/>
+			) : null;
+		},
+		[now, mutations, model.plans, data.workspaces],
 	);
 	const renderQuestions = useCallback(
 		(set: SessionQuestionSet) => (

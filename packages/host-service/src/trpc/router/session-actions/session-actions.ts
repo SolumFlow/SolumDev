@@ -3,6 +3,7 @@ import { TRPCError } from "@trpc/server";
 import { eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { projects, workspaces } from "../../../db/schema";
+import { getToolEnvironment } from "../../../terminal/clean-shell-env";
 import { sendToAgent } from "../../../terminal-agents/send-to-agent";
 import type { HostServiceContext } from "../../../types";
 import { protectedProcedure, queryProcedure, router } from "../../index";
@@ -19,6 +20,12 @@ import {
 } from "./actions-file";
 import { formatActionReply } from "./format-action-reply";
 import { resolveCommonGitDir } from "./resolve-common-git-dir";
+import {
+	createOpRunner,
+	DEFAULT_SECRET_VAULT,
+	type OpRunner,
+	storeSecretIn1Password,
+} from "./store-secret-in-1password";
 
 export type ListedAction = Action & { sessionActive: boolean };
 
@@ -196,6 +203,50 @@ async function closeAction(
 	return { status, delivered: closed.delivered ?? false };
 }
 
+export async function storeActionSecret(
+	ctx: HostServiceContext,
+	input: { id: string; value: string; vault?: string },
+	opRunner: () => Promise<OpRunner>,
+): Promise<{ secretRef: string }> {
+	try {
+		const path = await findActionPath(ctx, input.id);
+		const action = openAction((await readActions(path)) ?? [], input.id);
+		if (!action.secret) {
+			throw new TRPCError({
+				code: "BAD_REQUEST",
+				message: "This action does not ask for a secret",
+			});
+		}
+		const target = {
+			vault: input.vault ?? DEFAULT_SECRET_VAULT,
+			item: action.secret.item,
+			field: action.secret.field,
+		};
+		const secretRef = await storeSecretIn1Password(
+			target,
+			input.value,
+			await opRunner(),
+		);
+		await updateActions(path, async (actions) => ({
+			actions: replaceAction(actions, {
+				...openAction(actions, input.id),
+				secretRef,
+			}),
+			result: undefined,
+		}));
+		changed(ctx, action.workspaceId);
+		return { secretRef };
+	} catch (error) {
+		if (error instanceof TRPCError && error.code !== "INTERNAL_SERVER_ERROR")
+			throw error;
+		const message = error instanceof Error ? error.message : String(error);
+		throw new TRPCError({
+			code: "PRECONDITION_FAILED",
+			message: message.split(input.value).join("[hidden]"),
+		});
+	}
+}
+
 export const sessionActionsRouter = router({
 	/** A session puts down something only the user can do; the reply comes back to its terminal. */
 	add: protectedProcedure
@@ -297,6 +348,25 @@ export const sessionActionsRouter = router({
 	cancel: protectedProcedure
 		.input(closeInput)
 		.mutation(({ ctx, input }) => closeAction(ctx, input, "cancelled")),
+
+	/**
+	 * Saves the action's secret in 1Password and keeps only its `op://`
+	 * reference. Every failure is a client error: a 500 would make Sentry
+	 * attach the request body, which holds the value.
+	 */
+	storeSecret: protectedProcedure
+		.input(
+			z.object({
+				id: z.string().min(1),
+				value: z.string().min(1).max(10_000),
+				vault: z.string().trim().min(1).max(200).optional(),
+			}),
+		)
+		.mutation(async ({ ctx, input }) =>
+			storeActionSecret(ctx, input, async () =>
+				createOpRunner("op", await getToolEnvironment()),
+			),
+		),
 
 	/** The exit code of the action's command, reported by the line typed after it. */
 	recordRun: protectedProcedure

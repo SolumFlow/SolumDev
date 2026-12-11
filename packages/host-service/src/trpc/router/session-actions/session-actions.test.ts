@@ -12,7 +12,8 @@ import { projects, workspaces } from "../../../db/schema";
 import { TerminalAgentStore } from "../../../terminal-agents";
 import type { HostServiceContext } from "../../../types";
 import { readActions } from "./actions-file";
-import { sessionActionsRouter } from "./session-actions";
+import { sessionActionsRouter, storeActionSecret } from "./session-actions";
+import type { OpRunner } from "./store-secret-in-1password";
 
 const MIGRATIONS_FOLDER = resolve(import.meta.dir, "../../../../drizzle");
 
@@ -78,7 +79,7 @@ function setup(repo: { main: string; worktree: string }) {
 		},
 		terminalAgentStore: new TerminalAgentStore(),
 	} as unknown as HostServiceContext;
-	return { caller: sessionActionsRouter.createCaller(ctx), changed, db };
+	return { caller: sessionActionsRouter.createCaller(ctx), changed, db, ctx };
 }
 
 const publish = {
@@ -192,4 +193,60 @@ test("a secret reference must be an op:// reference", async () => {
 	await expect(
 		caller.complete({ id, secretRef: "the-secret-itself" }),
 	).rejects.toThrow("op://");
+});
+
+const withSecret = {
+	title: "Create the mail key",
+	secret: { label: "Mail key", item: "Mail provider", field: "credential" },
+};
+const SECRET = "sk-live-never-in-an-error";
+
+test("a stored secret leaves only its reference on the action", async () => {
+	const repo = await project();
+	const { caller, ctx } = setup(repo);
+	const { id } = await caller.add({
+		workspaceId: "ws-1",
+		terminalId: "t-1",
+		action: withSecret,
+	});
+	const calls: string[][] = [];
+	const runOp: OpRunner = async (args) => {
+		calls.push(args);
+		return { exitCode: args[1] === "get" ? 1 : 0, stderr: "" };
+	};
+
+	const result = await storeActionSecret(
+		ctx,
+		{ id, value: SECRET },
+		async () => runOp,
+	);
+
+	expect(result.secretRef).toBe("op://Solumdev/Mail provider/credential");
+	const [stored] =
+		(await readActions(join(repo.main, ".git", "paradev", "actions.json"))) ??
+		[];
+	expect(stored?.secretRef).toBe(result.secretRef);
+	expect(JSON.stringify(stored)).not.toContain(SECRET);
+	expect(JSON.stringify(calls)).not.toContain(SECRET);
+});
+
+test("a crash while storing a secret is a client error without the value", async () => {
+	const { caller, ctx } = setup(await project());
+	const { id } = await caller.add({
+		workspaceId: "ws-1",
+		terminalId: "t-1",
+		action: withSecret,
+	});
+	const crashing: OpRunner = async () => {
+		throw new Error(`spawn failed near ${SECRET}`);
+	};
+
+	const failure = storeActionSecret(
+		ctx,
+		{ id, value: SECRET },
+		async () => crashing,
+	);
+
+	await expect(failure).rejects.toMatchObject({ code: "PRECONDITION_FAILED" });
+	await expect(failure).rejects.not.toThrow(SECRET);
 });
