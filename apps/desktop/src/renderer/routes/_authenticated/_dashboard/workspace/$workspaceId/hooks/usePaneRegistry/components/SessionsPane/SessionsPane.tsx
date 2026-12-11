@@ -1,10 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Checkbox } from "@superset/ui/checkbox";
 import { cn } from "@superset/ui/utils";
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
+import { PlanGroup } from "./components/PlanGroup";
 import { QuestionCards } from "./components/QuestionCards";
 import { SessionRow } from "./components/SessionRow";
 import { SessionsSummary } from "./components/SessionsSummary";
+import { VoormanCard } from "./components/VoormanCard";
 import {
 	MEDIUM_UP_CLASS,
 	SESSION_GRID_CLASS,
@@ -12,6 +14,7 @@ import {
 } from "./constants";
 import { useSessionActions } from "./hooks/useSessionActions";
 import { useSessionsOverview } from "./hooks/useSessionsOverview";
+import { groupSessionsByPlan } from "./utils/groupSessionsByPlan";
 
 interface SessionsPaneProps {
 	workspaceId: string;
@@ -25,9 +28,26 @@ export function SessionsPane({ workspaceId }: SessionsPaneProps) {
 	const showIdleId = useId();
 	const [showIdle, setShowIdle] = useState(true);
 	const [openIds, setOpenIds] = useState<ReadonlySet<string>>(new Set());
-	const visibleRows = showIdle
-		? rows
-		: rows.filter((row) => row.waitingOn.kind !== "idle");
+	const { voorman, groups } = useMemo(() => {
+		const { voorman, groups } = groupSessionsByPlan(rows);
+		return {
+			voorman,
+			groups: groups
+				.map((group) => ({
+					...group,
+					rows: showIdle
+						? group.rows
+						: group.rows.filter((row) => row.waitingOn.kind !== "idle"),
+				}))
+				.filter((group) => group.rows.length > 0),
+		};
+	}, [rows, showIdle]);
+	const sessionCount = rows.length - (voorman ? 1 : 0);
+	const visibleCount = groups.reduce(
+		(total, group) => total + group.rows.length,
+		0,
+	);
+	const showGroupHeadings = groups.some((group) => group.plan !== null);
 	const toggle = (id: string) =>
 		setOpenIds((previous) => {
 			const next = new Set(previous);
@@ -48,7 +68,9 @@ export function SessionsPane({ workspaceId }: SessionsPaneProps) {
 							</span>
 						)}
 					</h1>
-					<SessionsSummary rows={rows} />
+					<SessionsSummary
+						rows={voorman ? rows.filter((row) => row !== voorman) : rows}
+					/>
 					<label
 						htmlFor={showIdleId}
 						className="ml-auto flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground"
@@ -71,6 +93,8 @@ export function SessionsPane({ workspaceId }: SessionsPaneProps) {
 					</output>
 				)}
 
+				{voorman && <VoormanCard row={voorman} now={now} actions={actions} />}
+
 				{rows.length > 0 && (
 					<QuestionCards
 						rows={rows}
@@ -81,7 +105,7 @@ export function SessionsPane({ workspaceId }: SessionsPaneProps) {
 					/>
 				)}
 
-				{rows.length === 0 ? (
+				{sessionCount === 0 ? (
 					<p className="m-0 rounded-lg border border-dashed border-border px-4 py-8 text-center text-muted-foreground">
 						{projectName === null ? (
 							<Trans>This workspace does not belong to a project.</Trans>
@@ -119,23 +143,38 @@ export function SessionsPane({ workspaceId }: SessionsPaneProps) {
 							</span>
 							<span />
 						</div>
-						<div className="mt-1.5 flex flex-col gap-1.5">
-							{visibleRows.map((row) => (
-								<SessionRow
-									key={row.workspaceId}
-									row={row}
-									now={now}
-									statusReady={statusState === "ready"}
-									open={openIds.has(row.workspaceId)}
-									onToggle={() => toggle(row.workspaceId)}
-									actions={actions}
-								/>
-							))}
+						<div className="mt-1.5 flex flex-col gap-4">
+							{groups.map((group) => {
+								const sessionRows = group.rows.map((row) => (
+									<SessionRow
+										key={row.workspaceId}
+										row={row}
+										now={now}
+										statusReady={statusState === "ready"}
+										open={openIds.has(row.workspaceId)}
+										onToggle={() => toggle(row.workspaceId)}
+										actions={actions}
+									/>
+								));
+								return showGroupHeadings ? (
+									<PlanGroup
+										key={group.key}
+										plan={group.plan}
+										count={group.rows.length}
+									>
+										{sessionRows}
+									</PlanGroup>
+								) : (
+									<div key={group.key} className="flex flex-col gap-1.5">
+										{sessionRows}
+									</div>
+								);
+							})}
 						</div>
-						{visibleRows.length < rows.length && (
+						{visibleCount < sessionCount && (
 							<p className="m-0 mt-2 text-xs text-muted-foreground">
 								{t({
-									message: `${rows.length - visibleRows.length} idle sessions hidden`,
+									message: `${sessionCount - visibleCount} idle sessions hidden`,
 								})}
 							</p>
 						)}

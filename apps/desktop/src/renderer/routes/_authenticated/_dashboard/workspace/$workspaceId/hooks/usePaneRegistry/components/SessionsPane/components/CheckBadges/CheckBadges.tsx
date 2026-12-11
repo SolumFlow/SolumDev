@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { cn } from "@superset/ui/utils";
+import { useCheckTimeText } from "../../hooks/useCheckTimeText";
 import type { SessionCheck } from "../../utils/deriveSessionRows";
 import { type SessionTone, toneChipClass } from "../../utils/sessionTone";
 
@@ -17,10 +18,12 @@ const CHECK_MARK: Partial<Record<SessionCheck["state"], string>> = {
 
 interface CheckBadgesProps {
 	checks: SessionCheck[] | "unreadable" | null;
+	now: number;
 }
 
-export function CheckBadges({ checks }: CheckBadgesProps) {
+export function CheckBadges({ checks, now }: CheckBadgesProps) {
 	const { t } = useLingui();
+	const timeText = useCheckTimeText(now);
 	if (checks === "unreadable") {
 		return (
 			<span className="text-xs text-muted-foreground">
@@ -46,12 +49,19 @@ export function CheckBadges({ checks }: CheckBadgesProps) {
 			{checks.map((check) => (
 				<span
 					key={check.name}
-					title={`${check.name}: ${stateLabel[check.state]}${check.detail ? ` · ${check.detail}` : ""}`}
+					title={[
+						`${check.name}: ${check.stale ? t({ message: "no word" }) : stateLabel[check.state]}`,
+						timeText(check),
+						check.detail,
+					]
+						.filter(Boolean)
+						.join(" · ")}
 					className={toneChipClass(
-						CHECK_TONE[check.state],
+						check.stale ? "you" : CHECK_TONE[check.state],
 						cn(
 							"gap-1 px-1.5 text-[11px] leading-[18px]",
-							check.state === "queued" && "border-dashed bg-transparent",
+							(check.state === "queued" || check.stale) &&
+								"border-dashed bg-transparent",
 							check.state === "failed" && "font-semibold",
 						),
 					)}
@@ -61,7 +71,12 @@ export function CheckBadges({ checks }: CheckBadgesProps) {
 							{CHECK_MARK[check.state]}
 						</span>
 					)}
-					{check.state === "running" && (
+					{check.stale && (
+						<span aria-hidden className="font-bold">
+							?
+						</span>
+					)}
+					{check.state === "running" && !check.stale && (
 						<span aria-hidden className="size-1.5 rounded-full bg-current" />
 					)}
 					{check.name}

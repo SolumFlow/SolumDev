@@ -44,6 +44,7 @@ export type WaitingOn =
 	| { kind: "no-step"; sinceMs: number }
 	| { kind: "queued"; check: SessionCheck }
 	| { kind: "check-running"; check: SessionCheck }
+	| { kind: "stale-check"; check: SessionCheck }
 	| { kind: "review" }
 	| { kind: "working" }
 	| { kind: "idle" };
@@ -82,6 +83,7 @@ const WAITING_ORDER: Record<WaitingOn["kind"], number> = {
 	you: 0,
 	failed: 1,
 	"no-step": 2,
+	"stale-check": 2,
 	queued: 3,
 	"check-running": 3,
 	review: 4,
@@ -118,6 +120,10 @@ function deriveWaitingOn(
 		(check) => check.state === "running" && !check.stale,
 	);
 	if (running) return { kind: "check-running", check: running };
+	const stale = checks.find((check) => check.stale);
+	if (stale && workspace.agentStatus !== "working") {
+		return { kind: "stale-check", check: stale };
+	}
 	if (workspace.agentStatus === "working") {
 		const sinceMs =
 			workspace.lastAgentEventAt === null

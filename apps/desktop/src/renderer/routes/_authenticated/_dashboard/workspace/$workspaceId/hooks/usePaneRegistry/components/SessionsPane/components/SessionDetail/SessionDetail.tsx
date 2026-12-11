@@ -1,12 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatRelativeTime } from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
+import { useState } from "react";
 import {
 	LuFileDiff,
 	LuSquareArrowOutUpRight,
 	LuSquareTerminal,
 } from "react-icons/lu";
 import { StatusIndicator as FileStatusIndicator } from "renderer/routes/_authenticated/_dashboard/components/StatusIndicator";
+import { useCheckTimeText } from "../../hooks/useCheckTimeText";
 import type { SessionActions } from "../../hooks/useSessionActions";
 import type { SessionCheck, SessionRow } from "../../utils/deriveSessionRows";
 import { type SessionTone, toneTextClass } from "../../utils/sessionTone";
@@ -41,6 +43,8 @@ export function SessionDetail({
 	actions,
 }: SessionDetailProps) {
 	const { t } = useLingui();
+	const timeText = useCheckTimeText(now);
+	const [showFiles, setShowFiles] = useState(false);
 	const activity =
 		row.activity && !row.activity.unreadable ? row.activity : null;
 	const checks = Array.isArray(row.checks) ? row.checks : [];
@@ -51,12 +55,21 @@ export function SessionDetail({
 		running: t({ message: "running" }),
 	};
 	const firstPort = row.ports[0];
+	const hasStaleCheck = checks.some((check) => check.stale);
 
 	return (
 		<section
 			aria-label={t({ message: `Details of ${row.name}` })}
 			className="grid gap-6 border-t border-border px-2.5 pb-4 pt-3 @2xl:grid-cols-[1.1fr_1fr_1fr] @2xl:pl-[38px]"
 		>
+			{activity?.needs && (
+				<p className="m-0 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 @2xl:col-span-3 dark:text-amber-300">
+					<span className="font-semibold">
+						<Trans>Needs from you:</Trans>
+					</span>{" "}
+					{activity.needs}
+				</p>
+			)}
 			<div className="min-w-0">
 				<Heading>
 					<Trans>Plan</Trans>
@@ -121,19 +134,30 @@ export function SessionDetail({
 						{checks.map((check) => (
 							<div key={check.name} className="contents">
 								<dt className="text-muted-foreground">{check.name}</dt>
-								<dd className={`m-0 ${toneTextClass(CHECK_TONE[check.state])}`}>
-									{stateLabel[check.state]}
+								<dd
+									className={`m-0 ${toneTextClass(check.stale ? "you" : CHECK_TONE[check.state])}`}
+								>
+									{check.stale
+										? t({ message: "no word" })
+										: stateLabel[check.state]}
 									{check.state === "queued" && check.position !== undefined
 										? ` · ${t({ message: `place ${check.position}` })}`
 										: ""}
+									{timeText(check) ? ` · ${timeText(check)}` : ""}
 									{check.detail ? ` · ${check.detail}` : ""}
-									{check.since
-										? ` · ${formatRelativeTime(Date.parse(check.since), now)}`
-										: ""}
 								</dd>
 							</div>
 						))}
 					</dl>
+				)}
+				{hasStaleCheck && (
+					<p className="m-0 mt-2 text-xs text-muted-foreground">
+						<Trans>
+							A check that says running has not reported for hours. The run is
+							probably over, but nobody wrote the result. Ask the session to
+							fetch the result.
+						</Trans>
+					</p>
 				)}
 			</div>
 
@@ -148,6 +172,19 @@ export function SessionDetail({
 				) : row.worktree.files.length === 0 ? (
 					<p className="m-0 text-xs text-muted-foreground">
 						<Trans>No uncommitted changes.</Trans>
+					</p>
+				) : !showFiles ? (
+					<p className="m-0 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+						{t({
+							message: `${row.worktree.uncommitted} uncommitted, ${row.worktree.unpushed} unpushed`,
+						})}
+						<button
+							type="button"
+							onClick={() => setShowFiles(true)}
+							className="rounded text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+						>
+							<Trans>Show files</Trans>
+						</button>
 					</p>
 				) : (
 					<ul className="m-0 flex list-none flex-col gap-0.5 p-0 font-mono text-[11.5px] text-muted-foreground">

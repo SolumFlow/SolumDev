@@ -64,7 +64,10 @@ function checks(
 		workspaceId,
 		checks: {
 			unreadable: false,
-			value: { checks: list, updatedAt: "2026-12-08T20:59:00Z" },
+			value: {
+				checks: list.map((check) => ({ position: undefined, ...check })),
+				updatedAt: "2026-12-08T20:59:00Z",
+			},
 		},
 	};
 }
@@ -398,7 +401,7 @@ describe("stale checks", () => {
 			[workspace("a")],
 			[checks("a", [{ name: "e2e", state: "running", since: longAgo }])],
 		);
-		expect(row?.waitingOn.kind).toBe("idle");
+		expect(row?.waitingOn.kind).toBe("stale-check");
 		expect(Array.isArray(row?.checks) && row.checks[0]?.stale).toBe(true);
 	});
 

@@ -1,6 +1,9 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { formatCompactRelativeTime } from "@superset/i18n/format";
+import {
+	formatCompactRelativeTime,
+	formatElapsed,
+} from "@superset/i18n/format";
 import type { ReactNode } from "react";
 import type { WaitingOn } from "../../utils/deriveSessionRows";
 import { type SessionTone, toneChipClass } from "../../utils/sessionTone";
@@ -69,7 +72,7 @@ export function WaitLabel({
 					<Trans>Waiting on you</Trans>
 				</Chip>
 			);
-			note = t({ message: "asks for input" });
+			note = waitingOn.needs ?? t({ message: "asks for input" });
 			break;
 		case "failed":
 			chip = (
@@ -98,12 +101,25 @@ export function WaitLabel({
 					<Trans>Test server</Trans>
 				</Chip>
 			);
-			note =
-				waitingOn.check.position === undefined
-					? t({ message: `${waitingOn.check.name} in the queue` })
-					: t({
-							message: `${waitingOn.check.name}, place ${waitingOn.check.position} in the queue`,
-						});
+			{
+				const { name, position, since } = waitingOn.check;
+				const waited =
+					since && !Number.isNaN(Date.parse(since))
+						? formatElapsed(Date.parse(since), now)
+						: null;
+				note =
+					position === undefined
+						? waited
+							? t({ message: `${name}, queued for ${waited}` })
+							: t({ message: `${waitingOn.check.name} in the queue` })
+						: waited
+							? t({
+									message: `${name}, place ${position}, queued for ${waited}`,
+								})
+							: t({
+									message: `${waitingOn.check.name}, place ${waitingOn.check.position} in the queue`,
+								});
+			}
 			break;
 		case "check-running":
 			chip = (
@@ -112,6 +128,18 @@ export function WaitLabel({
 				</Chip>
 			);
 			note = t({ message: `${waitingOn.check.name} is running` });
+			break;
+		case "stale-check":
+			chip = (
+				<Chip tone="you" dot={false} dashed>
+					<Trans>Check without word</Trans>
+				</Chip>
+			);
+			note = waitingOn.check.since
+				? t({
+						message: `${waitingOn.check.name}, no word for ${formatElapsed(Date.parse(waitingOn.check.since), now)}`,
+					})
+				: waitingOn.check.name;
 			break;
 		case "review":
 			chip = (
@@ -140,7 +168,10 @@ export function WaitLabel({
 		<span className="flex min-w-0 flex-col items-start gap-0.5">
 			{chip}
 			{note && (
-				<small className="max-w-full truncate pl-px text-[11.5px] text-muted-foreground">
+				<small
+					title={note}
+					className="max-w-full truncate pl-px text-[11.5px] text-muted-foreground"
+				>
 					{note}
 				</small>
 			)}

@@ -40,7 +40,9 @@ export function SessionRow({
 }: SessionRowProps) {
 	const { t } = useLingui();
 	const needsYou =
-		row.waitingOn.kind === "you" || row.waitingOn.kind === "failed";
+		row.waitingOn.kind === "you" ||
+		row.waitingOn.kind === "failed" ||
+		row.waitingOn.kind === "stale-check";
 	return (
 		<div
 			className={cn(
@@ -102,7 +104,11 @@ export function SessionRow({
 					)}
 				</span>
 				<span className={WIDE_ONLY_CLASS}>
-					{statusReady ? <CheckBadges checks={row.checks} /> : <Pending />}
+					{statusReady ? (
+						<CheckBadges checks={row.checks} now={now} />
+					) : (
+						<Pending />
+					)}
 				</span>
 				<span className={WIDE_ONLY_CLASS}>
 					{statusReady ? <WorktreeCell worktree={row.worktree} /> : <Pending />}
