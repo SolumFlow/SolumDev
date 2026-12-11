@@ -1,0 +1,80 @@
+import { expect, test } from "bun:test";
+import type { PlanRecord } from "./build-plans-from-files";
+import { isPlanFinished, mergePlanSources } from "./merge-plan-sources";
+
+function plan(key: string, statuses: string[]): PlanRecord {
+	return {
+		key,
+		title: `Plan ${key}`,
+		description: null,
+		status: "in-progress",
+		created: null,
+		updated: null,
+		phases: statuses.map((status, index) => ({
+			n: index + 1,
+			title: `Phase ${index + 1}`,
+			status,
+			file: `plans/${key}/phase-0${index + 1}.md`,
+		})),
+	};
+}
+
+test("a phase ticked in a worktree wins over the base branch", () => {
+	const merged = mergePlanSources(
+		new Map([["a", plan("a", ["completed", "pending"])]]),
+		[
+			{
+				workspaceId: "ws-1",
+				name: "feature",
+				plans: new Map([["a", plan("a", ["completed", "completed"])]]),
+			},
+		],
+	);
+	const result = merged.get("a");
+	expect(result?.phases.map((phase) => phase.status)).toEqual([
+		"completed",
+		"completed",
+	]);
+	expect(result?.sourceWorkspaceId).toBe("ws-1");
+});
+
+test("a worktree that lags behind does not undo a finished phase", () => {
+	const merged = mergePlanSources(new Map([["a", plan("a", ["completed"])]]), [
+		{
+			workspaceId: "ws-1",
+			name: "old",
+			plans: new Map([["a", plan("a", ["pending"])]]),
+		},
+	]);
+	expect(merged.get("a")?.phases[0]?.status).toBe("completed");
+});
+
+test("a session is linked to its plan by title and to its current phase", () => {
+	const merged = mergePlanSources(
+		new Map([["a", plan("a", ["completed", "in-progress"])]]),
+		[
+			{
+				workspaceId: "ws-1",
+				name: "feature",
+				plans: new Map(),
+				session: { plan: "plan A", phase: 2 },
+			},
+		],
+	);
+	const result = merged.get("a");
+	expect(result?.sessions).toEqual([{ workspaceId: "ws-1", name: "feature" }]);
+	expect(result?.phases[1]?.session).toEqual({
+		workspaceId: "ws-1",
+		name: "feature",
+	});
+	expect(result?.phases[0]?.session).toBeUndefined();
+});
+
+test("a plan is finished when its status says so or every phase is", () => {
+	expect(isPlanFinished(plan("a", ["completed", "cancelled"]))).toBe(true);
+	expect(
+		isPlanFinished({ ...plan("a", ["pending"]), status: "completed" }),
+	).toBe(true);
+	expect(isPlanFinished(plan("a", ["completed", "pending"]))).toBe(false);
+	expect(isPlanFinished(plan("a", []))).toBe(false);
+});
