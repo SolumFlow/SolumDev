@@ -118,3 +118,40 @@ test("readStatusFiles marks invalid JSON, a wrong shape and an oversized file as
 	);
 	expect((await readStatusFiles(gitDir)).session).toEqual({ unreadable: true });
 });
+
+test("readStatusFiles keeps needs and role, and reads a null queue position as absent", async () => {
+	const gitDir = await tempDir();
+	await put(
+		gitDir,
+		SESSION_STATUS_FILE,
+		JSON.stringify({
+			plan: "Postvak-filters",
+			needs: "Kies per gebruiker of per team",
+			role: "voorman",
+			updatedAt: "2026-12-10T21:00:00Z",
+		}),
+	);
+	await put(
+		gitDir,
+		CHECKS_STATUS_FILE,
+		JSON.stringify({
+			checks: [{ name: "test:unit", state: "queued", position: null }],
+			updatedAt: "2026-12-10T21:00:00Z",
+		}),
+	);
+	const { session, checks } = await readStatusFiles(gitDir);
+	expect(session).toEqual({
+		unreadable: false,
+		value: {
+			plan: "Postvak-filters",
+			needs: "Kies per gebruiker of per team",
+			role: "voorman",
+			updatedAt: "2026-12-10T21:00:00Z",
+		},
+	});
+	expect(checks?.unreadable === false && checks.value.checks[0]).toEqual({
+		name: "test:unit",
+		state: "queued",
+		position: undefined,
+	});
+});

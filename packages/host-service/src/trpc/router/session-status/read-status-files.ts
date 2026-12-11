@@ -16,13 +16,20 @@ export const sessionStatusSchema = z.object({
 		})
 		.nullish(),
 	step: z.string().max(500).nullish(),
+	needs: z.string().max(300).nullish(),
+	role: z.string().max(50).nullish(),
 	updatedAt: z.string().min(1),
 });
 
 export const checkStatusSchema = z.object({
 	name: z.string().min(1).max(100),
 	state: z.enum(["queued", "running", "passed", "failed"]),
-	position: z.number().int().min(0).nullish(),
+	position: z
+		.number()
+		.int()
+		.min(0)
+		.nullish()
+		.transform((position) => position ?? undefined),
 	since: z.string().nullish(),
 	detail: z.string().max(500).nullish(),
 });

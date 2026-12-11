@@ -6,6 +6,7 @@ import {
 	NO_STEP_AFTER_MS,
 	type SessionSourceWorkspace,
 	STALE_ACTIVITY_AFTER_MS,
+	STALE_CHECK_AFTER_MS,
 } from "./deriveSessionRows";
 
 const NOW = Date.parse("2026-12-08T21:00:00Z");
@@ -56,6 +57,7 @@ function checks(
 		name: string;
 		state: "queued" | "running" | "passed" | "failed";
 		position?: number;
+		since?: string;
 	}[],
 ): WorkspaceSessionStatus {
 	return {
@@ -98,7 +100,7 @@ describe("waiting on", () => {
 			workspace("you", { agentStatus: "permission" }),
 			workspace("failed", { agentStatus: "failed" }),
 		]);
-		expect(you?.waitingOn).toEqual({ kind: "you" });
+		expect(you?.waitingOn).toEqual({ kind: "you", needs: null });
 		expect(failed?.waitingOn).toEqual({ kind: "failed" });
 	});
 
@@ -194,6 +196,8 @@ describe("activity and files", () => {
 			plan: "Postvak-filters",
 			phase: { current: 2, total: 4, name: "Regels opslaan" },
 			step: "Regels opslaan in de database",
+			needs: null,
+			isVoorman: false,
 			updatedAt: fresh,
 			staleForMs: null,
 		});
@@ -339,4 +343,70 @@ test("a session that fails after its answers were sent shows the failure", () =>
 		NOW,
 	);
 	expect(rows[0]?.waitingOn).toEqual({ kind: "failed" });
+});
+
+function session(
+	workspaceId: string,
+	value: { plan?: string; needs?: string; role?: string },
+): WorkspaceSessionStatus {
+	return {
+		workspaceId,
+		session: {
+			unreadable: false,
+			value: { ...value, updatedAt: "2026-12-08T20:59:00Z" },
+		},
+	};
+}
+
+describe("what the session needs from Tim", () => {
+	test("a reported need makes a quiet session wait on you", () => {
+		const [row] = derive(
+			[workspace("a", { agentStatus: "review" })],
+			[session("a", { needs: "  Kies per team of per gebruiker " })],
+		);
+		expect(row?.waitingOn).toEqual({
+			kind: "you",
+			needs: "Kies per team of per gebruiker",
+		});
+	});
+
+	test("a working agent with a need left over keeps working", () => {
+		const [row] = derive(
+			[workspace("a", { agentStatus: "working" })],
+			[session("a", { needs: "Kies" })],
+		);
+		expect(row?.waitingOn.kind).toBe("working");
+	});
+
+	test("only the role voorman marks the voorman", () => {
+		const [voorman, other] = derive(
+			[workspace("v"), workspace("o")],
+			[session("v", { role: "voorman" }), session("o", { role: "helper" })],
+		);
+		const isVoorman = (row: typeof voorman) =>
+			row?.activity && !row.activity.unreadable && row.activity.isVoorman;
+		expect([voorman, other].map(isVoorman).sort()).toEqual([false, true]);
+	});
+});
+
+describe("stale checks", () => {
+	const longAgo = new Date(NOW - STALE_CHECK_AFTER_MS - 60_000).toISOString();
+	const recent = new Date(NOW - 60_000).toISOString();
+
+	test("a check running silently for too long is stale and no longer waits on the test server", () => {
+		const [row] = derive(
+			[workspace("a")],
+			[checks("a", [{ name: "e2e", state: "running", since: longAgo }])],
+		);
+		expect(row?.waitingOn.kind).toBe("idle");
+		expect(Array.isArray(row?.checks) && row.checks[0]?.stale).toBe(true);
+	});
+
+	test("a recent running check is not stale", () => {
+		const [row] = derive(
+			[workspace("a")],
+			[checks("a", [{ name: "e2e", state: "running", since: recent }])],
+		);
+		expect(row?.waitingOn.kind).toBe("check-running");
+	});
 });

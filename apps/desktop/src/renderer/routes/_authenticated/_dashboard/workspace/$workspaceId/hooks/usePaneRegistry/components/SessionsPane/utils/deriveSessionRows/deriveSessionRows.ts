@@ -14,6 +14,9 @@ type WorktreeSummary = NonNullable<WorkspaceSessionStatus["worktree"]>;
 
 export const NO_STEP_AFTER_MS = 15 * 60_000;
 export const STALE_ACTIVITY_AFTER_MS = 2 * 60 * 60_000;
+/** A running check that has not reported for this long is probably gone. */
+export const STALE_CHECK_AFTER_MS = 2 * 60 * 60_000;
+export const VOORMAN_ROLE = "voorman";
 
 export interface SessionSourceWorkspace {
 	id: string;
@@ -28,12 +31,15 @@ export interface SessionSourceWorkspace {
 	};
 }
 
-export type SessionCheck = ChecksStatus["checks"][number];
+export type SessionCheck = ChecksStatus["checks"][number] & {
+	/** Running, but silent for longer than {@link STALE_CHECK_AFTER_MS}. */
+	stale: boolean;
+};
 
 export type WaitingOn =
 	| { kind: "questions"; count: number; failed: boolean }
 	| { kind: "continuing" }
-	| { kind: "you" }
+	| { kind: "you"; needs: string | null }
 	| { kind: "failed" }
 	| { kind: "no-step"; sinceMs: number }
 	| { kind: "queued"; check: SessionCheck }
@@ -49,6 +55,8 @@ export type SessionActivity =
 			plan: string | null;
 			phase: SessionStatus["phase"] | null;
 			step: string | null;
+			needs: string | null;
+			isVoorman: boolean;
 			updatedAt: string;
 			/** Set when the agent last reported more than two hours ago. */
 			staleForMs: number | null;
@@ -86,6 +94,7 @@ function deriveWaitingOn(
 	workspace: SessionSourceWorkspace,
 	checks: SessionCheck[],
 	questions: { open: number; continuing: boolean },
+	needs: string | null,
 	now: number,
 ): WaitingOn {
 	if (questions.open > 0) {
@@ -97,10 +106,17 @@ function deriveWaitingOn(
 	}
 	if (workspace.agentStatus === "failed") return { kind: "failed" };
 	if (questions.continuing) return { kind: "continuing" };
-	if (workspace.agentStatus === "permission") return { kind: "you" };
+	if (
+		workspace.agentStatus === "permission" ||
+		(needs !== null && workspace.agentStatus !== "working")
+	) {
+		return { kind: "you", needs };
+	}
 	const queued = checks.find((check) => check.state === "queued");
 	if (queued) return { kind: "queued", check: queued };
-	const running = checks.find((check) => check.state === "running");
+	const running = checks.find(
+		(check) => check.state === "running" && !check.stale,
+	);
 	if (running) return { kind: "check-running", check: running };
 	if (workspace.agentStatus === "working") {
 		const sinceMs =
@@ -121,7 +137,7 @@ function deriveActivity(
 ): SessionActivity | null {
 	if (!session) return null;
 	if (session.unreadable) return { unreadable: true };
-	const { plan, phase, step, updatedAt } = session.value;
+	const { plan, phase, step, needs, role, updatedAt } = session.value;
 	const reportedAt = Date.parse(updatedAt);
 	const age = Number.isNaN(reportedAt) ? null : now - reportedAt;
 	return {
@@ -129,9 +145,27 @@ function deriveActivity(
 		plan: plan ?? null,
 		phase: phase ?? null,
 		step: step ?? null,
+		needs: needs?.trim() || null,
+		isVoorman: role === VOORMAN_ROLE,
 		updatedAt,
 		staleForMs: age !== null && age > STALE_ACTIVITY_AFTER_MS ? age : null,
 	};
+}
+
+function markStaleChecks(
+	checks: ChecksStatus["checks"],
+	now: number,
+): SessionCheck[] {
+	return checks.map((check) => {
+		const since = check.since ? Date.parse(check.since) : Number.NaN;
+		return {
+			...check,
+			stale:
+				check.state === "running" &&
+				!Number.isNaN(since) &&
+				now - since > STALE_CHECK_AFTER_MS,
+		};
+	});
 }
 
 function latestTerminalId(
@@ -172,7 +206,11 @@ export function deriveSessionRows(
 			const status = input.statuses.get(workspace.id);
 			const checksFile = status?.checks;
 			const checks =
-				checksFile?.unreadable === false ? checksFile.value.checks : [];
+				checksFile?.unreadable === false
+					? markStaleChecks(checksFile.value.checks, now)
+					: [];
+			const activity = deriveActivity(status?.session, now);
+			const needs = activity && !activity.unreadable ? activity.needs : null;
 			return {
 				workspaceId: workspace.id,
 				name: workspace.name,
@@ -187,14 +225,15 @@ export function deriveSessionRows(
 						open: input.questionCounts?.get(workspace.id) ?? 0,
 						continuing: input.continuing?.has(workspace.id) ?? false,
 					},
+					needs,
 					now,
 				),
-				activity: deriveActivity(status?.session, now),
+				activity,
 				checks: !checksFile
 					? null
 					: checksFile.unreadable
 						? "unreadable"
-						: checksFile.value.checks,
+						: checks,
 				worktree: status?.worktree ?? null,
 				ports: input.portsByWorkspaceId.get(workspace.id) ?? [],
 			};
