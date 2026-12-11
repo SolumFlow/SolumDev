@@ -47,6 +47,8 @@ export function SessionRow({
 		row.waitingOn.kind === "you" ||
 		row.waitingOn.kind === "failed" ||
 		row.waitingOn.kind === "stale-check";
+	const showAnswer = row.waitingOn.kind === "questions";
+	const showPlan = Boolean(plan) && (needsYou || showAnswer);
 	return (
 		<div
 			className={cn(
@@ -76,47 +78,51 @@ export function SessionRow({
 						<Pending />
 					)}
 				</span>
-				<span className="flex min-w-0 items-center gap-2">
+				<span className="flex min-w-0 flex-col items-start gap-1">
 					<WaitLabel
 						waitingOn={row.waitingOn}
 						lastAgentEventAt={row.lastAgentEventAt}
 						now={now}
 					/>
-					{row.waitingOn.kind === "questions" && (
-						<button
-							type="button"
-							onClick={(event) => {
-								event.stopPropagation();
-								focusQuestionCard(row.workspaceId);
-							}}
-							className="shrink-0 rounded-md px-1.5 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-						>
-							<Trans>Answer</Trans>
-						</button>
-					)}
-					{plan && (needsYou || row.waitingOn.kind === "questions") && (
-						<button
-							type="button"
-							onClick={(event) => {
-								event.stopPropagation();
-								actions.openPlan(row.workspaceId, plan);
-							}}
-							className="shrink-0 rounded-md px-1.5 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-						>
-							<Trans>Plan</Trans>
-						</button>
-					)}
-					{needsYou && (
-						<button
-							type="button"
-							onClick={(event) => {
-								event.stopPropagation();
-								actions.openTerminal(row.workspaceId, row.agentTerminalId);
-							}}
-							className="shrink-0 rounded-md px-1.5 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-						>
-							<Trans>Open</Trans>
-						</button>
+					{(showAnswer || showPlan || needsYou) && (
+						<span className="-ml-1.5 flex flex-wrap items-center gap-x-1">
+							{showAnswer && (
+								<button
+									type="button"
+									onClick={(event) => {
+										event.stopPropagation();
+										focusQuestionCard(row.workspaceId);
+									}}
+									className="shrink-0 rounded-md px-1.5 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+								>
+									<Trans>Answer</Trans>
+								</button>
+							)}
+							{showPlan && plan && (
+								<button
+									type="button"
+									onClick={(event) => {
+										event.stopPropagation();
+										actions.openPlan(row.workspaceId, plan);
+									}}
+									className="shrink-0 rounded-md px-1.5 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+								>
+									<Trans>Plan</Trans>
+								</button>
+							)}
+							{needsYou && (
+								<button
+									type="button"
+									onClick={(event) => {
+										event.stopPropagation();
+										actions.openTerminal(row.workspaceId, row.agentTerminalId);
+									}}
+									className="shrink-0 rounded-md px-1.5 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+								>
+									<Trans>Open</Trans>
+								</button>
+							)}
+						</span>
 					)}
 				</span>
 				<span className={WIDE_ONLY_CLASS}>

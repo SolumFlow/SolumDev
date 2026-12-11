@@ -8,6 +8,7 @@ import {
 import { BsTerminalPlus } from "react-icons/bs";
 import {
 	LuGitCompareArrows,
+	LuInbox,
 	LuLayoutList,
 	LuMessageSquare,
 } from "react-icons/lu";
@@ -23,6 +24,7 @@ interface AddTabMenuProps {
 	onAddChanges?: (() => void) | undefined;
 	onAddDesktop?: (() => void) | undefined;
 	onAddSessions?: (() => void) | undefined;
+	onAddForYou?: (() => void) | undefined;
 	rightPaneOptions?: RightPaneOption[];
 	onOpenInRightPane?: (kind: RightPaneKind) => void;
 	showPresetsBar: boolean;
@@ -37,6 +39,7 @@ export function AddTabMenu({
 	onAddChanges,
 	onAddDesktop,
 	onAddSessions,
+	onAddForYou,
 	rightPaneOptions = [],
 	onOpenInRightPane,
 	showPresetsBar,
@@ -96,6 +99,14 @@ export function AddTabMenu({
 					<LuLayoutList className="size-4" />
 					<span>
 						<Trans>Sessions</Trans>
+					</span>
+				</DropdownMenuItem>
+			)}
+			{onAddForYou && (
+				<DropdownMenuItem className="gap-2" onClick={onAddForYou}>
+					<LuInbox className="size-4" />
+					<span>
+						<Trans>For you</Trans>
 					</span>
 				</DropdownMenuItem>
 			)}

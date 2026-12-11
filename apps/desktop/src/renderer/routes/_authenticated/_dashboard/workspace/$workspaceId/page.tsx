@@ -568,6 +568,16 @@ function WorkspaceContent() {
 			panes: [{ kind: "sessions", data: { kind: "sessions" } }],
 		});
 	}, [viewerTarget]);
+	const addForYouTab = useCallback(() => {
+		viewerTarget.reveal();
+		const state = viewerTarget.store.getState();
+		const existing = state.tabs.find((tab) =>
+			Object.values(tab.panes).some((pane) => pane.kind === "for-you"),
+		);
+		if (existing) state.setActiveTab(existing.id);
+		else
+			state.addTab({ panes: [{ kind: "for-you", data: { kind: "for-you" } }] });
+	}, [viewerTarget]);
 	const browserUrl = useDefaultBrowserUrl();
 	const rightPaneOptions = useMemo(
 		() =>
@@ -849,6 +859,7 @@ function WorkspaceContent() {
 														: undefined
 												}
 												onAddSessions={addSessionsTab}
+												onAddForYou={addForYouTab}
 												rightPaneOptions={rightPaneOptions}
 												onOpenInRightPane={openInRightPane}
 												showPresetsBar={showPresetsBar}
