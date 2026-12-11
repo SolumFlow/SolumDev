@@ -28,11 +28,28 @@ function row(overrides: Partial<SessionRow> = {}): SessionRow {
 	};
 }
 
-const voorman = row({ workspaceId: "dev", agentTerminalId: "voorman-term" });
+const NOW = Date.parse("2026-12-10T21:10:00Z");
+
+const voorman = row({
+	workspaceId: "dev",
+	agentStatus: "idle",
+	agentTerminalId: "voorman-term",
+	worktree: { uncommitted: 0, unpushed: 0, hasUpstream: true, files: [] },
+	activity: {
+		unreadable: false,
+		plan: "Voorman",
+		phase: null,
+		step: "Wacht op werk",
+		needs: null,
+		isVoorman: true,
+		updatedAt: "2026-12-10T21:00:00Z",
+		staleForMs: null,
+	},
+});
 
 describe("availableSessionActions", () => {
 	test("a finished session with a plan can go on or get a message", () => {
-		const actions = availableSessionActions(row(), null);
+		const actions = availableSessionActions(row(), null, NOW);
 		expect(actions.continue).toBe(true);
 		expect(actions.message).toBe(true);
 		expect(actions.askVoorman).toBe(false);
@@ -42,6 +59,7 @@ describe("availableSessionActions", () => {
 		const actions = availableSessionActions(
 			row({ agentStatus: "working", waitingOn: { kind: "working" } }),
 			voorman,
+			NOW,
 		);
 		expect(actions.continue).toBe(false);
 		expect(actions.message).toBe(false);
@@ -52,6 +70,7 @@ describe("availableSessionActions", () => {
 		const actions = availableSessionActions(
 			row({ waitingOn: { kind: "questions", count: 1, failed: false } }),
 			null,
+			NOW,
 		);
 		expect(actions.continue).toBe(false);
 		expect(actions.message).toBe(false);
@@ -66,8 +85,8 @@ describe("availableSessionActions", () => {
 			stale: true,
 		};
 		expect(
-			availableSessionActions(row({ checks: [stale] }), null).fetchResult,
-		).toEqual(stale);
+			availableSessionActions(row({ checks: [stale] }), null, NOW).fetchResult,
+		).toEqual({ check: stale, quietSince: Date.parse(stale.since) });
 	});
 
 	test("cleaning up needs a clean, pushed, idle worktree without a server", () => {
@@ -81,10 +100,11 @@ describe("availableSessionActions", () => {
 			availableSessionActions(
 				row({ agentStatus: "idle", worktree: clean }),
 				null,
+				NOW,
 			).cleanUp,
 		).toBe(true);
 		expect(
-			availableSessionActions(row({ agentStatus: "idle" }), null).cleanUp,
+			availableSessionActions(row({ agentStatus: "idle" }), null, NOW).cleanUp,
 		).toBe(false);
 		expect(
 			availableSessionActions(
@@ -93,12 +113,21 @@ describe("availableSessionActions", () => {
 					worktree: { ...clean, hasUpstream: false },
 				}),
 				null,
+				NOW,
 			).cleanUp,
 		).toBe(false);
 	});
 
 	test("the voorman is never offered for clean-up or asked about himself", () => {
-		const actions = availableSessionActions(voorman, voorman);
+		const actions = availableSessionActions(voorman, voorman, NOW);
 		expect(actions.askVoorman).toBe(false);
+		expect(actions.cleanUp).toBe(false);
+	});
+
+	test("a voorman without word for an hour is not asked", () => {
+		const later = NOW + 2 * 60 * 60_000;
+		expect(availableSessionActions(row(), voorman, later).askVoorman).toBe(
+			false,
+		);
 	});
 });

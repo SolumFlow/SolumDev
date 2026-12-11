@@ -50,8 +50,10 @@ export function CheckBadges({ checks, now }: CheckBadgesProps) {
 				<span
 					key={check.name}
 					title={[
-						`${check.name}: ${check.stale ? t({ message: "no word" }) : stateLabel[check.state]}`,
-						timeText(check),
+						check.stale
+							? `${check.name}: ${timeText(check)}`
+							: `${check.name}: ${stateLabel[check.state]}`,
+						check.stale ? null : timeText(check),
 						check.detail,
 					]
 						.filter(Boolean)

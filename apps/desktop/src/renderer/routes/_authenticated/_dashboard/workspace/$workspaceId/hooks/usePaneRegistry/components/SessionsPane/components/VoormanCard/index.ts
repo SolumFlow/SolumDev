@@ -1,1 +1,1 @@
-export { isVoormanAlive, VoormanCard } from "./VoormanCard";
+export { VoormanCard } from "./VoormanCard";

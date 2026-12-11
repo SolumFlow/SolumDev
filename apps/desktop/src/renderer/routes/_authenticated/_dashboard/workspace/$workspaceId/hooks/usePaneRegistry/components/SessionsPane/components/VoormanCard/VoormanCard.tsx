@@ -4,26 +4,13 @@ import { Button } from "@superset/ui/button";
 import { LuPlay, LuSquareTerminal } from "react-icons/lu";
 import type { SessionActions } from "../../hooks/useSessionActions";
 import type { SessionRow } from "../../utils/deriveSessionRows";
+import { isVoormanAlive } from "../../utils/isVoormanAlive";
 import { toneChipClass } from "../../utils/sessionTone";
-
-/** The voorman counts as alive while his agent acts or he reported recently. */
-export const VOORMAN_QUIET_AFTER_MS = 15 * 60_000;
 
 interface VoormanCardProps {
 	row: SessionRow;
 	now: number;
 	actions: SessionActions;
-}
-
-export function isVoormanAlive(row: SessionRow, now: number): boolean {
-	if (row.agentStatus === "working" || row.agentStatus === "permission") {
-		return true;
-	}
-	const reportedAt =
-		row.activity && !row.activity.unreadable
-			? Date.parse(row.activity.updatedAt)
-			: Number.NaN;
-	return !Number.isNaN(reportedAt) && now - reportedAt < VOORMAN_QUIET_AFTER_MS;
 }
 
 export function VoormanCard({ row, now, actions }: VoormanCardProps) {

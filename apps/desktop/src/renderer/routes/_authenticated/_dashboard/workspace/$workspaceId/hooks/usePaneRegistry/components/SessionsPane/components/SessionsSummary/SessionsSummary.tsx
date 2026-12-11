@@ -6,7 +6,7 @@ export function SessionsSummary({ rows }: { rows: SessionRow[] }) {
 	const { t } = useLingui();
 	const count = (kinds: SessionRow["waitingOn"]["kind"][]) =>
 		rows.filter((row) => kinds.includes(row.waitingOn.kind)).length;
-	const waiting = count(["you", "questions"]);
+	const waiting = count(["you", "questions", "stale-check"]);
 	const failed = count(["failed"]);
 	const onServer = count(["queued", "check-running"]);
 	const working = rows.filter((row) => row.agentStatus === "working").length;

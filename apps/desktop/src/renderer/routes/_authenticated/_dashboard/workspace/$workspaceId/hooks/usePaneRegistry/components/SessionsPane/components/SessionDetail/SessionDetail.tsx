@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatRelativeTime } from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
@@ -186,9 +187,20 @@ export function SessionDetail({
 					</p>
 				) : !showFiles ? (
 					<p className="m-0 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-						{t({
-							message: `${row.worktree.uncommitted} uncommitted, ${row.worktree.unpushed} unpushed`,
-						})}
+						{[
+							t({
+								message: plural(row.worktree.uncommitted, {
+									one: "# uncommitted file",
+									other: "# uncommitted files",
+								}),
+							}),
+							t({
+								message: plural(row.worktree.unpushed, {
+									one: "# unpushed commit",
+									other: "# unpushed commits",
+								}),
+							}),
+						].join(" · ")}
 						<button
 							type="button"
 							onClick={() => setShowFiles(true)}

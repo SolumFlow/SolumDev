@@ -30,7 +30,7 @@ export function SessionActionsBar({
 	const { t } = useLingui();
 	const [text, setText] = useState("");
 	const [sending, setSending] = useState(false);
-	const available = availableSessionActions(row, voorman);
+	const available = availableSessionActions(row, voorman, now);
 	const terminalId = row.agentTerminalId;
 	const activity =
 		row.activity && !row.activity.unreadable ? row.activity : null;
@@ -76,11 +76,9 @@ export function SessionActionsBar({
 						variant="outline"
 						disabled={sending}
 						onClick={() => {
-							const check = available.fetchResult;
-							if (!check) return;
-							const quietFor = check.since
-								? formatElapsed(Date.parse(check.since), now)
-								: "";
+							if (!available.fetchResult) return;
+							const { check, quietSince } = available.fetchResult;
+							const quietFor = formatElapsed(quietSince, now);
 							void send(
 								self,
 								t({
