@@ -165,12 +165,12 @@ export function WaitLabel({
 			break;
 	}
 	return (
-		<span className="flex min-w-0 flex-col items-start gap-0.5">
+		<span className="flex w-full min-w-0 flex-col items-start gap-0.5">
 			{chip}
 			{note && (
 				<small
 					title={note}
-					className="max-w-full truncate pl-px text-[11.5px] text-muted-foreground"
+					className="line-clamp-2 w-full min-w-0 break-words pl-px text-[11.5px] text-muted-foreground [overflow-wrap:anywhere]"
 				>
 					{note}
 				</small>

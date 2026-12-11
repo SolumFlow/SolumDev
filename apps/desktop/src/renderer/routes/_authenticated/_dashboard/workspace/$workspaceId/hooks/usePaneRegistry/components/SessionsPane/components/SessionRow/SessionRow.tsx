@@ -78,7 +78,7 @@ export function SessionRow({
 						<Pending />
 					)}
 				</span>
-				<span className="flex min-w-0 flex-col items-start gap-1">
+				<span className="flex w-full min-w-0 flex-col items-start gap-1">
 					<WaitLabel
 						waitingOn={row.waitingOn}
 						lastAgentEventAt={row.lastAgentEventAt}
