@@ -8,7 +8,9 @@ export const desktopNotificationSchema = z.object({
 		.object({
 			workspaceId: z.string().min(1),
 			terminalId: z.string().min(1),
-			view: z.enum(["sessions"]).optional(),
+			view: z.enum(["sessions", "for-you"]).optional(),
+			/** With view "for-you": the plan folder to open. */
+			plan: z.string().trim().min(1).max(200).optional(),
 		})
 		.optional(),
 });

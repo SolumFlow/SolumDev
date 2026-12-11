@@ -329,6 +329,12 @@ export class EventBus {
 		this.broadcast({ type: "questions:changed", ...message });
 	}
 
+	broadcastActionsChanged(
+		message: Omit<Extract<ServerMessage, { type: "actions:changed" }>, "type">,
+	): void {
+		this.broadcast({ type: "actions:changed", ...message });
+	}
+
 	broadcastPageWatchChanged(
 		message: Omit<
 			Extract<ServerMessage, { type: "page-watch:changed" }>,

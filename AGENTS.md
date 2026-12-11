@@ -173,6 +173,13 @@ questions as JSON into `paradev questions ask` (run it without input to see an e
 then end your turn. The user answers in the desktop app, and all answers arrive in your terminal
 as one new message. `paradev questions cancel ID` withdraws questions you no longer need.
 
+For something only the user can do (publish, add a key, try it on a phone), pipe one action as JSON
+into `paradev actions add` (run it without input to see the fields). It shows in the desktop app's
+For you tab, under its plan, with an optional command the user can run in a terminal and an
+optional secret field that stores a key in 1Password and returns only an `op://` reference. When
+the user closes it, the reply arrives in your terminal as one new message. A reply that found no
+running session stays with the action: `paradev actions list --answered`.
+
 ## Internationalization
 
 User-facing strings use Lingui macros with the English text as the message id —

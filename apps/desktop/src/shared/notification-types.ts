@@ -11,5 +11,7 @@ export interface NotificationSourceFocusTarget {
 	workspaceId: string;
 	source: NotificationSource;
 	/** Open this view of the workspace instead of focusing the source. */
-	view?: "sessions";
+	view?: "sessions" | "for-you";
+	/** With view "for-you": the plan folder to open. */
+	plan?: string;
 }

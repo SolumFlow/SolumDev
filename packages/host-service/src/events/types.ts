@@ -273,6 +273,13 @@ export interface QuestionsChangedMessage {
 	occurredAt: number;
 }
 
+/** An action for the user was added, changed or closed; refetch `sessionActions.list`. */
+export interface ActionsChangedMessage {
+	type: "actions:changed";
+	workspaceId: string;
+	occurredAt: number;
+}
+
 export type ServerMessage =
 	| FsEventsMessage
 	| GitChangedMessage
@@ -288,6 +295,7 @@ export type ServerMessage =
 	| PageWatchChangedMessage
 	| ChatSessionsChangedMessage
 	| QuestionsChangedMessage
+	| ActionsChangedMessage
 	| EventBusErrorMessage
 	| EventBusPongMessage;
 

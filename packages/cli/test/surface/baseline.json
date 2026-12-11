@@ -21,6 +21,164 @@
 		}
 	],
 	"commands": {
+		"actions": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"actions add": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "created-by",
+					"aliases": [],
+					"type": "string",
+					"required": false,
+					"enum": ["agent", "voorman"]
+				},
+				{
+					"name": "file",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "terminal",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "workspace",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"actions cancel": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "note",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"actions done": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "note",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"actions list": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "answered",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "plan",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"actions ran": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "exit",
+					"aliases": [],
+					"type": "number",
+					"required": true
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"actions ready": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
 		"agents": {
 			"runnable": false,
 			"options": [],

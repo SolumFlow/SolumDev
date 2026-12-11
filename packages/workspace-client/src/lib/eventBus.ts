@@ -28,7 +28,8 @@ type EventType =
 	| "tag-folders:changed"
 	| "page-watch:changed"
 	| "chat:sessions-changed"
-	| "questions:changed";
+	| "questions:changed"
+	| "actions:changed";
 
 interface FsEventsPayload {
 	events: FsWatchEvent[];
@@ -188,7 +189,12 @@ type EventListener<T extends EventType> = T extends "fs:events"
 																workspaceId: string,
 																payload: QuestionsChangedPayload,
 															) => void
-														: never;
+														: T extends "actions:changed"
+															? (
+																	workspaceId: string,
+																	payload: QuestionsChangedPayload,
+																) => void
+															: never;
 
 interface ListenerEntry {
 	type: EventType;
@@ -378,7 +384,8 @@ function handleMessage(state: ConnectionState, data: unknown): void {
 			message.type === "workspace:naming-failed" ||
 			message.type === "page-watch:changed" ||
 			message.type === "chat:sessions-changed" ||
-			message.type === "questions:changed"
+			message.type === "questions:changed" ||
+			message.type === "actions:changed"
 				? message.workspaceId
 				: message.type === "project:changed"
 					? message.projectId
@@ -464,6 +471,11 @@ function handleMessage(state: ConnectionState, data: unknown): void {
 			);
 		} else if (message.type === "questions:changed") {
 			(entry.callback as EventListener<"questions:changed">)(
+				message.workspaceId,
+				{ occurredAt: message.occurredAt },
+			);
+		} else if (message.type === "actions:changed") {
+			(entry.callback as EventListener<"actions:changed">)(
 				message.workspaceId,
 				{ occurredAt: message.occurredAt },
 			);

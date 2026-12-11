@@ -23,6 +23,7 @@ export function showCliNotification(input: DesktopNotification): boolean {
 			workspaceId: input.target.workspaceId,
 			source: { type: "terminal", id: input.target.terminalId },
 			view: input.target.view,
+			plan: input.target.plan,
 		});
 	});
 	notification.show();
