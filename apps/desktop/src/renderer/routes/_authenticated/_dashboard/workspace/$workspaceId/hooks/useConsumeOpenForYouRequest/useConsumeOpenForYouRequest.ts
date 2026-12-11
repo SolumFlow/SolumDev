@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import type { ConsumeSearch, ForYouPaneData, PaneTarget } from "../../types";
+import type { ConsumeSearch, PaneTarget } from "../../types";
+import { showOverviewTab } from "../../utils/showOverviewTab";
 
 interface UseConsumeOpenForYouRequestArgs {
 	viewer: PaneTarget;
@@ -25,20 +26,10 @@ export function useConsumeOpenForYouRequest({
 		if (!requestId || consumedRef.current.has(requestId)) return;
 		consumedRef.current.add(requestId);
 		viewer.reveal();
-		const state = viewer.store.getState();
-		const data: ForYouPaneData = { kind: "for-you", ...(plan ? { plan } : {}) };
-		const existing = state.tabs.find((tab) =>
-			Object.values(tab.panes).some((pane) => pane.kind === "for-you"),
+		showOverviewTab(
+			viewer.store,
+			plan ? (state) => ({ ...state, view: "plans", plan }) : undefined,
 		);
-		if (existing) {
-			state.setActiveTab(existing.id);
-			const pane = Object.values(existing.panes).find(
-				(candidate) => candidate.kind === "for-you",
-			);
-			if (pane && plan) state.setPaneData({ paneId: pane.id, data });
-		} else {
-			state.addTab({ panes: [{ kind: "for-you", data }] });
-		}
 		consumeSearch(["openForYouRequestId", "forYouPlan"]);
 	}, [viewer, requestId, plan, consumeSearch]);
 }

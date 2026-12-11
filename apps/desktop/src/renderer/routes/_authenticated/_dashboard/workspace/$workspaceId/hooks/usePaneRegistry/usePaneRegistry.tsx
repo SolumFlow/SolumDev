@@ -21,7 +21,6 @@ import {
 	GitPullRequestArrow,
 	Globe,
 	Inbox,
-	LayoutList,
 	MessageSquare,
 	Monitor,
 	Plus,
@@ -76,6 +75,7 @@ import {
 	PENDING_CLOUD_LAUNCH_PANE_KIND,
 	type PendingCloudLaunchPaneData,
 	type PullRequestPaneData,
+	type SessionsPaneData,
 	SUBAGENT_PANE_KIND,
 	type SubagentPaneData,
 	type TerminalPaneData,
@@ -123,7 +123,6 @@ import { PendingCloudLaunchPane } from "./components/PendingCloudLaunchPane";
 import { PullRequestPane } from "./components/PullRequestPane";
 import { PullRequestPaneHeaderExtras } from "./components/PullRequestPane/components/PullRequestPaneHeaderExtras";
 import { ReviewPane } from "./components/ReviewPane";
-import { SessionsPane } from "./components/SessionsPane";
 import { SubagentPane } from "./components/SubagentPane";
 import { TerminalPaneHeaderExtras } from "./components/TerminalPane/components/TerminalPaneHeaderExtras";
 import { TerminalPaneIcon } from "./components/TerminalPane/components/TerminalPaneIcon";
@@ -862,9 +861,18 @@ export function usePaneRegistry({
 					),
 				},
 				sessions: {
-					getIcon: () => <LayoutList className="size-3.5" />,
-					getTitle: () => t({ message: "Sessions" }),
-					renderPane: () => <SessionsPane workspaceId={workspaceId} />,
+					getIcon: () => <Inbox className="size-3.5" />,
+					getTitle: () => t({ message: "For you" }),
+					renderPane: (ctx: RendererContext<PaneViewerData>) => (
+						<ForYouPane
+							workspaceId={workspaceId}
+							state={ctx.pane.data as SessionsPaneData}
+							defaultView="sessions"
+							onStateChange={(state) =>
+								ctx.actions.updateData({ ...state, kind: "sessions" })
+							}
+						/>
+					),
 				},
 				"for-you": {
 					getIcon: () => <Inbox className="size-3.5" />,
@@ -872,12 +880,10 @@ export function usePaneRegistry({
 					renderPane: (ctx: RendererContext<PaneViewerData>) => (
 						<ForYouPane
 							workspaceId={workspaceId}
-							plan={(ctx.pane.data as ForYouPaneData).plan}
-							onOpenPlan={(plan) =>
-								ctx.actions.updateData({
-									kind: "for-you",
-									...(plan ? { plan } : {}),
-								})
+							state={ctx.pane.data as ForYouPaneData}
+							defaultView="plans"
+							onStateChange={(state) =>
+								ctx.actions.updateData({ ...state, kind: "for-you" })
 							}
 						/>
 					),

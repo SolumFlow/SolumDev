@@ -3,8 +3,8 @@ import {
 	type DashboardSidebarPort,
 	useDashboardSidebarPortsData,
 } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useDashboardSidebarPortsData";
-import {
-	type SessionQuestionSet,
+import type {
+	SessionQuestionSet,
 	useSessionQuestions,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import { useQuestionAnswersStore } from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
@@ -30,7 +30,10 @@ function countQuestions(sets: SessionQuestionSet[]): Map<string, number> {
 }
 
 /** The sessions of the project that the given workspace belongs to. */
-export function useSessionsOverview(currentWorkspaceId: string): {
+export function useSessionsOverview(
+	currentWorkspaceId: string,
+	questions: ReturnType<typeof useSessionQuestions>,
+): {
 	projectName: string | null;
 	rows: SessionRow[];
 	statusState: SessionStatusState;
@@ -41,7 +44,6 @@ export function useSessionsOverview(currentWorkspaceId: string): {
 	const { all } = useAccessibleWorkspaces({ liveState: "status" });
 	const { workspacePortGroups } = useDashboardSidebarPortsData();
 	const [now, setNow] = useState(() => Date.now());
-	const questions = useSessionQuestions();
 	const queued = useQuestionAnswersStore((state) => state.bySetId);
 	const questionCounts = useMemo(
 		() => countQuestions(questions.sets),

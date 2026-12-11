@@ -1,5 +1,7 @@
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
+import type { SessionActions } from "../SessionsPane/hooks/useSessionActions";
+import type { SessionRow } from "../SessionsPane/utils/deriveSessionRows";
 import type { PlanInput } from "./utils/buildForYouModel";
 
 export const NOW = Date.parse("2026-12-11T15:00:00Z");
@@ -220,3 +222,108 @@ export const QUIET_PLAN_ACTIONS: ForYouAction[] = QUIET_PLANS.slice(
 		}),
 	),
 );
+
+/** A finished plan whose workspace is in dev but still there. */
+export const FINISHED_PLAN: PlanInput = {
+	key: "261128-price-lists",
+	title: "Price lists per customer",
+	description: null,
+	status: "in-progress",
+	created: "2026-11-28",
+	updated: "2026-12-06",
+	phases: phases(
+		["completed", "completed", "completed"],
+		["Model", "Editor", "Wrap-up"],
+	),
+	sessions: [],
+	workspaces: [
+		{
+			workspaceId: "ws-prices",
+			name: "price-lists",
+			mergedIntoBase: true,
+		},
+	],
+};
+
+function sessionRow(
+	workspaceId: string,
+	name: string,
+	extra: Partial<SessionRow>,
+): SessionRow {
+	return {
+		workspaceId,
+		name,
+		branch: `ascensie/${name}`,
+		agentStatus: "idle",
+		lastAgentEventAt: NOW - 10 * 60 * 1000,
+		agentTerminalId: `terminal-${workspaceId}`,
+		waitingOn: { kind: "idle" },
+		activity: null,
+		checks: [],
+		worktree: null,
+		ports: [],
+		...extra,
+	};
+}
+
+function activity(
+	plan: string | null,
+	extra: Partial<Extract<SessionRow["activity"], { unreadable: false }>> = {},
+): SessionRow["activity"] {
+	return {
+		unreadable: false,
+		plan,
+		phase: null,
+		step: null,
+		needs: null,
+		isVoorman: false,
+		updatedAt: new Date(NOW - 5 * 60 * 1000).toISOString(),
+		staleForMs: null,
+		...extra,
+	};
+}
+
+const E2E_QUEUED = {
+	name: "e2e",
+	state: "queued" as const,
+	position: 6,
+	since: new Date(NOW - 35 * 60 * 1000).toISOString(),
+	stale: false,
+};
+
+/** The sessions of the project: the voorman, one per running plan, and an idle one. */
+export const SESSION_ROWS: SessionRow[] = [
+	sessionRow("ws-calendar", "calendar-sync", {
+		waitingOn: { kind: "questions", count: 1, failed: false },
+		activity: activity(CALENDAR_PLAN.title, {
+			phase: { current: 6, total: 7 },
+			step: "Shared calendars",
+		}),
+	}),
+	sessionRow("ws-invoices", "invoice-reminders", {
+		waitingOn: { kind: "queued", check: E2E_QUEUED },
+		activity: activity(INVOICE_PLAN.title, {
+			phase: { current: 4, total: 6 },
+			step: "Wait for the e2e run of the mail provider",
+		}),
+		checks: [E2E_QUEUED],
+	}),
+	sessionRow("ws-voorman", "Voorman", {
+		agentStatus: "working",
+		waitingOn: { kind: "working" },
+		activity: activity(null, { isVoorman: true, step: "Watch the queue" }),
+	}),
+	sessionRow("ws-prices", "price-lists", {
+		activity: null,
+	}),
+];
+
+export const NOOP_SESSION_ACTIONS: SessionActions = {
+	openWorkspace: () => {},
+	openTerminal: () => {},
+	openChanges: () => {},
+	openPlan: () => {},
+	sendMessage: async () => true,
+	startVoorman: async () => {},
+	cleanUp: () => {},
+};

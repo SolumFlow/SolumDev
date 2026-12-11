@@ -3,13 +3,7 @@ import { msg } from "@lingui/core/macro";
 import type { CreatePaneInput } from "@superset/panes";
 import type { IconType } from "react-icons";
 import { BsTerminalPlus } from "react-icons/bs";
-import {
-	LuFileDiff,
-	LuFileText,
-	LuFolderTree,
-	LuInbox,
-	LuLayoutList,
-} from "react-icons/lu";
+import { LuFileDiff, LuFileText, LuFolderTree, LuInbox } from "react-icons/lu";
 import { TbDeviceDesktop, TbDeviceMobile, TbWorld } from "react-icons/tb";
 import type { HotkeyId } from "renderer/hotkeys";
 import type {
@@ -54,7 +48,6 @@ const RIGHT_PANE_OPTIONS: RightPaneOption[] = [
 	},
 	{ kind: "files", label: msg({ message: "Files" }), Icon: LuFolderTree },
 	{ kind: "pages-list", label: msg({ message: "Pages" }), Icon: LuFileText },
-	{ kind: "sessions", label: msg({ message: "Sessions" }), Icon: LuLayoutList },
 	{ kind: "for-you", label: msg({ message: "For you" }), Icon: LuInbox },
 	{
 		kind: "desktop",

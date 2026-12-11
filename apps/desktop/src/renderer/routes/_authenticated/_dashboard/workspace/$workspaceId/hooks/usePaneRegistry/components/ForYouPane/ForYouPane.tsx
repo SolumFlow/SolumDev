@@ -1,46 +1,68 @@
-import { Trans } from "@lingui/react/macro";
 import { useCallback, useMemo } from "react";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
-import { focusQuestionCard, QuestionCard } from "../QuestionCard";
-import { actionCardId } from "./components/ActionCard";
+import type { OverviewPaneState, OverviewView } from "../../../../types";
+import { QuestionCard } from "../QuestionCard";
+import { useSessionActions } from "../SessionsPane/hooks/useSessionActions";
+import type { SessionRow } from "../SessionsPane/utils/deriveSessionRows";
 import {
 	type ActionMutations,
 	ForYouActionCard,
 } from "./components/ForYouActionCard";
-import { ForYouOverview } from "./components/ForYouOverview";
+import { ForYouView } from "./components/ForYouView";
 import { PlanDetail } from "./components/PlanDetail";
-import { useForYouData } from "./hooks/useForYouData";
-import type { FirstThing } from "./utils/buildForYouModel";
+import { useOverviewData } from "./hooks/useOverviewData";
 import { chooseRunWorkspace } from "./utils/chooseRunWorkspace";
-
-const FOCUS_DELAY_MS = 50;
 
 interface ForYouPaneProps {
 	workspaceId: string;
-	/** The plan folder, or its title, whose detail page is open. */
-	plan?: string;
-	onOpenPlan: (plan: string | undefined) => void;
+	state: OverviewPaneState;
+	/** The view of a pane that never chose one: an older Sessions tab opens on sessions. */
+	defaultView: OverviewView;
+	onStateChange: (state: OverviewPaneState) => void;
 }
 
-function focusLater(id: string): void {
-	setTimeout(() => {
-		const element = document.getElementById(id);
-		element?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-		element?.focus({ preventScroll: true });
-	}, FOCUS_DELAY_MS);
+function phaseContext(row: SessionRow | undefined): string | null {
+	const activity = row?.activity;
+	if (!activity || activity.unreadable) return null;
+	return (
+		[
+			activity.plan,
+			activity.phase
+				? `${activity.phase.current}/${activity.phase.total}`
+				: null,
+		]
+			.filter(Boolean)
+			.join(" · ") || null
+	);
 }
 
-/** Plans of this project with what waits on the user, and the actions to do. */
-export function ForYouPane({ workspaceId, plan, onOpenPlan }: ForYouPaneProps) {
-	const data = useForYouData(workspaceId);
-	const { model, now, questions, workspaceNames } = data;
+/** What waits on the user in this project, then its plans or its sessions. */
+export function ForYouPane({
+	workspaceId,
+	state,
+	defaultView,
+	onStateChange,
+}: ForYouPaneProps) {
+	const { questions, sessions, forYou } = useOverviewData(workspaceId);
+	const { model, now } = forYou;
+	const { rows } = sessions;
+	const actions = useSessionActions();
+	const plan = state.plan;
 	const selected = plan
 		? (model.plans.find((entry) => entry.plan.key === plan) ??
 			model.plans.find((entry) => entry.plan.title === plan))
 		: undefined;
+	const rowById = useMemo(
+		() => new Map(rows.map((row) => [row.workspaceId, row])),
+		[rows],
+	);
+	const projectNames = useMemo(
+		() => new Map(rows.map((row) => [row.workspaceId, row.name])),
+		[rows],
+	);
 
-	const { client, refresh } = data.actions;
+	const { client, refresh } = forYou.actions;
 	const mutations = useMemo<ActionMutations | null>(
 		() =>
 			client
@@ -66,36 +88,38 @@ export function ForYouPane({ workspaceId, plan, onOpenPlan }: ForYouPaneProps) {
 					runWorkspace={chooseRunWorkspace(
 						action,
 						planWorkspaceId,
-						data.workspaces,
+						forYou.workspaces,
 					)}
 					mutations={mutations}
 				/>
 			) : null;
 		},
-		[now, mutations, model.plans, data.workspaces],
+		[now, mutations, model.plans, forYou.workspaces],
 	);
 	const renderQuestions = useCallback(
-		(set: SessionQuestionSet) => (
-			<QuestionCard
-				set={set}
-				sessionName={workspaceNames.get(set.workspaceId) ?? set.workspaceId}
-				context={null}
-				failed={false}
-				now={now}
-				onSend={(answers) => questions.answer(set, answers)}
-				onDismiss={() => questions.withdraw(set.id)}
-			/>
-		),
-		[now, questions, workspaceNames],
-	);
-	const openThing = (thing: FirstThing<ForYouAction, SessionQuestionSet>) => {
-		if (thing.planKey) onOpenPlan(thing.planKey);
-		if (thing.kind === "action") focusLater(actionCardId(thing.action.id));
-		else
-			setTimeout(
-				() => focusQuestionCard(thing.set.workspaceId),
-				FOCUS_DELAY_MS,
+		(set: SessionQuestionSet) => {
+			const row = rowById.get(set.workspaceId);
+			return (
+				<QuestionCard
+					set={set}
+					sessionName={
+						row?.name ??
+						forYou.workspaceNames.get(set.workspaceId) ??
+						set.workspaceId
+					}
+					context={phaseContext(row)}
+					failed={row?.waitingOn.kind === "failed"}
+					now={now}
+					onSend={(answers) => questions.answer(set, answers)}
+					onDismiss={() => questions.withdraw(set.id)}
+				/>
 			);
+		},
+		[now, questions, rowById, forYou.workspaceNames],
+	);
+	const openPlan = (key: string | undefined) => {
+		const { plan: _closed, ...rest } = state;
+		onStateChange(key ? { ...rest, plan: key } : rest);
 	};
 
 	return (
@@ -104,44 +128,29 @@ export function ForYouPane({ workspaceId, plan, onOpenPlan }: ForYouPaneProps) {
 				{selected ? (
 					<PlanDetail
 						model={selected}
-						projectName={data.projectName}
-						onBack={() => onOpenPlan(undefined)}
+						projectName={forYou.projectName}
+						onBack={() => openPlan(undefined)}
 						renderAction={renderAction}
 						renderQuestions={renderQuestions}
 					/>
 				) : (
-					<>
-						<ForYouOverview
-							model={model}
-							now={now}
-							asOf={data.asOf}
-							plansState={data.plansState}
-							onOpenPlan={onOpenPlan}
-							onOpenThing={openThing}
-						/>
-						{(model.looseActions.length > 0 ||
-							model.looseQuestionSets.length > 0) && (
-							<section
-								aria-labelledby="for-you-loose"
-								className="flex flex-col gap-3"
-							>
-								<h2
-									id="for-you-loose"
-									className="m-0 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
-								>
-									<Trans>Without a plan</Trans>
-								</h2>
-								<div className="grid items-start gap-3 @[900px]:grid-cols-2">
-									{model.looseQuestionSets.map((set) => (
-										<div key={set.id}>{renderQuestions(set)}</div>
-									))}
-									{model.looseActions.map((action) => (
-										<div key={action.id}>{renderAction(action)}</div>
-									))}
-								</div>
-							</section>
-						)}
-					</>
+					<ForYouView
+						projectName={forYou.projectName ?? sessions.projectName}
+						model={model}
+						rows={rows}
+						statusState={sessions.statusState}
+						plansState={forYou.plansState}
+						asOf={forYou.asOf}
+						now={sessions.now}
+						workspaceNames={projectNames}
+						view={state.view ?? defaultView}
+						onViewChange={(view) => onStateChange({ ...state, view })}
+						onOpenPlan={openPlan}
+						actions={actions}
+						renderAction={renderAction}
+						renderQuestions={renderQuestions}
+						onWithdraw={questions.withdraw}
+					/>
 				)}
 			</div>
 		</div>

@@ -146,14 +146,22 @@ export interface ReviewPaneData {
 	kind: "review";
 }
 
-export interface SessionsPaneData {
+export type OverviewView = "plans" | "sessions";
+
+/** What the For you tab keeps per pane: a few short values, gone with the pane. */
+export interface OverviewPaneState {
+	view?: OverviewView;
+	/** The plan folder whose detail page is open. */
+	plan?: string;
+}
+
+/** An older Sessions tab; it shows the For you tab on its sessions. */
+export interface SessionsPaneData extends OverviewPaneState {
 	kind: "sessions";
 }
 
-export interface ForYouPaneData {
+export interface ForYouPaneData extends OverviewPaneState {
 	kind: "for-you";
-	/** The plan folder whose detail page is open. */
-	plan?: string;
 }
 
 export interface PagesListPaneData {

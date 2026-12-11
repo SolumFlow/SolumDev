@@ -7,8 +7,8 @@ import {
 	type ForYouAction,
 	useForYouActions,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
-import {
-	type SessionQuestionSet,
+import type {
+	SessionQuestionSet,
 	useSessionQuestions,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
@@ -39,7 +39,10 @@ export type ForYouData = {
 };
 
 /** Plans, actions and questions of the project the given workspace belongs to. */
-export function useForYouData(currentWorkspaceId: string): ForYouData {
+export function useForYouData(
+	currentWorkspaceId: string,
+	questions: ReturnType<typeof useSessionQuestions>,
+): ForYouData {
 	const { activeHostUrl } = useLocalHostService();
 	const { all } = useAccessibleWorkspaces({ liveState: "cached" });
 	const current = all.find((workspace) => workspace.id === currentWorkspaceId);
@@ -64,7 +67,6 @@ export function useForYouData(currentWorkspaceId: string): ForYouData {
 		placeholderData: (previous) => previous,
 	});
 	const actions = useForYouActions();
-	const questions = useSessionQuestions();
 
 	const projectWorkspaceIds = useMemo(
 		() =>

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import type { ConsumeSearch, PaneTarget } from "../../types";
-import { focusQuestionCard } from "../usePaneRegistry/components/SessionsPane/components/QuestionCards";
+import { showOverviewTab } from "../../utils/showOverviewTab";
+import { focusQuestionCard } from "../usePaneRegistry/components/QuestionCard";
 
 const CARD_FOCUS_ATTEMPTS = 20;
 const CARD_FOCUS_RETRY_MS = 250;
@@ -13,7 +14,7 @@ interface UseConsumeOpenSessionsRequestArgs {
 }
 
 /**
- * Opens the Sessions tab (or shows the one already open) when a question
+ * Opens the For you tab on its sessions (or shows the one already open) when a question
  * notification or the questions bell links here, then focuses this
  * session's question card once it has loaded.
  */
@@ -34,17 +35,10 @@ export function useConsumeOpenSessionsRequest({
 		if (!requestId || consumedRef.current.has(requestId)) return;
 		consumedRef.current.add(requestId);
 		viewer.reveal();
-		const state = viewer.store.getState();
-		const existing = state.tabs.find((tab) =>
-			Object.values(tab.panes).some((pane) => pane.kind === "sessions"),
-		);
-		if (existing) {
-			state.setActiveTab(existing.id);
-		} else {
-			state.addTab({
-				panes: [{ kind: "sessions", data: { kind: "sessions" } }],
-			});
-		}
+		showOverviewTab(viewer.store, ({ plan: _plan, ...rest }) => ({
+			...rest,
+			view: "sessions",
+		}));
 		consumeSearch(["openSessionsRequestId"]);
 
 		// Clearing the search param re-runs this effect, so the retry timer must outlive it.

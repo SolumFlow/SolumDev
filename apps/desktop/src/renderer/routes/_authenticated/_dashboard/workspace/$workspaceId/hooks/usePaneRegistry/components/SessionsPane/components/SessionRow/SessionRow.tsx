@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { cn } from "@superset/ui/utils";
 import { LuChevronDown } from "react-icons/lu";
+import { focusQuestionCard } from "../../../QuestionCard";
 import {
 	MEDIUM_UP_CLASS,
 	SESSION_GRID_CLASS,
@@ -10,7 +11,6 @@ import type { SessionActions } from "../../hooks/useSessionActions";
 import type { SessionRow as SessionRowData } from "../../utils/deriveSessionRows";
 import { CheckBadges } from "../CheckBadges";
 import { PortButton } from "../PortButton";
-import { focusQuestionCard } from "../QuestionCards";
 import { SessionDetail } from "../SessionDetail";
 import { WaitLabel } from "../WaitLabel";
 import { ActivityCell } from "./components/ActivityCell";

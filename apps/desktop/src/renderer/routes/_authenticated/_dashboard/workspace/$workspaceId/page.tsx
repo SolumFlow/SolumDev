@@ -121,6 +121,7 @@ import { findVisiblePullRequestNumber } from "./utils/openPullRequestPaneInStore
 import { openSubagentPaneInStore } from "./utils/openSubagentPaneInStore";
 import type { WorkspaceUrlOpenTarget } from "./utils/openUrlInWorkspace";
 import { renderTabEmojiPicker } from "./utils/renderTabEmojiPicker";
+import { showOverviewTab } from "./utils/showOverviewTab";
 
 const QUICK_OPEN_SEARCH_LIMIT = 50;
 const CENTER_KEPT_TABS = 2;
@@ -562,21 +563,9 @@ function WorkspaceContent() {
 			panes: [{ kind: "desktop", data: { kind: "desktop" } }],
 		});
 	}, [viewerTarget]);
-	const addSessionsTab = useCallback(() => {
-		viewerTarget.reveal();
-		viewerTarget.store.getState().addTab({
-			panes: [{ kind: "sessions", data: { kind: "sessions" } }],
-		});
-	}, [viewerTarget]);
 	const addForYouTab = useCallback(() => {
 		viewerTarget.reveal();
-		const state = viewerTarget.store.getState();
-		const existing = state.tabs.find((tab) =>
-			Object.values(tab.panes).some((pane) => pane.kind === "for-you"),
-		);
-		if (existing) state.setActiveTab(existing.id);
-		else
-			state.addTab({ panes: [{ kind: "for-you", data: { kind: "for-you" } }] });
+		showOverviewTab(viewerTarget.store);
 	}, [viewerTarget]);
 	const browserUrl = useDefaultBrowserUrl();
 	const rightPaneOptions = useMemo(
@@ -858,7 +847,6 @@ function WorkspaceContent() {
 														? addDesktopTab
 														: undefined
 												}
-												onAddSessions={addSessionsTab}
 												onAddForYou={addForYouTab}
 												rightPaneOptions={rightPaneOptions}
 												onOpenInRightPane={openInRightPane}
