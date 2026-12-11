@@ -121,7 +121,7 @@ export interface LockTiming {
 	staleMs: number;
 }
 
-const DEFAULT_LOCK_TIMING: LockTiming = {
+export const DEFAULT_LOCK_TIMING: LockTiming = {
 	retryMs: 25,
 	timeoutMs: 5_000,
 	staleMs: STALE_LOCK_MS,
@@ -132,7 +132,7 @@ const DEFAULT_LOCK_TIMING: LockTiming = {
  * so two of them can share a project. A lock left behind by a crashed
  * writer counts as free once it is older than `staleMs`.
  */
-async function withFileLock<T>(
+export async function withFileLock<T>(
 	path: string,
 	run: () => Promise<T>,
 	timing: LockTiming,
@@ -153,7 +153,7 @@ async function withFileLock<T>(
 				continue;
 			}
 			if (Date.now() > deadline) {
-				throw new Error(`The actions file is locked: ${lockPath}`);
+				throw new Error(`The file is locked: ${lockPath}`);
 			}
 			await new Promise((done) => setTimeout(done, timing.retryMs));
 		}

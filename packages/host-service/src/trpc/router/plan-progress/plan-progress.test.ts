@@ -9,6 +9,7 @@ import { projects, workspaces } from "../../../db/schema";
 import { updateActions } from "../session-actions/actions-file";
 import { cachedPlanProgress, listPlanProgress } from "./plan-progress";
 import { phaseFile, planFile, planRepoFixture } from "./plan-repo-fixture";
+import { runGit } from "./run-git";
 
 const MIGRATIONS_FOLDER = resolve(import.meta.dir, "../../../../drizzle");
 const fixture = planRepoFixture();
@@ -96,4 +97,56 @@ test("a recent answer comes from the cache, an old one is read again", async () 
 	clock += 120_000;
 	const fresh = await cachedPlanProgress({ db }, "p-1", now);
 	expect(fresh.plans[0]?.phases[0]?.status).toBe("in-progress");
+});
+
+test("a finished plan stays while a workspace of it is left, and says whether that is in dev", async () => {
+	const { repo, git } = await fixture.repoWithDev({
+		"plans/261204-merged/plan.md": planFile("Merged plan"),
+		"plans/261204-merged/phase-01-a.md": phaseFile(1, "completed"),
+		"plans/261205-open/plan.md": planFile("Open plan"),
+		"plans/261205-open/phase-01-a.md": phaseFile(1, "in-progress"),
+	});
+	const merged = await fixture.tempDir();
+	await git("worktree", "add", "-b", "feature-merged", join(merged, "wt"));
+	const ahead = await fixture.tempDir();
+	await git("worktree", "add", "-b", "feature-ahead", join(ahead, "wt"));
+	await fixture.write(join(ahead, "wt"), {
+		"plans/261205-open/phase-01-a.md": phaseFile(1, "completed"),
+	});
+	await runGit(join(ahead, "wt"), ["commit", "-am", "tick"]);
+	const db = database(repo);
+	db.insert(workspaces)
+		.values([
+			{
+				id: "ws-merged",
+				projectId: "p-1",
+				worktreePath: join(merged, "wt"),
+				branch: "feature-merged",
+				name: "merged",
+			},
+			{
+				id: "ws-ahead",
+				projectId: "p-1",
+				worktreePath: join(ahead, "wt"),
+				branch: "feature-ahead",
+				name: "ahead",
+			},
+		])
+		.run();
+	await fixture.write(repo, {
+		"plans/261204-merged/plan.md": `${planFile("Merged plan").replace("status: in-progress", "status: in-progress\nbranch: feature-merged")}`,
+	});
+	await git("commit", "-am", "branch");
+	await git("push", "origin", "dev");
+	await runGit(join(merged, "wt"), ["merge", "--ff-only", "dev"]);
+
+	const result = await listPlanProgress({ db }, "p-1");
+
+	const byKey = new Map(result.plans.map((plan) => [plan.key, plan]));
+	expect(byKey.get("261204-merged")?.workspaces).toEqual([
+		{ workspaceId: "ws-merged", name: "merged", mergedIntoBase: true },
+	]);
+	expect(byKey.get("261205-open")?.workspaces).toEqual([
+		{ workspaceId: "ws-ahead", name: "ahead", mergedIntoBase: false },
+	]);
 });

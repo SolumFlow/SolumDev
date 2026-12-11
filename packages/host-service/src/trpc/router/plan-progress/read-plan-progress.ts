@@ -22,6 +22,7 @@ import {
 	changedPlanFolders,
 	readPlanFilesFromWorktree,
 } from "./read-plans-from-worktree";
+import { isHeadInRef } from "./run-git";
 
 export interface PlanProgressSource {
 	repoPath: string;
@@ -92,6 +93,8 @@ async function readWorktree(
 	return {
 		workspaceId: workspace.id,
 		name: workspace.name || workspace.branch,
+		branch: workspace.branch,
+		mergedIntoBase: ref ? await isHeadInRef(workspace.worktreePath, ref) : null,
 		plans: buildPlansFromFiles(files),
 		session: session
 			? { plan: session.plan ?? null, phase: session.phase?.current ?? null }
@@ -163,7 +166,10 @@ export async function readPlanProgress({
 	const merged = mergePlanSources(basePlansMap, worktrees);
 	const withActions = await openActionPlans(repoPath);
 	const plans = [...merged.values()].filter(
-		(plan) => withActions.has(plan.key) || !isPlanFinished(plan),
+		(plan) =>
+			withActions.has(plan.key) ||
+			!isPlanFinished(plan) ||
+			plan.workspaces.length > 0,
 	);
 	return {
 		asOf:

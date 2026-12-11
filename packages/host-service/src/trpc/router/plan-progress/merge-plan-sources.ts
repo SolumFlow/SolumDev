@@ -5,6 +5,13 @@ export interface PlanSession {
 	name: string;
 }
 
+export interface PlanWorkspace {
+	workspaceId: string;
+	name: string;
+	/** Whether the workspace's HEAD is in the base branch; `null` when unknown. */
+	mergedIntoBase: boolean | null;
+}
+
 export interface ProgressPhase extends PlanPhase {
 	session?: PlanSession;
 }
@@ -15,11 +22,15 @@ export interface ProgressPlan extends Omit<PlanRecord, "phases"> {
 	sourceWorkspaceId?: string;
 	/** Workspaces whose session works on this plan. */
 	sessions: PlanSession[];
+	/** Workspaces that belong to this plan: by session, changed plan files or branch. */
+	workspaces: PlanWorkspace[];
 }
 
 export interface WorktreePlans {
 	workspaceId: string;
 	name: string;
+	branch?: string;
+	mergedIntoBase?: boolean | null;
 	plans: Map<string, PlanRecord>;
 	/** From the session's status file. */
 	session?: { plan?: string | null; phase?: number | null };
@@ -64,21 +75,32 @@ function findPlanKey(
 	return null;
 }
 
+function sameBranch(planBranch: string | null, branch: string | undefined) {
+	if (!planBranch || !branch) return false;
+	return (
+		planBranch === branch ||
+		branch.endsWith(`/${planBranch}`) ||
+		planBranch.endsWith(`/${branch}`)
+	);
+}
+
 /** The base branch's plans, overlaid with each worktree's newer files and its session. */
 export function mergePlanSources(
 	base: Map<string, PlanRecord>,
 	worktrees: WorktreePlans[],
 ): Map<string, ProgressPlan> {
 	const merged = new Map<string, ProgressPlan>();
-	for (const [key, plan] of base) merged.set(key, { ...plan, sessions: [] });
+	for (const [key, plan] of base)
+		merged.set(key, { ...plan, sessions: [], workspaces: [] });
 	for (const worktree of worktrees) {
 		for (const [key, plan] of worktree.plans) {
 			const current = merged.get(key);
 			merged.set(key, {
-				...(current ?? { sessions: [] }),
+				...(current ?? { sessions: [], workspaces: [] }),
 				...plan,
 				phases: mergePhases(current?.phases ?? [], plan.phases),
 				sessions: current?.sessions ?? [],
+				workspaces: current?.workspaces ?? [],
 				sourceWorkspaceId: worktree.workspaceId,
 			});
 		}
@@ -98,6 +120,24 @@ export function mergePlanSources(
 			plan.phases = plan.phases.map((item) =>
 				item === phase ? { ...item, session } : item,
 			);
+		}
+	}
+	for (const worktree of worktrees) {
+		const sessionKey = worktree.session?.plan
+			? findPlanKey(merged, worktree.session.plan)
+			: null;
+		for (const plan of merged.values()) {
+			if (
+				plan.key === sessionKey ||
+				worktree.plans.has(plan.key) ||
+				sameBranch(plan.branch, worktree.branch)
+			) {
+				plan.workspaces.push({
+					workspaceId: worktree.workspaceId,
+					name: worktree.name,
+					mergedIntoBase: worktree.mergedIntoBase ?? null,
+				});
+			}
 		}
 	}
 	return merged;

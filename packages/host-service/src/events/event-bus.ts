@@ -335,6 +335,15 @@ export class EventBus {
 		this.broadcast({ type: "actions:changed", ...message });
 	}
 
+	broadcastPlanMarksChanged(
+		message: Omit<
+			Extract<ServerMessage, { type: "plan-marks:changed" }>,
+			"type"
+		>,
+	): void {
+		this.broadcast({ type: "plan-marks:changed", ...message });
+	}
+
 	broadcastPageWatchChanged(
 		message: Omit<
 			Extract<ServerMessage, { type: "page-watch:changed" }>,

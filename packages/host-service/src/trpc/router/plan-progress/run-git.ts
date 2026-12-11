@@ -21,11 +21,27 @@ export function runGit(
 			if (code === 0) resolvePromise(Buffer.concat(out));
 			else
 				reject(
-					new Error(
-						`git ${args[0]} failed (${code}): ${Buffer.concat(err).toString("utf8").trim()}`,
+					Object.assign(
+						new Error(
+							`git ${args[0]} failed (${code}): ${Buffer.concat(err).toString("utf8").trim()}`,
+						),
+						{ exitCode: code },
 					),
 				);
 		});
 		child.stdin.end(input ?? "");
 	});
+}
+
+/** Whether HEAD of `cwd` is already in `ref`; `null` when git cannot tell. */
+export async function isHeadInRef(
+	cwd: string,
+	ref: string,
+): Promise<boolean | null> {
+	try {
+		await runGit(cwd, ["merge-base", "--is-ancestor", "HEAD", ref]);
+		return true;
+	} catch (error) {
+		return (error as { exitCode?: number }).exitCode === 1 ? false : null;
+	}
 }

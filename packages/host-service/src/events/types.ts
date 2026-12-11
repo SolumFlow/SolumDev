@@ -280,6 +280,13 @@ export interface ActionsChangedMessage {
 	occurredAt: number;
 }
 
+/** The user marked a plan of the project, or cleared its mark; refetch `planMarks.list`. */
+export interface PlanMarksChangedMessage {
+	type: "plan-marks:changed";
+	projectId: string;
+	occurredAt: number;
+}
+
 export type ServerMessage =
 	| FsEventsMessage
 	| GitChangedMessage
@@ -296,6 +303,7 @@ export type ServerMessage =
 	| ChatSessionsChangedMessage
 	| QuestionsChangedMessage
 	| ActionsChangedMessage
+	| PlanMarksChangedMessage
 	| EventBusErrorMessage
 	| EventBusPongMessage;
 

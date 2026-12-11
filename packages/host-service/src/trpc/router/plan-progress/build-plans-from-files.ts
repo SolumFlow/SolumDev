@@ -19,6 +19,8 @@ export interface PlanRecord {
 	status: string;
 	created: string | null;
 	updated: string | null;
+	/** The `branch` the plan names, if any. */
+	branch: string | null;
 	phases: PlanPhase[];
 }
 
@@ -75,6 +77,7 @@ export function buildPlansFromFiles(
 				status: text(parsed.fields.status) ?? "unknown",
 				created: text(parsed.fields.created),
 				updated: text(parsed.fields.updated),
+				branch: text(parsed.fields.branch),
 				phases: [],
 			});
 			continue;

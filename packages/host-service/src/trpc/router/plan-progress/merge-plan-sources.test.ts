@@ -10,6 +10,7 @@ function plan(key: string, statuses: string[]): PlanRecord {
 		status: "in-progress",
 		created: null,
 		updated: null,
+		branch: null,
 		phases: statuses.map((status, index) => ({
 			n: index + 1,
 			title: `Phase ${index + 1}`,
@@ -77,4 +78,44 @@ test("a plan is finished when its status says so or every phase is", () => {
 	).toBe(true);
 	expect(isPlanFinished(plan("a", ["completed", "pending"]))).toBe(false);
 	expect(isPlanFinished(plan("a", []))).toBe(false);
+});
+
+test("a workspace belongs to a plan by its session, its changed files or its branch", () => {
+	const merged = mergePlanSources(
+		new Map([
+			["a", plan("a", ["in-progress"])],
+			["b", { ...plan("b", ["completed"]), branch: "feature-b" }],
+			["c", plan("c", ["pending"])],
+		]),
+		[
+			{
+				workspaceId: "ws-session",
+				name: "session",
+				mergedIntoBase: false,
+				plans: new Map(),
+				session: { plan: "Plan a", phase: 1 },
+			},
+			{
+				workspaceId: "ws-branch",
+				name: "branch",
+				branch: "ascensie/feature-b",
+				mergedIntoBase: true,
+				plans: new Map(),
+			},
+			{
+				workspaceId: "ws-files",
+				name: "files",
+				plans: new Map([["c", plan("c", ["in-progress"])]]),
+			},
+		],
+	);
+	expect(merged.get("a")?.workspaces).toEqual([
+		{ workspaceId: "ws-session", name: "session", mergedIntoBase: false },
+	]);
+	expect(merged.get("b")?.workspaces).toEqual([
+		{ workspaceId: "ws-branch", name: "branch", mergedIntoBase: true },
+	]);
+	expect(merged.get("c")?.workspaces).toEqual([
+		{ workspaceId: "ws-files", name: "files", mergedIntoBase: null },
+	]);
 });

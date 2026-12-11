@@ -5,6 +5,12 @@ export interface PlanSessionInput {
 	name: string;
 }
 
+export interface PlanWorkspaceInput {
+	workspaceId: string;
+	name: string;
+	mergedIntoBase: boolean | null;
+}
+
 export interface PlanInput {
 	key: string;
 	title: string;
@@ -19,6 +25,8 @@ export interface PlanInput {
 		session?: PlanSessionInput;
 	}[];
 	sessions: PlanSessionInput[];
+	/** Absent from hosts that predate it. */
+	workspaces?: PlanWorkspaceInput[];
 	sourceWorkspaceId?: string;
 }
 
