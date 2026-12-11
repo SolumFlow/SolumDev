@@ -74,16 +74,14 @@ test("without a branch, a workspace that is in dev puts the plan in dev", () => 
 
 test("only merges that bring a branch in name it", () => {
 	expect(
-		mergedBranchOf(
-			"Merge pull request #527 from SolumFlow/ascensie/sol-3321-x",
-		),
-	).toBe("ascensie/sol-3321-x");
-	expect(
-		mergedBranchOf("Merge branch 'ascensie/sol-1342-events' into dev"),
-	).toBe("ascensie/sol-1342-events");
+		mergedBranchOf("Merge pull request #12 from example/ascensie/rule-table"),
+	).toBe("ascensie/rule-table");
+	expect(mergedBranchOf("Merge branch 'ascensie/events' into dev")).toBe(
+		"ascensie/events",
+	);
 	expect(
 		mergedBranchOf(
-			"Merge remote-tracking branch 'origin/dev' into ascensie/sol-1621-x",
+			"Merge remote-tracking branch 'origin/dev' into ascensie/inbox",
 		),
 	).toBeNull();
 });
