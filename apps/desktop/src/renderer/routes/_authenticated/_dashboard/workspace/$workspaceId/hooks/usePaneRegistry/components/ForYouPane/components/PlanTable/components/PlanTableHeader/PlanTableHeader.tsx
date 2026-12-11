@@ -32,10 +32,13 @@ export function PlanTableHeader({ sort, onSort }: PlanTableHeaderProps) {
 		);
 	};
 	return (
-		<thead className="text-left text-[11px] text-muted-foreground/80 [&_th]:px-1.5 [&_th]:pb-1.5 [&_th]:font-semibold">
+		<thead className="text-left text-[11px] text-muted-foreground/80 [&_th]:px-1.5 [&_th:first-child]:pl-3 [&_th]:pb-1.5 [&_th]:font-semibold">
 			<tr>
 				{heading("plan", t({ message: "Plan" }))}
 				{heading("status", t({ message: "Status" }))}
+				<th scope="col" className={WIDE_CELL_CLASS}>
+					{t({ message: "On", context: "where the work of a plan is" })}
+				</th>
 				{heading("phases", t({ message: "Phases" }), WIDE_CELL_CLASS)}
 				<th scope="col">{t({ message: "What now" })}</th>
 				{heading("updated", t({ message: "Updated" }), WIDE_CELL_CLASS)}

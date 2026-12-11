@@ -71,6 +71,7 @@ function statusOf(
 		actions?: ActionInput[];
 		sets?: QuestionSetInput[];
 		marked?: boolean;
+		queued?: boolean;
 		now?: number;
 	} = {},
 ) {
@@ -80,7 +81,13 @@ function statusOf(
 		options.sets ?? [],
 	).plans[0];
 	if (!model) throw new Error("no plan");
-	return planStatus(model, rows, options.marked ?? false, options.now ?? NOW);
+	return planStatus(
+		model,
+		rows,
+		options.marked ?? false,
+		options.now ?? NOW,
+		options.queued ?? false,
+	);
 }
 
 const queuedCheck: SessionCheck = {
@@ -166,7 +173,11 @@ describe("planStatus", () => {
 		expect(status.kind).toBe("done-open");
 		expect(status.next).toEqual({
 			kind: "clean-up",
-			workspace: { workspaceId: "ws-2", name: "branch-x", mergedIntoBase: true },
+			workspace: {
+				workspaceId: "ws-2",
+				name: "branch-x",
+				mergedIntoBase: true,
+			},
 		});
 	});
 
@@ -194,5 +205,109 @@ describe("planStatus", () => {
 			}),
 		]);
 		expect(status.rows.map((item) => item.workspaceId)).toEqual(["ws-9"]);
+	});
+
+	test("a plan with every phase done stays done beside a session in a workspace that is in dev", () => {
+		const status = statusOf(
+			plan(["completed", "completed", "completed"], {
+				status: "in_progress",
+				sessions: [],
+				workspaces: [
+					{ workspaceId: "ws-1", name: "events", mergedIntoBase: true },
+				],
+			}),
+			[
+				row({
+					agentStatus: "working",
+					activity: activity({ step: "Look around" }),
+				}),
+			],
+		);
+		expect(status.kind).toBe("done-open");
+	});
+
+	test("a finished plan runs again only for a fresh status file that names it", () => {
+		const finished = plan(["completed"], {
+			sessions: [],
+			workspaces: [
+				{ workspaceId: "ws-1", name: "events", mergedIntoBase: false },
+			],
+		});
+		const working = row({
+			agentStatus: "working",
+			activity: activity({ step: "Fix the last test" }),
+		});
+		expect(statusOf(finished, [working]).kind).toBe("running");
+		const older = row({
+			agentStatus: "working",
+			activity: activity({ updatedAt: "2026-12-11T16:00:00Z" }),
+		});
+		expect(statusOf(finished, [older]).kind).toBe("done-open");
+		const other = row({
+			agentStatus: "working",
+			activity: activity({ plan: "Another plan" }),
+		});
+		expect(statusOf(finished, [other]).kind).toBe("done-open");
+	});
+
+	test("plan statuses in other spellings are read as what they mean", () => {
+		expect(
+			statusOf(plan(["in_progress"], { status: "complete", sessions: [] }))
+				.kind,
+		).toBe("done");
+	});
+
+	test("a stalled plan says why nobody moves it", () => {
+		const old = Date.parse("2026-12-01") + STUCK_AFTER_MS + 1;
+		const stalled = (extra: Partial<PlanInput>, rows: SessionRow[] = []) => {
+			const status = statusOf(
+				plan(["completed", "in-progress"], {
+					updated: "2026-12-01",
+					sessions: [],
+					...extra,
+				}),
+				rows,
+				{ now: old },
+			);
+			return status.next?.kind === "quiet" ? status.next.reason : null;
+		};
+		expect(stalled({ workspaces: [] })).toBe("no-workspace");
+		expect(
+			stalled(
+				{
+					workspaces: [
+						{ workspaceId: "ws-1", name: "x", mergedIntoBase: false },
+					],
+				},
+				[row({ agentTerminalId: null })],
+			),
+		).toBe("no-session");
+		expect(
+			stalled(
+				{
+					workspaces: [
+						{ workspaceId: "ws-1", name: "x", mergedIntoBase: false },
+					],
+				},
+				[row()],
+			),
+		).toBe("session-quiet");
+	});
+
+	test("a plan in the voorman's queue waits there until a session works on it", () => {
+		const waiting = plan(["pending", "pending"], { sessions: [] });
+		expect(statusOf(waiting, [], { queued: true }).kind).toBe("queued");
+		expect(
+			statusOf(
+				waiting,
+				[
+					row({
+						agentStatus: "working",
+						activity: activity({ step: "Phase 1" }),
+					}),
+				],
+				{ queued: true },
+			).kind,
+		).toBe("running");
 	});
 });

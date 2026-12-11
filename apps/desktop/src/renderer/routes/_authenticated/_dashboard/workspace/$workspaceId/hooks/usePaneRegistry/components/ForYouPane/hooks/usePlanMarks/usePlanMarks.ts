@@ -10,12 +10,19 @@ function planMarksQueryKey(hostUrl: string | null, projectId: string | null) {
 	return ["plan-marks", hostUrl, projectId] as const;
 }
 
-/** The plans the user marked as done in the app, by folder. */
-export function usePlanMarks(projectId: string | null): {
+export type PlanMarkKind = "done" | "queued";
+
+export interface PlanMarks {
+	/** Plans the user marked as done, by folder. */
 	marked: ReadonlySet<string>;
-	set: (plan: string) => Promise<void>;
+	/** Plans the user put in the voorman's queue, by folder. */
+	queued: ReadonlySet<string>;
+	set: (plan: string, mark?: PlanMarkKind) => Promise<void>;
 	clear: (plan: string) => Promise<void>;
-} {
+}
+
+/** The marks the user set on plans in the app: done, or in the voorman's queue. */
+export function usePlanMarks(projectId: string | null): PlanMarks {
 	const { activeHostUrl } = useLocalHostService();
 	const queryClient = useQueryClient();
 	const queryKey = planMarksQueryKey(activeHostUrl, projectId);
@@ -53,18 +60,20 @@ export function usePlanMarks(projectId: string | null): {
 		};
 	}, [activeHostUrl, projectId, queryClient]);
 
-	const marked = useMemo(
-		() => new Set((data?.marks ?? []).map((mark) => mark.plan)),
-		[data],
-	);
+	const { marked, queued } = useMemo(() => {
+		const marks = data?.marks ?? [];
+		const of = (kind: PlanMarkKind) =>
+			new Set(
+				marks.filter((mark) => mark.mark === kind).map((mark) => mark.plan),
+			);
+		return { marked: of("done"), queued: of("queued") };
+	}, [data]);
 	const change = useCallback(
-		async (plan: string, how: "set" | "clear") => {
+		async (plan: string, how: PlanMarkKind | "clear") => {
 			if (!activeHostUrl || !projectId) return;
 			const marks = getHostServiceClientByUrl(activeHostUrl).planMarks;
-			await (how === "set" ? marks.set : marks.clear).mutate({
-				projectId,
-				plan,
-			});
+			if (how === "clear") await marks.clear.mutate({ projectId, plan });
+			else await marks.set.mutate({ projectId, plan, mark: how });
 			await queryClient.invalidateQueries({
 				queryKey: planMarksQueryKey(activeHostUrl, projectId),
 			});
@@ -74,9 +83,10 @@ export function usePlanMarks(projectId: string | null): {
 	return useMemo(
 		() => ({
 			marked,
-			set: (plan: string) => change(plan, "set"),
+			queued,
+			set: (plan: string, mark: PlanMarkKind = "done") => change(plan, mark),
 			clear: (plan: string) => change(plan, "clear"),
 		}),
-		[marked, change],
+		[marked, queued, change],
 	);
 }

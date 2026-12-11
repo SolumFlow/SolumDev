@@ -1,5 +1,8 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { formatElapsed } from "@superset/i18n/format";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
+import type { LiveUpdates } from "../../hooks/useLiveUpdates";
 import type { ForYouModel } from "../../utils/buildForYouModel";
 
 interface OverviewHeaderProps {
@@ -8,10 +11,17 @@ interface OverviewHeaderProps {
 		ForYouModel<never, never>,
 		"waitingCount" | "waitingPlanCount" | "quickCount"
 	>;
+	live?: LiveUpdates;
+	now?: number;
 }
 
 /** The tab's title and, in one sentence, how much waits on the user. */
-export function OverviewHeader({ projectName, model }: OverviewHeaderProps) {
+export function OverviewHeader({
+	projectName,
+	model,
+	live,
+	now = Date.now(),
+}: OverviewHeaderProps) {
 	const { t } = useLingui();
 	const things = t({
 		message: plural(model.waitingCount, {
@@ -40,6 +50,26 @@ export function OverviewHeader({ projectName, model }: OverviewHeaderProps) {
 						{" "}
 						· {projectName}
 					</span>
+				)}
+				{live?.connected && (
+					<Tooltip delayDuration={300}>
+						<TooltipTrigger asChild>
+							<span className="ml-2 inline-flex translate-y-[-2px] items-center gap-1 rounded-full border border-green-600/40 px-1.5 align-middle text-[10.5px] font-medium text-green-700 dark:text-green-400">
+								<span
+									aria-hidden
+									className="size-1.5 rounded-full bg-current"
+								/>
+								<Trans context="updates as they happen">live</Trans>
+							</span>
+						</TooltipTrigger>
+						<TooltipContent>
+							{live.lastChangeAt
+								? t({
+										message: `Last change ${formatElapsed(live.lastChangeAt, now)} ago`,
+									})
+								: t({ message: "Updates as soon as a session writes" })}
+						</TooltipContent>
+					</Tooltip>
 				)}
 			</h1>
 			{model.waitingCount > 0 && (

@@ -11,6 +11,14 @@ export interface PlanWorkspaceInput {
 	mergedIntoBase: boolean | null;
 }
 
+export type PlanWhere = "branch" | "dev" | "main" | "unknown";
+
+export interface PlanLocationInput {
+	where: PlanWhere;
+	branch: string | null;
+	checkedAt: number;
+}
+
 export interface PlanInput {
 	key: string;
 	title: string;
@@ -18,6 +26,8 @@ export interface PlanInput {
 	status: string;
 	created: string | null;
 	updated: string | null;
+	/** The branch plan.md names; absent from hosts that predate it. */
+	branch?: string | null;
 	phases: {
 		n: number;
 		title: string;
@@ -28,6 +38,8 @@ export interface PlanInput {
 	/** Absent from hosts that predate it. */
 	workspaces?: PlanWorkspaceInput[];
 	sourceWorkspaceId?: string;
+	/** Where the work is; absent from hosts that predate it. */
+	location?: PlanLocationInput;
 }
 
 export interface ActionInput {
@@ -106,18 +118,29 @@ export interface ForYouModel<
 	first: FirstThing<A, Q>[];
 }
 
-const FINISHED = new Set(["completed", "cancelled", "done"]);
+export const FINISHED_STATUSES: ReadonlySet<string> = new Set([
+	"completed",
+	"cancelled",
+	"done",
+]);
 const RUNNING = new Set(["in-progress", "in-review"]);
 const QUICK_MINUTES = 10;
+
+/** `in_progress`, `In-Progress` and `complete` read as the statuses they mean. */
+export function normalizePlanStatus(status: string): string {
+	const normal = status.trim().toLowerCase().replaceAll("_", "-");
+	return normal === "complete" ? "completed" : normal;
+}
 
 function phaseState(
 	phase: PlanInput["phases"][number],
 	blockedBy: Set<number>,
 	asking: Set<number>,
 ): PhaseState {
-	if (FINISHED.has(phase.status)) return "done";
+	const status = normalizePlanStatus(phase.status);
+	if (FINISHED_STATUSES.has(status)) return "done";
 	if (blockedBy.has(phase.n) || asking.has(phase.n)) return "you";
-	if (phase.session || RUNNING.has(phase.status)) return "running";
+	if (phase.session || RUNNING.has(status)) return "running";
 	return "later";
 }
 

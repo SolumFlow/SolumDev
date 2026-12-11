@@ -54,6 +54,7 @@ export function PlanList({
 						onChange={onGroupingChange}
 						options={[
 							{ value: "status", label: t({ message: "By status" }) },
+							{ value: "where", label: t({ message: "By branch" }) },
 							{ value: "none", label: t({ message: "None" }) },
 						]}
 					/>

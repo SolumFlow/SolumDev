@@ -2,6 +2,7 @@ import { formatRelativeTime } from "@superset/i18n/format";
 import { cn } from "@superset/ui/utils";
 import type { PlanCommands } from "../../../../hooks/usePlanCommands";
 import { PhaseBar } from "../../../PhaseBar";
+import { PlanLocationChip } from "../../../PlanLocationChip";
 import { PlanStatusChip } from "../../../PlanStatusChip";
 import { WIDE_CELL_CLASS } from "../../constants";
 import type { PlanTableEntry } from "../../types";
@@ -30,11 +31,11 @@ export function PlanTableRow({
 	return (
 		<tr
 			className={cn(
-				"relative border-border border-b align-middle hover:bg-accent/50 [&>td]:px-1.5 [&>td]:py-2",
+				"relative border-border border-b align-middle hover:bg-accent/50 [&>td]:px-1.5 [&>td]:py-2 [&>td:first-child]:pl-3",
 				finished && "text-muted-foreground",
 			)}
 		>
-			<td className="max-w-0 w-[34%]">
+			<td className="max-w-0">
 				<button
 					type="button"
 					onClick={onOpen}
@@ -47,11 +48,19 @@ export function PlanTableRow({
 						</span>
 					)}
 				</button>
+				{model.plan.location && model.plan.location.where !== "unknown" && (
+					<span className="mt-1 block @[640px]:hidden">
+						<PlanLocationChip location={model.plan.location} />
+					</span>
+				)}
 			</td>
 			<td className="whitespace-nowrap">
 				<PlanStatusChip kind={status.kind} />
 			</td>
-			<td className={cn(WIDE_CELL_CLASS, "w-[150px]")}>
+			<td className={cn(WIDE_CELL_CLASS, "whitespace-nowrap")}>
+				<PlanLocationChip location={model.plan.location} />
+			</td>
+			<td className={WIDE_CELL_CLASS}>
 				<span className="relative z-10 flex items-center gap-2">
 					<PhaseBar phases={model.phases} className="min-w-0 flex-1" />
 					<span className="shrink-0 text-xs tabular-nums text-muted-foreground">
@@ -82,7 +91,7 @@ export function PlanTableRow({
 					? formatRelativeTime(status.updatedAt, now)
 					: "—"}
 			</td>
-			<td className={cn(WIDE_CELL_CLASS, "w-9 text-right")}>
+			<td className={cn(WIDE_CELL_CLASS, "text-right")}>
 				<PlanCommandsMenu entry={entry} commands={commands} />
 			</td>
 		</tr>

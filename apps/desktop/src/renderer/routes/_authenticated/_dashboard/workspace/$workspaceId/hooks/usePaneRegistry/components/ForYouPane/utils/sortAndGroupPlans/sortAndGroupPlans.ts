@@ -3,7 +3,10 @@ import type {
 	PlanSortColumn,
 	SortDirection,
 } from "../../../../../../types";
+import type { PlanWhere } from "../buildForYouModel";
 import { PLAN_STATUS_ORDER, type PlanStatusKind } from "../planStatus";
+
+const WHERE_ORDER: readonly PlanWhere[] = ["branch", "dev", "main", "unknown"];
 
 export interface PlanSort {
 	column: PlanSortColumn;
@@ -12,7 +15,7 @@ export interface PlanSort {
 
 export interface SortablePlan {
 	model: {
-		plan: { key: string; title: string };
+		plan: { key: string; title: string; location?: { where: PlanWhere } };
 		doneCount: number;
 		phases: unknown[];
 	};
@@ -20,8 +23,8 @@ export interface SortablePlan {
 }
 
 export interface PlanTableGroup<T> {
-	/** A status, or "all" when the table is not grouped. */
-	key: PlanStatusKind | "all";
+	/** A status, a place of the work, or "all" when the table is not grouped. */
+	key: PlanStatusKind | PlanWhere | "all";
 	entries: T[];
 }
 
@@ -81,7 +84,7 @@ export function sortPlans<T extends SortablePlan>(
 		.map(({ entry }) => entry);
 }
 
-/** Groups by status in a fixed order, so finished plans always come last. */
+/** Groups by status or by where the work is, in a fixed order: finished plans and unknown places come last. */
 export function sortAndGroupPlans<T extends SortablePlan>(
 	entries: T[],
 	sort: PlanSort | undefined,
@@ -90,6 +93,14 @@ export function sortAndGroupPlans<T extends SortablePlan>(
 	const sorted = sortPlans(entries, sort);
 	if (grouping === "none") {
 		return sorted.length > 0 ? [{ key: "all", entries: sorted }] : [];
+	}
+	if (grouping === "where") {
+		return WHERE_ORDER.map((where) => ({
+			key: where,
+			entries: sorted.filter(
+				(entry) => (entry.model.plan.location?.where ?? "unknown") === where,
+			),
+		})).filter((group) => group.entries.length > 0);
 	}
 	return PLAN_STATUS_ORDER.map((kind) => ({
 		key: kind,

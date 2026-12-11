@@ -14,8 +14,10 @@ import { PlanDetail } from "./components/PlanDetail";
 import type { PlanTableEntry } from "./components/PlanTable";
 import { useOverviewData } from "./hooks/useOverviewData";
 import { usePlanCommands } from "./hooks/usePlanCommands";
+import { useRecentChanges } from "./hooks/useRecentChanges";
 import { chooseRunWorkspace } from "./utils/chooseRunWorkspace";
 import { planStatus } from "./utils/planStatus";
+import { snapshotOf } from "./utils/recentChanges";
 
 interface ForYouPaneProps {
 	workspaceId: string;
@@ -47,13 +49,15 @@ export function ForYouPane({
 	defaultView,
 	onStateChange,
 }: ForYouPaneProps) {
-	const { questions, sessions, forYou, marks } = useOverviewData(workspaceId);
+	const { questions, sessions, forYou, marks, live } =
+		useOverviewData(workspaceId);
 	const { model, now } = forYou;
 	const { rows } = sessions;
 	const actions = useSessionActions();
 	const commands = usePlanCommands({
 		rows,
 		now: sessions.now,
+		projectId: forYou.projectId,
 		sendMessage: actions.sendMessage,
 		marks,
 	});
@@ -61,13 +65,23 @@ export function ForYouPane({
 		() =>
 			model.plans.map((plan) => {
 				const marked = marks.marked.has(plan.plan.key);
+				const queued = marks.queued.has(plan.plan.key);
 				return {
 					model: plan,
 					marked,
-					status: planStatus(plan, rows, marked, sessions.now),
+					queued,
+					status: planStatus(plan, rows, marked, sessions.now, queued),
 				};
 			}),
-		[model.plans, rows, marks.marked, sessions.now],
+		[model.plans, rows, marks.marked, marks.queued, sessions.now],
+	);
+	const snapshot = useMemo(
+		() => snapshotOf(rows, model.plans),
+		[rows, model.plans],
+	);
+	const recent = useRecentChanges(
+		snapshot,
+		sessions.statusState === "ready" && forYou.plansState === "ready",
 	);
 	const plan = state.plan;
 	const findSelected = (entries: PlanTableEntry[]) =>
@@ -179,6 +193,8 @@ export function ForYouPane({
 						renderAction={renderAction}
 						renderQuestions={renderQuestions}
 						onWithdraw={questions.withdraw}
+						live={live}
+						recent={recent}
 					/>
 				)}
 			</div>

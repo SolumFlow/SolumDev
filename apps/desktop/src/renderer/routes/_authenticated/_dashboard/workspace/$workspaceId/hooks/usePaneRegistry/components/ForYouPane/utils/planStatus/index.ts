@@ -7,4 +7,5 @@ export {
 	planRows,
 	planStatus,
 	STUCK_AFTER_MS,
+	type StalledReason,
 } from "./planStatus";

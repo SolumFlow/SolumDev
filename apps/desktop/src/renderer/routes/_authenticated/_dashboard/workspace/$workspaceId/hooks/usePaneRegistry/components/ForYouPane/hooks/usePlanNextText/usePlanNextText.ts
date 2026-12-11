@@ -29,7 +29,17 @@ export function usePlanNextText(
 					return describeCheck(next.check);
 				case "quiet": {
 					const elapsed = formatElapsed(next.since, now);
-					return t({ message: `no word for ${elapsed}` });
+					switch (next.reason) {
+						case "no-workspace":
+							return t({ message: `No word for ${elapsed} and no workspace` });
+						case "no-session":
+							return t({
+								message: `No word for ${elapsed}; the workspace has no session`,
+							});
+						case "session-quiet":
+							return t({ message: `The session is quiet for ${elapsed}` });
+					}
+					return null;
 				}
 				case "clean-up": {
 					const { name, mergedIntoBase } = next.workspace;

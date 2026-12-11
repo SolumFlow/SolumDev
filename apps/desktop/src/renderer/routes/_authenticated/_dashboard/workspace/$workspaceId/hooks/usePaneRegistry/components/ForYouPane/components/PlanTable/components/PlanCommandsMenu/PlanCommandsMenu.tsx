@@ -6,11 +6,13 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@superset/ui/dropdown-menu";
+import { Fragment } from "react";
 import { LuEllipsis } from "react-icons/lu";
 import type { PlanCommands } from "../../../../hooks/usePlanCommands";
 import {
 	availablePlanCommands,
-	PLAN_COMMAND_LABELS,
+	isPlanCommand,
+	PLAN_BUTTON_LABELS,
 } from "../../../../utils/planCommands";
 import type { PlanTableEntry } from "../../types";
 
@@ -19,13 +21,17 @@ interface PlanCommandsMenuProps {
 	commands: PlanCommands;
 }
 
-/** The plan's commands behind "…": to the voorman, or a new session. */
+/** The plan's buttons behind "…": commands first, then the user's own marks. */
 export function PlanCommandsMenu({ entry, commands }: PlanCommandsMenuProps) {
 	const { t, i18n } = useLingui();
-	const { model, status, marked } = entry;
-	const kinds = availablePlanCommands(status.kind);
-	const canMark = !marked && status.kind !== "done";
-	if (kinds.length === 0 && !canMark && !marked) return null;
+	const { model, status, marked, queued = false } = entry;
+	const { primary, others } = availablePlanCommands(status, {
+		marked,
+		queued,
+	});
+	const buttons = primary ? [primary, ...others] : others;
+	if (buttons.length === 0) return null;
+	const firstMark = buttons.findIndex((kind) => !isPlanCommand(kind));
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
@@ -38,25 +44,14 @@ export function PlanCommandsMenu({ entry, commands }: PlanCommandsMenuProps) {
 				</button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end">
-				{kinds.map((kind) => (
-					<DropdownMenuItem
-						key={kind}
-						onSelect={() => void commands.send(kind, model)}
-					>
-						{i18n._(PLAN_COMMAND_LABELS[kind])}
-					</DropdownMenuItem>
+				{buttons.map((kind, index) => (
+					<Fragment key={kind}>
+						{index === firstMark && index > 0 && <DropdownMenuSeparator />}
+						<DropdownMenuItem onSelect={() => void commands.press(kind, entry)}>
+							{i18n._(PLAN_BUTTON_LABELS[kind])}
+						</DropdownMenuItem>
+					</Fragment>
 				))}
-				{kinds.length > 0 && (canMark || marked) && <DropdownMenuSeparator />}
-				{canMark && (
-					<DropdownMenuItem onSelect={() => void commands.markDone(model)}>
-						{t({ message: "Mark as done" })}
-					</DropdownMenuItem>
-				)}
-				{marked && (
-					<DropdownMenuItem onSelect={() => void commands.reopen(model)}>
-						{t({ message: "Set back to open" })}
-					</DropdownMenuItem>
-				)}
 			</DropdownMenuContent>
 		</DropdownMenu>
 	);

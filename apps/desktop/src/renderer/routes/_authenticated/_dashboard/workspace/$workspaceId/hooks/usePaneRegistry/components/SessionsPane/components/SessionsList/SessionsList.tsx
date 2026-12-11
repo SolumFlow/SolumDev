@@ -7,6 +7,7 @@ import type {
 	SessionSortColumn,
 } from "../../../../../../types";
 import { GroupingPicker } from "../../../GroupingPicker";
+import { OverviewCard } from "../../../OverviewCard";
 import { SortButton } from "../../../SortButton";
 import {
 	MEDIUM_UP_CLASS,
@@ -166,7 +167,7 @@ export function SessionsList({
 						</span>
 						<span />
 					</div>
-					<div className="mt-1.5 flex flex-col gap-4">
+					<div className="mt-1.5 flex flex-col gap-3">
 						{groups.map((group) => {
 							const items = group.rows.map((row) => (
 								<SessionRow
@@ -189,9 +190,7 @@ export function SessionsList({
 									{items}
 								</PlanGroup>
 							) : (
-								<div key={group.key} className="flex flex-col gap-1.5">
-									{items}
-								</div>
+								<OverviewCard key={group.key}>{items}</OverviewCard>
 							);
 						})}
 					</div>

@@ -8,13 +8,16 @@ import { VoormanCard } from "../../../SessionsPane/components/VoormanCard";
 import type { SessionActions } from "../../../SessionsPane/hooks/useSessionActions";
 import type { SessionStatusState } from "../../../SessionsPane/hooks/useSessionStatus";
 import type { SessionRow } from "../../../SessionsPane/utils/deriveSessionRows";
+import type { LiveUpdates } from "../../hooks/useLiveUpdates";
 import type { PlanCommands } from "../../hooks/usePlanCommands";
 import type { ForYouModel } from "../../utils/buildForYouModel";
+import type { RecentChange } from "../../utils/recentChanges";
 import { FirstThis } from "../FirstThis";
 import { ForYouTabs } from "../ForYouTabs";
 import { OverviewHeader } from "../OverviewHeader";
 import { PlanList } from "../PlanList";
 import type { PlanTableEntry } from "../PlanTable";
+import { RecentChanges } from "../RecentChanges";
 
 export interface ForYouViewProps {
 	projectName: string | null;
@@ -36,6 +39,9 @@ export interface ForYouViewProps {
 	renderAction: (action: ForYouAction) => ReactNode;
 	renderQuestions: (set: SessionQuestionSet) => ReactNode;
 	onWithdraw: (setId: string) => Promise<void>;
+	live?: LiveUpdates;
+	/** What just happened in the project, newest first. */
+	recent?: ReadonlyArray<RecentChange>;
 }
 
 /** The For you tab: what waits on the user once, then plans or sessions. */
@@ -58,6 +64,8 @@ export function ForYouView({
 	renderAction,
 	renderQuestions,
 	onWithdraw,
+	live,
+	recent = [],
 }: ForYouViewProps) {
 	const voorman =
 		rows.find(
@@ -66,7 +74,12 @@ export function ForYouView({
 		) ?? null;
 	return (
 		<div className="flex flex-col gap-6">
-			<OverviewHeader projectName={projectName} model={model} />
+			<OverviewHeader
+				projectName={projectName}
+				model={model}
+				live={live}
+				now={now}
+			/>
 			{statusState === "unavailable" && (
 				<output className="block rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
 					<Trans>
@@ -82,6 +95,12 @@ export function ForYouView({
 				renderAction={renderAction}
 				renderQuestions={renderQuestions}
 				onWithdraw={onWithdraw}
+			/>
+			<RecentChanges
+				changes={recent}
+				open={state.feedOpen ?? true}
+				onOpenChange={(feedOpen) => onStateChange({ feedOpen })}
+				now={now}
 			/>
 			<ForYouTabs
 				view={state.view ?? defaultView}

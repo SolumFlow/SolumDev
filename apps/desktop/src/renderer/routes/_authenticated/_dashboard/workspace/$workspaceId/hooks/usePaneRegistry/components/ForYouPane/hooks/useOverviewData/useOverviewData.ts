@@ -1,6 +1,8 @@
 import { useSessionQuestions } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
+import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { useSessionsOverview } from "../../../SessionsPane/hooks/useSessionsOverview";
 import { useForYouData } from "../useForYouData";
+import { useLiveUpdates } from "../useLiveUpdates";
 import { usePlanMarks } from "../usePlanMarks";
 
 /**
@@ -12,7 +14,9 @@ export function useOverviewData(workspaceId: string) {
 	const sessions = useSessionsOverview(workspaceId, questions);
 	const forYou = useForYouData(workspaceId, questions);
 	const marks = usePlanMarks(forYou.projectId);
-	return { questions, sessions, forYou, marks };
+	const { activeHostUrl } = useLocalHostService();
+	const live = useLiveUpdates(activeHostUrl, forYou.projectId);
+	return { questions, sessions, forYou, marks, live };
 }
 
 export type OverviewData = ReturnType<typeof useOverviewData>;

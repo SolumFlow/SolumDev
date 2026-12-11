@@ -89,3 +89,26 @@ describe("nextPlanSort", () => {
 		).toBe("desc");
 	});
 });
+
+describe("grouping by where the work is", () => {
+	test("own branch, dev, main, then plans without a known place", () => {
+		const at = (item: SortablePlan, where: "branch" | "dev" | "main") => ({
+			...item,
+			model: {
+				...item.model,
+				plan: { ...item.model.plan, location: { where } },
+			},
+		});
+		const groups = sortAndGroupPlans(
+			[at(ALPHA, "main"), at(BRAVO, "branch"), CHARLIE, at(DELTA, "main")],
+			undefined,
+			"where",
+		);
+		expect(groups.map((group) => group.key)).toEqual([
+			"branch",
+			"main",
+			"unknown",
+		]);
+		expect(titles(groups[1]?.entries ?? [])).toEqual(["Alpha", "Delta"]);
+	});
+});

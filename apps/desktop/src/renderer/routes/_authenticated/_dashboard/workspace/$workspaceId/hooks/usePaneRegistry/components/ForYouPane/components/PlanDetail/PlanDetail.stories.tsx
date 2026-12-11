@@ -164,13 +164,13 @@ export const JumpToDonePhase: Story = {
 };
 
 export const SendsOnceThenWaits: Story = {
-	args: { commands: { ...NOOP_PLAN_COMMANDS, send: fn(async () => true) } },
+	args: { commands: { ...NOOP_PLAN_COMMANDS, press: fn(async () => true) } },
 	play: async ({ canvasElement, args }) => {
 		const canvas = within(canvasElement);
 		const look = canvas.getByRole("button", { name: "Look at it" });
 		await userEvent.click(look);
 		await expect(look).toBeDisabled();
-		await expect(args.commands.send).toHaveBeenCalledTimes(1);
+		await expect(args.commands.press).toHaveBeenCalledTimes(1);
 	},
 };
 
@@ -182,9 +182,7 @@ export const DoneNotCleanedUp: Story = {
 			canvas.getByRole("button", { name: "Clean up the workspace" }),
 		).toBeVisible();
 		await expect(
-			canvas.getByText(
-				"price-lists is in dev; clean up the workspace",
-			),
+			canvas.getByText("price-lists is in dev; clean up the workspace"),
 		).toBeVisible();
 	},
 };

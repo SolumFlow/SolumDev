@@ -2,11 +2,13 @@ import type {
 	SessionCheck,
 	SessionRow,
 } from "../../../SessionsPane/utils/deriveSessionRows";
-import type {
-	ActionInput,
-	ModelPlan,
-	PlanWorkspaceInput,
-	QuestionSetInput,
+import {
+	type ActionInput,
+	FINISHED_STATUSES,
+	type ModelPlan,
+	normalizePlanStatus,
+	type PlanWorkspaceInput,
+	type QuestionSetInput,
 } from "../buildForYouModel";
 
 /** Two days without a word from the plan or its sessions. */
@@ -16,6 +18,7 @@ export const PLAN_STATUS_ORDER = [
 	"you",
 	"check",
 	"running",
+	"queued",
 	"stuck",
 	"done-open",
 	"later",
@@ -24,13 +27,16 @@ export const PLAN_STATUS_ORDER = [
 
 export type PlanStatusKind = (typeof PLAN_STATUS_ORDER)[number];
 
+/** Why nobody moves a stalled plan: there is no workspace, no session in it, or the session went quiet. */
+export type StalledReason = "no-workspace" | "no-session" | "session-quiet";
+
 /** What the plan needs now; the pane turns it into words. */
 export type PlanNextStep =
 	| { kind: "needs"; text: string }
 	| { kind: "waiting"; count: number }
 	| { kind: "check"; check: SessionCheck }
 	| { kind: "step"; text: string }
-	| { kind: "quiet"; since: number }
+	| { kind: "quiet"; since: number; reason: StalledReason }
 	| {
 			kind: "clean-up";
 			workspace: PlanWorkspaceInput;
@@ -45,13 +51,12 @@ export interface PlanStatus {
 	updatedAt: number | null;
 }
 
-const FINISHED = new Set(["completed", "cancelled", "done"]);
-
+/** Done: plan.md says completed, done or cancelled, or every phase is done. A mark of the user counts apart. */
 export function isModelPlanFinished(
 	model: Pick<ModelPlan<ActionInput, QuestionSetInput>, "plan" | "phases">,
 ): boolean {
 	return (
-		FINISHED.has(model.plan.status) ||
+		FINISHED_STATUSES.has(normalizePlanStatus(model.plan.status)) ||
 		(model.phases.length > 0 &&
 			model.phases.every((phase) => phase.state === "done"))
 	);
@@ -66,18 +71,57 @@ export function planRows(
 		...model.plan.sessions.map((session) => session.workspaceId),
 		...(model.plan.workspaces ?? []).map((workspace) => workspace.workspaceId),
 	]);
-	const title = model.plan.title.trim().toLowerCase();
-	return rows.filter((row) => {
-		if (ids.has(row.workspaceId)) return true;
-		const plan =
-			row.activity && !row.activity.unreadable ? row.activity.plan : null;
-		const named = plan?.trim().toLowerCase();
-		return named === title || named === model.plan.key.toLowerCase();
-	});
+	return rows.filter(
+		(row) => ids.has(row.workspaceId) || namesPlan(model, row),
+	);
 }
 
 function activityOf(row: SessionRow) {
 	return row.activity && !row.activity.unreadable ? row.activity : null;
+}
+
+function namesPlan(
+	model: Pick<ModelPlan<ActionInput, QuestionSetInput>, "plan">,
+	row: SessionRow,
+): boolean {
+	const named = activityOf(row)?.plan?.trim().toLowerCase();
+	return (
+		named === model.plan.title.trim().toLowerCase() ||
+		named === model.plan.key.toLowerCase()
+	);
+}
+
+/**
+ * A finished plan only comes back to life by a session that still works on it:
+ * its status file names this plan and is newer than the plan files, and its
+ * workspace is not in dev yet.
+ */
+function reopensFinishedPlan(
+	model: ModelPlan<ActionInput, QuestionSetInput>,
+	row: SessionRow,
+): boolean {
+	if (!namesPlan(model, row)) return false;
+	const merged = (model.plan.workspaces ?? []).some(
+		(workspace) =>
+			workspace.workspaceId === row.workspaceId &&
+			workspace.mergedIntoBase === true,
+	);
+	if (merged) return false;
+	const filesAt = Date.parse(model.plan.updated ?? model.plan.created ?? "");
+	const statusAt = Date.parse(activityOf(row)?.updatedAt ?? "");
+	return (
+		Number.isNaN(filesAt) || (!Number.isNaN(statusAt) && statusAt > filesAt)
+	);
+}
+
+function stalledReason(
+	model: ModelPlan<ActionInput, QuestionSetInput>,
+	rows: SessionRow[],
+): StalledReason {
+	if (rows.some((row) => row.agentTerminalId !== null)) return "session-quiet";
+	if (rows.length > 0 || (model.plan.workspaces ?? []).length > 0)
+		return "no-session";
+	return "no-workspace";
 }
 
 function lastWord(
@@ -103,20 +147,29 @@ export function planStatus(
 	allRows: SessionRow[],
 	marked: boolean,
 	now: number,
+	queued = false,
 ): PlanStatus {
 	const rows = planRows(model, allRows);
 	const updatedAt = lastWord(model, rows);
-	return { ...decide(model, rows, marked, now, updatedAt), rows, updatedAt };
+	return {
+		...decide(model, rows, { marked, queued }, now, updatedAt),
+		rows,
+		updatedAt,
+	};
 }
 
 function decide(
 	model: ModelPlan<ActionInput, QuestionSetInput>,
-	rows: SessionRow[],
-	marked: boolean,
+	ownRows: SessionRow[],
+	{ marked, queued }: { marked: boolean; queued: boolean },
 	now: number,
 	since: number | null,
 ): Pick<PlanStatus, "kind" | "next"> {
 	if (marked) return { kind: "done", next: null };
+	const finished = isModelPlanFinished(model);
+	const rows = finished
+		? ownRows.filter((row) => reopensFinishedPlan(model, row))
+		: ownRows;
 
 	const needs = rows
 		.map((row) => activityOf(row)?.needs)
@@ -152,7 +205,7 @@ function decide(
 		};
 	}
 
-	if (isModelPlanFinished(model)) {
+	if (finished) {
 		const workspaces = model.plan.workspaces ?? [];
 		const left =
 			workspaces.find((workspace) => workspace.mergedIntoBase !== true) ??
@@ -165,12 +218,17 @@ function decide(
 			: { kind: "done", next: null };
 	}
 
+	if (queued) return { kind: "queued", next: null };
+
 	if (model.phases.every((phase) => phase.state === "later")) {
 		return { kind: "later", next: null };
 	}
 
 	if (since !== null && now - since > STUCK_AFTER_MS) {
-		return { kind: "stuck", next: { kind: "quiet", since } };
+		return {
+			kind: "stuck",
+			next: { kind: "quiet", since, reason: stalledReason(model, rows) },
+		};
 	}
 	const step = rows.map((row) => activityOf(row)?.step).find(Boolean);
 	return {

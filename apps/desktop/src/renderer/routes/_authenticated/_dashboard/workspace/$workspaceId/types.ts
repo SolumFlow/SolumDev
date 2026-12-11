@@ -151,7 +151,7 @@ export type OverviewView = "plans" | "sessions";
 export type SortDirection = "asc" | "desc";
 
 export type PlanSortColumn = "plan" | "status" | "phases" | "updated";
-export type PlanGrouping = "status" | "none";
+export type PlanGrouping = "status" | "where" | "none";
 
 export type SessionSortColumn = "session" | "status" | "checks";
 export type SessionGrouping = "plan" | "status" | "none";
@@ -165,6 +165,8 @@ export interface OverviewPaneState {
 	planGroup?: PlanGrouping;
 	sessionSort?: { column: SessionSortColumn; direction: SortDirection };
 	sessionGroup?: SessionGrouping;
+	/** The strip of what just happened is folded open. */
+	feedOpen?: boolean;
 }
 
 /** An older Sessions tab; it shows the For you tab on its sessions. */

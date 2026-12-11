@@ -8,4 +8,6 @@ export interface PlanTableEntry {
 	status: PlanStatus;
 	/** The user marked it done in the app. */
 	marked: boolean;
+	/** The user put it in the voorman's queue. */
+	queued?: boolean;
 }

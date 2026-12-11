@@ -1,1 +1,5 @@
-export { usePlanMarks } from "./usePlanMarks";
+export {
+	type PlanMarkKind,
+	type PlanMarks,
+	usePlanMarks,
+} from "./usePlanMarks";

@@ -52,10 +52,10 @@ export function SessionRow({
 	return (
 		<div
 			className={cn(
-				"overflow-hidden rounded-[10px] border border-border transition-colors hover:border-foreground/20 hover:bg-accent/40",
-				open && "border-foreground/20 bg-accent/40",
+				"border-border border-b transition-colors last:border-b-0 hover:bg-accent/40",
+				open && "bg-accent/40",
 				row.waitingOn.kind === "failed" &&
-					"border-destructive/40 bg-destructive/5 hover:bg-destructive/10",
+					"bg-destructive/5 shadow-[inset_3px_0_0_var(--destructive)] hover:bg-destructive/10",
 			)}
 		>
 			{/* biome-ignore lint/a11y/useKeyWithClickEvents: the chevron button is the keyboard control for the same toggle */}

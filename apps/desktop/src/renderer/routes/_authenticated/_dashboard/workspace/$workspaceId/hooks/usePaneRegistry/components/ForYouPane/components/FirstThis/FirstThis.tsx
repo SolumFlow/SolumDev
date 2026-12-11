@@ -1,10 +1,12 @@
 import { Trans } from "@lingui/react/macro";
+import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
 import { LuCircleCheck } from "react-icons/lu";
 import { reportRendererError } from "renderer/lib/report-renderer-error";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import { useQuestionAnswersStore } from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
+import { OVERVIEW_CARD_CLASS } from "../../../OverviewCard";
 import type { ForYouModel } from "../../utils/buildForYouModel";
 import { AnswerNotice } from "./components/AnswerNotice";
 
@@ -46,7 +48,12 @@ export function FirstThis({
 				<Trans>First this</Trans>
 			</h2>
 			{empty && (
-				<output className="flex items-center gap-2.5 rounded-[10px] border border-green-600/40 bg-green-600/10 px-3.5 py-2.5 text-[12.5px]">
+				<output
+					className={cn(
+						OVERVIEW_CARD_CLASS,
+						"flex items-center gap-2.5 px-3.5 py-2.5 text-[12.5px]",
+					)}
+				>
 					<LuCircleCheck className="size-4 text-green-700 dark:text-green-400" />
 					<b>
 						<Trans>Nothing waits on you.</Trans>

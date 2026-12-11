@@ -8,7 +8,8 @@ type RouterOutputs = inferRouterOutputs<AppRouter>;
 export type WorkspaceSessionStatus =
 	RouterOutputs["sessionStatus"]["getAll"]["workspaces"][number];
 
-const SESSION_STATUS_REFETCH_INTERVAL_MS = 10_000;
+/** A safety net: the host reports a changed status file as it happens. */
+const SESSION_STATUS_REFETCH_INTERVAL_MS = 60_000;
 
 export type SessionStatusState = "loading" | "ready" | "unavailable";
 

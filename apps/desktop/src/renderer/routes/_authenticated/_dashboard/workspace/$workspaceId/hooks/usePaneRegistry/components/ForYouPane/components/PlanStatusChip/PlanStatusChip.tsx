@@ -1,6 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import {
 	type SessionTone,
 	toneChipClass,
@@ -11,16 +12,51 @@ export const PLAN_STATUS_LABELS: Record<PlanStatusKind, MessageDescriptor> = {
 	you: msg({ message: "Waiting on you" }),
 	check: msg({ message: "Check" }),
 	running: msg({ message: "Running" }),
-	stuck: msg({ message: "Quiet" }),
+	queued: msg({ message: "In the queue", context: "plan status" }),
+	stuck: msg({ message: "Stalled", context: "plan status" }),
 	"done-open": msg({ message: "Done, not cleaned up" }),
 	later: msg({ message: "Not started" }),
 	done: msg({ message: "Done" }),
+};
+
+/** The rule behind each status, for its tooltip. */
+export const PLAN_STATUS_RULES: Record<PlanStatusKind, MessageDescriptor> = {
+	you: msg({
+		message:
+			"A session asks you something, or an action of this plan waits on you.",
+	}),
+	check: msg({
+		message:
+			"A check of this plan runs, or waits in the queue of the check server.",
+	}),
+	running: msg({
+		message:
+			"A session works on this plan, or the plan or its sessions had word in the last two days.",
+	}),
+	queued: msg({
+		message:
+			"You put it in the voorman's queue. He starts it when there is room.",
+	}),
+	stuck: msg({
+		message:
+			"Two days without word from a session or the plan files, and nobody works on it.",
+	}),
+	"done-open": msg({
+		message:
+			"Done: plan.md says completed, done or cancelled, every phase is done, or you marked it. A workspace of the plan is still there.",
+	}),
+	later: msg({ message: "No phase of this plan has started yet." }),
+	done: msg({
+		message:
+			"Done: plan.md says completed, done or cancelled, every phase is done, or you marked it. No workspace is left.",
+	}),
 };
 
 const TONE: Record<PlanStatusKind, SessionTone> = {
 	you: "you",
 	check: "info",
 	running: "go",
+	queued: "info",
 	stuck: "you",
 	"done-open": "ok",
 	later: "mute",
@@ -32,16 +68,23 @@ const DASHED = new Set<PlanStatusKind>(["stuck", "done-open"]);
 export function PlanStatusChip({ kind }: { kind: PlanStatusKind }) {
 	const { i18n } = useLingui();
 	return (
-		<span
-			className={toneChipClass(
-				TONE[kind],
-				DASHED.has(kind) ? "border-dashed" : undefined,
-			)}
-		>
-			{kind !== "later" && (
-				<span className="size-1.5 shrink-0 rounded-full bg-current" />
-			)}
-			{i18n._(PLAN_STATUS_LABELS[kind])}
-		</span>
+		<Tooltip delayDuration={300}>
+			<TooltipTrigger asChild>
+				<span
+					className={toneChipClass(
+						TONE[kind],
+						DASHED.has(kind) ? "relative z-10 border-dashed" : "relative z-10",
+					)}
+				>
+					{kind !== "later" && (
+						<span className="size-1.5 shrink-0 rounded-full bg-current" />
+					)}
+					{i18n._(PLAN_STATUS_LABELS[kind])}
+				</span>
+			</TooltipTrigger>
+			<TooltipContent className="max-w-72">
+				{i18n._(PLAN_STATUS_RULES[kind])}
+			</TooltipContent>
+		</Tooltip>
 	);
 }

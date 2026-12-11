@@ -6,11 +6,14 @@ import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hoo
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import type { SessionActions } from "../../../SessionsPane/hooks/useSessionActions";
 import type { PlanCommands } from "../../hooks/usePlanCommands";
+import { usePlanRouteText } from "../../hooks/usePlanRouteText";
+import { planMessageSuggestions } from "../../utils/planMessage";
 import { roadToDone } from "../../utils/roadToDone";
 import { actionCardId } from "../ActionCard";
 import type { PlanTableEntry } from "../PlanTable";
 import { phaseStepId, RoadToDone } from "../RoadToDone";
 import { PhaseChips } from "./components/PhaseChips";
+import { PlanMessageBox } from "./components/PlanMessageBox";
 import { PlanStatusBar } from "./components/PlanStatusBar";
 
 interface PlanDetailProps {
@@ -41,7 +44,8 @@ export function PlanDetail({
 	renderAction,
 	renderQuestions,
 }: PlanDetailProps) {
-	const { t } = useLingui();
+	const { t, i18n } = useLingui();
+	const routeText = usePlanRouteText();
 	const { model, status } = entry;
 	const [doneOpen, setDoneOpen] = useState(false);
 	const steps = roadToDone(model);
@@ -103,6 +107,15 @@ export function PlanDetail({
 				)}
 			</header>
 			<PlanStatusBar entry={entry} commands={commands} now={now} />
+			{status.kind !== "done" && (
+				<PlanMessageBox
+					suggestions={planMessageSuggestions(model, status).map((item) =>
+						i18n._(item),
+					)}
+					routeText={routeText(commands.routeFor("look", entry), "look")}
+					onSend={(text) => commands.sendText(text, entry)}
+				/>
+			)}
 
 			<div className="grid items-start gap-6 @[760px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
 				<section aria-labelledby="for-you-road" className="flex flex-col gap-3">

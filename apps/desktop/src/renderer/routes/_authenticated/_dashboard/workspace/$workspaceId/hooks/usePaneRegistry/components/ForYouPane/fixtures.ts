@@ -43,6 +43,11 @@ export const INVOICE_PLAN: PlanInput = {
 		{ n: 6, title: "Wrap-up", status: "pending" },
 	],
 	sessions: [{ workspaceId: "ws-invoices", name: "invoice-reminders" }],
+	location: {
+		where: "branch",
+		branch: "ascensie/invoice-reminders",
+		checkedAt: NOW,
+	},
 };
 
 export const CALENDAR_PLAN: PlanInput = {
@@ -66,6 +71,7 @@ export const CALENDAR_PLAN: PlanInput = {
 		{ n: 7, title: "Wrap-up", status: "pending" },
 	],
 	sessions: [{ workspaceId: "ws-calendar", name: "calendar-sync" }],
+	location: { where: "dev", branch: "ascensie/calendar-sync", checkedAt: NOW },
 };
 
 export const SEARCH_PLAN: PlanInput = {
@@ -244,6 +250,7 @@ export const FINISHED_PLAN: PlanInput = {
 			mergedIntoBase: true,
 		},
 	],
+	location: { where: "main", branch: "ascensie/price-lists", checkedAt: NOW },
 };
 
 function sessionRow(
@@ -330,14 +337,16 @@ export const NOOP_SESSION_ACTIONS: SessionActions = {
 };
 
 export const NOOP_PLAN_COMMANDS: PlanCommands = {
-	targetFor: () => ({
+	routeFor: () => ({
 		kind: "voorman",
 		workspaceId: "ws-voorman",
 		name: "Voorman",
 		terminalId: "terminal-ws-voorman",
 	}),
 	send: async () => true,
+	sendText: async () => true,
 	markDone: async () => {},
 	reopen: async () => {},
+	press: async () => true,
 	voormanAlive: true,
 };

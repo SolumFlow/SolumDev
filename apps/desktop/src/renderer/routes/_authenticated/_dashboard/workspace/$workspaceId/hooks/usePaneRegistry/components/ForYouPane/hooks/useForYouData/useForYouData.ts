@@ -22,7 +22,7 @@ import type { RunWorkspaceCandidate } from "../../utils/chooseRunWorkspace";
 type RouterOutputs = inferRouterOutputs<AppRouter>;
 export type PlanProgressResult = RouterOutputs["planProgress"]["list"];
 
-const PLAN_REFETCH_MS = 30_000;
+const PLAN_REFETCH_MS = 60_000;
 const CLOCK_TICK_MS = 60_000;
 
 export type ForYouData = {

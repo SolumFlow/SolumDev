@@ -92,7 +92,11 @@ const ENTRIES: PlanTableEntry[] = MODEL.plans.map((plan) => ({
 	status: planStatus(plan, ROWS, MARKED.has(plan.plan.key), NOW),
 }));
 
-function StatefulTable({ grouping }: { grouping: "status" | "none" }) {
+function StatefulTable({
+	grouping,
+}: {
+	grouping: "status" | "where" | "none";
+}) {
 	const [sort, setSort] = useState<PlanSort | undefined>();
 	return (
 		<PlanTable
@@ -129,7 +133,7 @@ export const EveryStatus: Story = {
 			"Waiting on you",
 			"Check",
 			"Running",
-			"Quiet",
+			"Stalled",
 			"Done, not cleaned up",
 			"Not started",
 		]) {
@@ -140,6 +144,18 @@ export const EveryStatus: Story = {
 		await expect(canvas.queryByText(NOTES_PLAN.title)).toBeNull();
 		await userEvent.click(canvas.getByRole("button", { name: /^Done · 1/ }));
 		await expect(canvas.getByText(NOTES_PLAN.title)).toBeVisible();
+	},
+};
+
+export const ByBranch: Story = {
+	args: { grouping: "where" },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		for (const label of ["own branch", "dev", "main"]) {
+			await expect(
+				canvas.getAllByText(label, { exact: true }).length,
+			).toBeGreaterThan(1);
+		}
 	},
 };
 
