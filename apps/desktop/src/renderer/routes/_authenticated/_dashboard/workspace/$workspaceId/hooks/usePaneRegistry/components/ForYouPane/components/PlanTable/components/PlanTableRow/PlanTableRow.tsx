@@ -1,4 +1,4 @@
-import { formatRelativeTime } from "@superset/i18n/format";
+import { formatCompactRelativeTime } from "@superset/i18n/format";
 import { cn } from "@superset/ui/utils";
 import type { PlanCommands } from "../../../../hooks/usePlanCommands";
 import { PhaseBar } from "../../../PhaseBar";
@@ -84,11 +84,11 @@ export function PlanTableRow({
 			<td
 				className={cn(
 					WIDE_CELL_CLASS,
-					"whitespace-nowrap text-xs text-muted-foreground",
+					"truncate text-xs text-muted-foreground",
 				)}
 			>
 				{status.updatedAt !== null
-					? formatRelativeTime(status.updatedAt, now)
+					? formatCompactRelativeTime(Math.min(status.updatedAt, now), now)
 					: "—"}
 			</td>
 			<td className={cn(WIDE_CELL_CLASS, "text-right")}>

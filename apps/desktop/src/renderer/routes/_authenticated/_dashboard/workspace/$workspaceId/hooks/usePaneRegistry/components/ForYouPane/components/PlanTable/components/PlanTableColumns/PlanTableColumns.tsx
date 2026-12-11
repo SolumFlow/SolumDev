@@ -7,7 +7,7 @@ export function PlanTableColumns() {
 			<col className="hidden w-[96px] @[640px]:table-column" />
 			<col className="hidden w-[150px] @[640px]:table-column" />
 			<col className="w-[38%]" />
-			<col className="hidden w-[104px] @[640px]:table-column" />
+			<col className="hidden w-[120px] @[640px]:table-column" />
 			<col className="hidden w-10 @[640px]:table-column" />
 		</colgroup>
 	);

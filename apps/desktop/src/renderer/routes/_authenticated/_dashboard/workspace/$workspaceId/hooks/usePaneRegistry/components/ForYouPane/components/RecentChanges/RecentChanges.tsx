@@ -48,7 +48,7 @@ export function RecentChanges({
 								{i18n._(change.message)}
 							</span>
 							<span className="shrink-0 tabular-nums text-muted-foreground">
-								{formatCompactRelativeTime(change.at, now)}
+								{formatCompactRelativeTime(Math.min(change.at, now), now)}
 							</span>
 						</li>
 					))}
