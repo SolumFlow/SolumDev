@@ -6,6 +6,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { LuBell } from "react-icons/lu";
 import { STROKE_WIDTH } from "renderer/screens/main/components/WorkspaceSidebar/constants";
+import { isActionReady, useForYouActions } from "../../hooks/useForYouActions";
 import { useSessionQuestions } from "../../hooks/useSessionQuestions";
 import { navigateToWorkspace } from "../../utils/workspace-navigation";
 import { useAccessibleWorkspaces } from "../../workspaces/hooks/useAccessibleWorkspaces";
@@ -16,18 +17,24 @@ interface QuestionsBellProps {
 	align?: "start" | "end";
 }
 
-/** Open questions of every session, across projects. Hidden while nothing waits. */
+/** Open questions and ready actions of every project. Hidden while nothing waits. */
 export function QuestionsBell({ align = "start" }: QuestionsBellProps) {
 	const { t } = useLingui();
 	const navigate = useNavigate();
 	const [open, setOpen] = useState(false);
 	const { sets } = useSessionQuestions();
+	const { actions } = useForYouActions();
+	const readyActions = useMemo(() => actions.filter(isActionReady), [actions]);
 	const { all } = useAccessibleWorkspaces({ liveState: "cached" });
 	const workspaceById = useMemo(
 		() => new Map(all.map((workspace) => [workspace.id, workspace])),
 		[all],
 	);
-	const total = sets.reduce((sum, set) => sum + set.questions.length, 0);
+	const questionCount = sets.reduce(
+		(sum, set) => sum + set.questions.length,
+		0,
+	);
+	const total = questionCount + readyActions.length;
 	if (total === 0) return null;
 	const now = Date.now();
 
@@ -36,7 +43,7 @@ export function QuestionsBell({ align = "start" }: QuestionsBellProps) {
 			<PopoverTrigger asChild>
 				<button
 					type="button"
-					aria-label={t({ message: `Questions for you: ${total}` })}
+					aria-label={t({ message: `Things for you: ${total}` })}
 					className="no-drag flex size-7 items-center justify-center rounded-md text-amber-600 transition-colors hover:bg-fill-hover data-[state=open]:bg-fill-hover dark:text-amber-400"
 				>
 					<span className="relative flex size-5 items-center justify-center">
@@ -52,8 +59,8 @@ export function QuestionsBell({ align = "start" }: QuestionsBellProps) {
 					<Trans>
 						<Plural
 							value={total}
-							one="# question for you"
-							other="# questions for you"
+							one="# thing for you"
+							other="# things for you"
 						/>
 					</Trans>
 				</div>
@@ -87,6 +94,44 @@ export function QuestionsBell({ align = "start" }: QuestionsBellProps) {
 											one="# question"
 											other="# questions"
 										/>
+									</span>
+								</button>
+							</li>
+						);
+					})}
+					{readyActions.map((action) => {
+						const workspace =
+							workspaceById.get(action.workspaceId) ??
+							(action.projectId
+								? all.find((entry) => entry.projectId === action.projectId)
+								: undefined);
+						return (
+							<li key={action.id}>
+								<button
+									type="button"
+									disabled={!workspace}
+									onClick={() => {
+										if (!workspace) return;
+										setOpen(false);
+										void navigateToWorkspace(workspace.id, navigate, {
+											search: {
+												openForYouRequestId: crypto.randomUUID(),
+												...(action.plan ? { forYouPlan: action.plan } : {}),
+											},
+										});
+									}}
+									className="grid w-full grid-cols-[1fr_auto] items-center gap-x-2 rounded-md px-2 py-1.5 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+								>
+									<span className="truncate text-xs font-medium">
+										{action.title}
+									</span>
+									<span className="text-[11px] text-muted-foreground tabular-nums">
+										{formatCompactRelativeTime(action.createdAt, now)}
+									</span>
+									<span className="truncate text-[11px] text-muted-foreground">
+										{[workspace?.projectName, action.plan]
+											.filter(Boolean)
+											.join(" · ") || <Trans>Action</Trans>}
 									</span>
 								</button>
 							</li>

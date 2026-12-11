@@ -4,9 +4,9 @@ import { LuCircleCheck } from "react-icons/lu";
 import { reportRendererError } from "renderer/lib/report-renderer-error";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import { useQuestionAnswersStore } from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
+import { QuestionCard } from "../../../QuestionCard";
 import type { SessionRow } from "../../utils/deriveSessionRows";
 import { AnswerNotice } from "./components/AnswerNotice";
-import { QuestionCard } from "./components/QuestionCard";
 
 interface QuestionCardsProps {
 	rows: SessionRow[];

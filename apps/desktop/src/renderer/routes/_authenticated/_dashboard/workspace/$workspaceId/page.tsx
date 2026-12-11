@@ -69,6 +69,7 @@ import { WorkspaceToolbar } from "./components/WorkspaceToolbar";
 import { useAgentSessionLauncher } from "./hooks/useAgentSessionLauncher";
 import { useCloseRightPaneAreaWhenEmpty } from "./hooks/useCloseRightPaneAreaWhenEmpty";
 import { useConsumeAutomationRunLink } from "./hooks/useConsumeAutomationRunLink";
+import { useConsumeOpenForYouRequest } from "./hooks/useConsumeOpenForYouRequest";
 import { useConsumeOpenSessionsRequest } from "./hooks/useConsumeOpenSessionsRequest";
 import { useConsumeOpenUrlRequest } from "./hooks/useConsumeOpenUrlRequest";
 import { useConsumeSubagentLink } from "./hooks/useConsumeSubagentLink";
@@ -144,6 +145,9 @@ interface WorkspaceSearch {
 	openUrlRequestId?: string;
 	/** A question notification or the questions bell asks for the Sessions tab. */
 	openSessionsRequestId?: string;
+	/** An action notification or the bell asks for the For you tab, on a plan. */
+	openForYouRequestId?: string;
+	forYouPlan?: string;
 }
 
 function parseOpenUrlTarget(
@@ -170,6 +174,8 @@ export const Route = createFileRoute(
 		openUrlTarget: parseOpenUrlTarget(raw.openUrlTarget),
 		openUrlRequestId: parseNonEmptyString(raw.openUrlRequestId),
 		openSessionsRequestId: parseNonEmptyString(raw.openSessionsRequestId),
+		openForYouRequestId: parseNonEmptyString(raw.openForYouRequestId),
+		forYouPlan: parseNonEmptyString(raw.forYouPlan),
 	}),
 });
 
@@ -220,6 +226,8 @@ function WorkspaceContent() {
 		openUrlTarget,
 		openUrlRequestId,
 		openSessionsRequestId,
+		openForYouRequestId,
+		forYouPlan,
 	} = Route.useSearch();
 	const { workspace } = useWorkspace();
 	const workspaceId = workspace.id;
@@ -394,6 +402,12 @@ function WorkspaceContent() {
 		viewer: viewerTarget,
 		workspaceId,
 		requestId: openSessionsRequestId,
+		consumeSearch,
+	});
+	useConsumeOpenForYouRequest({
+		viewer: viewerTarget,
+		requestId: openForYouRequestId,
+		plan: forYouPlan,
 		consumeSearch,
 	});
 

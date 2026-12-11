@@ -41,6 +41,8 @@ export function SessionRow({
 	actions,
 }: SessionRowProps) {
 	const { t } = useLingui();
+	const plan =
+		row.activity && !row.activity.unreadable ? row.activity.plan : null;
 	const needsYou =
 		row.waitingOn.kind === "you" ||
 		row.waitingOn.kind === "failed" ||
@@ -90,6 +92,18 @@ export function SessionRow({
 							className="shrink-0 rounded-md px-1.5 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 						>
 							<Trans>Answer</Trans>
+						</button>
+					)}
+					{plan && (needsYou || row.waitingOn.kind === "questions") && (
+						<button
+							type="button"
+							onClick={(event) => {
+								event.stopPropagation();
+								actions.openPlan(row.workspaceId, plan);
+							}}
+							className="shrink-0 rounded-md px-1.5 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+						>
+							<Trans>Plan</Trans>
 						</button>
 					)}
 					{needsYou && (

@@ -20,6 +20,7 @@ import {
 	GitPullRequest,
 	GitPullRequestArrow,
 	Globe,
+	Inbox,
 	LayoutList,
 	MessageSquare,
 	Monitor,
@@ -67,6 +68,7 @@ import {
 	type CommentPaneData,
 	type DevtoolsPaneData,
 	type FilePaneData,
+	type ForYouPaneData,
 	NEW_TAB_PANE_KIND,
 	type PagePaneData,
 	type PagesListPaneData,
@@ -110,6 +112,7 @@ import { FilePane } from "./components/FilePane";
 import { FilePaneHeaderExtras } from "./components/FilePane/components/FilePaneHeaderExtras";
 import { FilesTreePane } from "./components/FilesTreePane";
 import { FileViewLayout } from "./components/FileViewLayout";
+import { ForYouPane } from "./components/ForYouPane";
 import { MobilePane } from "./components/MobilePane";
 import { PagePane } from "./components/PagePane";
 import { PagePaneHeaderExtras } from "./components/PagePaneHeaderExtras";
@@ -862,6 +865,22 @@ export function usePaneRegistry({
 					getIcon: () => <LayoutList className="size-3.5" />,
 					getTitle: () => t({ message: "Sessions" }),
 					renderPane: () => <SessionsPane workspaceId={workspaceId} />,
+				},
+				"for-you": {
+					getIcon: () => <Inbox className="size-3.5" />,
+					getTitle: () => t({ message: "For you" }),
+					renderPane: (ctx: RendererContext<PaneViewerData>) => (
+						<ForYouPane
+							workspaceId={workspaceId}
+							plan={(ctx.pane.data as ForYouPaneData).plan}
+							onOpenPlan={(plan) =>
+								ctx.actions.updateData({
+									kind: "for-you",
+									...(plan ? { plan } : {}),
+								})
+							}
+						/>
+					),
 				},
 				"changes-list": {
 					getIcon: () => <Files className="size-3.5" />,

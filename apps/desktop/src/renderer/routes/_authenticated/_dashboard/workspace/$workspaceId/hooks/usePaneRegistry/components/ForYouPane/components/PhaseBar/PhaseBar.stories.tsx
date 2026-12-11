@@ -1,0 +1,37 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { PhaseBar } from "./PhaseBar";
+
+const meta = {
+	component: PhaseBar,
+	decorators: [
+		(Story) => (
+			<div className="w-[220px] bg-background p-6">
+				<Story />
+			</div>
+		),
+	],
+	args: {
+		phases: [
+			{ n: 1, title: "Reminder rules", state: "done" },
+			{ n: 2, title: "Email template", state: "done" },
+			{ n: 3, title: "Mail provider", state: "running" },
+			{ n: 4, title: "Settings page", state: "you" },
+			{ n: 5, title: "Wrap-up", state: "later" },
+		],
+	},
+} satisfies Meta<typeof PhaseBar>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const AllFourStates: Story = {};
+
+export const AllDone: Story = {
+	args: {
+		phases: [
+			{ n: 1, title: "Read events", state: "done" },
+			{ n: 2, title: "Write events", state: "done" },
+			{ n: 3, title: "Wrap-up", state: "done" },
+		],
+	},
+};

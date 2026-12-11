@@ -143,7 +143,7 @@ function AuthenticatedLayout() {
 				event.type === NOTIFICATION_EVENTS.FOCUS_NOTIFICATION_SOURCE &&
 				event.data
 			) {
-				const { workspaceId, source, view } = event.data;
+				const { workspaceId, source, view, plan } = event.data;
 				void navigateToWorkspaceAndThen(
 					workspaceId,
 					router,
@@ -154,10 +154,15 @@ function AuthenticatedLayout() {
 						search:
 							view === "sessions"
 								? { openSessionsRequestId: crypto.randomUUID() }
-								: {
-										terminalId: source.id,
-										focusRequestId: crypto.randomUUID(),
-									},
+								: view === "for-you"
+									? {
+											openForYouRequestId: crypto.randomUUID(),
+											...(plan ? { forYouPlan: plan } : {}),
+										}
+									: {
+											terminalId: source.id,
+											focusRequestId: crypto.randomUUID(),
+										},
 					},
 				).catch(reportRendererError);
 			}

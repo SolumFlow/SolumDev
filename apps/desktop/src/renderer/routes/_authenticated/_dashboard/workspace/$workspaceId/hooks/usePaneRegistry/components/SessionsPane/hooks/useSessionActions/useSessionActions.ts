@@ -27,6 +27,8 @@ export interface SessionActions {
 	openWorkspace: (workspaceId: string) => void;
 	openTerminal: (workspaceId: string, terminalId: string | null) => void;
 	openChanges: (workspaceId: string) => void;
+	/** Opens the For you tab on a plan, by folder or title. */
+	openPlan: (workspaceId: string, plan: string) => void;
 	/** Types the text into the agent; resolves true when it was sent. */
 	sendMessage: (target: SessionMessageTarget, text: string) => Promise<boolean>;
 	startVoorman: (workspaceId: string) => Promise<void>;
@@ -57,6 +59,14 @@ export function useSessionActions(): SessionActions {
 					search: terminalId
 						? { terminalId, focusRequestId: crypto.randomUUID() }
 						: {},
+				}).catch(reportRendererError);
+			},
+			openPlan: (workspaceId, plan) => {
+				void navigateToWorkspace(workspaceId, navigate, {
+					search: {
+						openForYouRequestId: crypto.randomUUID(),
+						forYouPlan: plan,
+					},
 				}).catch(reportRendererError);
 			},
 			openChanges: (workspaceId) => {

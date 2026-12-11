@@ -3,6 +3,7 @@ export type RightPaneKind =
 	| "diff"
 	| "pages-list"
 	| "sessions"
+	| "for-you"
 	| "browser"
 	| "desktop"
 	| "mobile"

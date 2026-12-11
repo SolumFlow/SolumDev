@@ -7,6 +7,7 @@ import {
 	LuFileDiff,
 	LuFileText,
 	LuFolderTree,
+	LuInbox,
 	LuLayoutList,
 } from "react-icons/lu";
 import { TbDeviceDesktop, TbDeviceMobile, TbWorld } from "react-icons/tb";
@@ -54,6 +55,7 @@ const RIGHT_PANE_OPTIONS: RightPaneOption[] = [
 	{ kind: "files", label: msg({ message: "Files" }), Icon: LuFolderTree },
 	{ kind: "pages-list", label: msg({ message: "Pages" }), Icon: LuFileText },
 	{ kind: "sessions", label: msg({ message: "Sessions" }), Icon: LuLayoutList },
+	{ kind: "for-you", label: msg({ message: "For you" }), Icon: LuInbox },
 	{
 		kind: "desktop",
 		label: msg({ message: "Desktop" }),
@@ -85,6 +87,7 @@ export function createRightPane(
 		case "files":
 		case "pages-list":
 		case "sessions":
+		case "for-you":
 		case "desktop":
 		case "mobile":
 			return { kind, data: { kind } };

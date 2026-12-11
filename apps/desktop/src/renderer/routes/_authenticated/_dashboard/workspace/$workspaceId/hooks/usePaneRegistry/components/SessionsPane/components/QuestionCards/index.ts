@@ -1,2 +1,2 @@
-export { focusQuestionCard } from "./components/QuestionCard";
+export { focusQuestionCard } from "../../../QuestionCard";
 export { QuestionCards } from "./QuestionCards";

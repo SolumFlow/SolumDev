@@ -150,6 +150,12 @@ export interface SessionsPaneData {
 	kind: "sessions";
 }
 
+export interface ForYouPaneData {
+	kind: "for-you";
+	/** The plan folder whose detail page is open. */
+	plan?: string;
+}
+
 export interface PagesListPaneData {
 	kind: "pages-list";
 	page?: PagePaneData;
@@ -185,7 +191,9 @@ export type WorkspaceSearchKey =
 	| "openUrl"
 	| "openUrlTarget"
 	| "openUrlRequestId"
-	| "openSessionsRequestId";
+	| "openSessionsRequestId"
+	| "openForYouRequestId"
+	| "forYouPlan";
 
 /**
  * Drops the search params a deep link arrived with, once the hook that owns
@@ -218,5 +226,6 @@ export type PaneViewerData =
 	| ReviewPaneData
 	| PagesListPaneData
 	| SessionsPaneData
+	| ForYouPaneData
 	| NewTabPaneData
 	| SubagentPaneData;
