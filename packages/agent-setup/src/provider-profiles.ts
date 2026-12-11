@@ -37,6 +37,7 @@ import {
 	syncSharedFile,
 	writeProfileLedger,
 } from "./profile-sharing";
+import { shareClaudeUserHooks } from "./shared-claude-user-hooks";
 
 export interface ProfileProvisionReport {
 	configDir: string;
@@ -109,8 +110,8 @@ const CLAUDE_SHARED_FILES = ["CLAUDE.md"] as const;
  * without a code change here.
  */
 const CLAUDE_PRIVATE_SETTINGS_KEYS = new Set([
-	// Provisioned per profile right after the merge — the hooks are identical,
-	// but they are ours to write, not the user's to share.
+	// Merged per entry by shareClaudeUserHooks: Superset's own entries are
+	// written per profile, the user's follow the default account.
 	"hooks",
 	// Auth resolution: sharing these would let one account's credential
 	// mechanism silently answer for another.
@@ -205,6 +206,11 @@ export async function provisionClaudeProfile(
 		surface: "settings.json",
 		ledger,
 		pick: pickClaudeSettings,
+	});
+	surfaces["settings.json hooks"] = shareClaudeUserHooks({
+		sourcePath: path.join(defaultDir, "settings.json"),
+		targetPath: path.join(target, "settings.json"),
+		ledger,
 	});
 
 	const defaultStatePath = resolveAmbientClaudeStatePath(

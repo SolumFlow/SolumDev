@@ -18,6 +18,7 @@ import {
 	getDefaultAccountSelections,
 	syncDefaultAccountPointers,
 } from "./default-account.ts";
+import { discoverClaudeProfiles } from "./profiles.ts";
 import {
 	shareClaudeSessionState,
 	shareCodexSessionState,
@@ -45,11 +46,12 @@ export async function provisionCodexAccount(codexHome: string): Promise<void> {
 }
 
 /**
- * Re-shares the default account's config into whichever profiles are
- * currently selected. Runs at host boot so a profile keeps up with skills,
- * plugins, and settings added since it was selected, and so one provisioned
- * by an older build — or by a switch that failed halfway — is repaired
- * before the next agent launches on it.
+ * Re-shares the default account's config into the selected profiles and every
+ * other signed-in Claude profile. Runs at host boot so a profile keeps up with
+ * skills, plugins, settings, and hooks added since it was selected, and so one
+ * provisioned by an older build — or by a switch that failed halfway — is
+ * repaired before the next agent launches on it. Every Claude profile, not
+ * only the selected one: the pointer file can move without a switch here.
  */
 export async function provisionSelectedAccounts(db: HostDb): Promise<void> {
 	// Heal the wrapper pointer files first — a build predating them (or a
@@ -65,6 +67,11 @@ export async function provisionSelectedAccounts(db: HostDb): Promise<void> {
 			() => provisionClaudeAccount(claudeConfigDir),
 		]);
 	}
+	const claudeProfiles = await discoverClaudeProfiles().catch(() => []);
+	for (const { configDir } of claudeProfiles) {
+		if (configDir === claudeConfigDir) continue;
+		targets.push([configDir, () => provisionClaudeAccount(configDir)]);
+	}
 	if (codexHome && existsSync(codexHome)) {
 		targets.push([codexHome, () => provisionCodexAccount(codexHome)]);
 	}
@@ -73,7 +80,7 @@ export async function provisionSelectedAccounts(db: HostDb): Promise<void> {
 			await provision();
 		} catch (error) {
 			console.warn(
-				"[host-service] provisioning the selected account failed, continuing (dir):",
+				"[host-service] provisioning an account failed, continuing (dir):",
 				dir,
 				error,
 			);

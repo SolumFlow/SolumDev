@@ -62,7 +62,9 @@ function sha256(content: string): string {
 	return createHash("sha256").update(content).digest("hex");
 }
 
-function readJsonObject(filePath: string): Record<string, unknown> | null {
+export function readJsonObject(
+	filePath: string,
+): Record<string, unknown> | null {
 	try {
 		const parsed: unknown = JSON.parse(fs.readFileSync(filePath, "utf-8"));
 		return isPlainObject(parsed) ? parsed : null;

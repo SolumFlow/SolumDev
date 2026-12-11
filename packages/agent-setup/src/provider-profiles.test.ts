@@ -114,10 +114,63 @@ describe("provisionClaudeProfile", () => {
 		expect(settings.enabledPlugins).toEqual({ "superset@superset": true });
 		expect(settings.env).toEqual({ DISABLE_TELEMETRY: "1" });
 		expect(settings.apiKeyHelper).toBeUndefined();
-		// Hooks are provisioned per profile, not copied from the default's file.
 		const hooks = settings.hooks as Record<string, unknown[]>;
-		expect(JSON.stringify(hooks)).not.toContain("user-hook");
+		expect(JSON.stringify(hooks)).toContain("user-hook");
 		expect(JSON.stringify(hooks)).toContain("notify.sh");
+	});
+
+	it("keeps a hook added in the profile and drops one removed from the default", async () => {
+		seedDefaultAccount();
+		seedProfile();
+		await provisionClaudeProfile(PROFILE, { homeDir: HOME });
+		const managedCount = (
+			readFileSync(path.join(PROFILE, "settings.json"), "utf-8").match(
+				/notify\.sh/g,
+			) ?? []
+		).length;
+
+		const profileSettings = readJson(path.join(PROFILE, "settings.json"));
+		const profileHooks = profileSettings.hooks as Record<string, unknown[]>;
+		profileHooks.SessionStart = [
+			{ hooks: [{ type: "command", command: "profile-hook" }] },
+			...(profileHooks.SessionStart ?? []),
+		];
+		writeJson(path.join(PROFILE, "settings.json"), profileSettings);
+		const defaultSettings = readJson(path.join(DEFAULT_DIR, "settings.json"));
+		defaultSettings.hooks = {
+			PreCompact: [{ hooks: [{ type: "command", command: "new-user-hook" }] }],
+		};
+		writeJson(path.join(DEFAULT_DIR, "settings.json"), defaultSettings);
+
+		await provisionClaudeProfile(PROFILE, { homeDir: HOME });
+
+		const hooks = JSON.stringify(
+			readJson(path.join(PROFILE, "settings.json")).hooks,
+		);
+		expect(hooks).toContain("profile-hook");
+		expect(hooks).toContain("new-user-hook");
+		expect(hooks).not.toContain('"user-hook"');
+		expect(
+			(
+				readFileSync(path.join(PROFILE, "settings.json"), "utf-8").match(
+					/notify\.sh/g,
+				) ?? []
+			).length,
+		).toBe(managedCount);
+	});
+
+	it("does not rewrite the settings file when nothing changed", async () => {
+		seedDefaultAccount();
+		seedProfile();
+		await provisionClaudeProfile(PROFILE, { homeDir: HOME });
+		const before = readFileSync(path.join(PROFILE, "settings.json"), "utf-8");
+
+		const report = await provisionClaudeProfile(PROFILE, { homeDir: HOME });
+
+		expect(report.surfaces["settings.json hooks"]).toBe("unchanged");
+		expect(readFileSync(path.join(PROFILE, "settings.json"), "utf-8")).toBe(
+			before,
+		);
 	});
 
 	it("shares MCP servers and completes onboarding without touching identity", async () => {
