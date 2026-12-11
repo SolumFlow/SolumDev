@@ -15,12 +15,12 @@ test("finds the plan folders a worktree changed, committed or not", async () => 
 		"plans/261201-a/phase-01-first.md": phaseFile(1, "pending"),
 		"plans/261202-b/plan.md": planFile("Plan B"),
 	});
-	await git.checkoutLocalBranch("feature");
+	await git("checkout", "-b", "feature");
 	await fixture.write(repo, {
 		"plans/261202-b/phase-01-x.md": phaseFile(1, "in-progress"),
 	});
-	await git.add(".");
-	await git.commit("work on b");
+	await git("add", ".");
+	await git("commit", "-m", "work on b");
 	await fixture.write(repo, {
 		"plans/261201-a/phase-01-first.md": phaseFile(1, "completed"),
 		"plans/261203-new/plan.md": planFile("New plan"),

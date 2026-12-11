@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { simpleGit } from "simple-git";
+import { runGit } from "./run-git";
 
 export function phaseFile(n: number, status: string): string {
 	return `---\nphase: ${n}\ntitle: "Phase ${n}"\nstatus: ${status}\n---\n\n# Phase ${n}\n`;
@@ -28,19 +28,19 @@ export function planRepoFixture() {
 	/** A clone whose `origin/dev` holds `files`. */
 	async function repoWithDev(files: Record<string, string>) {
 		const remote = await tempDir();
-		await simpleGit(remote).init(true);
+		await runGit(remote, ["init", "--bare"]);
 		const repo = await tempDir();
-		const git = simpleGit(repo);
-		await git.init();
-		await git.raw(["config", "user.email", "test@example.com"]);
-		await git.raw(["config", "user.name", "test"]);
-		await git.raw(["config", "commit.gpgsign", "false"]);
-		await git.raw(["symbolic-ref", "HEAD", "refs/heads/dev"]);
+		const git = (...args: string[]) => runGit(repo, args);
+		await git("init");
+		await git("config", "user.email", "test@example.com");
+		await git("config", "user.name", "test");
+		await git("config", "commit.gpgsign", "false");
+		await git("symbolic-ref", "HEAD", "refs/heads/dev");
 		await write(repo, { "README.md": "repo\n", ...files });
-		await git.add(".");
-		await git.commit("plans");
-		await git.addRemote("origin", remote);
-		await git.push(["-u", "origin", "dev"]);
+		await git("add", ".");
+		await git("commit", "-m", "plans");
+		await git("remote", "add", "origin", remote);
+		await git("push", "-u", "origin", "dev");
 		return { repo, git };
 	}
 	return {

@@ -13,6 +13,7 @@ describe("getRightPaneOptions", () => {
 			"files",
 			"pages-list",
 			"sessions",
+			"for-you",
 			"desktop",
 			"mobile",
 		]);
@@ -38,6 +39,7 @@ describe("createRightPane", () => {
 			"files",
 			"pages-list",
 			"sessions",
+			"for-you",
 			"desktop",
 			"mobile",
 		]);

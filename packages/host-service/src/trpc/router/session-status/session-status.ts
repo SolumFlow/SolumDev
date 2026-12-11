@@ -1,14 +1,15 @@
 import { z } from "zod";
-import { createUserSimpleGit } from "../../../runtime/git/simple-git";
 import { sendToAgent } from "../../../terminal-agents/send-to-agent";
+import { getHostWorkerPool } from "../../../workers/host-worker-pool";
+import { gitUnpushedCountTask } from "../../../workers/tasks/git";
 import { protectedProcedure, queryProcedure, router } from "../../index";
 import { MAX_DIFF_STATS_BATCH, runStatusSnapshot } from "../git/git";
-import { countUnpushedCommits } from "./count-unpushed-commits";
 import { readStatusFiles, resolveGitDir } from "./read-status-files";
 import { sendSessionMessage } from "./send-session-message";
 import { summarizeWorktree } from "./summarize-worktree";
 
 const CONCURRENT_WORKSPACES = 4;
+const UNPUSHED_TIMEOUT_MS = 15_000;
 
 export const sessionStatusRouter = router({
 	// One request for the sessions overview. A workspace that fails is left
@@ -45,7 +46,13 @@ export const sessionStatusRouter = router({
 									workspaceId,
 									priority: "background",
 								}).catch(() => undefined),
-								countUnpushedCommits(createUserSimpleGit(root)),
+								getHostWorkerPool()
+									.run(
+										gitUnpushedCountTask,
+										{ worktreePath: root },
+										{ timeoutMs: UNPUSHED_TIMEOUT_MS },
+									)
+									.catch(() => null),
 							]);
 							const worktree = snapshot
 								? summarizeWorktree(snapshot, unpushed)

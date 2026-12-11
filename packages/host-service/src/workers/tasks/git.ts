@@ -44,6 +44,12 @@ import type { GitStatusSnapshotComputation } from "../../trpc/router/git/utils/g
 import { getGitStatusSnapshot } from "../../trpc/router/git/utils/git-status.ts";
 import type { GitStatusPartial } from "../../trpc/router/git/utils/git-status-partial/index.ts";
 import { getGitStatusPartial } from "../../trpc/router/git/utils/git-status-partial/index.ts";
+import {
+	type PlanProgress,
+	type PlanProgressSource,
+	readPlanProgress,
+} from "../../trpc/router/plan-progress/read-plan-progress.ts";
+import { countUnpushedCommits } from "../../trpc/router/session-status/count-unpushed-commits.ts";
 import { addBranchWorktree } from "../../trpc/router/workspace-creation/shared/add-branch-worktree.ts";
 import { listWorktreeBranches } from "../../trpc/router/workspace-creation/shared/branch-search.ts";
 import { enablePushAutoSetupRemote } from "../../trpc/router/workspace-creation/shared/git-config.ts";
@@ -335,6 +341,25 @@ export const gitAuthorNameTask = defineWorkerTask<
 	type: "git/readAuthorName",
 	handler: ({ worktreePath }) =>
 		getGitAuthorName(createUserSimpleGit(worktreePath)),
+});
+
+/** Unfinished plans of a repository, read from its plan files with git. */
+export const gitPlanProgressTask = defineWorkerTask<
+	PlanProgressSource,
+	PlanProgress
+>({
+	type: "git/planProgress",
+	handler: (source) => readPlanProgress(source),
+});
+
+/** Commits on HEAD that no remote has, for the sessions overview; null when detached or unreadable. */
+export const gitUnpushedCountTask = defineWorkerTask<
+	{ worktreePath: string },
+	number | null
+>({
+	type: "git/unpushedCount",
+	handler: ({ worktreePath }) =>
+		countUnpushedCommits(createUserSimpleGit(worktreePath)),
 });
 
 // Delete-preview + destroy-preflight state for workspace cleanup.
@@ -954,6 +979,8 @@ export const gitTasks = [
 	gitIdentityTask,
 	gitAuthorNameTask,
 	gitWorktreeStateTask,
+	gitUnpushedCountTask,
+	gitPlanProgressTask,
 	gitWorktreeRemoveTask,
 	gitSaveUncommittedChangesTask,
 	gitDeleteBranchTask,
