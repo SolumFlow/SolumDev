@@ -77,7 +77,7 @@ const IS_AUTO_UPDATE_PLATFORM = PLATFORM.IS_MAC;
 
 // Updates come from the fork's own releases, not from the official feed.
 const UPDATE_FEED_URL =
-	"https://github.com/ascensie/Paradev/releases/latest/download";
+	"https://github.com/SolumFlow/SolumDev/releases/latest/download";
 
 export type { AutoUpdateStatusEvent } from "shared/auto-update";
 
