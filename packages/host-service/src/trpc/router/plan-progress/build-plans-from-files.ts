@@ -42,6 +42,13 @@ function text(value: FrontmatterValue | undefined): string | null {
 	return null;
 }
 
+/** `in_progress`, `In-Progress` and `complete` read as the statuses they mean. */
+export function normalizeStatus(value: string | null): string {
+	if (!value) return "unknown";
+	const normal = value.toLowerCase().replaceAll("_", "-");
+	return normal === "complete" ? "completed" : normal;
+}
+
 function phaseNumber(
 	value: FrontmatterValue | undefined,
 	fileName: string,
@@ -74,7 +81,7 @@ export function buildPlansFromFiles(
 				key,
 				title: text(parsed.fields.title) ?? parsed.heading ?? key,
 				description: text(parsed.fields.description),
-				status: text(parsed.fields.status) ?? "unknown",
+				status: normalizeStatus(text(parsed.fields.status)),
 				created: text(parsed.fields.created),
 				updated: text(parsed.fields.updated),
 				branch: text(parsed.fields.branch),
@@ -88,7 +95,7 @@ export function buildPlansFromFiles(
 		list.push({
 			n,
 			title: text(parsed.fields.title) ?? parsed.heading ?? fileName,
-			status: text(parsed.fields.status) ?? "unknown",
+			status: normalizeStatus(text(parsed.fields.status)),
 			file: file.path,
 		});
 		phases.set(key, list);

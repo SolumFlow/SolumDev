@@ -13,6 +13,7 @@ import {
 	type ProgressPlan,
 	type WorktreePlans,
 } from "./merge-plan-sources";
+import { locatePlan, readLocationRefs } from "./plan-location";
 import {
 	readPlanFilesAtCommit,
 	resolveCommitSha,
@@ -165,12 +166,32 @@ export async function readPlanProgress({
 	);
 	const merged = mergePlanSources(basePlansMap, worktrees);
 	const withActions = await openActionPlans(repoPath);
-	const plans = [...merged.values()].filter(
+	const kept = [...merged.values()].filter(
 		(plan) =>
 			withActions.has(plan.key) ||
 			!isPlanFinished(plan) ||
 			plan.workspaces.length > 0,
 	);
+	const refs = await readLocationRefs(repoPath, ref).catch(() => null);
+	const branchOf = new Map(
+		worktrees.map((worktree) => [worktree.workspaceId, worktree.branch]),
+	);
+	const now = Date.now();
+	const plans = kept.map((plan) => {
+		const branches = [
+			plan.branch,
+			...plan.workspaces.map((workspace) =>
+				branchOf.get(workspace.workspaceId),
+			),
+		].filter((branch): branch is string => Boolean(branch));
+		const location = locatePlan(
+			refs,
+			[...new Set(branches)],
+			plan.workspaces.some((workspace) => workspace.mergedIntoBase === true),
+			now,
+		);
+		return { ...plan, location };
+	});
 	return {
 		asOf:
 			ref && base

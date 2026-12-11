@@ -108,3 +108,32 @@ test("marks stay bounded: newest per plan, at most the cap", () => {
 	});
 	expect(bounded.some((mark) => mark.plan === "plan-10")).toBe(false);
 });
+
+test("a queued mark is written, read and cleared; it replaces done", async () => {
+	const { caller, path } = await setup();
+	await caller.set({ projectId: "p-1", plan: "261211-a" });
+	await caller.set({ projectId: "p-1", plan: "261211-a", mark: "queued" });
+	expect(
+		(await caller.list({ projectId: "p-1" })).marks.map((mark) => mark.mark),
+	).toEqual(["queued"]);
+	expect(JSON.parse(await readFile(path, "utf8")).marks[0].mark).toBe("queued");
+	await caller.clear({ projectId: "p-1", plan: "261211-a" });
+	expect((await caller.list({ projectId: "p-1" })).marks).toEqual([]);
+});
+
+test("a mark of an unknown kind is skipped, the others stay", async () => {
+	const { path } = await setup();
+	await mkdir(join(path, ".."), { recursive: true });
+	await writeFile(
+		path,
+		JSON.stringify({
+			marks: [
+				{ plan: "261211-a", mark: "paused", by: "tim", at: 1 },
+				{ plan: "261211-b", mark: "done", by: "tim", at: 2 },
+			],
+		}),
+	);
+	expect(await readPlanMarks(path)).toEqual([
+		{ plan: "261211-b", mark: "done", by: "tim", at: 2 },
+	]);
+});

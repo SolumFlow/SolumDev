@@ -59,6 +59,8 @@ export interface HostServiceContext {
 	apiAuth?: ApiAuthProvider;
 	/** True only for a request that did not come through the relay. */
 	isLocalCaller?: boolean;
+	/** Reports changed status and plan files of the projects the app looks at. */
+	statusFileWatcher?: { touch(projectId: string): void };
 }
 
 export interface BrowserBridgeConfig {

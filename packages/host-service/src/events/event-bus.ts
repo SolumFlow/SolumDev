@@ -344,6 +344,24 @@ export class EventBus {
 		this.broadcast({ type: "plan-marks:changed", ...message });
 	}
 
+	broadcastSessionStatusChanged(
+		message: Omit<
+			Extract<ServerMessage, { type: "session-status:changed" }>,
+			"type"
+		>,
+	): void {
+		this.broadcast({ type: "session-status:changed", ...message });
+	}
+
+	broadcastPlanProgressChanged(
+		message: Omit<
+			Extract<ServerMessage, { type: "plan-progress:changed" }>,
+			"type"
+		>,
+	): void {
+		this.broadcast({ type: "plan-progress:changed", ...message });
+	}
+
 	broadcastPageWatchChanged(
 		message: Omit<
 			Extract<ServerMessage, { type: "page-watch:changed" }>,

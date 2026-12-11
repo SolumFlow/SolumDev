@@ -84,10 +84,20 @@ export function cachedPlanProgress(
 	return Promise.resolve(cached.value);
 }
 
+/** The plan files changed: the next request reads them again. */
+export function forgetPlanProgress(projectId: string): void {
+	const cached = resultCache.get(projectId);
+	if (cached && !cached.refreshing) resultCache.delete(projectId);
+	else if (cached) cached.at = 0;
+}
+
 export const planProgressRouter = router({
 	/** Plans of a project that are not finished, read from the plan files themselves. */
 	list: queryProcedure
 		.meta({ timeoutMs: 60_000 })
 		.input(z.object({ projectId: z.string().min(1) }))
-		.query(({ ctx, input }) => cachedPlanProgress(ctx, input.projectId)),
+		.query(({ ctx, input }) => {
+			ctx.statusFileWatcher?.touch(input.projectId);
+			return cachedPlanProgress(ctx, input.projectId);
+		}),
 });

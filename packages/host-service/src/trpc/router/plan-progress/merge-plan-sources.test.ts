@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import type { PlanRecord } from "./build-plans-from-files";
+import { buildPlansFromFiles, type PlanRecord } from "./build-plans-from-files";
 import { isPlanFinished, mergePlanSources } from "./merge-plan-sources";
 
 function plan(key: string, statuses: string[]): PlanRecord {
@@ -118,4 +118,21 @@ test("a workspace belongs to a plan by its session, its changed files or its bra
 	expect(merged.get("c")?.workspaces).toEqual([
 		{ workspaceId: "ws-files", name: "files", mergedIntoBase: null },
 	]);
+});
+
+test("statuses written as in_progress or complete read as the ones they mean", () => {
+	const plans = buildPlansFromFiles([
+		{
+			path: "plans/261110-events/plan.md",
+			content: '---\ntitle: "Events"\nstatus: in_progress\n---\n',
+		},
+		{
+			path: "plans/261110-events/phase-01-types.md",
+			content: "---\nphase: 1\nstatus: Complete\n---\n",
+		},
+	]);
+	const events = plans.get("261110-events");
+	expect(events?.status).toBe("in-progress");
+	expect(events?.phases[0]?.status).toBe("completed");
+	expect(events && isPlanFinished(events)).toBe(true);
 });

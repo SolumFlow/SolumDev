@@ -1,4 +1,5 @@
 import type { PlanPhase, PlanRecord } from "./build-plans-from-files";
+import type { PlanLocation } from "./plan-location";
 
 export interface PlanSession {
 	workspaceId: string;
@@ -24,6 +25,8 @@ export interface ProgressPlan extends Omit<PlanRecord, "phases"> {
 	sessions: PlanSession[];
 	/** Workspaces that belong to this plan: by session, changed plan files or branch. */
 	workspaces: PlanWorkspace[];
+	/** Where the work is: its own branch, dev or main. Set when the plans are read. */
+	location?: PlanLocation;
 }
 
 export interface WorktreePlans {
