@@ -19,7 +19,7 @@ async function tempDir(): Promise<string> {
 	return dir;
 }
 
-test("counts each changed path once and reports commits not pushed", async () => {
+test("counts each changed path once", async () => {
 	const remote = await tempDir();
 	await simpleGit(remote).init(true);
 	const repo = await tempDir();
@@ -46,10 +46,9 @@ test("counts each changed path once and reports commits not pushed", async () =>
 	await writeFile(join(repo, "new.txt"), "untracked\n");
 
 	const { snapshot } = await getGitStatusSnapshot({ git, worktreePath: repo });
-	const summary = summarizeWorktree(snapshot);
+	const summary = summarizeWorktree(snapshot, 1);
 
 	expect(summary.uncommitted).toBe(3);
-	expect(summary.unpushed).toBe(1);
 	expect(summary.hasUpstream).toBe(true);
 	expect(summary.files.map((file) => file.path).sort()).toEqual([
 		"b.txt",
@@ -65,19 +64,22 @@ test("lists at most twenty paths while counting all of them", () => {
 		additions: null,
 		deletions: null,
 	}));
-	const summary = summarizeWorktree({
-		staged: [],
-		unstaged,
-		currentBranch: {
-			name: "main",
-			isHead: true,
-			upstream: null,
-			aheadCount: 0,
-			behindCount: 0,
-			lastCommitHash: "",
-			lastCommitDate: "",
+	const summary = summarizeWorktree(
+		{
+			staged: [],
+			unstaged,
+			currentBranch: {
+				name: "main",
+				isHead: true,
+				upstream: null,
+				aheadCount: 0,
+				behindCount: 0,
+				lastCommitHash: "",
+				lastCommitDate: "",
+			},
 		},
-	});
+		null,
+	);
 	expect(summary.uncommitted).toBe(25);
 	expect(summary.files).toHaveLength(20);
 	expect(summary.hasUpstream).toBe(false);

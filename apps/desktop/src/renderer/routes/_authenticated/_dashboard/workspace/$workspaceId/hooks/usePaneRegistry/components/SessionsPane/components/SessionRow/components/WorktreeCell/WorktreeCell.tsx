@@ -23,7 +23,7 @@ export function WorktreeCell({
 					<Trans>clean</Trans>
 				</span>
 			)}
-			{worktree.unpushed > 0 && (
+			{worktree.unpushed !== null && worktree.unpushed > 0 && (
 				<span className="text-sky-700 dark:text-sky-400">
 					{t({ message: `${worktree.unpushed} not pushed` })}
 				</span>

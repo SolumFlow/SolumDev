@@ -5,7 +5,8 @@ export const MAX_LISTED_WORKTREE_FILES = 20;
 
 export interface WorktreeSummary {
 	uncommitted: number;
-	unpushed: number;
+	/** Commits on no remote; null when that could not be counted. */
+	unpushed: number | null;
 	hasUpstream: boolean;
 	files: { path: string; status: FileStatus }[];
 }
@@ -13,6 +14,7 @@ export interface WorktreeSummary {
 /** Staged and unstaged (untracked included) count once per path. */
 export function summarizeWorktree(
 	snapshot: Pick<GitStatusSnapshot, "staged" | "unstaged" | "currentBranch">,
+	unpushed: number | null,
 ): WorktreeSummary {
 	const byPath = new Map<string, FileStatus>();
 	for (const file of snapshot.staged) byPath.set(file.path, file.status);
@@ -21,7 +23,7 @@ export function summarizeWorktree(
 	}
 	return {
 		uncommitted: byPath.size,
-		unpushed: snapshot.currentBranch.aheadCount,
+		unpushed,
 		hasUpstream: snapshot.currentBranch.upstream !== null,
 		files: [...byPath]
 			.slice(0, MAX_LISTED_WORKTREE_FILES)

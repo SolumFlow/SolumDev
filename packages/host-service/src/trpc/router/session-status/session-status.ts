@@ -1,7 +1,9 @@
 import { z } from "zod";
+import { createUserSimpleGit } from "../../../runtime/git/simple-git";
 import { sendToAgent } from "../../../terminal-agents/send-to-agent";
 import { protectedProcedure, queryProcedure, router } from "../../index";
 import { MAX_DIFF_STATS_BATCH, runStatusSnapshot } from "../git/git";
+import { countUnpushedCommits } from "./count-unpushed-commits";
 import { readStatusFiles, resolveGitDir } from "./read-status-files";
 import { sendSessionMessage } from "./send-session-message";
 import { summarizeWorktree } from "./summarize-worktree";
@@ -38,10 +40,16 @@ export const sessionStatusRouter = router({
 								ctx.runtime.filesystem.resolveWorkspaceRoot(workspaceId);
 							const gitDir = await resolveGitDir(root);
 							const files = gitDir ? await readStatusFiles(gitDir) : {};
-							const worktree = await runStatusSnapshot(ctx, {
-								workspaceId,
-								priority: "background",
-							}).then(summarizeWorktree, () => undefined);
+							const [snapshot, unpushed] = await Promise.all([
+								runStatusSnapshot(ctx, {
+									workspaceId,
+									priority: "background",
+								}).catch(() => undefined),
+								countUnpushedCommits(createUserSimpleGit(root)),
+							]);
+							const worktree = snapshot
+								? summarizeWorktree(snapshot, unpushed)
+								: undefined;
 							found.set(workspaceId, { ...files, worktree });
 						} catch {
 							// Unknown workspace or missing worktree: omit the row.

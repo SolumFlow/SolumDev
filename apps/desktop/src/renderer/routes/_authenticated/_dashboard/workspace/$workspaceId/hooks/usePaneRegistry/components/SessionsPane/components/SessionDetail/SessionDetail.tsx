@@ -194,13 +194,17 @@ export function SessionDetail({
 									other: "# uncommitted files",
 								}),
 							}),
-							t({
-								message: plural(row.worktree.unpushed, {
-									one: "# unpushed commit",
-									other: "# unpushed commits",
-								}),
-							}),
-						].join(" · ")}
+							row.worktree.unpushed === null
+								? null
+								: t({
+										message: plural(row.worktree.unpushed, {
+											one: "# unpushed commit",
+											other: "# unpushed commits",
+										}),
+									}),
+						]
+							.filter((part) => part !== null)
+							.join(" · ")}
 						<button
 							type="button"
 							onClick={() => setShowFiles(true)}

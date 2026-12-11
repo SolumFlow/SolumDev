@@ -118,6 +118,24 @@ describe("availableSessionActions", () => {
 		).toBe(false);
 	});
 
+	test("an uncounted push state is not safe to clean up", () => {
+		expect(
+			availableSessionActions(
+				row({
+					agentStatus: "idle",
+					worktree: {
+						uncommitted: 0,
+						unpushed: null,
+						hasUpstream: true,
+						files: [],
+					},
+				}),
+				null,
+				NOW,
+			).cleanUp,
+		).toBe(false);
+	});
+
 	test("the voorman is never offered for clean-up or asked about himself", () => {
 		const actions = availableSessionActions(voorman, voorman, NOW);
 		expect(actions.askVoorman).toBe(false);
