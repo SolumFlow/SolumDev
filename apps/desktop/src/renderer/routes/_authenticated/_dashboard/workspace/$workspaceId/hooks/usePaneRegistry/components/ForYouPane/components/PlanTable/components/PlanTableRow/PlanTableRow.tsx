@@ -1,0 +1,90 @@
+import { formatRelativeTime } from "@superset/i18n/format";
+import { cn } from "@superset/ui/utils";
+import type { PlanCommands } from "../../../../hooks/usePlanCommands";
+import { PhaseBar } from "../../../PhaseBar";
+import { PlanStatusChip } from "../../../PlanStatusChip";
+import { WIDE_CELL_CLASS } from "../../constants";
+import type { PlanTableEntry } from "../../types";
+import { PlanCommandsMenu } from "../PlanCommandsMenu";
+
+interface PlanTableRowProps {
+	entry: PlanTableEntry;
+	nextText: string | null;
+	now: number;
+	commands: PlanCommands;
+	onOpen: () => void;
+}
+
+/** One plan: a click on the row opens it; the phase bar and menu stay their own targets. */
+export function PlanTableRow({
+	entry,
+	nextText,
+	now,
+	commands,
+	onOpen,
+}: PlanTableRowProps) {
+	const { model, status } = entry;
+	const workspace =
+		status.rows[0]?.name ?? model.plan.workspaces?.[0]?.name ?? null;
+	const finished = status.kind === "done";
+	return (
+		<tr
+			className={cn(
+				"relative border-border border-b align-middle hover:bg-accent/50 [&>td]:px-1.5 [&>td]:py-2",
+				finished && "text-muted-foreground",
+			)}
+		>
+			<td className="max-w-0 w-[34%]">
+				<button
+					type="button"
+					onClick={onOpen}
+					className="block w-full min-w-0 text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+				>
+					<span className="block truncate font-medium">{model.plan.title}</span>
+					{workspace && (
+						<span className="block truncate text-[11px] text-muted-foreground">
+							{workspace}
+						</span>
+					)}
+				</button>
+			</td>
+			<td className="whitespace-nowrap">
+				<PlanStatusChip kind={status.kind} />
+			</td>
+			<td className={cn(WIDE_CELL_CLASS, "w-[150px]")}>
+				<span className="relative z-10 flex items-center gap-2">
+					<PhaseBar phases={model.phases} className="min-w-0 flex-1" />
+					<span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+						{model.doneCount}/{model.phases.length}
+					</span>
+				</span>
+			</td>
+			<td className="max-w-0">
+				<span
+					title={nextText ?? undefined}
+					className={cn(
+						"line-clamp-2 break-words text-xs [overflow-wrap:anywhere]",
+						status.kind === "you"
+							? "text-amber-700 dark:text-amber-400"
+							: "text-muted-foreground",
+					)}
+				>
+					{nextText ?? "—"}
+				</span>
+			</td>
+			<td
+				className={cn(
+					WIDE_CELL_CLASS,
+					"whitespace-nowrap text-xs text-muted-foreground",
+				)}
+			>
+				{status.updatedAt !== null
+					? formatRelativeTime(status.updatedAt, now)
+					: "—"}
+			</td>
+			<td className={cn(WIDE_CELL_CLASS, "w-9 text-right")}>
+				<PlanCommandsMenu entry={entry} commands={commands} />
+			</td>
+		</tr>
+	);
+}

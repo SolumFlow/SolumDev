@@ -2,6 +2,7 @@ import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hoo
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import type { SessionActions } from "../SessionsPane/hooks/useSessionActions";
 import type { SessionRow } from "../SessionsPane/utils/deriveSessionRows";
+import type { PlanCommands } from "./hooks/usePlanCommands";
 import type { PlanInput } from "./utils/buildForYouModel";
 
 export const NOW = Date.parse("2026-12-11T15:00:00Z");
@@ -326,4 +327,12 @@ export const NOOP_SESSION_ACTIONS: SessionActions = {
 	sendMessage: async () => true,
 	startVoorman: async () => {},
 	cleanUp: () => {},
+};
+
+export const NOOP_PLAN_COMMANDS: PlanCommands = {
+	targetFor: () => ({ kind: "none" }),
+	send: async () => true,
+	markDone: async () => {},
+	reopen: async () => {},
+	voormanAlive: true,
 };

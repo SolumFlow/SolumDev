@@ -110,3 +110,13 @@ export function choosePlanCommandTarget(
 	}
 	return { kind: "none" };
 }
+
+/** The words on a command's button or menu item. */
+export const PLAN_COMMAND_LABELS: Record<
+	Exclude<PlanCommandKind, "files-done">,
+	MessageDescriptor
+> = {
+	look: msg({ message: "Look at it" }),
+	finish: msg({ message: "Finish and put on dev" }),
+	"clean-up": msg({ message: "Clean up the workspace" }),
+};

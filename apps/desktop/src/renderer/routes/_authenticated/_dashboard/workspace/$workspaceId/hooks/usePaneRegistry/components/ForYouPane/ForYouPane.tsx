@@ -11,8 +11,11 @@ import {
 } from "./components/ForYouActionCard";
 import { ForYouView } from "./components/ForYouView";
 import { PlanDetail } from "./components/PlanDetail";
+import type { PlanTableEntry } from "./components/PlanTable";
 import { useOverviewData } from "./hooks/useOverviewData";
+import { usePlanCommands } from "./hooks/usePlanCommands";
 import { chooseRunWorkspace } from "./utils/chooseRunWorkspace";
+import { planStatus } from "./utils/planStatus";
 
 interface ForYouPaneProps {
 	workspaceId: string;
@@ -44,10 +47,28 @@ export function ForYouPane({
 	defaultView,
 	onStateChange,
 }: ForYouPaneProps) {
-	const { questions, sessions, forYou } = useOverviewData(workspaceId);
+	const { questions, sessions, forYou, marks } = useOverviewData(workspaceId);
 	const { model, now } = forYou;
 	const { rows } = sessions;
 	const actions = useSessionActions();
+	const commands = usePlanCommands({
+		rows,
+		now: sessions.now,
+		sendMessage: actions.sendMessage,
+		marks,
+	});
+	const planEntries = useMemo<PlanTableEntry[]>(
+		() =>
+			model.plans.map((plan) => {
+				const marked = marks.marked.has(plan.plan.key);
+				return {
+					model: plan,
+					marked,
+					status: planStatus(plan, rows, marked, sessions.now),
+				};
+			}),
+		[model.plans, rows, marks.marked, sessions.now],
+	);
 	const plan = state.plan;
 	const selected = plan
 		? (model.plans.find((entry) => entry.plan.key === plan) ??
@@ -137,14 +158,17 @@ export function ForYouPane({
 					<ForYouView
 						projectName={forYou.projectName ?? sessions.projectName}
 						model={model}
+						planEntries={planEntries}
+						commands={commands}
 						rows={rows}
 						statusState={sessions.statusState}
 						plansState={forYou.plansState}
 						asOf={forYou.asOf}
 						now={sessions.now}
 						workspaceNames={projectNames}
-						view={state.view ?? defaultView}
-						onViewChange={(view) => onStateChange({ ...state, view })}
+						state={state}
+						onStateChange={(patch) => onStateChange({ ...state, ...patch })}
+						defaultView={defaultView}
 						onOpenPlan={openPlan}
 						actions={actions}
 						renderAction={renderAction}

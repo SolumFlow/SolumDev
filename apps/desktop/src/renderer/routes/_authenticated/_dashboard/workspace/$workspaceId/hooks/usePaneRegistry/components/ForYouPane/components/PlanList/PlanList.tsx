@@ -1,41 +1,64 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatClockTime } from "@superset/i18n/format";
-import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
-import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
-import type { ModelPlan } from "../../utils/buildForYouModel";
-import { PlanRow } from "../PlanRow";
+import type { PlanGrouping } from "../../../../../../types";
+import { GroupingPicker } from "../../../GroupingPicker";
+import type { PlanCommands } from "../../hooks/usePlanCommands";
+import type { PlanSort } from "../../utils/sortAndGroupPlans";
+import { PlanTable, type PlanTableEntry } from "../PlanTable";
 
 interface PlanListProps {
-	plans: ModelPlan<ForYouAction, SessionQuestionSet>[];
+	entries: PlanTableEntry[];
 	now: number;
 	asOf: { ref: string; fetchedAt: number | null } | null;
 	plansState: "loading" | "ready" | "unavailable";
+	sort: PlanSort | undefined;
+	grouping: PlanGrouping;
+	onSortChange: (sort: PlanSort) => void;
+	onGroupingChange: (grouping: PlanGrouping) => void;
+	commands: PlanCommands;
 	onOpenPlan: (key: string) => void;
 }
 
 /** Every plan of the project, as of the base branch and the workspaces on top. */
 export function PlanList({
-	plans,
+	entries,
 	now,
 	asOf,
 	plansState,
+	sort,
+	grouping,
+	onSortChange,
+	onGroupingChange,
+	commands,
 	onOpenPlan,
 }: PlanListProps) {
 	const { t } = useLingui();
 	return (
 		<section
 			aria-label={t({ message: "Plans" })}
-			className="flex flex-col gap-1"
+			className="flex flex-col gap-2"
 		>
-			{asOf && (
-				<p className="m-0 text-[11px] text-muted-foreground">
-					{asOf.fetchedAt
-						? t({
-								message: `as on ${asOf.ref} at ${formatClockTime(asOf.fetchedAt)}`,
-							})
-						: t({ message: `as on ${asOf.ref}` })}
-				</p>
-			)}
+			<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+				{asOf && (
+					<p className="m-0 text-[11px] text-muted-foreground">
+						{asOf.fetchedAt
+							? t({
+									message: `as on ${asOf.ref} at ${formatClockTime(asOf.fetchedAt)}`,
+								})
+							: t({ message: `as on ${asOf.ref}` })}
+					</p>
+				)}
+				<div className="ml-auto">
+					<GroupingPicker
+						value={grouping}
+						onChange={onGroupingChange}
+						options={[
+							{ value: "status", label: t({ message: "By status" }) },
+							{ value: "none", label: t({ message: "None" }) },
+						]}
+					/>
+				</div>
+			</div>
 			{plansState === "unavailable" && (
 				<output className="block rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
 					<Trans>
@@ -44,21 +67,21 @@ export function PlanList({
 					</Trans>
 				</output>
 			)}
-			{plansState === "ready" && plans.length === 0 && (
+			{plansState === "ready" && entries.length === 0 ? (
 				<p className="m-0 py-3 text-xs text-muted-foreground">
 					<Trans>No open plans found in plans/ of this project.</Trans>
 				</p>
+			) : (
+				<PlanTable
+					entries={entries}
+					sort={sort}
+					grouping={grouping}
+					onSortChange={onSortChange}
+					now={now}
+					commands={commands}
+					onOpenPlan={onOpenPlan}
+				/>
 			)}
-			<div className="flex flex-col">
-				{plans.map((plan) => (
-					<PlanRow
-						key={plan.plan.key}
-						model={plan}
-						now={now}
-						onOpen={() => onOpenPlan(plan.plan.key)}
-					/>
-				))}
-			</div>
 		</section>
 	);
 }

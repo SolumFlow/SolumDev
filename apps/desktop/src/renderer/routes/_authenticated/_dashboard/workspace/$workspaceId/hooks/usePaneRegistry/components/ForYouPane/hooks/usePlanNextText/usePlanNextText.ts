@@ -1,0 +1,44 @@
+import { plural } from "@lingui/core/macro";
+import { useLingui } from "@lingui/react/macro";
+import { formatElapsed } from "@superset/i18n/format";
+import { useCallback } from "react";
+import { useDescribeCheck } from "../../../SessionsPane/hooks/useDescribeCheck";
+import type { PlanNextStep } from "../../utils/planStatus";
+
+/** What a plan needs now, in one short sentence. */
+export function usePlanNextText(
+	now: number,
+): (next: PlanNextStep | null) => string | null {
+	const { t } = useLingui();
+	const describeCheck = useDescribeCheck(now);
+	return useCallback(
+		(next) => {
+			if (!next) return null;
+			switch (next.kind) {
+				case "needs":
+				case "step":
+					return next.text;
+				case "waiting":
+					return t({
+						message: plural(next.count, {
+							one: "# thing for you",
+							other: "# things for you",
+						}),
+					});
+				case "check":
+					return describeCheck(next.check);
+				case "quiet": {
+					const elapsed = formatElapsed(next.since, now);
+					return t({ message: `no word for ${elapsed}` });
+				}
+				case "clean-up": {
+					const { name, mergedIntoBase } = next.workspace;
+					return mergedIntoBase
+						? t({ message: `${name} is in dev; clean up the workspace` })
+						: t({ message: `${name} is not in dev yet` });
+				}
+			}
+		},
+		[t, now, describeCheck],
+	);
+}

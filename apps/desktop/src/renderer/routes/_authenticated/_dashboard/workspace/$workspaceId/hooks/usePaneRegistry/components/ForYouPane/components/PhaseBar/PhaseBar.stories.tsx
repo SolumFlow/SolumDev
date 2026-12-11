@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, waitFor, within } from "storybook/test";
 import { PhaseBar } from "./PhaseBar";
 
 const meta = {
@@ -33,5 +34,20 @@ export const AllDone: Story = {
 			{ n: 2, title: "Write events", state: "done" },
 			{ n: 3, title: "Wrap-up", state: "done" },
 		],
+	},
+};
+
+export const TooltipOnFocus: Story = {
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const block = canvas.getByLabelText("Phase 3 · Mail provider: running");
+		block.focus();
+		const body = within(canvasElement.ownerDocument.body);
+		await waitFor(() =>
+			expect(body.getByRole("tooltip")).toHaveTextContent(
+				"Phase 3 · Mail provider",
+			),
+		);
+		await expect(canvas.queryByTitle(/Phase/)).toBeNull();
 	},
 };

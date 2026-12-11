@@ -2,29 +2,35 @@ import { Trans } from "@lingui/react/macro";
 import type { ReactNode } from "react";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
-import type { OverviewView } from "../../../../../../types";
+import type { OverviewPaneState } from "../../../../../../types";
 import { SessionsList } from "../../../SessionsPane/components/SessionsList";
 import { VoormanCard } from "../../../SessionsPane/components/VoormanCard";
 import type { SessionActions } from "../../../SessionsPane/hooks/useSessionActions";
 import type { SessionStatusState } from "../../../SessionsPane/hooks/useSessionStatus";
 import type { SessionRow } from "../../../SessionsPane/utils/deriveSessionRows";
+import type { PlanCommands } from "../../hooks/usePlanCommands";
 import type { ForYouModel } from "../../utils/buildForYouModel";
 import { FirstThis } from "../FirstThis";
 import { ForYouTabs } from "../ForYouTabs";
 import { OverviewHeader } from "../OverviewHeader";
 import { PlanList } from "../PlanList";
+import type { PlanTableEntry } from "../PlanTable";
 
 export interface ForYouViewProps {
 	projectName: string | null;
 	model: ForYouModel<ForYouAction, SessionQuestionSet>;
+	planEntries: PlanTableEntry[];
+	commands: PlanCommands;
 	rows: SessionRow[];
 	statusState: SessionStatusState;
 	plansState: "loading" | "ready" | "unavailable";
 	asOf: { ref: string; fetchedAt: number | null } | null;
 	now: number;
 	workspaceNames: ReadonlyMap<string, string>;
-	view: OverviewView;
-	onViewChange: (view: OverviewView) => void;
+	/** The view, sort and grouping this tab keeps. */
+	state: OverviewPaneState;
+	onStateChange: (patch: Partial<OverviewPaneState>) => void;
+	defaultView: NonNullable<OverviewPaneState["view"]>;
 	onOpenPlan: (key: string) => void;
 	actions: SessionActions;
 	renderAction: (action: ForYouAction) => ReactNode;
@@ -36,14 +42,17 @@ export interface ForYouViewProps {
 export function ForYouView({
 	projectName,
 	model,
+	planEntries,
+	commands,
 	rows,
 	statusState,
 	plansState,
 	asOf,
 	now,
 	workspaceNames,
-	view,
-	onViewChange,
+	state,
+	onStateChange,
+	defaultView,
 	onOpenPlan,
 	actions,
 	renderAction,
@@ -75,16 +84,21 @@ export function ForYouView({
 				onWithdraw={onWithdraw}
 			/>
 			<ForYouTabs
-				view={view}
-				onViewChange={onViewChange}
-				planCount={model.plans.length}
+				view={state.view ?? defaultView}
+				onViewChange={(view) => onStateChange({ view })}
+				planCount={planEntries.length}
 				sessionCount={rows.length - (voorman ? 1 : 0)}
 				plans={
 					<PlanList
-						plans={model.plans}
+						entries={planEntries}
 						now={now}
 						asOf={asOf}
 						plansState={plansState}
+						sort={state.planSort}
+						grouping={state.planGroup ?? "status"}
+						onSortChange={(planSort) => onStateChange({ planSort })}
+						onGroupingChange={(planGroup) => onStateChange({ planGroup })}
+						commands={commands}
 						onOpenPlan={onOpenPlan}
 					/>
 				}
@@ -95,6 +109,10 @@ export function ForYouView({
 						statusState={statusState}
 						now={now}
 						actions={actions}
+						sort={state.sessionSort}
+						grouping={state.sessionGroup ?? "plan"}
+						onSortChange={(sessionSort) => onStateChange({ sessionSort })}
+						onGroupingChange={(sessionGroup) => onStateChange({ sessionGroup })}
 					/>
 				}
 			/>

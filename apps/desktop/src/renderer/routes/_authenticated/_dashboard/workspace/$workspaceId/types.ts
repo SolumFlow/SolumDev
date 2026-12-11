@@ -148,11 +148,23 @@ export interface ReviewPaneData {
 
 export type OverviewView = "plans" | "sessions";
 
+export type SortDirection = "asc" | "desc";
+
+export type PlanSortColumn = "plan" | "status" | "phases" | "updated";
+export type PlanGrouping = "status" | "none";
+
+export type SessionSortColumn = "session" | "status" | "checks";
+export type SessionGrouping = "plan" | "status" | "none";
+
 /** What the For you tab keeps per pane: a few short values, gone with the pane. */
 export interface OverviewPaneState {
 	view?: OverviewView;
 	/** The plan folder whose detail page is open. */
 	plan?: string;
+	planSort?: { column: PlanSortColumn; direction: SortDirection };
+	planGroup?: PlanGrouping;
+	sessionSort?: { column: SessionSortColumn; direction: SortDirection };
+	sessionGroup?: SessionGrouping;
 }
 
 /** An older Sessions tab; it shows the For you tab on its sessions. */

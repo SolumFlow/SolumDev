@@ -41,6 +41,8 @@ export interface PlanStatus {
 	next: PlanNextStep | null;
 	/** The plan's own session rows: by status file or by workspace. */
 	rows: SessionRow[];
+	/** The last word from the plan files or its sessions. */
+	updatedAt: number | null;
 }
 
 const FINISHED = new Set(["completed", "cancelled", "done"]);
@@ -103,7 +105,18 @@ export function planStatus(
 	now: number,
 ): PlanStatus {
 	const rows = planRows(model, allRows);
-	if (marked) return { kind: "done", next: null, rows };
+	const updatedAt = lastWord(model, rows);
+	return { ...decide(model, rows, marked, now, updatedAt), rows, updatedAt };
+}
+
+function decide(
+	model: ModelPlan<ActionInput, QuestionSetInput>,
+	rows: SessionRow[],
+	marked: boolean,
+	now: number,
+	since: number | null,
+): Pick<PlanStatus, "kind" | "next"> {
+	if (marked) return { kind: "done", next: null };
 
 	const needs = rows
 		.map((row) => activityOf(row)?.needs)
@@ -117,7 +130,6 @@ export function planStatus(
 			next: needs
 				? { kind: "needs", text: needs }
 				: { kind: "waiting", count: Math.max(model.waitingCount, 1) },
-			rows,
 		};
 	}
 
@@ -128,7 +140,7 @@ export function planStatus(
 		checks.find((check) => check.state === "queued") ??
 		checks.find((check) => check.state === "running" && !check.stale);
 	if (activeCheck) {
-		return { kind: "check", next: { kind: "check", check: activeCheck }, rows };
+		return { kind: "check", next: { kind: "check", check: activeCheck } };
 	}
 
 	const working = rows.find((row) => row.agentStatus === "working");
@@ -137,7 +149,6 @@ export function planStatus(
 		return {
 			kind: "running",
 			next: step ? { kind: "step", text: step } : null,
-			rows,
 		};
 	}
 
@@ -150,23 +161,20 @@ export function planStatus(
 			? {
 					kind: "done-open",
 					next: { kind: "clean-up", workspace: left },
-					rows,
 				}
-			: { kind: "done", next: null, rows };
+			: { kind: "done", next: null };
 	}
 
 	if (model.phases.every((phase) => phase.state === "later")) {
-		return { kind: "later", next: null, rows };
+		return { kind: "later", next: null };
 	}
 
-	const since = lastWord(model, rows);
 	if (since !== null && now - since > STUCK_AFTER_MS) {
-		return { kind: "stuck", next: { kind: "quiet", since }, rows };
+		return { kind: "stuck", next: { kind: "quiet", since } };
 	}
 	const step = rows.map((row) => activityOf(row)?.step).find(Boolean);
 	return {
 		kind: "running",
 		next: step ? { kind: "step", text: step } : null,
-		rows,
 	};
 }

@@ -71,9 +71,12 @@ export function usePlanMarks(projectId: string | null): {
 		},
 		[activeHostUrl, projectId, queryClient],
 	);
-	return {
-		marked,
-		set: useCallback((plan) => change(plan, "set"), [change]),
-		clear: useCallback((plan) => change(plan, "clear"), [change]),
-	};
+	return useMemo(
+		() => ({
+			marked,
+			set: (plan: string) => change(plan, "set"),
+			clear: (plan: string) => change(plan, "clear"),
+		}),
+		[marked, change],
+	);
 }

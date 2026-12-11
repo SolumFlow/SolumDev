@@ -8,14 +8,20 @@ import {
 	FINISHED_PLAN,
 	INVOICE_PLAN,
 	MAIL_KEY_ACTION,
+	NOOP_PLAN_COMMANDS,
 	NOOP_SESSION_ACTIONS,
 	NOTES_PLAN,
 	NOW,
 	SEARCH_PLAN,
 	SESSION_ROWS,
 } from "../../fixtures";
-import { buildForYouModel } from "../../utils/buildForYouModel";
+import {
+	buildForYouModel,
+	type ForYouModel,
+} from "../../utils/buildForYouModel";
+import { planStatus } from "../../utils/planStatus";
 import { ActionCard } from "../ActionCard";
+import type { PlanTableEntry } from "../PlanTable";
 import { ForYouView } from "./ForYouView";
 
 const MODEL = buildForYouModel(
@@ -23,6 +29,18 @@ const MODEL = buildForYouModel(
 	[MAIL_KEY_ACTION, DNS_ACTION],
 	[CALENDAR_QUESTIONS],
 );
+
+function entriesOf(
+	// biome-ignore lint/suspicious/noExplicitAny: the fixtures mix action and question types
+	model: ForYouModel<any, any>,
+	marked: string[] = [],
+): PlanTableEntry[] {
+	return model.plans.map((plan) => ({
+		model: plan,
+		marked: marked.includes(plan.plan.key),
+		status: planStatus(plan, SESSION_ROWS, marked.includes(plan.plan.key), NOW),
+	}));
+}
 
 const meta = {
 	component: ForYouView,
@@ -36,6 +54,8 @@ const meta = {
 	args: {
 		projectName: "Billing app",
 		model: MODEL,
+		planEntries: entriesOf(MODEL, [NOTES_PLAN.key]),
+		commands: NOOP_PLAN_COMMANDS,
 		rows: SESSION_ROWS,
 		statusState: "ready",
 		plansState: "ready",
@@ -44,8 +64,9 @@ const meta = {
 		workspaceNames: new Map(
 			SESSION_ROWS.map((row) => [row.workspaceId, row.name]),
 		),
-		view: "plans",
-		onViewChange: fn(),
+		state: {},
+		onStateChange: fn(),
+		defaultView: "plans",
 		onOpenPlan: fn(),
 		actions: NOOP_SESSION_ACTIONS,
 		renderAction: (action) => <ActionCard action={action} now={NOW} />,
@@ -73,12 +94,12 @@ export const Plans: Story = {
 		await expect(canvas.getAllByText(question)).toHaveLength(1);
 		await expect(canvas.getAllByText(MAIL_KEY_ACTION.title).length).toBe(1);
 		await userEvent.click(canvas.getByRole("tab", { name: /Sessions/ }));
-		await expect(args.onViewChange).toHaveBeenCalledWith("sessions");
+		await expect(args.onStateChange).toHaveBeenCalledWith({ view: "sessions" });
 	},
 };
 
 export const Sessions: Story = {
-	args: { view: "sessions" },
+	args: { state: { view: "sessions" } },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.getByRole("tab", { name: /Sessions/ })).toHaveAttribute(
@@ -89,11 +110,10 @@ export const Sessions: Story = {
 	},
 };
 
+const CALM = buildForYouModel([SEARCH_PLAN, NOTES_PLAN], [], []);
+
 export const NothingWaits: Story = {
-	args: {
-		model: buildForYouModel([SEARCH_PLAN, NOTES_PLAN], [], []),
-		rows: [],
-	},
+	args: { model: CALM, planEntries: entriesOf(CALM), rows: [] },
 };
 
 export const HostDown: Story = {
@@ -101,6 +121,7 @@ export const HostDown: Story = {
 		statusState: "unavailable",
 		plansState: "unavailable",
 		model: buildForYouModel([], [MAIL_KEY_ACTION], []),
+		planEntries: [],
 		asOf: null,
 	},
 };

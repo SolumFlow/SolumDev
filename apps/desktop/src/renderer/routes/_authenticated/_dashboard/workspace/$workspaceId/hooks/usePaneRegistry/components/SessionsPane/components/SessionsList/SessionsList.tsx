@@ -2,6 +2,12 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Checkbox } from "@superset/ui/checkbox";
 import { cn } from "@superset/ui/utils";
 import { useId, useMemo, useState } from "react";
+import type {
+	SessionGrouping,
+	SessionSortColumn,
+} from "../../../../../../types";
+import { GroupingPicker } from "../../../GroupingPicker";
+import { SortButton } from "../../../SortButton";
 import {
 	MEDIUM_UP_CLASS,
 	SESSION_GRID_CLASS,
@@ -10,7 +16,13 @@ import {
 import type { SessionActions } from "../../hooks/useSessionActions";
 import type { SessionStatusState } from "../../hooks/useSessionStatus";
 import type { SessionRow as SessionRowData } from "../../utils/deriveSessionRows";
-import { groupSessionsByPlan } from "../../utils/groupSessionsByPlan";
+import {
+	nextSessionSort,
+	type SessionGroup,
+	type SessionSort,
+	type SessionStatusGroup,
+	sortAndGroupSessions,
+} from "../../utils/sortAndGroupSessions";
 import { PlanGroup } from "../PlanGroup";
 import { SessionRow } from "../SessionRow";
 import { SessionsSummary } from "../SessionsSummary";
@@ -21,22 +33,50 @@ interface SessionsListProps {
 	statusState: SessionStatusState;
 	now: number;
 	actions: SessionActions;
+	sort: SessionSort | undefined;
+	grouping: SessionGrouping;
+	onSortChange: (sort: SessionSort) => void;
+	onGroupingChange: (grouping: SessionGrouping) => void;
 }
 
-/** Every session of the project except the voorman, grouped by plan. */
+/** Every session of the project except the voorman, grouped by plan, by status or not at all. */
 export function SessionsList({
 	rows,
 	projectName,
 	statusState,
 	now,
 	actions,
+	sort,
+	grouping,
+	onSortChange,
+	onGroupingChange,
 }: SessionsListProps) {
 	const { t } = useLingui();
+	const statusHeading: Record<SessionStatusGroup, string> = {
+		you: t({ message: "Waiting on you" }),
+		failed: t({ message: "Failed" }),
+		check: t({ message: "On the test server" }),
+		working: t({ message: "Working" }),
+		idle: t({ message: "Idle" }),
+	};
+	const headingOf = (group: SessionGroup): string | null => {
+		if (group.kind === "plan") return group.plan;
+		if (group.kind === "status") return statusHeading[group.key];
+		return null;
+	};
+	const sortHeading = (column: SessionSortColumn, label: string) => (
+		<SortButton
+			direction={sort?.column === column ? sort.direction : undefined}
+			onClick={() => onSortChange(nextSessionSort(sort, column))}
+		>
+			{label}
+		</SortButton>
+	);
 	const showIdleId = useId();
 	const [showIdle, setShowIdle] = useState(true);
 	const [openIds, setOpenIds] = useState<ReadonlySet<string>>(new Set());
 	const { voorman, groups } = useMemo(() => {
-		const { voorman, groups } = groupSessionsByPlan(rows);
+		const { voorman, groups } = sortAndGroupSessions(rows, sort, grouping);
 		return {
 			voorman,
 			groups: groups
@@ -48,14 +88,17 @@ export function SessionsList({
 				}))
 				.filter((group) => group.rows.length > 0),
 		};
-	}, [rows, showIdle]);
+	}, [rows, showIdle, sort, grouping]);
 	const sessionRows = voorman ? rows.filter((row) => row !== voorman) : rows;
 	const sessionCount = sessionRows.length;
 	const visibleCount = groups.reduce(
 		(total, group) => total + group.rows.length,
 		0,
 	);
-	const showGroupHeadings = groups.some((group) => group.plan !== null);
+	const showGroupHeadings =
+		grouping === "status" ||
+		(grouping === "plan" &&
+			groups.some((group) => group.kind === "plan" && group.plan !== null));
 	const toggle = (id: string) =>
 		setOpenIds((previous) => {
 			const next = new Set(previous);
@@ -67,9 +110,20 @@ export function SessionsList({
 		<div className="flex flex-col gap-3">
 			<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
 				<SessionsSummary rows={sessionRows} />
+				<div className="ml-auto">
+					<GroupingPicker
+						value={grouping}
+						onChange={onGroupingChange}
+						options={[
+							{ value: "plan", label: t({ message: "By plan" }) },
+							{ value: "status", label: t({ message: "By status" }) },
+							{ value: "none", label: t({ message: "None" }) },
+						]}
+					/>
+				</div>
 				<label
 					htmlFor={showIdleId}
-					className="ml-auto flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground"
+					className="flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground"
 				>
 					<Checkbox
 						id={showIdleId}
@@ -90,24 +144,19 @@ export function SessionsList({
 			) : (
 				<section aria-label={t({ message: "All sessions" })}>
 					<div
-						aria-hidden
 						className={cn(
 							SESSION_GRID_CLASS,
 							"px-[11px] pb-0.5 text-[11px] font-semibold text-muted-foreground/80",
 						)}
 					>
 						<span />
-						<span>
-							<Trans>Session</Trans>
-						</span>
+						<span>{sortHeading("session", t({ message: "Session" }))}</span>
 						<span className={MEDIUM_UP_CLASS}>
 							<Trans>Working on</Trans>
 						</span>
-						<span>
-							<Trans>Waiting on</Trans>
-						</span>
+						<span>{sortHeading("status", t({ message: "Waiting on" }))}</span>
 						<span className={WIDE_ONLY_CLASS}>
-							<Trans>Checks</Trans>
+							{sortHeading("checks", t({ message: "Checks" }))}
 						</span>
 						<span className={WIDE_ONLY_CLASS}>
 							<Trans>Worktree</Trans>
@@ -134,7 +183,7 @@ export function SessionsList({
 							return showGroupHeadings ? (
 								<PlanGroup
 									key={group.key}
-									plan={group.plan}
+									plan={headingOf(group)}
 									count={group.rows.length}
 								>
 									{items}

@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
 import type { ModelPhase, PhaseState } from "../../utils/buildForYouModel";
 
@@ -9,32 +10,71 @@ const STATE_CLASS: Record<PhaseState, string> = {
 	later: "border border-border",
 };
 
+type BarPhase = Pick<ModelPhase, "n" | "state" | "title"> &
+	Partial<Pick<ModelPhase, "sessionName">>;
+
 interface PhaseBarProps {
-	phases: Pick<ModelPhase, "n" | "state" | "title">[];
+	phases: BarPhase[];
 	className?: string;
+	/** Jumps to a phase; without it a block only explains itself. */
+	onPhaseClick?: (n: number) => void;
 }
 
-/** One block per phase: done, running, waiting on you, or not started. */
-export function PhaseBar({ phases, className }: PhaseBarProps) {
+/** One block per phase: done, running, waiting on you, or not started. Hover or focus a block for its name. */
+export function PhaseBar({ phases, className, onPhaseClick }: PhaseBarProps) {
 	const { t } = useLingui();
 	const done = phases.filter((phase) => phase.state === "done").length;
 	const total = phases.length;
+	const stateText = (phase: BarPhase): string => {
+		switch (phase.state) {
+			case "done":
+				return t({ message: "done" });
+			case "running":
+				return phase.sessionName
+					? t({ message: `running in ${phase.sessionName}` })
+					: t({ message: "running" });
+			case "you":
+				return t({ message: "waiting on you" });
+			case "later":
+				return t({ message: "not started" });
+		}
+	};
 	return (
-		<span
-			role="img"
+		<ul
 			aria-label={t({ message: `${done} of ${total} phases done` })}
-			className={cn("flex h-1.5 items-stretch gap-0.5", className)}
+			className={cn(
+				"m-0 flex h-1.5 list-none items-stretch gap-0.5 p-0",
+				className,
+			)}
 		>
-			{phases.map((phase) => (
-				<span
-					key={phase.n}
-					title={`${phase.n} · ${phase.title}`}
-					className={cn(
-						"min-w-1 flex-1 rounded-full",
-						STATE_CLASS[phase.state],
-					)}
-				/>
-			))}
-		</span>
+			{phases.map((phase) => {
+				const heading = t({ message: `Phase ${phase.n} · ${phase.title}` });
+				const state = stateText(phase);
+				return (
+					<li key={phase.n} className="flex min-w-1 flex-1">
+						<Tooltip>
+							<TooltipTrigger asChild>
+								<button
+									type="button"
+									aria-label={`${heading}: ${state}`}
+									onClick={
+										onPhaseClick ? () => onPhaseClick(phase.n) : undefined
+									}
+									className={cn(
+										"w-full rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
+										!onPhaseClick && "cursor-default",
+										STATE_CLASS[phase.state],
+									)}
+								/>
+							</TooltipTrigger>
+							<TooltipContent side="top" className="flex flex-col gap-0.5">
+								<span className="font-medium">{heading}</span>
+								<span className="opacity-80">{state}</span>
+							</TooltipContent>
+						</Tooltip>
+					</li>
+				);
+			})}
+		</ul>
 	);
 }

@@ -1,0 +1,1 @@
+export { useDescribeCheck } from "./useDescribeCheck";
