@@ -150,3 +150,33 @@ test("a finished plan stays while a workspace of it is left, and says whether th
 		{ workspaceId: "ws-ahead", name: "ahead", mergedIntoBase: false },
 	]);
 });
+
+test("a workspace just made from dev, with no work of its own, is not in dev yet", async () => {
+	const { repo, git } = await fixture.repoWithDev({
+		"plans/261206-fresh/plan.md": planFile("Fresh plan").replace(
+			"status: in-progress",
+			"status: pending\nbranch: feature-fresh",
+		),
+		"plans/261206-fresh/phase-01-a.md": phaseFile(1, "pending"),
+	});
+	const fresh = await fixture.tempDir();
+	await git("worktree", "add", "-b", "feature-fresh", join(fresh, "wt"));
+	const db = database(repo);
+	db.insert(workspaces)
+		.values({
+			id: "ws-fresh",
+			projectId: "p-1",
+			worktreePath: join(fresh, "wt"),
+			branch: "feature-fresh",
+			name: "fresh",
+		})
+		.run();
+
+	const result = await listPlanProgress({ db }, "p-1");
+
+	const plan = result.plans.find((item) => item.key === "261206-fresh");
+	expect(plan?.workspaces).toEqual([
+		{ workspaceId: "ws-fresh", name: "fresh", mergedIntoBase: false },
+	]);
+	expect(plan?.location?.where).toBe("unknown");
+});

@@ -23,7 +23,7 @@ import {
 	changedPlanFolders,
 	readPlanFilesFromWorktree,
 } from "./read-plans-from-worktree";
-import { isHeadInRef } from "./run-git";
+import { isBranchUntouched, isHeadInRef } from "./run-git";
 
 export interface PlanProgressSource {
 	repoPath: string;
@@ -70,6 +70,16 @@ function titleIndex(plans: Map<string, PlanRecord>): Map<string, string> {
 	return byTitle;
 }
 
+/** A workspace whose branch was just made from the base is in it, but none of its work is. */
+async function isMergedInto(
+	worktreePath: string,
+	ref: string,
+): Promise<boolean | null> {
+	const inRef = await isHeadInRef(worktreePath, ref);
+	if (inRef !== true) return inRef;
+	return !(await isBranchUntouched(worktreePath));
+}
+
 async function readWorktree(
 	workspace: { id: string; name: string; branch: string; worktreePath: string },
 	ref: string | null,
@@ -95,7 +105,9 @@ async function readWorktree(
 		workspaceId: workspace.id,
 		name: workspace.name || workspace.branch,
 		branch: workspace.branch,
-		mergedIntoBase: ref ? await isHeadInRef(workspace.worktreePath, ref) : null,
+		mergedIntoBase: ref
+			? await isMergedInto(workspace.worktreePath, ref)
+			: null,
 		plans: buildPlansFromFiles(files),
 		session: session
 			? { plan: session.plan ?? null, phase: session.phase?.current ?? null }

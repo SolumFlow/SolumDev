@@ -98,3 +98,27 @@ test("a workspace that is gone loses its watches", async () => {
 	await watcher.sync();
 	expect(watcher.watchedCount()).toBe(0);
 });
+
+test("the first status file of a workspace, which creates its folder, is reported when the folder is found", async () => {
+	const root = await worktree();
+	await rm(join(root, ".git", "paradev"), { recursive: true });
+	const { watcher, changes, nextChange } = setup([
+		{ workspaceId: "w1", projectId: "p1", worktreePath: root },
+	]);
+	watcher.touch("p1");
+	await watcher.sync();
+	while (watcher.watchedCount() !== 1) {
+		await new Promise((settle) => setTimeout(settle, 10));
+	}
+	await mkdir(join(root, ".git", "paradev"));
+	await writeFile(
+		join(root, ".git", "paradev", "session.json"),
+		JSON.stringify({ step: "first", updatedAt: "2026-12-11T18:00:00Z" }),
+	);
+	await new Promise((settle) => setTimeout(settle, 300));
+	const changed = nextChange();
+	await watcher.sync();
+	expect(watcher.watchedCount()).toBe(2);
+	await changed;
+	expect(changes).toEqual([{ projectId: "p1", session: true, plans: false }]);
+});

@@ -45,3 +45,20 @@ export async function isHeadInRef(
 		return (error as { exitCode?: number }).exitCode === 1 ? false : null;
 	}
 }
+
+/** Whether the branch checked out in `cwd` still points where it was made, so none of its work is anywhere yet. */
+export async function isBranchUntouched(cwd: string): Promise<boolean> {
+	try {
+		const branch = (await runGit(cwd, ["symbolic-ref", "-q", "HEAD"]))
+			.toString("utf8")
+			.trim();
+		const [head, history] = await Promise.all([
+			runGit(cwd, ["rev-parse", "HEAD"]),
+			runGit(cwd, ["reflog", "show", "--format=%H", branch]),
+		]);
+		const made = history.toString("utf8").trim().split("\n").at(-1);
+		return made !== undefined && made === head.toString("utf8").trim();
+	} catch {
+		return false;
+	}
+}

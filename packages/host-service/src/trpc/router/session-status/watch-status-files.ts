@@ -35,6 +35,8 @@ interface WorkspaceWatch {
 	projectId: string;
 	session: { close: () => void } | null;
 	plans: { close: () => void } | null;
+	/** A folder missing at an earlier sync: once it appears, the files in it are news. */
+	missing: { session: boolean; plans: boolean };
 }
 
 const STATUS_FILE = /^(session|checks)\.json/;
@@ -121,6 +123,7 @@ export class StatusFileWatcher {
 			projectId: workspace.projectId,
 			session: null,
 			plans: null,
+			missing: { session: false, plans: false },
 		};
 		this.watches.set(workspace.workspaceId, current);
 		if (!current.session) {
@@ -135,8 +138,10 @@ export class StatusFileWatcher {
 					},
 					() => {
 						current.session = null;
+						current.missing.session = true;
 					},
 				);
+				this.noteFound(current, "session");
 			}
 		}
 		if (!current.plans) {
@@ -147,8 +152,20 @@ export class StatusFileWatcher {
 				},
 				() => {
 					current.plans = null;
+					current.missing.plans = true;
 				},
 			);
+			this.noteFound(current, "plans");
+		}
+	}
+
+	/** The first status file of a workspace creates its folder: report it once the folder is watched. */
+	private noteFound(watch: WorkspaceWatch, kind: "session" | "plans"): void {
+		if (!watch[kind]) {
+			watch.missing[kind] = true;
+		} else if (watch.missing[kind]) {
+			watch.missing[kind] = false;
+			this.mark(watch.projectId, kind);
 		}
 	}
 
