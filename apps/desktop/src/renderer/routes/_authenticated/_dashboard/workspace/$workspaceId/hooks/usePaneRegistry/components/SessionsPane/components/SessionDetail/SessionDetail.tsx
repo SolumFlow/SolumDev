@@ -13,6 +13,7 @@ import type { SessionActions } from "../../hooks/useSessionActions";
 import type { SessionCheck, SessionRow } from "../../utils/deriveSessionRows";
 import { type SessionTone, toneTextClass } from "../../utils/sessionTone";
 import { PortButton } from "../PortButton";
+import { SessionActionsBar } from "../SessionActionsBar";
 
 const CHECK_TONE: Record<SessionCheck["state"], SessionTone> = {
 	passed: "ok",
@@ -23,6 +24,7 @@ const CHECK_TONE: Record<SessionCheck["state"], SessionTone> = {
 
 interface SessionDetailProps {
 	row: SessionRow;
+	voorman: SessionRow | null;
 	now: number;
 	statusReady: boolean;
 	actions: SessionActions;
@@ -38,6 +40,7 @@ function Heading({ children }: { children: React.ReactNode }) {
 
 export function SessionDetail({
 	row,
+	voorman,
 	now,
 	statusReady,
 	actions,
@@ -62,6 +65,14 @@ export function SessionDetail({
 			aria-label={t({ message: `Details of ${row.name}` })}
 			className="grid gap-6 border-t border-border px-2.5 pb-4 pt-3 @2xl:grid-cols-[1.1fr_1fr_1fr] @2xl:pl-[38px]"
 		>
+			<div className="@2xl:col-span-3">
+				<SessionActionsBar
+					row={row}
+					voorman={voorman}
+					now={now}
+					actions={actions}
+				/>
+			</div>
 			{activity?.needs && (
 				<p className="m-0 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 @2xl:col-span-3 dark:text-amber-300">
 					<span className="font-semibold">

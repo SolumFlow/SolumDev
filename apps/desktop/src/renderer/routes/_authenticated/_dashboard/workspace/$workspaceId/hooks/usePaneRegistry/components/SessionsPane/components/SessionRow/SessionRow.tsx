@@ -19,6 +19,7 @@ import { WorktreeCell } from "./components/WorktreeCell";
 
 interface SessionRowProps {
 	row: SessionRowData;
+	voorman: SessionRowData | null;
 	now: number;
 	statusReady: boolean;
 	open: boolean;
@@ -32,6 +33,7 @@ function Pending() {
 
 export function SessionRow({
 	row,
+	voorman,
 	now,
 	statusReady,
 	open,
@@ -149,6 +151,7 @@ export function SessionRow({
 			{open && (
 				<SessionDetail
 					row={row}
+					voorman={voorman}
 					now={now}
 					statusReady={statusReady}
 					actions={actions}

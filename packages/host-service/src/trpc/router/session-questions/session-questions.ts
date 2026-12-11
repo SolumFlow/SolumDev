@@ -3,12 +3,12 @@ import { TRPCError } from "@trpc/server";
 import { eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { workspaces } from "../../../db/schema";
-import type { TerminalSessionErrorKind } from "../../../terminal/terminal";
 import { sendToAgent } from "../../../terminal-agents/send-to-agent";
 import type { HostServiceContext } from "../../../types";
 import { protectedProcedure, queryProcedure, router } from "../../index";
 import { showDesktopNotification } from "../notifications/show-desktop-notification";
 import { resolveGitDir } from "../session-status/read-status-files";
+import { SESSION_GONE_KINDS } from "../session-status/send-session-message";
 import { toTerminalSessionError } from "../terminal/errors";
 import { formatAnswerMessage } from "./format-answer-message";
 import {
@@ -20,14 +20,6 @@ import {
 	recommendedFirst,
 	updateQuestionSets,
 } from "./questions-file";
-
-const SESSION_GONE_KINDS = new Set<TerminalSessionErrorKind>([
-	"SESSION_NOT_FOUND",
-	"SESSION_EXITED",
-	"SESSION_NOT_ACTIVE",
-	"WORKSPACE_NOT_FOUND",
-	"WORKTREE_GONE",
-]);
 
 type AnswerResult =
 	| { status: "sent" }

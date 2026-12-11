@@ -1,7 +1,9 @@
 import { z } from "zod";
-import { queryProcedure, router } from "../../index";
+import { sendToAgent } from "../../../terminal-agents/send-to-agent";
+import { protectedProcedure, queryProcedure, router } from "../../index";
 import { MAX_DIFF_STATS_BATCH, runStatusSnapshot } from "../git/git";
 import { readStatusFiles, resolveGitDir } from "./read-status-files";
+import { sendSessionMessage } from "./send-session-message";
 import { summarizeWorktree } from "./summarize-worktree";
 
 const CONCURRENT_WORKSPACES = 4;
@@ -54,5 +56,34 @@ export const sessionStatusRouter = router({
 					return status ? [{ workspaceId, ...status }] : [];
 				}),
 			};
+		}),
+
+	/** A message from the sessions overview, typed into the agent of a terminal. */
+	sendMessage: protectedProcedure
+		.input(
+			z.object({
+				workspaceId: z.string().min(1),
+				terminalId: z.string().min(1),
+				text: z.string().trim().min(1).max(4000),
+			}),
+		)
+		.mutation(({ ctx, input }) => {
+			const binding = ctx.terminalAgentStore.getChatOrTerminalAgent(
+				input.terminalId,
+			);
+			return sendSessionMessage({
+				agentRunning: binding !== undefined && binding.endedAt === undefined,
+				send: () =>
+					sendToAgent({
+						terminalId: input.terminalId,
+						workspaceId: input.workspaceId,
+						text: input.text,
+						submit: true,
+						db: ctx.db,
+						eventBus: ctx.eventBus,
+						terminalAgentStore: ctx.terminalAgentStore,
+						chatRuntime: () => ctx.runtime.chat?.(),
+					}),
+			});
 		}),
 });

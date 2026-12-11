@@ -1,7 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
-import { LuSquareTerminal } from "react-icons/lu";
+import { LuPlay, LuSquareTerminal } from "react-icons/lu";
 import type { SessionActions } from "../../hooks/useSessionActions";
 import type { SessionRow } from "../../utils/deriveSessionRows";
 import { toneChipClass } from "../../utils/sessionTone";
@@ -53,10 +53,20 @@ export function VoormanCard({ row, now, actions }: VoormanCardProps) {
 					{activity.step}
 				</span>
 			)}
+			{!alive && (
+				<Button
+					size="xs"
+					className="ml-auto"
+					onClick={() => void actions.startVoorman(row.workspaceId)}
+				>
+					<LuPlay />
+					<Trans>Start voorman</Trans>
+				</Button>
+			)}
 			<Button
 				size="xs"
 				variant="outline"
-				className="ml-auto"
+				className={alive ? "ml-auto" : undefined}
 				onClick={() =>
 					actions.openTerminal(row.workspaceId, row.agentTerminalId)
 				}

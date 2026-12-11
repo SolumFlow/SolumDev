@@ -149,6 +149,7 @@ export function SessionsPane({ workspaceId }: SessionsPaneProps) {
 									<SessionRow
 										key={row.workspaceId}
 										row={row}
+										voorman={voorman}
 										now={now}
 										statusReady={statusState === "ready"}
 										open={openIds.has(row.workspaceId)}
