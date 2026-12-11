@@ -4,13 +4,27 @@ import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
+import type { SessionActions } from "../../../SessionsPane/hooks/useSessionActions";
+import type { SessionRow } from "../../../SessionsPane/utils/deriveSessionRows";
 import type { ModelPhase } from "../../utils/buildForYouModel";
 import type { RoadActor, RoadStep } from "../../utils/roadToDone";
+import { RunningPhase } from "./components/RunningPhase";
 
 interface RoadToDoneProps {
 	steps: RoadStep<ForYouAction, SessionQuestionSet>[];
 	donePhases: ModelPhase[];
 	onFocusAction: (actionId: string) => void;
+	/** The sessions that work on a phase now. */
+	rowsOfPhase: (n: number) => SessionRow[];
+	now: number;
+	actions: SessionActions;
+	doneOpen: boolean;
+	onDoneOpenChange: (open: boolean) => void;
+}
+
+/** The element a jump to a phase focuses. */
+export function phaseStepId(n: number): string {
+	return `for-you-phase-${n}`;
 }
 
 const DOT_CLASS: Record<RoadActor, string> = {
@@ -31,6 +45,11 @@ export function RoadToDone({
 	steps,
 	donePhases,
 	onFocusAction,
+	rowsOfPhase,
+	now,
+	actions,
+	doneOpen,
+	onDoneOpenChange,
 }: RoadToDoneProps) {
 	const { t } = useLingui();
 	const actorLabel: Record<RoadActor, string> = {
@@ -105,6 +124,10 @@ export function RoadToDone({
 				{steps.map((step, index) => {
 					const { title, note } = body(step);
 					const last = index === steps.length - 1;
+					const running =
+						step.kind === "phase" && step.phase.state !== "later"
+							? rowsOfPhase(step.phase.n)
+							: [];
 					return (
 						<li
 							key={stepKey(step, index)}
@@ -130,8 +153,12 @@ export function RoadToDone({
 								{actorLabel[step.actor]}
 							</span>
 							<span
+								id={
+									step.kind === "phase" ? phaseStepId(step.phase.n) : undefined
+								}
+								tabIndex={step.kind === "phase" ? -1 : undefined}
 								className={cn(
-									"flex flex-col pb-4",
+									"flex min-w-0 flex-col rounded-sm pb-4 outline-none focus-visible:ring-2 focus-visible:ring-ring",
 									step.kind === "done" &&
 										"font-semibold text-emerald-700 dark:text-emerald-400",
 								)}
@@ -142,13 +169,20 @@ export function RoadToDone({
 										{note}
 									</span>
 								)}
+								{running.length > 0 && (
+									<RunningPhase rows={running} now={now} actions={actions} />
+								)}
 							</span>
 						</li>
 					);
 				})}
 			</ol>
 			{donePhases.length > 0 && (
-				<details className="text-xs text-muted-foreground">
+				<details
+					open={doneOpen}
+					onToggle={(event) => onDoneOpenChange(event.currentTarget.open)}
+					className="text-xs text-muted-foreground"
+				>
 					<summary className="cursor-pointer select-none">
 						{t({
 							message: plural(donePhases.length, {
@@ -159,7 +193,12 @@ export function RoadToDone({
 					</summary>
 					<ul className="mt-1.5 flex list-none flex-col gap-1 p-0 pl-4">
 						{donePhases.map((phase) => (
-							<li key={phase.n}>
+							<li
+								key={phase.n}
+								id={phaseStepId(phase.n)}
+								tabIndex={-1}
+								className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							>
 								<Trans>
 									Phase {phase.n} · {phase.title}
 								</Trans>

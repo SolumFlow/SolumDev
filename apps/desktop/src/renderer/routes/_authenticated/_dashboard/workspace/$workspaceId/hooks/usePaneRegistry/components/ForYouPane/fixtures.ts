@@ -330,7 +330,12 @@ export const NOOP_SESSION_ACTIONS: SessionActions = {
 };
 
 export const NOOP_PLAN_COMMANDS: PlanCommands = {
-	targetFor: () => ({ kind: "none" }),
+	targetFor: () => ({
+		kind: "voorman",
+		workspaceId: "ws-voorman",
+		name: "Voorman",
+		terminalId: "terminal-ws-voorman",
+	}),
 	send: async () => true,
 	markDone: async () => {},
 	reopen: async () => {},

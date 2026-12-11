@@ -70,10 +70,11 @@ export function ForYouPane({
 		[model.plans, rows, marks.marked, sessions.now],
 	);
 	const plan = state.plan;
-	const selected = plan
-		? (model.plans.find((entry) => entry.plan.key === plan) ??
-			model.plans.find((entry) => entry.plan.title === plan))
-		: undefined;
+	const findSelected = (entries: PlanTableEntry[]) =>
+		plan
+			? (entries.find((entry) => entry.model.plan.key === plan) ??
+				entries.find((entry) => entry.model.plan.title === plan))
+			: undefined;
 	const rowById = useMemo(
 		() => new Map(rows.map((row) => [row.workspaceId, row])),
 		[rows],
@@ -138,6 +139,7 @@ export function ForYouPane({
 		},
 		[now, questions, rowById, forYou.workspaceNames],
 	);
+	const selected = findSelected(planEntries);
 	const openPlan = (key: string | undefined) => {
 		const { plan: _closed, ...rest } = state;
 		onStateChange(key ? { ...rest, plan: key } : rest);
@@ -148,7 +150,10 @@ export function ForYouPane({
 			<div className="mx-auto flex max-w-[1180px] flex-col gap-6 p-5 text-[13px]">
 				{selected ? (
 					<PlanDetail
-						model={selected}
+						entry={selected}
+						commands={commands}
+						actions={actions}
+						now={sessions.now}
 						projectName={forYou.projectName}
 						onBack={() => openPlan(undefined)}
 						renderAction={renderAction}

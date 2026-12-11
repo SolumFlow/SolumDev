@@ -1,10 +1,8 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import {
-	formatCompactRelativeTime,
-	formatElapsed,
-} from "@superset/i18n/format";
+import { formatCompactRelativeTime } from "@superset/i18n/format";
 import type { ReactNode } from "react";
+import { useDescribeCheck } from "../../hooks/useDescribeCheck";
 import type { WaitingOn } from "../../utils/deriveSessionRows";
 import { type SessionTone, toneChipClass } from "../../utils/sessionTone";
 
@@ -39,6 +37,7 @@ export function WaitLabel({
 	now,
 }: WaitLabelProps) {
 	const { t } = useLingui();
+	const describeCheck = useDescribeCheck(now);
 	let chip: ReactNode;
 	let note: string | null = null;
 	switch (waitingOn.kind) {
@@ -101,25 +100,7 @@ export function WaitLabel({
 					<Trans>Test server</Trans>
 				</Chip>
 			);
-			{
-				const { name, position, since } = waitingOn.check;
-				const waited =
-					since && !Number.isNaN(Date.parse(since))
-						? formatElapsed(Date.parse(since), now)
-						: null;
-				note =
-					position === undefined
-						? waited
-							? t({ message: `${name}, queued for ${waited}` })
-							: t({ message: `${waitingOn.check.name} in the queue` })
-						: waited
-							? t({
-									message: `${name}, place ${position}, queued for ${waited}`,
-								})
-							: t({
-									message: `${waitingOn.check.name}, place ${waitingOn.check.position} in the queue`,
-								});
-			}
+			note = describeCheck(waitingOn.check);
 			break;
 		case "check-running":
 			chip = (
@@ -127,7 +108,7 @@ export function WaitLabel({
 					<Trans>Test server</Trans>
 				</Chip>
 			);
-			note = t({ message: `${waitingOn.check.name} is running` });
+			note = describeCheck(waitingOn.check);
 			break;
 		case "stale-check":
 			chip = (
@@ -135,11 +116,7 @@ export function WaitLabel({
 					<Trans>Check without word</Trans>
 				</Chip>
 			);
-			note = waitingOn.check.since
-				? t({
-						message: `${waitingOn.check.name}, no word for ${formatElapsed(Date.parse(waitingOn.check.since), now)}`,
-					})
-				: waitingOn.check.name;
+			note = describeCheck(waitingOn.check);
 			break;
 		case "review":
 			chip = (

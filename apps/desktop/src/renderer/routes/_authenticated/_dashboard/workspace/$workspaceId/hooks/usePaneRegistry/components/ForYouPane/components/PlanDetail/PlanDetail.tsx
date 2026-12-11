@@ -1,17 +1,23 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { LuChevronLeft } from "react-icons/lu";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
-import type { ModelPlan } from "../../utils/buildForYouModel";
+import type { SessionActions } from "../../../SessionsPane/hooks/useSessionActions";
+import type { PlanCommands } from "../../hooks/usePlanCommands";
 import { roadToDone } from "../../utils/roadToDone";
 import { actionCardId } from "../ActionCard";
-import { PhaseBar } from "../PhaseBar";
-import { RoadToDone } from "../RoadToDone";
+import type { PlanTableEntry } from "../PlanTable";
+import { phaseStepId, RoadToDone } from "../RoadToDone";
+import { PhaseChips } from "./components/PhaseChips";
+import { PlanStatusBar } from "./components/PlanStatusBar";
 
 interface PlanDetailProps {
-	model: ModelPlan<ForYouAction, SessionQuestionSet>;
+	entry: PlanTableEntry;
+	commands: PlanCommands;
+	actions: SessionActions;
+	now: number;
 	projectName: string | null;
 	onBack: () => void;
 	renderAction: (action: ForYouAction) => ReactNode;
@@ -26,18 +32,42 @@ function focusActionCard(actionId: string): void {
 
 /** One plan: the road to done on the left, what you do on the right. */
 export function PlanDetail({
-	model,
+	entry,
+	commands,
+	actions,
+	now,
 	projectName,
 	onBack,
 	renderAction,
 	renderQuestions,
 }: PlanDetailProps) {
 	const { t } = useLingui();
+	const { model, status } = entry;
+	const [doneOpen, setDoneOpen] = useState(false);
 	const steps = roadToDone(model);
 	const donePhases = model.phases.filter((phase) => phase.state === "done");
 	const total = model.phases.length;
 	const done = model.doneCount;
 	const hasWork = model.openActions.length > 0 || model.questionSets.length > 0;
+	const rowsOfPhase = (n: number) => {
+		const workspaceId = model.plan.phases.find((phase) => phase.n === n)
+			?.session?.workspaceId;
+		return status.rows.filter((row) => {
+			if (row.workspaceId === workspaceId) return true;
+			const activity =
+				row.activity && !row.activity.unreadable ? row.activity : null;
+			return activity?.phase?.current === n;
+		});
+	};
+	const jumpToPhase = (n: number) => {
+		const done = model.phases.find((phase) => phase.n === n)?.state === "done";
+		if (done) setDoneOpen(true);
+		requestAnimationFrame(() => {
+			const target = document.getElementById(phaseStepId(n));
+			target?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+			target?.focus({ preventScroll: true });
+		});
+	};
 
 	return (
 		<div className="flex flex-col gap-5">
@@ -64,14 +94,15 @@ export function PlanDetail({
 					</p>
 				)}
 				{total > 0 && (
-					<div className="flex items-center gap-3">
-						<PhaseBar phases={model.phases} className="h-2 flex-1" />
+					<div className="flex flex-col gap-1.5">
 						<span className="text-xs tabular-nums text-muted-foreground">
 							{t({ message: `${done} of ${total} phases done` })}
 						</span>
+						<PhaseChips phases={model.phases} onJump={jumpToPhase} />
 					</div>
 				)}
 			</header>
+			<PlanStatusBar entry={entry} commands={commands} now={now} />
 
 			<div className="grid items-start gap-6 @[760px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
 				<section aria-labelledby="for-you-road" className="flex flex-col gap-3">
@@ -90,6 +121,11 @@ export function PlanDetail({
 						steps={steps}
 						donePhases={donePhases}
 						onFocusAction={focusActionCard}
+						rowsOfPhase={rowsOfPhase}
+						now={now}
+						actions={actions}
+						doneOpen={doneOpen}
+						onDoneOpenChange={setDoneOpen}
 					/>
 				</section>
 				<section aria-labelledby="for-you-work" className="flex flex-col gap-3">
