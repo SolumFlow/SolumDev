@@ -118,6 +118,7 @@ export function QuestionCards({
 								failed={row?.waitingOn.kind === "failed"}
 								now={now}
 								onSend={(answers) => onAnswer(set, answers)}
+								onDismiss={() => onWithdraw(set.id)}
 							/>
 						);
 					})}

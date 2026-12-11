@@ -83,6 +83,7 @@ export function ForYouPane({ workspaceId, plan, onOpenPlan }: ForYouPaneProps) {
 				failed={false}
 				now={now}
 				onSend={(answers) => questions.answer(set, answers)}
+				onDismiss={() => questions.withdraw(set.id)}
 			/>
 		),
 		[now, questions, workspaceNames],
