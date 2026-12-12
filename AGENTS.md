@@ -180,6 +180,17 @@ optional secret field that stores a key in 1Password and returns only an `op://`
 the user closes it, the reply arrives in your terminal as one new message. A reply that found no
 running session stays with the action: `paradev actions list --answered`.
 
+To say what this terminal's session works on, run `paradev progress report` with `--plan`,
+`--phase n/total`, `--state` (`working`, `fixing`, `waiting-for-check`, `waiting-for-merge`,
+`waiting-for-voorman`, `waiting-for-you` or `done`) and, when it waits on something, `--ref-kind`
+and `--ref`. Report when the phase changes, when you open a PR, when you start to wait and when
+you are done; `--clear` at the end. The host keeps one file per terminal with the agent start that
+wrote it, so two agents in one workspace are two sessions, and a later agent in the same terminal
+inherits nothing. A Stop hook asks once per turn when a terminal that reported before did not report.
+A report with `--ref-kind pr` links that PR to the reported phase; for a PR that serves several
+phases, run `paradev progress link-pr --plan PLAN --phases 4,8 --pr NUMBER`. The For you tab counts
+only linked PRs for a phase and shows a workspace's other PRs as not linked.
+
 For a report to the user, such as a morning report of the night's work, pipe one report as JSON
 into `paradev reports publish` (run it without input to see the fields). It shows in the For you
 tab's Report tab, which fills in the open questions and actions and the plan status itself. A
