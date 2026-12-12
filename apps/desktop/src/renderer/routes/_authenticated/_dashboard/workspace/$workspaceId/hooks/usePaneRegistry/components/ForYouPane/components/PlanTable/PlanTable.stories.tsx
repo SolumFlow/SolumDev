@@ -86,8 +86,14 @@ const MODEL = buildForYouModel(
 
 const MARKED = new Set([NOTES_PLAN.key]);
 
+const LONG_TITLE =
+	"Sending an estimate: the right amount, WhatsApp that arrives and the contact people of the company";
+
 const ENTRIES: PlanTableEntry[] = MODEL.plans.map((plan) => ({
-	model: plan,
+	model:
+		plan.plan.key === FINISHED_PLAN.key
+			? { ...plan, plan: { ...plan.plan, title: LONG_TITLE } }
+			: plan,
 	marked: MARKED.has(plan.plan.key),
 	status: planStatus(plan, ROWS, MARKED.has(plan.plan.key), NOW),
 }));
@@ -144,6 +150,36 @@ export const EveryStatus: Story = {
 		await expect(canvas.queryByText(NOTES_PLAN.title)).toBeNull();
 		await userEvent.click(canvas.getByRole("button", { name: /^Done · 1/ }));
 		await expect(canvas.getByText(NOTES_PLAN.title)).toBeVisible();
+	},
+};
+
+/** A long plan name wraps to two lines instead of being cut after a few words. */
+export const LongPlanName: Story = {
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const title = canvas.getByTitle(LONG_TITLE);
+		await expect(title.getBoundingClientRect().width).toBeGreaterThan(300);
+	},
+};
+
+/** No status chip is cut off, in Indonesian, whose "Done, not cleaned up" is the longest label. */
+export const StatusStaysInItsColumn: Story = {
+	globals: { locale: "id" },
+	play: async ({ canvasElement }) => {
+		const cells = [...canvasElement.querySelectorAll("tbody tr")].map(
+			(row) => row.children[1] as HTMLElement | undefined,
+		);
+		await expect(cells.length).toBeGreaterThan(0);
+		await expect(
+			within(canvasElement).getAllByText("Selesai, belum dibersihkan").length,
+		).toBeGreaterThan(0);
+		for (const cell of cells) {
+			const chip = cell?.firstElementChild as HTMLElement | null;
+			if (!cell || !chip) continue;
+			for (const box of [chip, ...chip.querySelectorAll("span")]) {
+				await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth + 1);
+			}
+		}
 	},
 };
 

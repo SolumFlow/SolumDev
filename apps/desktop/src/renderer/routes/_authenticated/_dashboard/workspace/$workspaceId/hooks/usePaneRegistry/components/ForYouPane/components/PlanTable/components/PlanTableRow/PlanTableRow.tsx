@@ -41,7 +41,12 @@ export function PlanTableRow({
 					onClick={onOpen}
 					className="block w-full min-w-0 text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
 				>
-					<span className="block truncate font-medium">{model.plan.title}</span>
+					<span
+						title={model.plan.title}
+						className="line-clamp-2 break-words font-medium [overflow-wrap:anywhere]"
+					>
+						{model.plan.title}
+					</span>
 					{workspace && (
 						<span className="block truncate text-[11px] text-muted-foreground">
 							{workspace}
@@ -54,7 +59,7 @@ export function PlanTableRow({
 					</span>
 				)}
 			</td>
-			<td className="whitespace-nowrap">
+			<td className="max-w-0">
 				<PlanStatusChip kind={status.kind} />
 			</td>
 			<td className={cn(WIDE_CELL_CLASS, "whitespace-nowrap")}>
@@ -74,7 +79,7 @@ export function PlanTableRow({
 					className={cn(
 						"line-clamp-2 break-words text-xs [overflow-wrap:anywhere]",
 						status.kind === "you"
-							? "text-amber-700 dark:text-amber-400"
+							? "text-orange-700 dark:text-orange-400"
 							: "text-muted-foreground",
 					)}
 				>

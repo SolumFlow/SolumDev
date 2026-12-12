@@ -77,7 +77,10 @@ export function PlanStatusChip({ kind }: { kind: PlanStatusKind }) {
 				<span
 					className={toneChipClass(
 						TONE[kind],
-						DASHED.has(kind) ? "relative z-10 border-dashed" : "relative z-10",
+						cn(
+							"relative z-10 min-w-0 overflow-hidden",
+							DASHED.has(kind) && "border-dashed",
+						),
 					)}
 				>
 					{kind !== "later" && (
@@ -89,11 +92,12 @@ export function PlanStatusChip({ kind }: { kind: PlanStatusKind }) {
 							)}
 						/>
 					)}
-					{i18n._(PLAN_STATUS_LABELS[kind])}
+					<span className="truncate">{i18n._(PLAN_STATUS_LABELS[kind])}</span>
 				</span>
 			</TooltipTrigger>
-			<TooltipContent className="max-w-72">
-				{i18n._(PLAN_STATUS_RULES[kind])}
+			<TooltipContent className="flex max-w-72 flex-col gap-0.5">
+				<span className="font-medium">{i18n._(PLAN_STATUS_LABELS[kind])}</span>
+				<span className="opacity-80">{i18n._(PLAN_STATUS_RULES[kind])}</span>
 			</TooltipContent>
 		</Tooltip>
 	);
