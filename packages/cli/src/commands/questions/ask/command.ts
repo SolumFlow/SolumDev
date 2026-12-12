@@ -7,7 +7,7 @@ import { resolveHostClient } from "../../../lib/resolve-host-client";
 import { callQuestions } from "../shared";
 
 const EXAMPLE =
-	'{"questions":[{"header":"Limit","question":"How many rules?","why":"Each rule costs time per mail","options":[{"label":"50","description":"Well above current use","recommended":true},{"label":"100"}]}]}';
+	'{"questions":[{"header":"Limit","question":"How many rules?","why":"Each rule costs time per mail","need":"A limit for the rules","after":"The session sets the limit and goes on","options":[{"label":"50","description":"Well above current use","recommended":true},{"label":"100"}]}]}';
 
 async function readQuestions(file?: string | null): Promise<unknown> {
 	const text = file ? await readFile(file, "utf8") : await readStdin();

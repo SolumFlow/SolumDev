@@ -7,7 +7,7 @@ import { resolveHostClient } from "../../../lib/resolve-host-client";
 import { callActions } from "../shared";
 
 const EXAMPLE =
-	'{"title":"Publish the client on npm","why":"The fix is in this release","steps":["Press Run in terminal","Confirm with your passkey"],"minutes":5,"plan":"<plan folder>","blocksPhases":[9],"waitsFor":"release","source":{"label":"Task","url":"https://…"},"run":{"label":"Run in terminal","command":"bash scripts/publish.sh"},"secret":null}';
+	'{"title":"Publish the client on npm","why":"The fix is in this release","need":"Your passkey for npm","after":"The session checks the published version","steps":["Press Run in terminal","Confirm with your passkey"],"minutes":5,"plan":"<plan folder>","blocksPhases":[9],"waitsFor":"release","source":{"label":"Task","url":"https://…"},"run":{"label":"Run in terminal","command":"bash scripts/publish.sh"},"secret":null}';
 
 async function readAction(file?: string | null): Promise<unknown> {
 	const text = file ? await readFile(file, "utf8") : await readStdin();
