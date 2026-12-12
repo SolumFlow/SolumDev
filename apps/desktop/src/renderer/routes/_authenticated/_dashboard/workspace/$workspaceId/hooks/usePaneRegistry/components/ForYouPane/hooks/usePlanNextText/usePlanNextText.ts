@@ -28,6 +28,19 @@ export function usePlanNextText(
 				case "check":
 					return describeCheck(next.check);
 				case "quiet": {
+					if (next.since === null) {
+						switch (next.reason) {
+							case "no-workspace":
+								return t({ message: "No word yet and no workspace" });
+							case "no-session":
+								return t({
+									message: "No word yet; the workspace has no session",
+								});
+							case "session-quiet":
+								return next.step ?? t({ message: "The session is quiet" });
+						}
+						return null;
+					}
 					const elapsed = formatElapsed(next.since, now);
 					if (next.step && next.reason === "session-quiet") {
 						const step = next.step;

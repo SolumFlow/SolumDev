@@ -39,7 +39,8 @@ export type PlanNextStep =
 	| { kind: "step"; text: string }
 	| {
 			kind: "quiet";
-			since: number;
+			/** Null when neither the plan files nor a session ever gave a time. */
+			since: number | null;
 			reason: StalledReason;
 			/** The last step its session wrote, if any. */
 			step: string | null;
@@ -232,12 +233,12 @@ function decide(
 	}
 
 	const step = rows.map((row) => activityOf(row)?.step).find(Boolean) ?? null;
-	const quiet = since ?? now;
+	const recent = since !== null && now - since <= STUCK_AFTER_MS;
 	return {
-		kind: now - quiet > STUCK_AFTER_MS ? "stuck" : "paused",
+		kind: recent ? "paused" : "stuck",
 		next: {
 			kind: "quiet",
-			since: quiet,
+			since,
 			reason: stalledReason(model, rows),
 			step,
 		},

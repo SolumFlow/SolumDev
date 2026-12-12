@@ -174,6 +174,24 @@ describe("planStatus", () => {
 		);
 	});
 
+	test("a started plan that never gave word, with nobody on it, is stuck and names no time", () => {
+		const status = statusOf(
+			plan(["completed", "in-progress"], {
+				created: null,
+				updated: null,
+				sessions: [],
+				workspaces: [],
+			}),
+		);
+		expect(status.kind).toBe("stuck");
+		expect(status.next).toEqual({
+			kind: "quiet",
+			since: null,
+			reason: "no-workspace",
+			step: null,
+		});
+	});
+
 	test("a started plan without word for two days is stuck", () => {
 		const status = statusOf(
 			plan(["completed", "in-progress"], {
