@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const ENTRY_ID_PATTERN = /^[A-Za-z0-9._-]{1,100}:\d{1,10}$/;
+export const ENTRY_ID_PATTERN = /^[A-Za-z0-9._-]{1,100}:\d{1,10}(\.\d{1,16})?$/;
 export const LOG_ID_PATTERN = /^[A-Za-z0-9._-]{1,100}:[A-Za-z0-9._-]{1,200}$/;
 
 const text = (max: number) => z.string().max(max);
