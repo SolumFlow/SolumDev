@@ -26,6 +26,7 @@ import { pullRequestsRouter } from "./pull-requests";
 import { sandboxRouter } from "./sandbox";
 import { sessionActionsRouter } from "./session-actions";
 import { sessionQuestionsRouter } from "./session-questions";
+import { sessionReportsRouter } from "./session-reports";
 import { sessionStatusRouter } from "./session-status";
 import { sessionsRouter } from "./sessions";
 import { settingsRouter } from "./settings";
@@ -51,6 +52,7 @@ export const appRouter = router({
 	planProgress: planProgressRouter,
 	planMarks: planMarksRouter,
 	checkQueue: checkQueueRouter,
+	sessionReports: sessionReportsRouter,
 	agentTooling: agentToolingRouter,
 	attachments: attachmentsRouter,
 	browser: browserRouter,

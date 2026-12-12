@@ -65,10 +65,12 @@ async function actionsPathFor(
 }
 
 /**
- * Each actions file once. A project's file lives in its shared git dir, so
- * it is found from the main checkout even when every workspace is gone.
+ * Each shared git dir once. A project's files live there, so they are
+ * found from the main checkout even when every workspace is gone.
  */
-async function allActionFiles(ctx: HostServiceContext): Promise<string[]> {
+export async function allCommonGitDirs(
+	ctx: HostServiceContext,
+): Promise<string[]> {
 	const roots = [
 		...ctx.db.select({ path: projects.repoPath }).from(projects).all(),
 		...ctx.db
@@ -77,12 +79,16 @@ async function allActionFiles(ctx: HostServiceContext): Promise<string[]> {
 			.where(isNull(workspaces.archivedAt))
 			.all(),
 	];
-	const paths = new Set<string>();
+	const dirs = new Set<string>();
 	for (const { path } of roots) {
 		const commonDir = await resolveCommonGitDir(path);
-		if (commonDir) paths.add(actionsFilePath(commonDir));
+		if (commonDir) dirs.add(commonDir);
 	}
-	return [...paths];
+	return [...dirs];
+}
+
+async function allActionFiles(ctx: HostServiceContext): Promise<string[]> {
+	return (await allCommonGitDirs(ctx)).map(actionsFilePath);
 }
 
 async function findActionPath(
@@ -120,7 +126,10 @@ function replaceAction(actions: Action[], next: Action): Action[] {
 	return actions.map((action) => (action.id === next.id ? next : action));
 }
 
-function isSessionActive(ctx: HostServiceContext, terminalId: string): boolean {
+export function isSessionActive(
+	ctx: HostServiceContext,
+	terminalId: string,
+): boolean {
 	const binding = ctx.terminalAgentStore.getChatOrTerminalAgent(terminalId);
 	return binding !== undefined && binding.endedAt === undefined;
 }

@@ -180,6 +180,13 @@ optional secret field that stores a key in 1Password and returns only an `op://`
 the user closes it, the reply arrives in your terminal as one new message. A reply that found no
 running session stays with the action: `paradev actions list --answered`.
 
+For a report to the user, such as a morning report of the night's work, pipe one report as JSON
+into `paradev reports publish` (run it without input to see the fields). It shows in the For you
+tab's Report tab, which fills in the open questions and actions and the plan status itself. A
+report with the same `key` replaces the earlier one until the user answers. The answer, with the
+decisions to undo, arrives in your terminal as one new message; one that found no running session
+stays with the report: `paradev reports list --answered`.
+
 ## Internationalization
 
 User-facing strings use Lingui macros with the English text as the message id —

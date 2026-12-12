@@ -16,7 +16,7 @@ export const MAX_ACTIONS_FILE_BYTES = 256 * 1024;
 export const CLOSED_ACTION_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 export const STALE_LOCK_MS = 30_000;
 
-const httpsUrl = z
+export const httpsUrl = z
 	.string()
 	.trim()
 	.max(2000)

@@ -11,6 +11,8 @@ export const desktopNotificationSchema = z.object({
 			view: z.enum(["sessions", "for-you"]).optional(),
 			/** With view "for-you": the plan folder to open. */
 			plan: z.string().trim().min(1).max(200).optional(),
+			/** With view "for-you": the tab to open instead of a plan. */
+			tab: z.enum(["report"]).optional(),
 		})
 		.optional(),
 });

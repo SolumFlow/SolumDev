@@ -3527,6 +3527,72 @@
 				}
 			]
 		},
+		"reports": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"reports list": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "answered",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"reports publish": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "created-by",
+					"aliases": [],
+					"type": "string",
+					"required": false,
+					"enum": ["agent", "voorman"]
+				},
+				{
+					"name": "file",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "terminal",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "workspace",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
 		"schema": {
 			"runnable": true,
 			"options": [],
