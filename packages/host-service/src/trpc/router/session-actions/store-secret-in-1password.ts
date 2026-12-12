@@ -23,7 +23,11 @@ export function secretReference({ vault, item, field }: SecretTarget): string {
 	return `op://${vault}/${item}/${field}`;
 }
 
-/** The item as a JSON template, so the value goes over stdin and never into argv. */
+/**
+ * The item as a JSON template, so the value goes over stdin and never into argv.
+ * `op` reads it with `--template /dev/stdin`: its `-` form ignores stdin unless
+ * it is a pipe, and Node gives a child a socket.
+ */
 export function secretItemTemplate(
 	target: SecretTarget,
 	value: string,
@@ -89,7 +93,16 @@ export async function storeSecretIn1Password(
 		);
 	}
 	const created = await runOp(
-		["item", "create", "--vault", target.vault, "--format", "json", "-"],
+		[
+			"item",
+			"create",
+			"--vault",
+			target.vault,
+			"--format",
+			"json",
+			"--template",
+			"/dev/stdin",
+		],
 		secretItemTemplate(target, value),
 	);
 	if (created.exitCode !== 0) {

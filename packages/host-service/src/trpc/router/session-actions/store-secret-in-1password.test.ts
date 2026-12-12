@@ -23,9 +23,18 @@ function fakeOp(existingItem: boolean, createExit = 0) {
 		`#!/bin/sh
 printf 'ARGS %s\\n' "$*" >> "${log}"
 printf 'ENV %s\\n' "$(env)" >> "${log}"
-input=$(cat)
-printf 'STDIN %s\\n' "$input" >> "${log}"
 if [ "$2" = "get" ]; then exit ${existingItem ? 0 : 1}; fi
+template=""
+while [ $# -gt 0 ]; do
+	if [ "$1" = "--template" ]; then template="$2"; fi
+	shift
+done
+if [ -z "$template" ]; then
+	echo "[ERROR] provide the item category with '--category' flag" >&2
+	exit 1
+fi
+input=$(cat "$template")
+printf 'STDIN %s\\n' "$input" >> "${log}"
 if [ ${createExit} -ne 0 ]; then echo "[ERROR] vault not found: $input" >&2; fi
 exit ${createExit}
 `,
