@@ -42,7 +42,7 @@ export function PhaseChips({ phases, workingPhases, onJump }: PhaseChipsProps) {
 			aria-label={t({ message: "Phases" })}
 			className="m-0 flex list-none flex-wrap gap-1.5 p-0"
 		>
-			{phases.map((phase) => {
+			{phases.map((phase, index) => {
 				const working = phase.state === "running" && workingPhases.has(phase.n);
 				const tone = phaseTone(phase, working);
 				const animate = tone === "working";
@@ -50,7 +50,7 @@ export function PhaseChips({ phases, workingPhases, onJump }: PhaseChipsProps) {
 				const title = phase.title;
 				const n = phase.n;
 				return (
-					<li key={phase.n} className="min-w-0">
+					<li key={`${phase.n}:${index}`} className="min-w-0">
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<button

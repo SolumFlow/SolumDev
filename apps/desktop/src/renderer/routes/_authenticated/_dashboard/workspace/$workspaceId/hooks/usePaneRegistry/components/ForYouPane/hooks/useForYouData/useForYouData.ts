@@ -60,6 +60,14 @@ export function useForYouData(
 	const checkReading = useQuery<CheckQueueReading>({
 		queryKey: checkQueueReadKey(activeHostUrl, projectId),
 		enabled: false,
+		queryFn: () => {
+			if (!activeHostUrl || !projectId) {
+				throw new Error("No project to read the check queue for");
+			}
+			return getHostServiceClientByUrl(activeHostUrl).checkQueue.read.query({
+				projectId,
+			});
+		},
 	});
 	const checks = useMemo(
 		() =>

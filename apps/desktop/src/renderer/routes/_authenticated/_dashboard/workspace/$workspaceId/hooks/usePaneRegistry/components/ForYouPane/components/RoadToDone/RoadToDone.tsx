@@ -207,9 +207,9 @@ export function RoadToDone({
 						})}
 					</summary>
 					<ul className="mt-1.5 flex list-none flex-col gap-1 p-0 pl-4">
-						{donePhases.map((phase) => (
+						{donePhases.map((phase, index) => (
 							<li
-								key={phase.n}
+								key={`${phase.n}:${index}`}
 								id={phaseStepId(phase.n)}
 								tabIndex={-1}
 								className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
