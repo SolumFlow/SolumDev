@@ -8,8 +8,10 @@ import {
 	createWrapper,
 	getManagedArtifactGuardHookCommand,
 	getManagedNotifyHookCommand,
+	getManagedProgressReminderHookCommand,
 	isManagedArtifactGuardCommand,
 	isManagedNotifyCommand,
+	isManagedProgressReminderCommand,
 	removeOwnedFileIfMarked,
 	writeFileIfChanged,
 } from "./agent-wrappers-common";
@@ -32,6 +34,7 @@ import {
 	getOpenCodeTuiPluginDir,
 	resolveUserHomeDir,
 } from "./paths";
+import { getProgressReminderScriptPath } from "./progress-reminder-hook";
 
 export const OPENCODE_PLUGIN_FILE = "superset-notify.js";
 
@@ -111,6 +114,7 @@ const CLAUDE_MANAGED_EVENTS: Record<string, { matcher?: string }> = {
 function claudeHooksSpec(
 	notifyScriptPath: string,
 	artifactGuardScriptPath: string = getArtifactGuardScriptPath(),
+	progressReminderScriptPath: string = getProgressReminderScriptPath(),
 ): ManagedJsonHooksSpec<ClaudeHookDefinition> {
 	const desiredEntriesByEvent = buildNestedDesiredEntries<ClaudeHookDefinition>(
 		CLAUDE_MANAGED_EVENTS,
@@ -125,6 +129,14 @@ function claudeHooksSpec(
 			],
 		},
 	];
+	desiredEntriesByEvent.Stop = [
+		...(desiredEntriesByEvent.Stop ?? []),
+		{
+			hooks: [
+				{ type: "command", command: getManagedProgressReminderHookCommand() },
+			],
+		},
+	];
 	return {
 		fileLabel: "Claude settings.json",
 		agentLabel: "Claude",
@@ -136,7 +148,8 @@ function claudeHooksSpec(
 				definition,
 				(command) =>
 					isManagedNotifyCommand(command, notifyScriptPath) ||
-					isManagedArtifactGuardCommand(command, artifactGuardScriptPath),
+					isManagedArtifactGuardCommand(command, artifactGuardScriptPath) ||
+					isManagedProgressReminderCommand(command, progressReminderScriptPath),
 			),
 		dropEmptyContainerOnRemove: true,
 	};
