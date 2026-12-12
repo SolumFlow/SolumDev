@@ -9,6 +9,10 @@ export interface PlanPhase {
 	/** As written in the file; "unknown" when the file has no status. */
 	status: string;
 	file: string;
+	/** The phase's own tracker issue, when its file names one. */
+	issue?: string | null;
+	/** Phases this one waits for, from `dependencies: [1, 2]`. */
+	dependencies?: number[];
 }
 
 export interface PlanRecord {
@@ -49,6 +53,13 @@ export function normalizeStatus(value: string | null): string {
 	if (!value) return "unknown";
 	const normal = value.toLowerCase().replaceAll("_", "-");
 	return normal === "complete" ? "completed" : normal;
+}
+
+function phaseNumbers(value: FrontmatterValue | undefined): number[] {
+	const items = Array.isArray(value) ? value : value == null ? [] : [value];
+	return items
+		.map((item) => Number(item))
+		.filter((item) => Number.isInteger(item) && item >= 0);
 }
 
 function phaseNumber(
@@ -100,6 +111,8 @@ export function buildPlansFromFiles(
 			title: text(parsed.fields.title) ?? parsed.heading ?? fileName,
 			status: normalizeStatus(text(parsed.fields.status)),
 			file: file.path,
+			issue: text(parsed.fields.issue),
+			dependencies: phaseNumbers(parsed.fields.dependencies),
 		});
 		phases.set(key, list);
 	}

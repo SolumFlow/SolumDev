@@ -73,7 +73,7 @@ const SNAPSHOT = {
 	],
 };
 
-async function setup(withConfig = true) {
+async function setup(withConfig = true, snapshot: unknown = SNAPSHOT) {
 	const repo = await mkdtemp(join(tmpdir(), "check-queue-"));
 	roots.push(repo);
 	await mkdir(join(repo, ".git"));
@@ -81,7 +81,7 @@ async function setup(withConfig = true) {
 	await mkdir(join(repo, "tools"));
 	await writeFile(
 		join(repo, "tools", "read.sh"),
-		`#!/bin/bash\ncat <<'JSON'\n${JSON.stringify(SNAPSHOT)}\nJSON\n`,
+		`#!/bin/bash\ncat <<'JSON'\n${JSON.stringify(snapshot)}\nJSON\n`,
 		{ mode: 0o755 },
 	);
 	await writeFile(
@@ -97,6 +97,7 @@ async function setup(withConfig = true) {
 				move: ["./tools/change.sh", "move"],
 				cancel: ["./tools/change.sh", "cancel"],
 				log: ["./tools/change.sh", "log"],
+				retest: ["./tools/change.sh", "retest"],
 			}),
 		);
 	}
@@ -328,4 +329,96 @@ test("a branch the host does not know is asked of GitHub once per five minutes",
 		pullRequest: null,
 		workspace: null,
 	});
+});
+
+test("a retest runs once per revision and task, and only for a failed check on its own revision or branch head", async () => {
+	const failed = {
+		task: "test:unit",
+		label: "unit",
+		branch: "example/known",
+		commit: "abc1234def",
+		outcome: "failed",
+		startedAt: "2026-12-12T10:00:00Z",
+		logId: "server-a:unit-1.log",
+	};
+	const [computer] = SNAPSHOT.computers;
+	const { caller, projectId, repo } = await setup(true, {
+		...SNAPSHOT,
+		computers: [
+			{
+				...computer,
+				recent: [
+					failed,
+					{ ...failed, outcome: "passed", logId: "server-a:unit-2.log" },
+					{ ...failed, logId: "server-a:unit-3.log" },
+				],
+			},
+		],
+	});
+	const status = await caller.status({ projectId });
+	if (status.state !== "ask") throw new Error("expected ask");
+	expect(status.canRetest).toBe(true);
+	await caller.allow({ projectId, hash: status.hash });
+
+	const [first, second] = await Promise.all(
+		["request-0001", "request-0002"].map((requestId) =>
+			caller.retest({
+				projectId,
+				replaces: "server-a:unit-1.log",
+				task: "test:unit",
+				commit: "abc1234",
+				requestId,
+			}),
+		),
+	);
+	expect(first?.requestId).toBe(second?.requestId);
+	const afterAnotherFailure = await caller.retest({
+		projectId,
+		replaces: "server-a:unit-3.log",
+		task: "test:unit",
+		commit: "abc1234def",
+		requestId: "request-0005",
+	});
+	expect(afterAnotherFailure.requestId).toBe("request-0005");
+	await expect(
+		caller.retest({
+			projectId,
+			replaces: "server-a:unit-1.log",
+			task: "test:unit",
+			commit: "abc1234",
+			requestId: "--force-it",
+		}),
+	).rejects.toThrow();
+	await expect(
+		caller.retest({
+			projectId,
+			replaces: "server-a:unit-1.log",
+			task: "test:unit",
+			commit: "fffffff",
+			requestId: "request-0003",
+		}),
+	).rejects.toThrow("neither the tested one nor the head");
+	await expect(
+		caller.retest({
+			projectId,
+			replaces: "server-a:unit-2.log",
+			task: "test:unit",
+			commit: "abc1234",
+			requestId: "request-0004",
+		}),
+	).rejects.toThrow("no longer a failed check");
+
+	const firstId = first?.requestId ?? "";
+	const calls = (await readFile(join(repo, "tools", "calls"), "utf8"))
+		.trim()
+		.split("\n");
+	expect(calls).toEqual([
+		`retest --task=test:unit --commit=abc1234def --branch=example/known --request=${firstId} --replaces=server-a:unit-1.log`,
+		"retest --task=test:unit --commit=abc1234def --branch=example/known --request=request-0005 --replaces=server-a:unit-3.log",
+	]);
+	expect(
+		(await caller.read({ projectId })).retests
+			.map((item) => item.requestId)
+			.sort(),
+	).toEqual([firstId, "request-0005"].sort());
 });

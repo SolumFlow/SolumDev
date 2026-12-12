@@ -6,6 +6,13 @@ import type { HostServiceContext } from "../../../types";
 import { getHostWorkerPool } from "../../../workers/host-worker-pool";
 import { gitPlanProgressTask } from "../../../workers/tasks/git";
 import { queryProcedure, router } from "../../index";
+import { resolveCommonGitDir } from "../session-actions/resolve-common-git-dir";
+import {
+	planLinksPath,
+	readPlanLinks,
+} from "../session-progress/plan-links-file";
+import { attachPullRequestDetails } from "./attach-pull-request-details";
+import { attachPullRequests, type ProgressPlan } from "./merge-plan-sources";
 import type { PlanProgress } from "./read-plan-progress";
 
 /** Younger than this, the last answer is given without new reads. */
@@ -91,6 +98,29 @@ export function forgetPlanProgress(projectId: string): void {
 	else if (cached) cached.at = 0;
 }
 
+/** PR links change often and cost one small read, so they are read fresh, past the cache. */
+async function withPlanLinks(
+	ctx: Pick<HostServiceContext, "db">,
+	projectId: string,
+	progress: PlanProgress,
+): Promise<PlanProgress> {
+	const project = ctx.db
+		.select({ repoPath: projects.repoPath })
+		.from(projects)
+		.where(eq(projects.id, projectId))
+		.get();
+	const commonDir = project
+		? await resolveCommonGitDir(project.repoPath)
+		: null;
+	if (!commonDir) return progress;
+	const links = await readPlanLinks(planLinksPath(commonDir));
+	const plans = new Map<string, ProgressPlan>(
+		progress.plans.map((plan) => [plan.key, { ...plan, pullRequests: [] }]),
+	);
+	attachPullRequests(plans, links);
+	return { ...progress, plans: [...plans.values()] };
+}
+
 export const planProgressRouter = router({
 	/** Plans of a project that are not finished, read from the plan files themselves. */
 	list: queryProcedure
@@ -98,6 +128,10 @@ export const planProgressRouter = router({
 		.input(z.object({ projectId: z.string().min(1) }))
 		.query(({ ctx, input }) => {
 			ctx.statusFileWatcher?.touch(input.projectId);
-			return cachedPlanProgress(ctx, input.projectId);
+			return cachedPlanProgress(ctx, input.projectId)
+				.then((progress) => withPlanLinks(ctx, input.projectId, progress))
+				.then((progress) =>
+					attachPullRequestDetails(ctx.db, input.projectId, progress),
+				);
 		}),
 });

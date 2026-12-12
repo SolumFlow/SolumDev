@@ -3,16 +3,18 @@ import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { projects, workspaces } from "../../../db/schema";
+import {
+	expectedAgentOf,
+	isRecordedAgentLive,
+	liveAgentStart,
+} from "../../../terminal-agents/recorded-agent-start";
 import { sendToAgent } from "../../../terminal-agents/send-to-agent";
 import type { HostServiceContext } from "../../../types";
 import { protectedProcedure, queryProcedure, router } from "../../index";
 import { showDesktopNotification } from "../notifications/show-desktop-notification";
 import { createdBySchema } from "../session-actions/actions-file";
 import { resolveCommonGitDir } from "../session-actions/resolve-common-git-dir";
-import {
-	allCommonGitDirs,
-	isSessionActive,
-} from "../session-actions/session-actions";
+import { allCommonGitDirs } from "../session-actions/session-actions";
 import { SESSION_GONE_KINDS } from "../session-status/send-session-message";
 import { toTerminalSessionError } from "../terminal/errors";
 import { formatReportReply } from "./format-report-reply";
@@ -130,12 +132,13 @@ async function deliverReply(
 	report: Report,
 	text: string,
 ): Promise<boolean> {
-	if (!isSessionActive(ctx, report.terminalId)) return false;
+	if (!isRecordedAgentLive(ctx.terminalAgentStore, report)) return false;
 	const sent = await sendToAgent({
 		terminalId: report.terminalId,
 		workspaceId: report.workspaceId,
 		text,
 		submit: true,
+		expectedAgent: expectedAgentOf(report),
 		db: ctx.db,
 		eventBus: ctx.eventBus,
 		terminalAgentStore: ctx.terminalAgentStore,
@@ -161,6 +164,7 @@ export const sessionReportsRouter = router({
 		.mutation(async ({ ctx, input }) => {
 			const dir = await dirOfWorkspace(ctx, input.workspaceId);
 			const now = Date.now();
+			const agent = liveAgentStart(ctx.terminalAgentStore, input.terminalId);
 			const { report, replaced } = await updateReports(dir, async (reports) => {
 				const same = reports.find((report) => report.key === input.report.key);
 				if (same?.reply) {
@@ -175,6 +179,7 @@ export const sessionReportsRouter = router({
 					projectId: workspaceRow(ctx, input.workspaceId)?.projectId ?? null,
 					workspaceId: input.workspaceId,
 					terminalId: input.terminalId,
+					agent: agent ?? null,
 					createdBy: input.createdBy ?? "agent",
 					// Strictly newer than the last one, so the newest are kept even within one ms.
 					createdAt:
@@ -206,7 +211,7 @@ export const sessionReportsRouter = router({
 					if (input?.answered && report.reply?.delivered !== false) continue;
 					found.push({
 						...report,
-						sessionActive: isSessionActive(ctx, report.terminalId),
+						sessionActive: isRecordedAgentLive(ctx.terminalAgentStore, report),
 					});
 				}
 			}

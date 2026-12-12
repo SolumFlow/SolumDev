@@ -14,6 +14,8 @@ export const checkQueueConfigSchema = z.strictObject({
 	move: commandSchema.optional(),
 	cancel: commandSchema.optional(),
 	log: commandSchema.optional(),
+	/** Queues a new attempt of a failed check; gets `--task=`, `--commit=`, `--branch=`, `--request=` and `--replaces=`. */
+	retest: commandSchema.optional(),
 });
 
 export type CheckQueueConfig = z.infer<typeof checkQueueConfigSchema>;
@@ -60,12 +62,27 @@ const metricsSchema = z.object({
 		.transform((value) => value ?? null),
 });
 
+/** One step of an attempt, such as typecheck or "e2e part 1 of 3". */
+const stepSchema = z.object({
+	name: text(120),
+	outcome: z.enum(["passed", "failed", "not-run", "cancelled"]),
+	minutes: z
+		.number()
+		.min(0)
+		.nullish()
+		.transform((value) => value ?? null),
+	firstError: text(500)
+		.nullish()
+		.transform((value) => value ?? null),
+});
+
 const recentSchema = z.object({
 	task: text(60),
 	label: text(200),
 	branch: text(300)
 		.nullish()
 		.transform((value) => value ?? null),
+	/** The head the attempt was queued for, such as the PR head; the app matches it to the PR. */
 	commit: text(64)
 		.nullish()
 		.transform((value) => value ?? null),
@@ -79,6 +96,32 @@ const recentSchema = z.object({
 	logId: z
 		.string()
 		.regex(LOG_ID_PATTERN)
+		.nullish()
+		.transform((value) => value ?? null),
+	/** The same id for every attempt of one run; absent from older producers. */
+	runId: text(200)
+		.nullish()
+		.transform((value) => value ?? null),
+	attempt: z
+		.number()
+		.int()
+		.min(1)
+		.nullish()
+		.transform((value) => value ?? null),
+	/** The revision the attempt tested, when it differs from `commit` (a merge result). */
+	testedCommit: text(64)
+		.nullish()
+		.transform((value) => value ?? null),
+	/** The PR the attempt was for. */
+	pr: z
+		.number()
+		.int()
+		.min(1)
+		.nullish()
+		.transform((value) => value ?? null),
+	steps: z.array(stepSchema).max(30).default([]),
+	/** One sentence by the voorman or a fixing session after a look; the app never guesses it. */
+	cause: text(300)
 		.nullish()
 		.transform((value) => value ?? null),
 });
@@ -127,3 +170,4 @@ export const checkQueueSnapshotSchema = z.object({
 export type CheckQueueSnapshot = z.infer<typeof checkQueueSnapshotSchema>;
 export type CheckQueueComputer = CheckQueueSnapshot["computers"][number];
 export type CheckQueueEntry = z.infer<typeof entrySchema>;
+export type CheckQueueRecent = z.infer<typeof recentSchema>;

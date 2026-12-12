@@ -39,7 +39,7 @@ interface WorkspaceWatch {
 	missing: { session: boolean; plans: boolean };
 }
 
-const STATUS_FILE = /^(session|checks)\.json/;
+const STATUS_FILE = /^(session(-[A-Za-z0-9-]+)?|checks)\.json/;
 
 /**
  * Watches the status files and plan folders of every workspace of the

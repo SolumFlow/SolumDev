@@ -144,10 +144,20 @@ test("a finished plan stays while a workspace of it is left, and says whether th
 
 	const byKey = new Map(result.plans.map((plan) => [plan.key, plan]));
 	expect(byKey.get("261204-merged")?.workspaces).toEqual([
-		{ workspaceId: "ws-merged", name: "merged", mergedIntoBase: true },
+		{
+			workspaceId: "ws-merged",
+			name: "merged",
+			mergedIntoBase: true,
+			link: "branch",
+		},
 	]);
 	expect(byKey.get("261205-open")?.workspaces).toEqual([
-		{ workspaceId: "ws-ahead", name: "ahead", mergedIntoBase: false },
+		{
+			workspaceId: "ws-ahead",
+			name: "ahead",
+			mergedIntoBase: false,
+			link: "files",
+		},
 	]);
 });
 
@@ -176,7 +186,12 @@ test("a workspace just made from dev, with no work of its own, is not in dev yet
 
 	const plan = result.plans.find((item) => item.key === "261206-fresh");
 	expect(plan?.workspaces).toEqual([
-		{ workspaceId: "ws-fresh", name: "fresh", mergedIntoBase: false },
+		{
+			workspaceId: "ws-fresh",
+			name: "fresh",
+			mergedIntoBase: false,
+			link: "branch",
+		},
 	]);
 	expect(plan?.location?.where).toBe("unknown");
 });

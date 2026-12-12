@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { sendSessionMessage } from "./send-session-message";
+import { createDeliveryOnce, sendSessionMessage } from "./send-session-message";
 
 test("sends nothing when no agent runs in the terminal", async () => {
 	let sent = false;
@@ -43,4 +43,29 @@ test("throws on any other failure", async () => {
 			}),
 		}),
 	).rejects.toThrow("spawn failed");
+});
+
+test("one request id delivers once, also when asked again", async () => {
+	const once = createDeliveryOnce(() => 0);
+	let sends = 0;
+	const deliver = async () => {
+		sends += 1;
+		return { status: "sent" } as const;
+	};
+	await once("r-1", deliver);
+	await once("r-1", deliver);
+	await once("r-2", deliver);
+	expect(sends).toBe(2);
+});
+
+test("a failed delivery may be asked again", async () => {
+	const once = createDeliveryOnce(() => 0);
+	await expect(
+		once("r-1", async () => {
+			throw new Error("boom");
+		}),
+	).rejects.toThrow("boom");
+	expect(await once("r-1", async () => ({ status: "sent" }))).toEqual({
+		status: "sent",
+	});
 });

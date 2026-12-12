@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { agentStartSchema } from "../../../terminal-agents/recorded-agent-start";
 import { createdBySchema, httpsUrl } from "../session-actions/actions-file";
 
 const MAX_LINES = 50;
@@ -104,6 +105,7 @@ export const reportSchema = reportInputSchema.extend({
 	projectId: z.string().nullable(),
 	workspaceId: z.string().min(1),
 	terminalId: z.string().min(1),
+	agent: agentStartSchema.nullish(),
 	createdBy: createdBySchema,
 	createdAt: z.number(),
 	updatedAt: z.number(),

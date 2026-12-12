@@ -41,6 +41,7 @@ function setup(worktrees: Record<string, string>) {
 			.run();
 	}
 	const changed: string[] = [];
+	const agents = new TerminalAgentStore();
 	const ctx = {
 		isAuthenticated: true,
 		db,
@@ -61,9 +62,9 @@ function setup(worktrees: Record<string, string>) {
 			broadcastQuestionsChanged: ({ workspaceId }: { workspaceId: string }) =>
 				changed.push(workspaceId),
 		},
-		terminalAgentStore: new TerminalAgentStore(),
+		terminalAgentStore: agents,
 	} as unknown as HostServiceContext;
-	return { caller: sessionQuestionsRouter.createCaller(ctx), changed };
+	return { caller: sessionQuestionsRouter.createCaller(ctx), changed, agents };
 }
 
 const questions = [
@@ -121,6 +122,34 @@ test("keeps the questions open when the asking session is gone", async () => {
 
 	const result = await caller.answer({ id, answers: ["Blue"] });
 
+	expect(result.status).toBe("session-gone");
+	expect((await caller.list()).sets.map((set) => set.id)).toEqual([id]);
+});
+
+test("an answer never reaches a later agent in the same terminal", async () => {
+	const { caller, agents } = setup({ "ws-1": await worktree() });
+	const start = (launchId: string, occurredAt: number) =>
+		agents.recordEvent({
+			terminalId: "term-1",
+			workspaceId: "ws-1",
+			eventType: "Start",
+			agentId: "claude",
+			agentSessionId: launchId,
+			launchId,
+			occurredAt,
+		});
+	start("first", 1_000);
+	const { id } = await caller.ask({
+		workspaceId: "ws-1",
+		terminalId: "term-1",
+		questions,
+	});
+	expect((await caller.list()).sets[0]?.sessionActive).toBe(true);
+
+	start("second", 2_000);
+
+	expect((await caller.list()).sets[0]?.sessionActive).toBe(false);
+	const result = await caller.answer({ id, answers: ["Blue"] });
 	expect(result.status).toBe("session-gone");
 	expect((await caller.list()).sets.map((set) => set.id)).toEqual([id]);
 });

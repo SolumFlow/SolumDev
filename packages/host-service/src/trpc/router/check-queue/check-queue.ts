@@ -21,6 +21,13 @@ import {
 	LOG_ID_PATTERN,
 } from "./check-queue-schema";
 import {
+	checkRetestsPath,
+	openRetestFor,
+	type RetestReservation,
+	readRetestReservations,
+	updateRetestReservations,
+} from "./check-retest-reservations";
+import {
 	createBranchLinker,
 	githubLookup,
 } from "./find-pull-request-for-branch";
@@ -183,6 +190,31 @@ async function change(
 	}
 }
 
+const TASK_PATTERN = /^[A-Za-z0-9._:][A-Za-z0-9._:-]{0,59}$/;
+const REQUEST_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{7,99}$/;
+const COMMIT_PATTERN = /^[0-9a-f]{7,64}$/;
+
+/** The commits a branch points to now, locally and on origin. */
+async function branchHeads(
+	repoPath: string,
+	branch: string,
+): Promise<string[]> {
+	const heads: string[] = [];
+	for (const ref of [`refs/heads/${branch}`, `refs/remotes/origin/${branch}`]) {
+		const result = await run(
+			repoPath,
+			["git", "rev-parse", "--verify", "--quiet", `${ref}^{commit}`],
+			READ_TIMEOUT_MS,
+		);
+		const head = result.stdout.trim();
+		if (result.exitCode === 0 && COMMIT_PATTERN.test(head)) heads.push(head);
+	}
+	return heads;
+}
+
+const startsWith = (full: string | null, part: string) =>
+	!!full && (full.startsWith(part) || part.startsWith(full));
+
 function shellQuote(arg: string): string {
 	return `'${arg.replace(/'/g, `'\\''`)}'`;
 }
@@ -202,6 +234,7 @@ export const checkQueueRouter = router({
 			canMove: !!queue.config.config.move,
 			canCancel: !!queue.config.config.cancel,
 			canShowLog: !!queue.config.config.log,
+			canRetest: !!queue.config.config.retest,
 		};
 	}),
 
@@ -248,7 +281,11 @@ export const checkQueueRouter = router({
 				branches: branchesOf(reading.snapshot),
 				lookup: githubLookup(ctx),
 			});
-			return { ...reading, links };
+			const queue = await projectQueue(ctx, input.projectId);
+			const retests = queue.commonGitDir
+				? await readRetestReservations(checkRetestsPath(queue.commonGitDir))
+				: [];
+			return { ...reading, links, retests };
 		}),
 
 	warnings: queryProcedure
@@ -330,6 +367,133 @@ export const checkQueueRouter = router({
 			await change(repoPath, [...config.cancel, "--", input.entryId]);
 			await reader.read(0);
 			return { ok: true as const };
+		}),
+
+	/**
+	 * Queues a new attempt of a failed or cancelled check, on the revision it
+	 * tested or on the branch's current head. The host checks both against its
+	 * own reading; the same revision and task get the open retest back.
+	 */
+	retest: protectedProcedure
+		.input(
+			projectInput.extend({
+				replaces: z.string().regex(LOG_ID_PATTERN),
+				task: z.string().regex(TASK_PATTERN),
+				commit: z.string().regex(COMMIT_PATTERN),
+				requestId: z.string().regex(REQUEST_ID_PATTERN),
+			}),
+		)
+		.mutation(async ({ ctx, input }): Promise<RetestReservation> => {
+			const queue = await projectQueue(ctx, input.projectId);
+			const { repoPath, config, hash } = await allowedConfig(
+				ctx,
+				input.projectId,
+			);
+			if (!config.retest || !queue.commonGitDir) {
+				throw new TRPCError({
+					code: "PRECONDITION_FAILED",
+					message: "This project cannot start a check again from the app",
+				});
+			}
+			const reader = readerFor(input.projectId, repoPath, config, hash);
+			const { snapshot } = await reader.read(REUSE_MS);
+			const attempt = (snapshot?.computers ?? [])
+				.flatMap((computer) => computer.recent)
+				.find((item) => item.logId === input.replaces);
+			if (
+				!attempt ||
+				attempt.task !== input.task ||
+				(attempt.outcome !== "failed" && attempt.outcome !== "cancelled")
+			) {
+				throw new TRPCError({
+					code: "CONFLICT",
+					message: "This check is no longer a failed check in the queue",
+				});
+			}
+			if (attempt.branch?.startsWith("-")) {
+				throw new TRPCError({
+					code: "CONFLICT",
+					message: "This check names a branch the app does not pass on",
+				});
+			}
+			const known = [attempt.testedCommit, attempt.commit].filter(
+				(commit): commit is string => !!commit && COMMIT_PATTERN.test(commit),
+			);
+			const heads = attempt.branch
+				? await branchHeads(repoPath, attempt.branch)
+				: [];
+			const commit = [...known, ...heads].find((full) =>
+				startsWith(full, input.commit),
+			);
+			if (!commit) {
+				throw new TRPCError({
+					code: "CONFLICT",
+					message:
+						"This revision is neither the tested one nor the head of its branch",
+				});
+			}
+			const path = checkRetestsPath(queue.commonGitDir);
+			const now = Date.now();
+			const reserved = await updateRetestReservations(path, (reservations) => {
+				const open = openRetestFor(reservations, { ...input, commit }, now);
+				if (open) return { reservations, result: { fresh: false, item: open } };
+				const item: RetestReservation = {
+					requestId: input.requestId,
+					task: input.task,
+					commit,
+					branch: attempt.branch,
+					replaces: input.replaces,
+					at: now,
+					status: "requested",
+					message: null,
+				};
+				return {
+					reservations: [...reservations, item],
+					result: { fresh: true, item },
+				};
+			});
+			if (!reserved.fresh) return reserved.item;
+			const result = await run(
+				repoPath,
+				[
+					...config.retest,
+					`--task=${input.task}`,
+					`--commit=${commit}`,
+					...(attempt.branch ? [`--branch=${attempt.branch}`] : []),
+					`--request=${input.requestId}`,
+					`--replaces=${input.replaces}`,
+				],
+				CHANGE_TIMEOUT_MS,
+			);
+			const status: RetestReservation["status"] = result.timedOut
+				? "unknown"
+				: result.exitCode === 0
+					? "accepted"
+					: "failed";
+			const message =
+				status === "accepted"
+					? null
+					: result.stderr.trim().slice(0, 500) ||
+						(result.timedOut
+							? "The command took too long"
+							: `The command stopped with code ${result.exitCode}`);
+			const settled = await updateRetestReservations(path, (reservations) => {
+				const next = reservations.map((item) =>
+					item.requestId === input.requestId
+						? { ...item, status, message }
+						: item,
+				);
+				return {
+					reservations: next,
+					result: next.find((item) => item.requestId === input.requestId) ?? {
+						...reserved.item,
+						status,
+						message,
+					},
+				};
+			});
+			await reader.read(0).catch(() => undefined);
+			return settled;
 		}),
 
 	/** The shell command that prints one finished check's log, for a terminal tab. */

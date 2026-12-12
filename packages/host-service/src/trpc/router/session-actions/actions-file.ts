@@ -10,6 +10,8 @@ import {
 } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { z } from "zod";
+import { agentStartSchema } from "../../../terminal-agents/recorded-agent-start";
+import { reportedPlanSchema } from "../session-questions/questions-file";
 
 export const ACTIONS_FILE = "paradev/actions.json";
 export const MAX_ACTIONS_FILE_BYTES = 256 * 1024;
@@ -27,6 +29,10 @@ export const httpsUrl = z
 export const actionInputSchema = z.object({
 	title: z.string().trim().min(1).max(120),
 	why: z.string().trim().max(1000).nullish(),
+	/** What the user has to provide, for the report. */
+	need: z.string().trim().max(300).nullish(),
+	/** What happens after it is done. */
+	after: z.string().trim().max(300).nullish(),
 	steps: z.array(z.string().trim().min(1).max(300)).max(10).nullish(),
 	minutes: z
 		.number()
@@ -63,6 +69,8 @@ export const actionSchema = actionInputSchema.extend({
 	projectId: z.string().nullable(),
 	workspaceId: z.string().min(1),
 	terminalId: z.string().min(1),
+	agent: agentStartSchema.nullish(),
+	reported: reportedPlanSchema.nullish(),
 	createdAt: z.number(),
 	createdBy: createdBySchema,
 	status: z.enum(["open", "done", "cancelled"]),

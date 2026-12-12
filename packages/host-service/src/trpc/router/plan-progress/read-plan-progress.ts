@@ -2,6 +2,7 @@ import { stat } from "node:fs/promises";
 import { join } from "node:path";
 import { actionsFilePath, readActions } from "../session-actions/actions-file";
 import { resolveCommonGitDir } from "../session-actions/resolve-common-git-dir";
+import { readAllTerminalProgress } from "../session-progress/terminal-progress-file";
 import {
 	readStatusFiles,
 	resolveGitDir,
@@ -86,15 +87,19 @@ async function readWorktree(
 	byTitle: Map<string, string>,
 ): Promise<WorktreePlans> {
 	const gitDir = await resolveGitDir(workspace.worktreePath);
-	const status = gitDir ? await readStatusFiles(gitDir) : {};
+	const [status, terminals] = gitDir
+		? await Promise.all([
+				readStatusFiles(gitDir),
+				readAllTerminalProgress(gitDir),
+			])
+		: [{}, []];
 	const session =
 		status.session && !status.session.unreadable
 			? status.session.value
 			: undefined;
 	const folders = await changedPlanFolders(workspace.worktreePath, ref);
-	const sessionPlan = session?.plan?.trim();
-	if (sessionPlan) {
-		const key = byTitle.get(sessionPlan.toLowerCase());
+	for (const named of [session?.plan, ...terminals.map((item) => item.plan)]) {
+		const key = named ? byTitle.get(named.trim().toLowerCase()) : undefined;
 		if (key) folders.add(key);
 	}
 	const files = await readPlanFilesFromWorktree(
@@ -112,6 +117,18 @@ async function readWorktree(
 		session: session
 			? { plan: session.plan ?? null, phase: session.phase?.current ?? null }
 			: undefined,
+		terminals: terminals.flatMap((terminal) =>
+			terminal.agent
+				? [
+						{
+							terminalId: terminal.terminalId,
+							agent: terminal.agent,
+							plan: terminal.plan,
+							phase: terminal.phase?.current ?? null,
+						},
+					]
+				: [],
+		),
 	};
 }
 
