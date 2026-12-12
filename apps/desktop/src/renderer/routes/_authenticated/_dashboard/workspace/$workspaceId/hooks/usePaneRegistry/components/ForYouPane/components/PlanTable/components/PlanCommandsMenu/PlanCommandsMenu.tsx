@@ -3,6 +3,7 @@ import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
+	DropdownMenuLabel,
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@superset/ui/dropdown-menu";
@@ -14,6 +15,7 @@ import {
 	isPlanCommand,
 	PLAN_BUTTON_LABELS,
 } from "../../../../utils/planCommands";
+import { StartLoadLine } from "../../../StartLoadLine";
 import type { PlanTableEntry } from "../../types";
 
 interface PlanCommandsMenuProps {
@@ -52,6 +54,14 @@ export function PlanCommandsMenu({ entry, commands }: PlanCommandsMenuProps) {
 						</DropdownMenuItem>
 					</Fragment>
 				))}
+				{buttons.some((kind) => kind === "start" || kind === "continue") && (
+					<>
+						<DropdownMenuSeparator />
+						<DropdownMenuLabel className="max-w-72 font-normal">
+							<StartLoadLine load={commands.startLoad} />
+						</DropdownMenuLabel>
+					</>
+				)}
 			</DropdownMenuContent>
 		</DropdownMenu>
 	);

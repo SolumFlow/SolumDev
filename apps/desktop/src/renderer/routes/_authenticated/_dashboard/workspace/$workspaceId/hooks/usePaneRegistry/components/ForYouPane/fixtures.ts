@@ -4,6 +4,7 @@ import type { SessionActions } from "../SessionsPane/hooks/useSessionActions";
 import type { SessionRow } from "../SessionsPane/utils/deriveSessionRows";
 import type { PlanCommands } from "./hooks/usePlanCommands";
 import type { PlanInput } from "./utils/buildForYouModel";
+import { startLoad } from "./utils/startLoad";
 
 export const NOW = Date.parse("2026-12-11T15:00:00Z");
 const HOUR = 60 * 60 * 1000;
@@ -349,4 +350,9 @@ export const NOOP_PLAN_COMMANDS: PlanCommands = {
 	reopen: async () => {},
 	press: async () => true,
 	voormanAlive: true,
+	startLoad: startLoad(2, {
+		freeMemoryPercent: 62,
+		loadAverage15m: 6.4,
+		cpuCoreCount: 16,
+	}),
 };

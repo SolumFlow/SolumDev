@@ -1,4 +1,5 @@
 import { collectResourceMetrics } from "main/lib/resource-metrics";
+import { readMachineLoad } from "main/lib/resource-metrics/machine-load";
 import { z } from "zod";
 import { publicProcedure, router } from "..";
 import {
@@ -16,6 +17,7 @@ const getSnapshotInputSchema = z
 
 export const createResourceMetricsRouter = () => {
 	return router({
+		getMachineLoad: publicProcedure.query(() => readMachineLoad()),
 		getSnapshot: publicProcedure
 			.input(getSnapshotInputSchema)
 			.output(resourceMetricsSnapshotSchema)

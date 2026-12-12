@@ -13,6 +13,7 @@ import {
 import { PlanLocationChip } from "../../../PlanLocationChip";
 import { PlanStatusChip } from "../../../PlanStatusChip";
 import type { PlanTableEntry } from "../../../PlanTable";
+import { StartLoadLine } from "../../../StartLoadLine";
 
 /** A sent command keeps its button off this long, so a double click sends it once. */
 export const COMMAND_COOLDOWN_MS = 10_000;
@@ -22,6 +23,9 @@ interface PlanStatusBarProps {
 	commands: PlanCommands;
 	now: number;
 }
+
+const startsASession = (kind: PlanButtonKind) =>
+	kind === "start" || kind === "continue";
 
 /** How the plan stands, what it needs, and the buttons that move it on. */
 export function PlanStatusBar({ entry, commands, now }: PlanStatusBarProps) {
@@ -107,6 +111,9 @@ export function PlanStatusBar({ entry, commands, now }: PlanStatusBarProps) {
 					</div>
 					{where && (
 						<p className="m-0 text-[11px] text-muted-foreground">{where}</p>
+					)}
+					{buttons.some(startsASession) && (
+						<StartLoadLine load={commands.startLoad} />
 					)}
 				</div>
 			)}

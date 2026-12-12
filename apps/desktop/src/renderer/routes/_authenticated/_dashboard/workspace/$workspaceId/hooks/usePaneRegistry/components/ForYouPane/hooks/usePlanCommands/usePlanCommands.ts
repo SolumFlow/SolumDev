@@ -23,7 +23,9 @@ import {
 } from "../../utils/planCommands";
 import { planMessageFromTim } from "../../utils/planMessage";
 import type { PlanStatus } from "../../utils/planStatus";
+import type { StartLoad } from "../../utils/startLoad";
 import type { PlanMarks } from "../usePlanMarks";
+import { useStartLoad } from "../useStartLoad";
 
 const COMMAND_AGENT = "claude";
 
@@ -52,6 +54,8 @@ export interface PlanCommands {
 		subject: PlanCommandSubject,
 	) => Promise<unknown>;
 	voormanAlive: boolean;
+	/** How busy this Mac is, shown under a button that starts a session. */
+	startLoad: StartLoad;
 }
 
 /** Commands from a plan to the voorman, to its session, or to a new workspace. */
@@ -68,6 +72,7 @@ export function usePlanCommands({
 	sendMessage: SessionActions["sendMessage"];
 	marks: Pick<PlanMarks, "set" | "clear" | "queued">;
 }): PlanCommands {
+	const startLoad = useStartLoad();
 	const { t, i18n } = useLingui();
 	const { activeHostUrl, machineId } = useLocalHostService();
 	const { submit } = useWorkspaceCreates();
@@ -220,6 +225,7 @@ export function usePlanCommands({
 			send,
 			sendText,
 			voormanAlive: voorman !== null,
+			startLoad,
 			markDone,
 			reopen,
 			press: (button, subject) => {
@@ -240,5 +246,6 @@ export function usePlanCommands({
 		activeHostUrl,
 		machineId,
 		submit,
+		startLoad,
 	]);
 }
