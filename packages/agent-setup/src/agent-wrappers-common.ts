@@ -6,6 +6,7 @@ import { SUPERSET_MANAGED_BINARIES } from "./agent-setup-targets";
 import { ARTIFACT_GUARD_SCRIPT_NAME } from "./artifact-guard-hook";
 import { NOTIFY_SCRIPT_NAME } from "./notify-hook";
 import { getBinDir } from "./paths";
+import { PROGRESS_REMINDER_SCRIPT_NAME } from "./progress-reminder-hook";
 
 export { SUPERSET_MANAGED_BINARIES };
 
@@ -60,6 +61,14 @@ export const DYNAMIC_ARTIFACT_GUARD_PATH_MARKER = `$SUPERSET_HOME_DIR/${MANAGED_
 
 export function getManagedArtifactGuardHookCommand(): string {
 	return `[ -n "$SUPERSET_HOME_DIR" ] && [ -x "$SUPERSET_HOME_DIR/${MANAGED_ARTIFACT_GUARD_RELATIVE_PATH}" ] && "$SUPERSET_HOME_DIR/${MANAGED_ARTIFACT_GUARD_RELATIVE_PATH}" || true`;
+}
+
+export const MANAGED_PROGRESS_REMINDER_RELATIVE_PATH = `hooks/${PROGRESS_REMINDER_SCRIPT_NAME}`;
+
+export const DYNAMIC_PROGRESS_REMINDER_PATH_MARKER = `$SUPERSET_HOME_DIR/${MANAGED_PROGRESS_REMINDER_RELATIVE_PATH}`;
+
+export function getManagedProgressReminderHookCommand(): string {
+	return `[ -n "$SUPERSET_HOME_DIR" ] && [ -x "$SUPERSET_HOME_DIR/${MANAGED_PROGRESS_REMINDER_RELATIVE_PATH}" ] && "$SUPERSET_HOME_DIR/${MANAGED_PROGRESS_REMINDER_RELATIVE_PATH}" || true`;
 }
 
 // Dev setup (.paradev/lib/setup/steps.sh) points SUPERSET_HOME_DIR at
@@ -126,6 +135,17 @@ export function isManagedArtifactGuardCommand(
 		command?.includes(artifactGuardScriptPath) ||
 			command?.includes(DYNAMIC_ARTIFACT_GUARD_PATH_MARKER) ||
 			isSupersetManagedHookCommand(command, ARTIFACT_GUARD_SCRIPT_NAME),
+	);
+}
+
+export function isManagedProgressReminderCommand(
+	command: string | undefined,
+	progressReminderScriptPath: string,
+): boolean {
+	return Boolean(
+		command?.includes(progressReminderScriptPath) ||
+			command?.includes(DYNAMIC_PROGRESS_REMINDER_PATH_MARKER) ||
+			isSupersetManagedHookCommand(command, PROGRESS_REMINDER_SCRIPT_NAME),
 	);
 }
 

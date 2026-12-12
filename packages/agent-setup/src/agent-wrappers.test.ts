@@ -1945,6 +1945,34 @@ describe("agent-wrappers claude settings.json", () => {
 		expect(managedArtifactGuardCommand).not.toContain("notify.sh");
 	});
 
+	it("registers the progress reminder once as a Stop hook, also after a second merge", () => {
+		const claudeSettingsPath = path.join(
+			TEST_HOME_DIR,
+			".claude",
+			"settings.json",
+		);
+		mkdirSync(path.dirname(claudeSettingsPath), { recursive: true });
+		const notifyPath = "/tmp/.superset/hooks/notify.sh";
+		writeFileSync(
+			claudeSettingsPath,
+			requireContent(getClaudeGlobalSettingsJsonContent(notifyPath)),
+		);
+		const parsed = JSON.parse(
+			requireContent(getClaudeGlobalSettingsJsonContent(notifyPath)),
+		) as {
+			hooks: Record<string, Array<{ hooks: Array<{ command: string }> }>>;
+		};
+		const commands = parsed.hooks.Stop.flatMap((def) =>
+			def.hooks.map((hook) => hook.command),
+		);
+		expect(
+			commands.filter((command) =>
+				command.includes("$SUPERSET_HOME_DIR/hooks/progress-reminder.sh"),
+			),
+		).toHaveLength(1);
+		expect(commands).toContain(managedClaudeHookCommand);
+	});
+
 	it("does not duplicate the Artifact guard when merging over its own output", () => {
 		const claudeSettingsPath = path.join(
 			TEST_HOME_DIR,

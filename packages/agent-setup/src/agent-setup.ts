@@ -63,6 +63,7 @@ import { createArtifactGuardScript } from "./artifact-guard-hook";
 import { resolveDisabledSkillIds } from "./disabled-skills";
 import { createManagedSkills } from "./managed-skills";
 import { createNotifyScript } from "./notify-hook";
+import { createProgressReminderScript } from "./progress-reminder-hook";
 
 type LabeledAction = readonly [label: string, action: () => void];
 
@@ -71,6 +72,7 @@ const BOOTSTRAP_SETUP: readonly LabeledAction[] = [
 	["cleanup-global-opencode-plugin", cleanupGlobalOpenCodePlugin],
 	["notify-script", createNotifyScript],
 	["artifact-guard-script", createArtifactGuardScript],
+	["progress-reminder-script", createProgressReminderScript],
 ];
 
 interface AgentSetupDefinition {
