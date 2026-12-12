@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@superset/ui/tabs";
 import type { ReactNode } from "react";
 import type { OverviewView } from "../../../../../../types";
@@ -12,9 +12,16 @@ interface ForYouTabsProps {
 	sessions: ReactNode;
 	/** The project's check queue; without one the tab stays away. */
 	checks?: { count: number | null; content: ReactNode };
+	/** The reports sessions wrote; without one the tab stays away. */
+	report?: { unread: boolean; content: ReactNode };
 }
 
-const VIEWS: readonly OverviewView[] = ["plans", "sessions", "checks"];
+const VIEWS: readonly OverviewView[] = [
+	"plans",
+	"sessions",
+	"checks",
+	"report",
+];
 
 export function isOverviewView(value: unknown): value is OverviewView {
 	return VIEWS.includes(value as OverviewView);
@@ -29,8 +36,13 @@ export function ForYouTabs({
 	plans,
 	sessions,
 	checks,
+	report,
 }: ForYouTabsProps) {
-	const shown = view === "checks" && !checks ? "plans" : view;
+	const { t } = useLingui();
+	const shown =
+		(view === "checks" && !checks) || (view === "report" && !report)
+			? "plans"
+			: view;
 	return (
 		<Tabs
 			value={shown}
@@ -62,10 +74,23 @@ export function ForYouTabs({
 						)}
 					</TabsTrigger>
 				)}
+				{report && (
+					<TabsTrigger value="report" className="px-3">
+						<Trans context="the tab with the morning report">Report</Trans>
+						{report.unread && (
+							<span
+								role="img"
+								aria-label={t({ message: "new" })}
+								className="size-1.5 rounded-full bg-amber-500"
+							/>
+						)}
+					</TabsTrigger>
+				)}
 			</TabsList>
 			<TabsContent value="plans">{plans}</TabsContent>
 			<TabsContent value="sessions">{sessions}</TabsContent>
 			{checks && <TabsContent value="checks">{checks.content}</TabsContent>}
+			{report && <TabsContent value="report">{report.content}</TabsContent>}
 		</Tabs>
 	);
 }

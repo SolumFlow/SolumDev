@@ -205,3 +205,32 @@ export const UnknownSavedView: Story = {
 		).toHaveAttribute("aria-selected", "true");
 	},
 };
+
+export const ReportTabUnread: Story = {
+	args: {
+		state: { view: "report" },
+		report: {
+			unread: true,
+			content: <p>Morning report 10 March</p>,
+		},
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const tab = canvas.getByRole("tab", { name: /Report/ });
+		await expect(tab).toHaveAttribute("aria-selected", "true");
+		await expect(within(tab).getByRole("img", { name: "new" })).toBeVisible();
+		await expect(canvas.getByText("Morning report 10 March")).toBeVisible();
+	},
+};
+
+export const ReportTabWithoutReport: Story = {
+	args: { state: { view: "report" } },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.queryByRole("tab", { name: /Report/ })).toBeNull();
+		await expect(canvas.getByRole("tab", { name: /Plans/ })).toHaveAttribute(
+			"aria-selected",
+			"true",
+		);
+	},
+};

@@ -143,7 +143,7 @@ function AuthenticatedLayout() {
 				event.type === NOTIFICATION_EVENTS.FOCUS_NOTIFICATION_SOURCE &&
 				event.data
 			) {
-				const { workspaceId, source, view, plan } = event.data;
+				const { workspaceId, source, view, plan, tab } = event.data;
 				void navigateToWorkspaceAndThen(
 					workspaceId,
 					router,
@@ -158,6 +158,7 @@ function AuthenticatedLayout() {
 									? {
 											openForYouRequestId: crypto.randomUUID(),
 											...(plan ? { forYouPlan: plan } : {}),
+											...(tab ? { forYouTab: tab } : {}),
 										}
 									: {
 											terminalId: source.id,

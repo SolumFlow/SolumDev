@@ -7,6 +7,8 @@ interface UseConsumeOpenForYouRequestArgs {
 	requestId: string | undefined;
 	/** The plan folder to open, if any. */
 	plan: string | undefined;
+	/** The tab to open instead of a plan. */
+	tab?: "report";
 	consumeSearch: ConsumeSearch;
 }
 
@@ -18,6 +20,7 @@ export function useConsumeOpenForYouRequest({
 	viewer,
 	requestId,
 	plan,
+	tab,
 	consumeSearch,
 }: UseConsumeOpenForYouRequestArgs): void {
 	const consumedRef = useRef<Set<string>>(new Set());
@@ -28,8 +31,12 @@ export function useConsumeOpenForYouRequest({
 		viewer.reveal();
 		showOverviewTab(
 			viewer.store,
-			plan ? (state) => ({ ...state, view: "plans", plan }) : undefined,
+			tab === "report"
+				? ({ plan: _closed, ...state }) => ({ ...state, view: "report" })
+				: plan
+					? (state) => ({ ...state, view: "plans", plan })
+					: undefined,
 		);
-		consumeSearch(["openForYouRequestId", "forYouPlan"]);
-	}, [viewer, requestId, plan, consumeSearch]);
+		consumeSearch(["openForYouRequestId", "forYouPlan", "forYouTab"]);
+	}, [viewer, requestId, plan, tab, consumeSearch]);
 }

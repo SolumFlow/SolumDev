@@ -46,6 +46,8 @@ export interface ForYouViewProps {
 	/** The project's check queue tab; absent when the project has none. */
 	checks?: { count: number | null; content: ReactNode };
 	checkWarnings?: CheckQueueWarning[];
+	/** The report tab; absent when no session wrote a report. */
+	report?: { unread: boolean; content: ReactNode };
 }
 
 /** The For you tab: what waits on the user once, then plans or sessions. */
@@ -72,6 +74,7 @@ export function ForYouView({
 	recent = [],
 	checks,
 	checkWarnings,
+	report,
 }: ForYouViewProps) {
 	const voorman =
 		rows.find(
@@ -143,6 +146,7 @@ export function ForYouView({
 					/>
 				}
 				checks={checks}
+				report={report}
 			/>
 		</div>
 	);

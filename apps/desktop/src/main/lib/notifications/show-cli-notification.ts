@@ -24,6 +24,7 @@ export function showCliNotification(input: DesktopNotification): boolean {
 			source: { type: "terminal", id: input.target.terminalId },
 			view: input.target.view,
 			plan: input.target.plan,
+			tab: input.target.tab,
 		});
 	});
 	notification.show();

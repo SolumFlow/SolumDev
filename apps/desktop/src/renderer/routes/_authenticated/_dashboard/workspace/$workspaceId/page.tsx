@@ -149,6 +149,7 @@ interface WorkspaceSearch {
 	/** An action notification or the bell asks for the For you tab, on a plan. */
 	openForYouRequestId?: string;
 	forYouPlan?: string;
+	forYouTab?: "report";
 }
 
 function parseOpenUrlTarget(
@@ -177,6 +178,7 @@ export const Route = createFileRoute(
 		openSessionsRequestId: parseNonEmptyString(raw.openSessionsRequestId),
 		openForYouRequestId: parseNonEmptyString(raw.openForYouRequestId),
 		forYouPlan: parseNonEmptyString(raw.forYouPlan),
+		forYouTab: raw.forYouTab === "report" ? "report" : undefined,
 	}),
 });
 
@@ -229,6 +231,7 @@ function WorkspaceContent() {
 		openSessionsRequestId,
 		openForYouRequestId,
 		forYouPlan,
+		forYouTab,
 	} = Route.useSearch();
 	const { workspace } = useWorkspace();
 	const workspaceId = workspace.id;
@@ -409,6 +412,7 @@ function WorkspaceContent() {
 		viewer: viewerTarget,
 		requestId: openForYouRequestId,
 		plan: forYouPlan,
+		tab: forYouTab,
 		consumeSearch,
 	});
 

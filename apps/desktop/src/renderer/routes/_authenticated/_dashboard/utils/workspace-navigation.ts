@@ -86,6 +86,7 @@ export interface WorkspaceSearchParams extends SubagentLinkSearchParams {
 	openSessionsRequestId?: string;
 	openForYouRequestId?: string;
 	forYouPlan?: string;
+	forYouTab?: "report";
 }
 
 type WorkspaceNavigationOptions = Omit<

@@ -14,4 +14,6 @@ export interface NotificationSourceFocusTarget {
 	view?: "sessions" | "for-you";
 	/** With view "for-you": the plan folder to open. */
 	plan?: string;
+	/** With view "for-you": the tab to open instead of a plan. */
+	tab?: "report";
 }

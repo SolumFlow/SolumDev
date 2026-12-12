@@ -12,12 +12,14 @@ import {
 } from "./components/ForYouActionCard";
 import { isOverviewView } from "./components/ForYouTabs";
 import { ForYouView } from "./components/ForYouView";
+import { MorningReport } from "./components/MorningReport";
 import { PlanDetail } from "./components/PlanDetail";
 import type { PlanTableEntry } from "./components/PlanTable";
 import { useCheckQueue } from "./hooks/useCheckQueue";
 import { useOverviewData } from "./hooks/useOverviewData";
 import { usePlanCommands } from "./hooks/usePlanCommands";
 import { useRecentChanges } from "./hooks/useRecentChanges";
+import { useSessionReports } from "./hooks/useSessionReports";
 import { chooseRunWorkspace } from "./utils/chooseRunWorkspace";
 import { planStatus } from "./utils/planStatus";
 import { snapshotOf } from "./utils/recentChanges";
@@ -174,6 +176,46 @@ export function ForYouPane({
 			),
 		0,
 	);
+	const sessionReports = useSessionReports(forYou.projectId);
+	const latestReport = sessionReports.reports[0];
+	const report = latestReport
+		? {
+				unread: latestReport.readAt === null,
+				content: (
+					<MorningReport
+						reports={sessionReports.reports}
+						waiting={model.first.map((thing) =>
+							thing.kind === "action"
+								? {
+										id: thing.id,
+										text: thing.action.title,
+										context: thing.planTitle,
+									}
+								: {
+										id: thing.id,
+										text:
+											thing.set.questions[0]?.question ??
+											thing.set.questions[0]?.header ??
+											"",
+										context: thing.planTitle,
+									},
+						)}
+						plans={planEntries.map((entry) => ({
+							key: entry.model.plan.key,
+							title: entry.model.plan.title,
+							kind: entry.status.kind,
+						}))}
+						onShowWaiting={() =>
+							document
+								.getElementById("for-you-first")
+								?.scrollIntoView({ behavior: "smooth", block: "start" })
+						}
+						onMarkRead={sessionReports.markRead}
+						onReply={sessionReports.reply}
+					/>
+				),
+			}
+		: undefined;
 	const checks =
 		queueStatus && queueStatus.state !== "none"
 			? {
@@ -237,6 +279,7 @@ export function ForYouPane({
 						recent={recent}
 						checks={checks}
 						checkWarnings={checkQueue.warnings}
+						report={report}
 					/>
 				)}
 			</div>

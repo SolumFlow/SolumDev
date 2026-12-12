@@ -146,7 +146,7 @@ export interface ReviewPaneData {
 	kind: "review";
 }
 
-export type OverviewView = "plans" | "sessions" | "checks";
+export type OverviewView = "plans" | "sessions" | "checks" | "report";
 
 export type SortDirection = "asc" | "desc";
 
@@ -215,7 +215,8 @@ export type WorkspaceSearchKey =
 	| "openUrlRequestId"
 	| "openSessionsRequestId"
 	| "openForYouRequestId"
-	| "forYouPlan";
+	| "forYouPlan"
+	| "forYouTab";
 
 /**
  * Drops the search params a deep link arrived with, once the hook that owns
