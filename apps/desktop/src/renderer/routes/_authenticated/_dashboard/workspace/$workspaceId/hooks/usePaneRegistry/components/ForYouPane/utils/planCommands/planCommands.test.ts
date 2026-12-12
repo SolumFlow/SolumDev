@@ -64,7 +64,7 @@ const quiet = (
 	reason: "no-workspace" | "no-session" | "session-quiet",
 ): Pick<PlanStatus, "kind" | "next"> => ({
 	kind: "stuck",
-	next: { kind: "quiet", since: NOW, reason },
+	next: { kind: "quiet", since: NOW, reason, step: null },
 });
 
 const noMarks = { marked: false, queued: false };

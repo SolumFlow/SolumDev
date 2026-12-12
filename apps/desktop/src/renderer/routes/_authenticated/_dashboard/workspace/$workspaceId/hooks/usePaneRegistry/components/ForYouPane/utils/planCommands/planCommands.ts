@@ -58,6 +58,7 @@ export function availablePlanCommands(
 			return { primary: "queue", others: ["start"] };
 		case "queued":
 			return { primary: "start", others: ["unqueue"] };
+		case "paused":
 		case "stuck":
 			return status.next?.kind === "quiet" &&
 				status.next.reason === "no-workspace"

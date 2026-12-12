@@ -18,6 +18,7 @@ export const PLAN_STATUS_ORDER = [
 	"you",
 	"check",
 	"running",
+	"paused",
 	"queued",
 	"stuck",
 	"done-open",
@@ -27,7 +28,7 @@ export const PLAN_STATUS_ORDER = [
 
 export type PlanStatusKind = (typeof PLAN_STATUS_ORDER)[number];
 
-/** Why nobody moves a stalled plan: there is no workspace, no session in it, or the session went quiet. */
+/** Why nobody moves a paused or stalled plan: there is no workspace, no session in it, or the session went quiet. */
 export type StalledReason = "no-workspace" | "no-session" | "session-quiet";
 
 /** What the plan needs now; the pane turns it into words. */
@@ -36,7 +37,13 @@ export type PlanNextStep =
 	| { kind: "waiting"; count: number }
 	| { kind: "check"; check: SessionCheck }
 	| { kind: "step"; text: string }
-	| { kind: "quiet"; since: number; reason: StalledReason }
+	| {
+			kind: "quiet";
+			since: number;
+			reason: StalledReason;
+			/** The last step its session wrote, if any. */
+			step: string | null;
+	  }
 	| {
 			kind: "clean-up";
 			workspace: PlanWorkspaceInput;
@@ -224,15 +231,15 @@ function decide(
 		return { kind: "later", next: null };
 	}
 
-	if (since !== null && now - since > STUCK_AFTER_MS) {
-		return {
-			kind: "stuck",
-			next: { kind: "quiet", since, reason: stalledReason(model, rows) },
-		};
-	}
-	const step = rows.map((row) => activityOf(row)?.step).find(Boolean);
+	const step = rows.map((row) => activityOf(row)?.step).find(Boolean) ?? null;
+	const quiet = since ?? now;
 	return {
-		kind: "running",
-		next: step ? { kind: "step", text: step } : null,
+		kind: now - quiet > STUCK_AFTER_MS ? "stuck" : "paused",
+		next: {
+			kind: "quiet",
+			since: quiet,
+			reason: stalledReason(model, rows),
+			step,
+		},
 	};
 }

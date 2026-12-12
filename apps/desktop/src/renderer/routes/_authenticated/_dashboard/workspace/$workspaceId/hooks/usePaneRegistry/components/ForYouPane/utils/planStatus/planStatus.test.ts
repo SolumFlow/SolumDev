@@ -148,6 +148,32 @@ describe("planStatus", () => {
 		expect(status.next).toEqual({ kind: "step", text: "Write the tests" });
 	});
 
+	test("an open session that does nothing pauses the plan, with its last step and since when", () => {
+		const status = statusOf(plan(["completed", "in-progress"]), [
+			row({
+				lastAgentEventAt: Date.parse("2026-12-11T17:45:00Z"),
+				activity: activity({ step: "Read the code" }),
+			}),
+		]);
+		expect(status.kind).toBe("paused");
+		expect(status.next).toEqual({
+			kind: "quiet",
+			since: Date.parse("2026-12-11T17:45:00Z"),
+			reason: "session-quiet",
+			step: "Read the code",
+		});
+	});
+
+	test("a started plan with recent word but no session is paused, not running", () => {
+		const status = statusOf(
+			plan(["completed", "in-progress"], { sessions: [], workspaces: [] }),
+		);
+		expect(status.kind).toBe("paused");
+		expect(status.next?.kind === "quiet" && status.next.reason).toBe(
+			"no-workspace",
+		);
+	});
+
 	test("a started plan without word for two days is stuck", () => {
 		const status = statusOf(
 			plan(["completed", "in-progress"], {

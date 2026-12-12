@@ -29,6 +29,10 @@ export function usePlanNextText(
 					return describeCheck(next.check);
 				case "quiet": {
 					const elapsed = formatElapsed(next.since, now);
+					if (next.step && next.reason === "session-quiet") {
+						const step = next.step;
+						return t({ message: `${step} · quiet for ${elapsed}` });
+					}
 					switch (next.reason) {
 						case "no-workspace":
 							return t({ message: `No word for ${elapsed} and no workspace` });
