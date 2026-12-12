@@ -84,7 +84,8 @@ export function PlanStatusChip({ kind }: { kind: PlanStatusKind }) {
 						<span
 							className={cn(
 								"size-1.5 shrink-0 rounded-full bg-current",
-								kind === "running" && "animate-pulse motion-reduce:animate-none",
+								kind === "running" &&
+									"animate-pulse motion-reduce:animate-none",
 							)}
 						/>
 					)}

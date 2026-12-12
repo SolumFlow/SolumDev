@@ -5,8 +5,9 @@ import type { ModelPhase, PhaseState } from "../../utils/buildForYouModel";
 
 const STATE_CLASS: Record<PhaseState, string> = {
 	done: "bg-emerald-700 dark:bg-emerald-400",
-	running: "border border-sky-600 bg-sky-600/25 dark:border-sky-400",
-	you: "bg-amber-500",
+	running:
+		"border border-yellow-500 bg-yellow-400 dark:border-yellow-300 dark:bg-yellow-300",
+	you: "bg-orange-500",
 	later: "border border-border",
 };
 

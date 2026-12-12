@@ -1,5 +1,9 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { formatElapsed, formatList } from "@superset/i18n/format";
+import {
+	formatCompactRelativeTime,
+	formatElapsed,
+	formatList,
+} from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
 import { LuRefreshCw } from "react-icons/lu";
@@ -35,6 +39,10 @@ export function RunningPhase({ rows, now, actions }: RunningPhaseProps) {
 			{rows.map((row) => {
 				const activity =
 					row.activity && !row.activity.unreadable ? row.activity : null;
+				const stepAt = activity?.updatedAt
+					? Date.parse(activity.updatedAt)
+					: Number.NaN;
+				const stepTime = Number.isNaN(stepAt) ? null : stepAt;
 				const checks = Array.isArray(row.checks) ? row.checks : [];
 				const passed = checks.filter((check) => check.state === "passed");
 				const open = checks.filter((check) => check.state !== "passed");
@@ -58,7 +66,7 @@ export function RunningPhase({ rows, now, actions }: RunningPhaseProps) {
 								className={cn(
 									"text-[11px]",
 									row.agentStatus === "working"
-										? "text-primary"
+										? "text-yellow-800 dark:text-yellow-300"
 										: "text-muted-foreground",
 								)}
 							>
@@ -68,6 +76,12 @@ export function RunningPhase({ rows, now, actions }: RunningPhaseProps) {
 						{activity?.step && (
 							<p className="m-0 break-words text-muted-foreground [overflow-wrap:anywhere]">
 								{activity.step}
+								{stepTime !== null && (
+									<span className="whitespace-nowrap">
+										{" · "}
+										{formatCompactRelativeTime(Math.min(stepTime, now), now)}
+									</span>
+								)}
 							</p>
 						)}
 						{activity?.needs && (

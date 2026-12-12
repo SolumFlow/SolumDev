@@ -57,7 +57,9 @@ export const Folds: Story = {
 	render: () => <Stateful />,
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await expect(canvas.getByText(/Question from invoice-export/)).toBeVisible();
+		await expect(
+			canvas.getByText(/Question from invoice-export/),
+		).toBeVisible();
 		await userEvent.click(
 			canvas.getByRole("button", { name: /Just happened/ }),
 		);

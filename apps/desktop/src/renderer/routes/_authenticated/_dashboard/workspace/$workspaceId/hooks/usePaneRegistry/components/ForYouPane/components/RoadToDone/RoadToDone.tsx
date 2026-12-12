@@ -28,8 +28,8 @@ export function phaseStepId(n: number): string {
 }
 
 const DOT_CLASS: Record<RoadActor, string> = {
-	you: "border-amber-500",
-	session: "border-muted-foreground/50",
+	you: "border-orange-500",
+	session: "border-yellow-500 dark:border-yellow-300",
 	release: "border-emerald-700 dark:border-emerald-400",
 	later: "border-muted-foreground/40 border-dashed",
 	done: "border-emerald-700 bg-emerald-700 dark:border-emerald-400 dark:bg-emerald-400",
@@ -54,7 +54,7 @@ export function RoadToDone({
 	const { t } = useLingui();
 	const actorLabel: Record<RoadActor, string> = {
 		you: t({ message: "You" }),
-		session: t({ message: "Session" }),
+		session: t({ message: "Now" }),
 		release: t({ message: "Release" }),
 		later: t({ message: "Later" }),
 		done: "",
@@ -146,8 +146,10 @@ export function RoadToDone({
 								className={cn(
 									"pt-px text-[10.5px] font-semibold uppercase tracking-wide",
 									step.actor === "you"
-										? "text-amber-700 dark:text-amber-400"
-										: "text-muted-foreground",
+										? "text-orange-700 dark:text-orange-400"
+										: step.actor === "session"
+											? "text-yellow-800 dark:text-yellow-300"
+											: "text-muted-foreground",
 								)}
 							>
 								{actorLabel[step.actor]}

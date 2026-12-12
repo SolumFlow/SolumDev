@@ -191,8 +191,8 @@ describe("choosePlanRoute", () => {
 });
 
 test("a new workspace is named after the plan's branch, else its folder", () => {
-	expect(
-		workspaceNameFor({ key: "261211-x", branch: "ascensie/plan-y" }),
-	).toBe("plan-y");
+	expect(workspaceNameFor({ key: "261211-x", branch: "ascensie/plan-y" })).toBe(
+		"plan-y",
+	);
 	expect(workspaceNameFor({ key: "261211-x", branch: null })).toBe("261211-x");
 });

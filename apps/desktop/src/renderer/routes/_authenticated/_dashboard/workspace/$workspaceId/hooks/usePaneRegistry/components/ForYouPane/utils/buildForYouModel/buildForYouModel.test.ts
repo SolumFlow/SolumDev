@@ -75,6 +75,34 @@ describe("buildForYouModel", () => {
 		expect(model.first.map((thing) => thing.id)).toEqual(["blocker"]);
 	});
 
+	test("a phase a session works on runs, even while its file still says pending", () => {
+		const model = buildForYouModel(
+			[
+				{
+					...plan("a", ["completed", "pending", "pending"]),
+					phases: [
+						{ n: 1, title: "Phase 1", status: "completed" },
+						{
+							n: 2,
+							title: "Phase 2",
+							status: "pending",
+							session: { workspaceId: "ws-a", name: "estimate" },
+						},
+						{ n: 3, title: "Phase 3", status: "pending" },
+					],
+				},
+			],
+			[],
+			[],
+		);
+		expect(model.plans[0]?.phases.map((phase) => phase.state)).toEqual([
+			"done",
+			"running",
+			"later",
+		]);
+		expect(model.plans[0]?.phases[1]?.sessionName).toBe("estimate");
+	});
+
 	test("puts a session's questions under its plan and phase", () => {
 		const model = buildForYouModel(
 			[

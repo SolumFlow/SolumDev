@@ -63,6 +63,15 @@ export function PlanDetail({
 			return activity?.phase?.current === n;
 		});
 	};
+	const workingPhases = new Set(
+		model.phases
+			.filter(
+				(phase) =>
+					phase.state === "running" &&
+					rowsOfPhase(phase.n).some((row) => row.agentStatus === "working"),
+			)
+			.map((phase) => phase.n),
+	);
 	const jumpToPhase = (n: number) => {
 		const done = model.phases.find((phase) => phase.n === n)?.state === "done";
 		if (done) setDoneOpen(true);
@@ -102,7 +111,11 @@ export function PlanDetail({
 						<span className="text-xs tabular-nums text-muted-foreground">
 							{t({ message: `${done} of ${total} phases done` })}
 						</span>
-						<PhaseChips phases={model.phases} onJump={jumpToPhase} />
+						<PhaseChips
+							phases={model.phases}
+							workingPhases={workingPhases}
+							onJump={jumpToPhase}
+						/>
 					</div>
 				)}
 			</header>
