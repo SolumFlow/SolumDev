@@ -31,6 +31,7 @@ export function PhaseChips({ phases, workingPhases, onJump }: PhaseChipsProps) {
 		>
 			{phases.map((phase) => {
 				const working = phase.state === "running" && workingPhases.has(phase.n);
+				const title = phase.title;
 				return (
 					<li key={phase.n} className="min-w-0">
 						<Tooltip>
@@ -69,7 +70,7 @@ export function PhaseChips({ phases, workingPhases, onJump }: PhaseChipsProps) {
 							</TooltipTrigger>
 							<TooltipContent side="bottom">
 								{working
-									? t({ message: `${phase.title} · works on it now` })
+									? t({ message: `${title} · works on it now` })
 									: phase.title}
 							</TooltipContent>
 						</Tooltip>
