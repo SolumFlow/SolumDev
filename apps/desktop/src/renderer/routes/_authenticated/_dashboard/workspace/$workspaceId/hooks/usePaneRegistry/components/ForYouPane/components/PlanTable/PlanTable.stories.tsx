@@ -153,12 +153,19 @@ export const EveryStatus: Story = {
 	},
 };
 
-/** A long plan name wraps to two lines instead of being cut after a few words. */
+/** A long plan name wraps to two lines and gets as much room as "What now", which keeps room too. */
 export const LongPlanName: Story = {
 	play: async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
-		const title = canvas.getByTitle(LONG_TITLE);
-		await expect(title.getBoundingClientRect().width).toBeGreaterThan(300);
+		const title = within(canvasElement).getByTitle(LONG_TITLE);
+		const row = title.closest("tr");
+		const nextCell = row?.children[4];
+		if (!row || !nextCell) throw new Error("no row for the long plan");
+		const titleWidth = row.children[0].getBoundingClientRect().width;
+		await expect(titleWidth).toBeGreaterThan(200);
+		await expect(nextCell.getBoundingClientRect().width).toBeGreaterThan(120);
+		await expect(titleWidth).toBeGreaterThanOrEqual(
+			nextCell.getBoundingClientRect().width - 1,
+		);
 	},
 };
 
@@ -217,12 +224,30 @@ export const SortByPlan: Story = {
 	},
 };
 
+/** A narrow pane keeps the plan name readable and every chip inside its row. */
 export const Narrow: Story = {
 	decorators: [
 		(Story) => (
-			<div className="@container w-[420px] bg-background p-4 text-[13px]">
+			<div className="@container w-[340px] bg-background p-4 text-[13px]">
 				<Story />
 			</div>
 		),
 	],
+	play: async ({ canvasElement }) => {
+		const rows = [...canvasElement.querySelectorAll("tbody tr")].filter(
+			(row) => row.children.length > 3,
+		);
+		await expect(rows.length).toBeGreaterThan(0);
+		for (const row of rows) {
+			const right = row.getBoundingClientRect().right;
+			await expect(
+				row.children[0].getBoundingClientRect().width,
+			).toBeGreaterThan(150);
+			for (const chip of row.querySelectorAll("td span")) {
+				await expect(chip.getBoundingClientRect().right).toBeLessThanOrEqual(
+					right + 1,
+				);
+			}
+		}
+	},
 };

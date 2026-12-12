@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { PlanSortColumn } from "../../../../../../../../types";
 import { SortButton } from "../../../../../SortButton";
 import type { PlanSort } from "../../../../utils/sortAndGroupPlans";
-import { WIDE_CELL_CLASS } from "../../constants";
+import { NEXT_CELL_CLASS, WIDE_CELL_CLASS } from "../../constants";
 
 interface PlanTableHeaderProps {
 	sort: PlanSort | undefined;
@@ -40,7 +40,9 @@ export function PlanTableHeader({ sort, onSort }: PlanTableHeaderProps) {
 					{t({ message: "On", context: "where the work of a plan is" })}
 				</th>
 				{heading("phases", t({ message: "Phases" }), WIDE_CELL_CLASS)}
-				<th scope="col">{t({ message: "What now" })}</th>
+				<th scope="col" className={NEXT_CELL_CLASS}>
+					{t({ message: "What now" })}
+				</th>
 				{heading("updated", t({ message: "Updated" }), WIDE_CELL_CLASS)}
 				<th scope="col" className={WIDE_CELL_CLASS}>
 					<span className="sr-only">{t({ message: "Commands" })}</span>

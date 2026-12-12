@@ -4,7 +4,7 @@ import type { PlanCommands } from "../../../../hooks/usePlanCommands";
 import { PhaseBar } from "../../../PhaseBar";
 import { PlanLocationChip } from "../../../PlanLocationChip";
 import { PlanStatusChip } from "../../../PlanStatusChip";
-import { WIDE_CELL_CLASS } from "../../constants";
+import { NEXT_CELL_CLASS, WIDE_CELL_CLASS } from "../../constants";
 import type { PlanTableEntry } from "../../types";
 import { PlanCommandsMenu } from "../PlanCommandsMenu";
 
@@ -54,7 +54,7 @@ export function PlanTableRow({
 					)}
 				</button>
 				{model.plan.location && model.plan.location.where !== "unknown" && (
-					<span className="mt-1 block @[640px]:hidden">
+					<span className="mt-1 block @[800px]:hidden">
 						<PlanLocationChip location={model.plan.location} />
 					</span>
 				)}
@@ -73,7 +73,7 @@ export function PlanTableRow({
 					</span>
 				</span>
 			</td>
-			<td className="max-w-0">
+			<td className={cn(NEXT_CELL_CLASS, "max-w-0")}>
 				<span
 					title={nextText ?? undefined}
 					className={cn(
