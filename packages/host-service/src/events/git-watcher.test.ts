@@ -60,6 +60,10 @@ describe("isStatusRelevantGitDirEvent", () => {
 			"logs/HEAD",
 			"logs/refs/heads/main",
 			"FETCH_HEAD",
+			"paradev",
+			"paradev/session.json",
+			"paradev/plan-marks.json",
+			"worktrees/feature-x/paradev/checks.json",
 		];
 		for (const path of ignored) {
 			expect(isStatusRelevantGitDirEvent(path)).toBe(false);
@@ -76,6 +80,8 @@ describe("isStatusRelevantGitDirEvent", () => {
 			"MERGE_HEAD",
 			"ORIG_HEAD",
 			"config",
+			"worktrees/feature-x/HEAD",
+			"worktrees/feature-x/index",
 		];
 		for (const path of relevant) {
 			expect(isStatusRelevantGitDirEvent(path)).toBe(true);

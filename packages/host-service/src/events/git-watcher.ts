@@ -39,9 +39,16 @@ const IGNORED_DIRS_REFRESH_MIN_MS = 5_000;
 /**
  * `.git/` top-level dirs whose churn never changes `git status`: `objects/**`
  * (fetch/gc/repack blobs — the bulk of idle churn), `lfs/**` (object cache),
- * `logs/**` (reflog). A real state change always touches refs/index/HEAD too.
+ * `logs/**` (reflog), `paradev/**` (session status, checks and plan marks the
+ * app writes itself). A real state change always touches refs/index/HEAD too.
  */
-const IGNORED_GIT_DIR_TOP_LEVELS = new Set(["objects", "lfs", "logs"]);
+const IGNORED_GIT_DIR_TOP_LEVELS = new Set([
+	"objects",
+	"lfs",
+	"logs",
+	"paradev",
+]);
+const LINKED_WORKTREE_PARADEV_DIR = /^worktrees\/[^/]+\/paradev(\/|$)/;
 
 /**
  * `.git/` files whose churn never changes `git status`: `FETCH_HEAD`, rewritten
@@ -60,6 +67,7 @@ export function isStatusRelevantGitDirEvent(
 	const normalized = filename.replace(/\\/g, "/");
 	if (normalized === "") return true;
 	if (IGNORED_GIT_DIR_FILES.has(normalized)) return false;
+	if (LINKED_WORKTREE_PARADEV_DIR.test(normalized)) return false;
 	const firstSlash = normalized.indexOf("/");
 	const topLevel =
 		firstSlash === -1 ? normalized : normalized.slice(0, firstSlash);
