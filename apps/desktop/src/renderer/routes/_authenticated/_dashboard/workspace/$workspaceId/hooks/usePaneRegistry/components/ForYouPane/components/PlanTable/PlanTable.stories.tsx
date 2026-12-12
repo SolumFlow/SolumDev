@@ -73,9 +73,19 @@ const MODEL = buildForYouModel(
 	[
 		INVOICE_PLAN,
 		CALENDAR_PLAN,
-		RUNNING_PLAN,
+		{
+			...RUNNING_PLAN,
+			sessions: [
+				{ workspaceId: "ws-running", name: "export-csv", statusFile: true },
+			],
+		},
 		STUCK_PLAN,
-		CHECK_PLAN,
+		{
+			...CHECK_PLAN,
+			sessions: [
+				{ workspaceId: "ws-check", name: "bulk-edit", statusFile: true },
+			],
+		},
 		FINISHED_PLAN,
 		SEARCH_PLAN,
 		NOTES_PLAN,

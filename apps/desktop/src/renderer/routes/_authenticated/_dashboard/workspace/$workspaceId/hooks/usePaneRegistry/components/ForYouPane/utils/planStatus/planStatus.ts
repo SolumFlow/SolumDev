@@ -70,33 +70,22 @@ export function isModelPlanFinished(
 	);
 }
 
-/** The session rows that work on this plan. */
+/**
+ * The session rows that work on this plan: their status file names it. A
+ * workspace that only holds its files or shares its branch is not one.
+ */
 export function planRows(
 	model: Pick<ModelPlan<ActionInput, QuestionSetInput>, "plan">,
 	rows: SessionRow[],
 ): SessionRow[] {
-	const ids = new Set([
-		...model.plan.sessions.map((session) => session.workspaceId),
-		...(model.plan.workspaces ?? []).map((workspace) => workspace.workspaceId),
-	]);
-	return rows.filter(
-		(row) => ids.has(row.workspaceId) || namesPlan(model, row),
+	const ids = new Set(
+		model.plan.sessions.map((session) => session.workspaceId),
 	);
+	return rows.filter((row) => ids.has(row.workspaceId));
 }
 
 function activityOf(row: SessionRow) {
 	return row.activity && !row.activity.unreadable ? row.activity : null;
-}
-
-function namesPlan(
-	model: Pick<ModelPlan<ActionInput, QuestionSetInput>, "plan">,
-	row: SessionRow,
-): boolean {
-	const named = activityOf(row)?.plan?.trim().toLowerCase();
-	return (
-		named === model.plan.title.trim().toLowerCase() ||
-		named === model.plan.key.toLowerCase()
-	);
 }
 
 /**
@@ -108,7 +97,8 @@ function reopensFinishedPlan(
 	model: ModelPlan<ActionInput, QuestionSetInput>,
 	row: SessionRow,
 ): boolean {
-	if (!namesPlan(model, row)) return false;
+	if (!model.plan.sessions.some((item) => item.workspaceId === row.workspaceId))
+		return false;
 	const merged = (model.plan.workspaces ?? []).some(
 		(workspace) =>
 			workspace.workspaceId === row.workspaceId &&

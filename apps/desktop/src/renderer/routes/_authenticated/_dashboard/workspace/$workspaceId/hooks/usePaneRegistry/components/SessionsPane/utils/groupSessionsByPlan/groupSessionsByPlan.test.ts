@@ -13,6 +13,8 @@ function row(
 		agentStatus: "idle",
 		lastAgentEventAt: null,
 		agentTerminalId: null,
+		terminals: [],
+		agentSessions: [],
 		waitingOn: { kind: "idle" },
 		activity: report && {
 			unreadable: false,

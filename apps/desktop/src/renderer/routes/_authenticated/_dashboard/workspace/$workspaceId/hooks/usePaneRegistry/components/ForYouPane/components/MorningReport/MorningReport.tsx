@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
-import { formatDate, formatDateTime } from "@superset/i18n/format";
+import { formatDate, formatDateTime, formatList } from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
 import {
 	Select,
@@ -43,6 +43,14 @@ export interface MorningReportProps {
 	reports: SessionReport[];
 	waiting: ReportWaitingItem[];
 	plans: ReportPlan[];
+	/** Red PRs that no session repairs yet; one click asks the voorman for each. */
+	toRepair?: { count: number; onRepair: () => Promise<void> };
+	/** Green PRs the voorman would merge; one click, after a confirmation, asks him to merge them in this order. */
+	/** `onMerge` gets the PRs the person confirmed, in the order shown. */
+	toMerge?: {
+		numbers: number[];
+		onMerge: (numbers: number[]) => Promise<void>;
+	};
 	onShowWaiting: () => void;
 	onMarkRead: (id: string) => Promise<void>;
 	onReply: (
@@ -57,6 +65,8 @@ export function MorningReport({
 	reports,
 	waiting,
 	plans,
+	toRepair,
+	toMerge,
 	onShowWaiting,
 	onMarkRead,
 	onReply,
@@ -66,6 +76,10 @@ export function MorningReport({
 	const report =
 		reports.find((candidate) => candidate.id === chosenId) ?? reports[0];
 	const [draft, setDraft] = useState("");
+	const [repairing, setRepairing] = useState(false);
+	const [mergeStepState, setMergeStep] = useState<"idle" | "confirm" | "busy">(
+		"idle",
+	);
 	const [undo, setUndo] = useState<ReadonlySet<string>>(new Set());
 	const textareaRef = useRef<HTMLTextAreaElement>(null);
 	const reportId = report?.id;
@@ -77,6 +91,12 @@ export function MorningReport({
 		markedRef.current.add(reportId);
 		onMarkRead(reportId).catch(() => markedRef.current.delete(reportId));
 	}, [reportId, unread, onMarkRead]);
+	const mergeKey = toMerge?.numbers.join(",") ?? "";
+	const [confirmedKey, setConfirmedKey] = useState(mergeKey);
+	const mergeStep =
+		mergeStepState === "confirm" && confirmedKey !== mergeKey
+			? "idle"
+			: mergeStepState;
 	useEffect(() => {
 		if (reportId === undefined) return;
 		setDraft("");
@@ -189,7 +209,7 @@ export function MorningReport({
 						</li>
 					))}
 				</ul>
-				<div>
+				<div className="flex flex-wrap gap-1.5">
 					<Button
 						variant="ghost"
 						size="sm"
@@ -198,6 +218,69 @@ export function MorningReport({
 					>
 						<Trans>Show the cards</Trans>
 					</Button>
+					{toRepair && toRepair.count > 0 && (
+						<Button
+							variant="outline"
+							size="sm"
+							className="h-6 px-2 text-xs"
+							disabled={repairing}
+							onClick={async () => {
+								setRepairing(true);
+								await toRepair.onRepair();
+								setRepairing(false);
+							}}
+						>
+							{t({
+								message: `Let the red PRs be repaired (${toRepair.count})`,
+							})}
+						</Button>
+					)}
+					{toMerge &&
+						toMerge.numbers.length > 0 &&
+						(mergeStep === "idle" ? (
+							<Button
+								variant="outline"
+								size="sm"
+								className="h-6 px-2 text-xs"
+								onClick={() => {
+									setConfirmedKey(mergeKey);
+									setMergeStep("confirm");
+								}}
+							>
+								{t({
+									message: `Merge the green PRs (${toMerge.numbers.length})`,
+								})}
+							</Button>
+						) : (
+							<span className="flex items-center gap-1.5 text-xs">
+								<span>
+									{t({
+										message: `Merge ${formatList(toMerge.numbers.map((n) => `#${n}`))} now, in this order?`,
+									})}
+								</span>
+								<Button
+									size="sm"
+									className="h-6 px-2 text-xs"
+									disabled={mergeStep === "busy"}
+									onClick={async () => {
+										setMergeStep("busy");
+										await toMerge.onMerge(toMerge.numbers);
+										setMergeStep("idle");
+									}}
+								>
+									<Trans>Merge</Trans>
+								</Button>
+								<Button
+									variant="ghost"
+									size="sm"
+									className="h-6 px-2 text-xs"
+									disabled={mergeStep === "busy"}
+									onClick={() => setMergeStep("idle")}
+								>
+									<Trans>Not now</Trans>
+								</Button>
+							</span>
+						))}
 				</div>
 			</ReportSection>
 

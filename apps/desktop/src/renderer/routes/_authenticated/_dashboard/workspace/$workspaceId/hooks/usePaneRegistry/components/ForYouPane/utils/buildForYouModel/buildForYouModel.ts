@@ -1,14 +1,33 @@
+import {
+	type CheckEvidence,
+	NO_CHECK_EVIDENCE,
+	type PhasePullRequestInput,
+	type PhaseStatus,
+	type PullRequestStatus,
+	phaseStatus,
+	pullRequestStatus,
+} from "../phaseStatus";
 import { type FirstThingCandidate, rankFirstThings } from "../rankFirstThings";
 
 export interface PlanSessionInput {
 	workspaceId: string;
 	name: string;
+	/** The workspace-wide status file names the plan. */
+	statusFile?: boolean;
+	/** Terminals whose own status file names the plan, with the agent start that wrote it. */
+	terminals?: {
+		terminalId: string;
+		agent: { agentId: string; launchId?: string; startedAt: number };
+		phase: number | null;
+	}[];
 }
 
 export interface PlanWorkspaceInput {
 	workspaceId: string;
 	name: string;
 	mergedIntoBase: boolean | null;
+	/** How it is tied to the plan; absent from hosts that predate it, which counts as not tied. */
+	link?: "session" | "branch" | "files";
 }
 
 export type PlanWhere = "branch" | "dev" | "main" | "unknown";
@@ -33,19 +52,32 @@ export interface PlanInput {
 		title: string;
 		status: string;
 		session?: PlanSessionInput;
+		/** Phases it waits for; absent from hosts that predate it. */
+		dependencies?: number[];
 	}[];
 	sessions: PlanSessionInput[];
+	/** Sessions that may work on it, by issue, files or branch; absent from hosts that predate it. */
+	suggestedSessions?: PlanSessionInput[];
 	/** Absent from hosts that predate it. */
 	workspaces?: PlanWorkspaceInput[];
 	sourceWorkspaceId?: string;
 	/** Where the work is; absent from hosts that predate it. */
 	location?: PlanLocationInput;
+	/** Linked PRs and the PRs of plan workspaces; absent from hosts that predate it. */
+	pullRequests?: PhasePullRequestInput[];
+}
+
+/** The plan (folder or title) and phase a session reported when it made a record. */
+export interface ReportedPlan {
+	plan: string;
+	phase: number | null;
 }
 
 export interface ActionInput {
 	id: string;
 	title: string;
 	plan?: string | null;
+	reported?: ReportedPlan | null;
 	blocksPhases?: number[] | null;
 	status: "open" | "done" | "cancelled";
 	ready: boolean;
@@ -60,6 +92,7 @@ export interface ActionInput {
 export interface QuestionSetInput {
 	id: string;
 	workspaceId: string;
+	reported?: ReportedPlan | null;
 	askedAt: number;
 	questions: unknown[];
 }
@@ -71,11 +104,15 @@ export interface ModelPhase {
 	title: string;
 	state: PhaseState;
 	sessionName: string | null;
+	/** The one status every view shows for this phase. */
+	status: PhaseStatus;
 }
 
 export interface ModelPlan<A extends ActionInput, Q extends QuestionSetInput> {
 	plan: PlanInput;
 	phases: ModelPhase[];
+	/** Each PR once, also when it serves two phases. */
+	pullRequests: PullRequestStatus[];
 	doneCount: number;
 	openActions: A[];
 	closedActions: A[];
@@ -134,13 +171,15 @@ export function normalizePlanStatus(status: string): string {
 
 function phaseState(
 	phase: PlanInput["phases"][number],
+	status: PhaseStatus,
 	blockedBy: Set<number>,
 	asking: Set<number>,
 ): PhaseState {
-	const status = normalizePlanStatus(phase.status);
-	if (FINISHED_STATUSES.has(status)) return "done";
+	if (status.progress === "done" || status.progress === "cancelled")
+		return "done";
+	const fileStatus = normalizePlanStatus(phase.status);
 	if (blockedBy.has(phase.n) || asking.has(phase.n)) return "you";
-	if (phase.session || RUNNING.has(status)) return "running";
+	if (phase.session || RUNNING.has(fileStatus)) return "running";
 	return "later";
 }
 
@@ -154,40 +193,106 @@ function parseDate(value: string | null): number | null {
 export function buildForYouModel<
 	A extends ActionInput,
 	Q extends QuestionSetInput,
->(plans: PlanInput[], actions: A[], questionSets: Q[]): ForYouModel<A, Q> {
+>(
+	plans: PlanInput[],
+	actions: A[],
+	questionSets: Q[],
+	checks: CheckEvidence = NO_CHECK_EVIDENCE,
+): ForYouModel<A, Q> {
 	const planByKey = new Map(plans.map((plan) => [plan.key, plan]));
 	const planByWorkspace = new Map<string, PlanInput>();
 	for (const plan of plans) {
 		for (const session of plan.sessions)
 			planByWorkspace.set(session.workspaceId, plan);
 	}
+	const planNamed = (name: string): PlanInput | undefined => {
+		const byKey = planByKey.get(name);
+		if (byKey) return byKey;
+		const titled = plans.filter((plan) => plan.title === name);
+		return titled.length === 1 ? titled[0] : undefined;
+	};
+	const planOfSet = (set: Q): PlanInput | undefined =>
+		set.reported
+			? planNamed(set.reported.plan)
+			: planByWorkspace.get(set.workspaceId);
+	const planOfAction = (action: A): PlanInput | undefined =>
+		action.plan
+			? planByKey.get(action.plan)
+			: action.reported
+				? planNamed(action.reported.plan)
+				: undefined;
 	const looseActions: A[] = [];
 	const looseQuestionSets: Q[] = [];
 	const first: FirstThing<A, Q>[] = [];
 
 	const models = plans.map((plan): ModelPlan<A, Q> => {
-		const own = actions.filter((action) => action.plan === plan.key);
+		const own = actions.filter((action) => planOfAction(action) === plan);
 		const openActions = own.filter((action) => action.status === "open");
 		const closedActions = own.filter((action) => action.status !== "open");
-		const sets = questionSets.filter(
-			(set) => planByWorkspace.get(set.workspaceId) === plan,
-		);
+		const sets = questionSets.filter((set) => planOfSet(set) === plan);
+		const asksPhase = (set: Q, phase: PlanInput["phases"][number]) =>
+			set.reported
+				? set.reported.phase === phase.n
+				: set.workspaceId === phase.session?.workspaceId;
 		const blockedBy = new Set(
 			openActions.flatMap((action) => action.blocksPhases ?? []),
 		);
 		const asking = new Set(
 			plan.phases
-				.filter((phase) =>
-					sets.some((set) => set.workspaceId === phase.session?.workspaceId),
-				)
+				.filter((phase) => sets.some((set) => asksPhase(set, phase)))
 				.map((phase) => phase.n),
 		);
-		const phases = plan.phases.map((phase) => ({
-			n: phase.n,
-			title: phase.title,
-			state: phaseState(phase, blockedBy, asking),
-			sessionName: phase.session?.name ?? null,
-		}));
+		const pullRequests = (plan.pullRequests ?? []).map((pr) =>
+			pullRequestStatus(pr, checks),
+		);
+		const statuses = new Map<number, PhaseStatus>();
+		const computing = new Set<number>();
+		const statusOf = (phase: PlanInput["phases"][number]): PhaseStatus => {
+			const known = statuses.get(phase.n);
+			if (known) return known;
+			computing.add(phase.n);
+			const status = phaseStatus(
+				{
+					n: phase.n,
+					fileStatus: normalizePlanStatus(phase.status),
+					dependencies: phase.dependencies ?? [],
+					sessionName: phase.session?.name ?? null,
+					questionCount: sets
+						.filter((set) => asksPhase(set, phase))
+						.reduce((sum, set) => sum + set.questions.length, 0),
+					actions: openActions
+						.filter((action) => action.blocksPhases?.includes(phase.n))
+						.map((action) => ({
+							id: action.id,
+							title: action.title,
+							ready: action.ready,
+						})),
+				},
+				pullRequests,
+				doneOf,
+			);
+			computing.delete(phase.n);
+			statuses.set(phase.n, status);
+			return status;
+		};
+		// An unknown phase or a loop between phases holds nothing back.
+		function doneOf(n: number): boolean {
+			const phase = plan.phases.find((item) => item.n === n);
+			if (!phase || computing.has(n)) return true;
+			const progress = statusOf(phase).progress;
+			return progress === "done" || progress === "cancelled";
+		}
+		for (const phase of plan.phases) statusOf(phase);
+		const phases = plan.phases.map((phase) => {
+			const status = statuses.get(phase.n) as PhaseStatus;
+			return {
+				n: phase.n,
+				title: phase.title,
+				state: phaseState(phase, status, blockedBy, asking),
+				sessionName: phase.session?.name ?? null,
+				status,
+			};
+		});
 		const ready = openActions.filter((action) => action.ready);
 		const since = [
 			...openActions.map((action) => action.createdAt),
@@ -196,6 +301,7 @@ export function buildForYouModel<
 		return {
 			plan,
 			phases,
+			pullRequests,
 			doneCount: phases.filter((phase) => phase.state === "done").length,
 			openActions,
 			closedActions,
@@ -213,7 +319,7 @@ export function buildForYouModel<
 
 	for (const action of actions) {
 		if (action.status !== "open") continue;
-		const plan = action.plan ? planByKey.get(action.plan) : undefined;
+		const plan = planOfAction(action);
 		if (!plan) looseActions.push(action);
 		if (!action.ready) continue;
 		first.push({
@@ -229,7 +335,7 @@ export function buildForYouModel<
 		});
 	}
 	for (const set of questionSets) {
-		const plan = planByWorkspace.get(set.workspaceId);
+		const plan = planOfSet(set);
 		if (!plan) looseQuestionSets.push(set);
 		first.push({
 			kind: "questions",

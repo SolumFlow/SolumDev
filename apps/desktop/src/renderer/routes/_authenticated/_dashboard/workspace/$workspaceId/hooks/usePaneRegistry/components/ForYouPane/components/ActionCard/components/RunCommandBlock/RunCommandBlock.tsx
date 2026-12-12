@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
+import { ToggleGroup, ToggleGroupItem } from "@superset/ui/toggle-group";
 import {
 	LuCircleCheck,
 	LuCircleX,
@@ -11,8 +12,13 @@ import {
 interface RunCommandBlockProps {
 	command: string;
 	label: string | null;
-	/** Where the command runs; null when no workspace of the project is left. */
+	/** Where the command runs; null until there is one. */
 	workspaceName: string | null;
+	/** The workspace that made the action is gone: the user picks where it runs. */
+	ownWorkspaceGone: boolean;
+	choices: { id: string; name: string }[];
+	pickedId: string | null;
+	onPick: (id: string) => void;
 	/** False while the action waits for a release or another event. */
 	ready: boolean;
 	waitsFor: string | null;
@@ -31,6 +37,10 @@ export function RunCommandBlock({
 	command,
 	label,
 	workspaceName,
+	ownWorkspaceGone,
+	choices,
+	pickedId,
+	onPick,
 	ready,
 	waitsFor,
 	runResult,
@@ -52,10 +62,36 @@ export function RunCommandBlock({
 					? t({
 							message: `Runs in a new terminal tab in ${workspaceName}. One line after it reports the outcome here.`,
 						})
-					: t({
-							message: "No workspace of this project is open to run it in.",
-						})}
+					: ownWorkspaceGone && choices.length > 0
+						? t({
+								message:
+									"The workspace that asked for this is gone. Choose where it runs.",
+							})
+						: t({
+								message: "No workspace of this project is open to run it in.",
+							})}
 			</p>
+			{ownWorkspaceGone && choices.length > 0 && (
+				<ToggleGroup
+					type="single"
+					value={pickedId ?? ""}
+					onValueChange={(value) => {
+						if (value) onPick(value);
+					}}
+					aria-label={t({ message: "Where it runs" })}
+					className="flex flex-wrap justify-start gap-1.5"
+				>
+					{choices.map((choice) => (
+						<ToggleGroupItem
+							key={choice.id}
+							value={choice.id}
+							className="h-auto rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+						>
+							{choice.name}
+						</ToggleGroupItem>
+					))}
+				</ToggleGroup>
+			)}
 			{runResult && (
 				<output
 					className={

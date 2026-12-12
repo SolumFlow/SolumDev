@@ -7,7 +7,9 @@ import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboa
 import type { SessionActions } from "../../../SessionsPane/hooks/useSessionActions";
 import type { SessionRow } from "../../../SessionsPane/utils/deriveSessionRows";
 import type { ModelPhase } from "../../utils/buildForYouModel";
+import type { AgentStart } from "../../utils/planRecipients";
 import type { RoadActor, RoadStep } from "../../utils/roadToDone";
+import { PhaseStatusLine } from "./components/PhaseStatusLine";
 import { RunningPhase } from "./components/RunningPhase";
 
 interface RoadToDoneProps {
@@ -16,6 +18,8 @@ interface RoadToDoneProps {
 	onFocusAction: (actionId: string) => void;
 	/** The sessions that work on a phase now. */
 	rowsOfPhase: (n: number) => SessionRow[];
+	/** The agent start a message to the row goes to; null when that is not certain. */
+	agentOf: (row: SessionRow) => AgentStart | null;
 	now: number;
 	actions: SessionActions;
 	doneOpen: boolean;
@@ -46,6 +50,7 @@ export function RoadToDone({
 	donePhases,
 	onFocusAction,
 	rowsOfPhase,
+	agentOf,
 	now,
 	actions,
 	doneOpen,
@@ -171,8 +176,16 @@ export function RoadToDone({
 										{note}
 									</span>
 								)}
+								{step.kind === "phase" && (
+									<PhaseStatusLine status={step.phase.status} now={now} />
+								)}
 								{running.length > 0 && (
-									<RunningPhase rows={running} now={now} actions={actions} />
+									<RunningPhase
+										rows={running}
+										agentOf={agentOf}
+										now={now}
+										actions={actions}
+									/>
 								)}
 							</span>
 						</li>

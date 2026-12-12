@@ -1,42 +1,17 @@
 import { describe, expect, test } from "bun:test";
-import type { SessionRow } from "../../../SessionsPane/utils/deriveSessionRows";
 import { buildForYouModel, type PlanInput } from "../buildForYouModel";
+import type { PlanRecipient } from "../planRecipients";
 import type { PlanStatus } from "../planStatus";
 import {
 	availablePlanCommands,
 	choosePlanRoute,
 	type PlanCommandKind,
+	type PlanTargets,
 	planCommandMessage,
 	workspaceNameFor,
 } from "./planCommands";
 
 const NOW = Date.parse("2026-12-11T18:00:00Z");
-
-function row(extra: Partial<SessionRow> = {}): SessionRow {
-	return {
-		workspaceId: "ws-voorman",
-		name: "Voorman",
-		branch: "dev",
-		agentStatus: "idle",
-		lastAgentEventAt: null,
-		agentTerminalId: "t-voorman",
-		waitingOn: { kind: "idle" },
-		activity: {
-			unreadable: false,
-			plan: null,
-			phase: null,
-			step: null,
-			needs: null,
-			isVoorman: true,
-			updatedAt: "2026-12-11T17:50:00Z",
-			staleForMs: null,
-		},
-		checks: null,
-		worktree: null,
-		ports: [],
-		...extra,
-	};
-}
 
 const plan: PlanInput = {
 	key: "261211-regeltabel",
@@ -139,17 +114,44 @@ describe("planCommandMessage", () => {
 });
 
 describe("choosePlanRoute", () => {
-	const status = (rows: SessionRow[] = []) => ({ rows, next: null });
+	const status = { next: null };
+	const agent = { agentId: "claude", startedAt: 1 };
+	const recipient = (
+		workspaceId: string,
+		extra: Partial<PlanRecipient> = {},
+	): PlanRecipient => ({
+		workspaceId,
+		workspaceName: workspaceId,
+		terminalId: `t-${workspaceId}`,
+		agent,
+		confirmed: true,
+		phase: null,
+		terminalNumber: null,
+		...extra,
+	});
+	const targets = (
+		sessions: PlanRecipient[] = [],
+		voorman: PlanRecipient | null = null,
+	): PlanTargets => ({
+		voorman,
+		recipients: { sessions, defaultTerminalId: null },
+	});
 
 	test("a living voorman gets what he decides; a start goes past him", () => {
 		const model = modelOf(plan);
-		expect(choosePlanRoute("look", model, status(), [row()], NOW)).toEqual({
+		const voorman = recipient("ws-voorman", { workspaceName: "Voorman" });
+		expect(
+			choosePlanRoute("look", model, status, targets([], voorman)),
+		).toEqual({
 			kind: "voorman",
 			workspaceId: "ws-voorman",
 			name: "Voorman",
-			terminalId: "t-voorman",
+			terminalId: "t-ws-voorman",
+			agent,
 		});
-		expect(choosePlanRoute("start", model, status(), [row()], NOW)).toEqual({
+		expect(
+			choosePlanRoute("start", model, status, targets([], voorman)),
+		).toEqual({
 			kind: "create",
 			name: "rule-table",
 			branch: "ascensie/rule-table",
@@ -157,35 +159,102 @@ describe("choosePlanRoute", () => {
 	});
 
 	test("without a voorman the queue is a mark in the file", () => {
-		expect(choosePlanRoute("queue", modelOf(plan), status(), [], NOW)).toEqual({
+		expect(choosePlanRoute("queue", modelOf(plan), status, targets())).toEqual({
 			kind: "queue-file",
 		});
 	});
 
-	test("a start uses the plan's session, else its workspace, else a new one", () => {
+	test("without a voorman, look goes to the one confirmed session or nowhere", () => {
+		const model = modelOf(plan);
+		expect(choosePlanRoute("look", model, status, targets())).toEqual({
+			kind: "none",
+			reason: "no-session",
+		});
+		expect(
+			choosePlanRoute(
+				"look",
+				model,
+				status,
+				targets([recipient("ws-a", { confirmed: false })]),
+			),
+		).toEqual({ kind: "none", reason: "no-session" });
+		expect(
+			choosePlanRoute(
+				"look",
+				model,
+				status,
+				targets([recipient("ws-a"), recipient("ws-b")]),
+			),
+		).toEqual({ kind: "none", reason: "several-sessions" });
+		expect(
+			choosePlanRoute("look", model, status, targets([recipient("ws-a")])),
+		).toMatchObject({ kind: "session", terminalId: "t-ws-a", agent });
+	});
+
+	test("a start uses the confirmed session, else its own workspace, else a new one", () => {
 		const withWorkspace = modelOf({
 			...plan,
 			workspaces: [
-				{ workspaceId: "ws-old", name: "old", mergedIntoBase: true },
-				{ workspaceId: "ws-plan", name: "plan-table", mergedIntoBase: false },
+				{
+					workspaceId: "ws-files",
+					name: "other",
+					mergedIntoBase: false,
+					link: "files",
+				},
+				{
+					workspaceId: "ws-old",
+					name: "old",
+					mergedIntoBase: true,
+					link: "branch",
+				},
+				{
+					workspaceId: "ws-plan",
+					name: "plan-table",
+					mergedIntoBase: false,
+					link: "branch",
+				},
 			],
 		});
 		expect(
-			choosePlanRoute("continue", withWorkspace, status(), [], NOW),
+			choosePlanRoute("continue", withWorkspace, status, targets()),
 		).toEqual({ kind: "run", workspaceId: "ws-plan", name: "plan-table" });
-
-		const session = row({
-			workspaceId: "ws-plan",
-			name: "plan-table",
-			agentTerminalId: "t-plan",
-		});
 		expect(
-			choosePlanRoute("continue", withWorkspace, status([session]), [], NOW),
+			choosePlanRoute(
+				"continue",
+				withWorkspace,
+				status,
+				targets([recipient("ws-plan", { workspaceName: "plan-table" })]),
+			),
 		).toEqual({
 			kind: "session",
 			workspaceId: "ws-plan",
 			name: "plan-table",
-			terminalId: "t-plan",
+			terminalId: "t-ws-plan",
+			agent,
+		});
+	});
+
+	test("a workspace that only holds the plan's files never runs its work", () => {
+		const model = modelOf({
+			...plan,
+			branch: null,
+			workspaces: [
+				{
+					workspaceId: "ws-ai",
+					name: "AI",
+					mergedIntoBase: false,
+					link: "files",
+				},
+			],
+		});
+		expect(choosePlanRoute("continue", model, status, targets())).toEqual({
+			kind: "create",
+			name: "261211-regeltabel",
+			branch: null,
+		});
+		expect(choosePlanRoute("clean-up", model, status, targets())).toEqual({
+			kind: "none",
+			reason: "no-workspace",
 		});
 	});
 });

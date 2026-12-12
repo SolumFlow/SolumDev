@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import type { SessionRow } from "../../../SessionsPane/utils/deriveSessionRows";
 import type { ModelPhase } from "../buildForYouModel";
+import { quietPhaseStatus } from "../phaseStatus";
 import { planMessageFromTim, planMessageSuggestions } from "./planMessage";
 
 function phases(states: ModelPhase["state"][]): ModelPhase[] {
@@ -9,6 +10,7 @@ function phases(states: ModelPhase["state"][]): ModelPhase[] {
 		title: `Phase ${index + 1}`,
 		state,
 		sessionName: null,
+		status: quietPhaseStatus(state === "done" ? "done" : "todo"),
 	}));
 }
 

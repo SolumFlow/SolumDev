@@ -12,6 +12,7 @@ import type { SessionRow as SessionRowData } from "../../utils/deriveSessionRows
 import { CheckBadges } from "../CheckBadges";
 import { PortButton } from "../PortButton";
 import { SessionDetail } from "../SessionDetail";
+import { SessionTabChip, type TabLook } from "../SessionTabChip";
 import { WaitLabel } from "../WaitLabel";
 import { ActivityCell } from "./components/ActivityCell";
 import { AgentDot } from "./components/AgentDot";
@@ -25,6 +26,8 @@ interface SessionRowProps {
 	open: boolean;
 	onToggle: () => void;
 	actions: SessionActions;
+	/** How the session's terminal tab looks; absent shows the plain name. */
+	look?: TabLook | null;
 }
 
 function Pending() {
@@ -39,6 +42,7 @@ export function SessionRow({
 	open,
 	onToggle,
 	actions,
+	look = null,
 }: SessionRowProps) {
 	const { t } = useLingui();
 	const plan =
@@ -49,6 +53,7 @@ export function SessionRow({
 		row.waitingOn.kind === "stale-check";
 	const showAnswer = row.waitingOn.kind === "questions";
 	const showPlan = Boolean(plan) && (needsYou || showAnswer);
+	const terminalNumber = row.agentSessions[0]?.number ?? null;
 	return (
 		<div
 			className={cn(
@@ -66,9 +71,23 @@ export function SessionRow({
 			>
 				<AgentDot status={row.agentStatus} />
 				<span className="flex min-w-0 flex-col gap-px">
-					<span className="truncate font-semibold">{row.name}</span>
+					{look ? (
+						<SessionTabChip
+							name={row.name}
+							look={look}
+							className="self-start font-semibold"
+						/>
+					) : (
+						<span className="truncate font-semibold">{row.name}</span>
+					)}
 					<span className="truncate font-mono text-[11px] text-muted-foreground">
 						{row.branch}
+						{terminalNumber !== null && (
+							<span className="font-sans">
+								{" · "}
+								<Trans>terminal {terminalNumber}</Trans>
+							</span>
+						)}
 					</span>
 				</span>
 				<span className={cn(MEDIUM_UP_CLASS, "min-w-0")}>

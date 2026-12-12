@@ -9,6 +9,7 @@ import { navigateToWorkspaceAndThen } from "renderer/routes/_authenticated/_dash
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { runPaneLayoutOp } from "renderer/routes/_authenticated/utils/runPaneLayoutOp";
+import { keepWithinProject } from "../../utils/keepWithinProject";
 import type { CheckQueueStatus, PendingChange } from "./types";
 
 /** How often the open Checks tab reads the queue; chosen after measuring one read. */
@@ -19,6 +20,14 @@ const STATUS_REFRESH_MS = 60_000;
 
 const NO_QUEUE: CheckQueueStatus = { state: "none" };
 
+/** The cache key of the queue's full read; plan views read the same answer. */
+export function checkQueueReadKey(
+	hostUrl: string | null | undefined,
+	projectId: string | null,
+) {
+	return ["check-queue", "read", hostUrl, projectId] as const;
+}
+
 function isOldHost(error: unknown): boolean {
 	return /No procedure found/.test(String(error));
 }
@@ -26,12 +35,14 @@ function isOldHost(error: unknown): boolean {
 /**
  * The project's check queue. It reads every few seconds only while the
  * Checks tab shows and the window is visible; otherwise it asks only for
- * the count and the warnings.
+ * the count and the warnings. An open plan reads it too, for the attempts
+ * of its PRs; both share one read.
  */
 export function useCheckQueue(
 	projectId: string | null,
 	workspaceId: string,
 	showing: boolean,
+	planOpen = false,
 ) {
 	const { t } = useLingui();
 	const { activeHostUrl } = useLocalHostService();
@@ -61,21 +72,21 @@ export function useCheckQueue(
 			}
 		},
 		refetchInterval: STATUS_REFRESH_MS,
-		placeholderData: (previous) => previous,
+		placeholderData: keepWithinProject(projectId),
 	});
 	const allowed = status.data?.state === "allowed";
 
 	const readKey = useMemo(
-		() => ["check-queue", "read", activeHostUrl, projectId],
+		() => checkQueueReadKey(activeHostUrl, projectId),
 		[activeHostUrl, projectId],
 	);
 	const reading = useQuery({
 		queryKey: readKey,
-		enabled: enabled && allowed && showing,
+		enabled: enabled && allowed && (showing || planOpen),
 		queryFn: () => client().read.query({ projectId: projectId ?? "" }),
 		refetchInterval: CHECK_QUEUE_REFRESH_MS,
 		refetchIntervalInBackground: false,
-		placeholderData: (previous) => previous,
+		placeholderData: keepWithinProject(projectId),
 	});
 
 	const warnings = useQuery({
@@ -84,7 +95,7 @@ export function useCheckQueue(
 		queryFn: () => client().warnings.query({ projectId: projectId ?? "" }),
 		refetchInterval: WARNINGS_REFRESH_MS,
 		refetchIntervalInBackground: false,
-		placeholderData: (previous) => previous,
+		placeholderData: keepWithinProject(projectId),
 	});
 
 	const allow = useCallback(async () => {
@@ -162,6 +173,32 @@ export function useCheckQueue(
 		[activeHostUrl, client, collections, projectId, router, workspaceId],
 	);
 
+	const retest = useCallback(
+		async (target: { replaces: string; task: string; commit: string }) => {
+			if (!projectId) return false;
+			try {
+				await client().retest.mutate({
+					projectId,
+					...target,
+					requestId: crypto.randomUUID(),
+				});
+				await queryClient.refetchQueries({ queryKey: readKey });
+				return true;
+			} catch (error) {
+				toast.error(t({ message: "The check did not start again" }), {
+					description: isOldHost(error)
+						? t({
+								message:
+									"This host is too old to start a check again. Update the Paradev app on it.",
+							})
+						: errorMessage(error),
+				});
+				return false;
+			}
+		},
+		[client, projectId, queryClient, readKey, t],
+	);
+
 	return useMemo(
 		() => ({
 			status: status.data ?? (status.isError ? NO_QUEUE : undefined),
@@ -173,6 +210,7 @@ export function useCheckQueue(
 			allow,
 			change,
 			openLog,
+			retest,
 		}),
 		[
 			status.data,
@@ -184,6 +222,7 @@ export function useCheckQueue(
 			allow,
 			change,
 			openLog,
+			retest,
 		],
 	);
 }

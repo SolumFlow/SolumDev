@@ -413,3 +413,83 @@ describe("stale checks", () => {
 		expect(row?.waitingOn.kind).toBe("check-running");
 	});
 });
+
+describe("agents per terminal", () => {
+	test("each agent gets its own report, and a later agent does not inherit the workspace status", () => {
+		const written = "2026-12-08T20:30:00Z";
+		const before = Date.parse(written) - 60_000;
+		const after = Date.parse(written) + 60_000;
+		const [row] = deriveSessionRows(
+			{
+				projectId: "crm-test",
+				workspaces: [workspace("ws")],
+				statuses: new Map([
+					[
+						"ws",
+						{
+							workspaceId: "ws",
+							session: {
+								unreadable: false,
+								value: { plan: "Plate", updatedAt: written },
+							},
+							terminals: [
+								{
+									version: 1,
+									terminalId: "t-ai",
+									workspaceId: "ws",
+									agent: {
+										agentId: "claude",
+										launchId: "ai",
+										startedAt: after,
+									},
+									plan: "AI",
+									phase: { current: 4, total: null },
+									state: "working",
+									ref: null,
+									step: null,
+									needs: null,
+									role: null,
+									earlier: [],
+									updatedAt: written,
+								},
+							],
+						},
+					],
+				]),
+				portsByWorkspaceId: new Map(),
+				agents: [
+					{
+						workspaceId: "ws",
+						terminalId: "t-ai",
+						agentId: "claude",
+						launchId: "ai",
+						startedAt: after,
+					},
+					{
+						workspaceId: "ws",
+						terminalId: "t-old",
+						agentId: "claude",
+						startedAt: before,
+					},
+					{
+						workspaceId: "ws",
+						terminalId: "t-new",
+						agentId: "claude",
+						startedAt: after + 1,
+					},
+				],
+			},
+			NOW,
+		);
+		const plans = row?.agentSessions.map((session) => [
+			session.terminalId,
+			session.number,
+			session.activity?.unreadable === false ? session.activity.plan : null,
+		]);
+		expect(plans).toEqual([
+			["t-old", 1, "Plate"],
+			["t-ai", 2, "AI"],
+			["t-new", 3, null],
+		]);
+	});
+});

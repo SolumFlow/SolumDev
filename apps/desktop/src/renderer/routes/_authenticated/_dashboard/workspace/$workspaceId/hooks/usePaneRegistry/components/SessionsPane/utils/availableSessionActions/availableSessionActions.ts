@@ -1,3 +1,4 @@
+import { voormanAgentSession } from "../agentSessions";
 import type { SessionCheck, SessionRow } from "../deriveSessionRows";
 import { isVoormanAlive } from "../isVoormanAlive";
 
@@ -21,7 +22,7 @@ export function availableSessionActions(
 	const activity =
 		row.activity && !row.activity.unreadable ? row.activity : null;
 	const quietAgent =
-		row.agentTerminalId !== null && row.agentStatus !== "working";
+		row.agentSessions.length === 1 && row.agentStatus !== "working";
 	const busyWithAnswers =
 		row.waitingOn.kind === "questions" || row.waitingOn.kind === "continuing";
 	const checks = Array.isArray(row.checks) ? row.checks : [];
@@ -44,7 +45,7 @@ export function availableSessionActions(
 		askVoorman:
 			voorman !== null &&
 			voorman.workspaceId !== row.workspaceId &&
-			voorman.agentTerminalId !== null &&
+			voormanAgentSession(voorman) !== null &&
 			isVoormanAlive(voorman, now),
 		cleanUp:
 			worktree !== null &&

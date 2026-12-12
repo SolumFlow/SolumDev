@@ -6,27 +6,29 @@ export interface RunWorkspaceCandidate {
 	archivedAt: number | null;
 }
 
+export interface RunWorkspaceChoice {
+	/** The workspace that made the action, while it is still there. */
+	own: RunWorkspaceCandidate | null;
+	/** When it is gone: the project's open workspaces, for the user to pick from. */
+	choices: RunWorkspaceCandidate[];
+}
+
 /**
- * Where an action's command runs: the workspace that made the action, else the
- * plan's workspace, else the project's main checkout.
+ * Where an action's command runs: the workspace that made it. When that one
+ * is gone, nothing is chosen for the user; the project's workspaces are offered.
  */
 export function chooseRunWorkspace(
 	action: { workspaceId: string; projectId: string | null },
-	planWorkspaceId: string | null,
 	workspaces: RunWorkspaceCandidate[],
-): RunWorkspaceCandidate | null {
+): RunWorkspaceChoice {
 	const live = workspaces.filter((workspace) => workspace.archivedAt === null);
-	const byId = (id: string | null) =>
-		id ? live.find((workspace) => workspace.id === id) : undefined;
-	return (
-		byId(action.workspaceId) ??
-		byId(planWorkspaceId) ??
-		live.find(
+	const own = live.find((workspace) => workspace.id === action.workspaceId);
+	if (own) return { own, choices: [] };
+	return {
+		own: null,
+		choices: live.filter(
 			(workspace) =>
-				workspace.type === "local" &&
-				action.projectId !== null &&
-				workspace.projectId === action.projectId,
-		) ??
-		null
-	);
+				action.projectId !== null && workspace.projectId === action.projectId,
+		),
+	};
 }

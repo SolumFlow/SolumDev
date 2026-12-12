@@ -3,6 +3,7 @@ import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hoo
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import type { OverviewPaneState, OverviewView } from "../../../../types";
 import { QuestionCard } from "../QuestionCard";
+import { useLiveAgents } from "../SessionsPane/hooks/useLiveAgents";
 import { useSessionActions } from "../SessionsPane/hooks/useSessionActions";
 import type { SessionRow } from "../SessionsPane/utils/deriveSessionRows";
 import { CheckQueue } from "./components/CheckQueue";
@@ -20,9 +21,12 @@ import { useOverviewData } from "./hooks/useOverviewData";
 import { usePlanCommands } from "./hooks/usePlanCommands";
 import { useRecentChanges } from "./hooks/useRecentChanges";
 import { useSessionReports } from "./hooks/useSessionReports";
+import { useVoormanBoard } from "./hooks/useVoormanBoard";
 import { chooseRunWorkspace } from "./utils/chooseRunWorkspace";
+import { mergeState } from "./utils/mergeState";
 import { planStatus } from "./utils/planStatus";
 import { snapshotOf } from "./utils/recentChanges";
+import { repairSessionsOf, repairState } from "./utils/repairState";
 
 interface ForYouPaneProps {
 	workspaceId: string;
@@ -39,7 +43,9 @@ function phaseContext(row: SessionRow | undefined): string | null {
 		[
 			activity.plan,
 			activity.phase
-				? `${activity.phase.current}/${activity.phase.total}`
+				? [activity.phase.current, activity.phase.total]
+						.filter((part) => part !== null)
+						.join("/")
 				: null,
 		]
 			.filter(Boolean)
@@ -57,15 +63,56 @@ export function ForYouPane({
 	const { questions, sessions, forYou, marks, live } =
 		useOverviewData(workspaceId);
 	const { model, now } = forYou;
+	const voorman = useVoormanBoard(forYou.projectId);
 	const { rows } = sessions;
 	const actions = useSessionActions();
+	const agents = useLiveAgents();
 	const commands = usePlanCommands({
 		rows,
+		agents,
 		now: sessions.now,
 		projectId: forYou.projectId,
 		sendMessage: actions.sendMessage,
 		marks,
 	});
+	const redToRepair = useMemo(() => {
+		const sessionsOfRows = repairSessionsOf(rows);
+		const seen = new Set<string>();
+		return model.plans.flatMap((plan) =>
+			plan.pullRequests.filter((pr) => {
+				const key = `${pr.repo ?? ""}#${pr.number}`;
+				if (seen.has(key)) return false;
+				seen.add(key);
+				return (
+					repairState({
+						pr,
+						sessions: sessionsOfRows,
+						requests: voorman.data?.requests ?? [],
+						retests: [],
+						voormanAlive: commands.voormanAlive,
+						canRetestLocally: false,
+					})?.repair.kind === "offer"
+				);
+			}),
+		);
+	}, [model.plans, rows, voorman.data, commands.voormanAlive]);
+	const greenToMerge = useMemo(() => {
+		const seen = new Set<string>();
+		return model.plans.flatMap((plan) =>
+			plan.pullRequests.filter((pr) => {
+				const key = `${pr.repo ?? ""}#${pr.number}`;
+				if (seen.has(key)) return false;
+				seen.add(key);
+				return !!mergeState({
+					pr,
+					round: voorman.data?.assessment ?? null,
+					requests: voorman.data?.requests ?? [],
+					voormanAlive: commands.voormanAlive,
+					now,
+				})?.canMerge;
+			}),
+		);
+	}, [model.plans, voorman.data, commands.voormanAlive, now]);
 	const planEntries = useMemo<PlanTableEntry[]>(
 		() =>
 			model.plans.map((plan) => {
@@ -119,23 +166,16 @@ export function ForYouPane({
 	);
 	const renderAction = useCallback(
 		(action: ForYouAction) => {
-			const planWorkspaceId =
-				model.plans.find((entry) => entry.plan.key === action.plan)
-					?.workspaceId ?? null;
 			return mutations ? (
 				<ForYouActionCard
 					action={action}
 					now={now}
-					runWorkspace={chooseRunWorkspace(
-						action,
-						planWorkspaceId,
-						forYou.workspaces,
-					)}
+					runWorkspace={chooseRunWorkspace(action, forYou.workspaces)}
 					mutations={mutations}
 				/>
 			) : null;
 		},
-		[now, mutations, model.plans, forYou.workspaces],
+		[now, mutations, forYou.workspaces],
 	);
 	const renderQuestions = useCallback(
 		(set: SessionQuestionSet) => {
@@ -165,6 +205,7 @@ export function ForYouPane({
 		forYou.projectId,
 		workspaceId,
 		showingChecks,
+		!!selected,
 	);
 	const queueStatus = checkQueue.status;
 	const liveCount = checkQueue.reading?.snapshot?.computers.reduce(
@@ -205,6 +246,34 @@ export function ForYouPane({
 							title: entry.model.plan.title,
 							kind: entry.status.kind,
 						}))}
+						toRepair={{
+							count: redToRepair.length,
+							onRepair: async () => {
+								for (const pr of redToRepair) {
+									await voorman.request("repair", {
+										pr: pr.number,
+										...(pr.repo ? { repo: pr.repo } : {}),
+										...(pr.head ? { head: pr.head } : {}),
+									});
+								}
+							},
+						}}
+						toMerge={{
+							numbers: greenToMerge.map((pr) => pr.number),
+							onMerge: async (confirmed) => {
+								const [first, ...rest] = confirmed.flatMap(
+									(number) =>
+										greenToMerge.find((pr) => pr.number === number) ?? [],
+								);
+								if (!first) return;
+								const target = (pr: typeof first) => ({
+									pr: pr.number,
+									...(pr.repo ? { repo: pr.repo } : {}),
+									...(pr.head ? { head: pr.head } : {}),
+								});
+								await voorman.request("merge", target(first), rest.map(target));
+							},
+						}}
 						onShowWaiting={() =>
 							document
 								.getElementById("for-you-first")
@@ -246,6 +315,7 @@ export function ForYouPane({
 			<div className="mx-auto flex max-w-[1180px] flex-col gap-6 p-5 text-[13px]">
 				{selected ? (
 					<PlanDetail
+						key={selected.model.plan.key}
 						entry={selected}
 						commands={commands}
 						actions={actions}
@@ -254,6 +324,8 @@ export function ForYouPane({
 						onBack={() => openPlan(undefined)}
 						renderAction={renderAction}
 						renderQuestions={renderQuestions}
+						voorman={voorman}
+						checkQueue={checkQueue}
 					/>
 				) : (
 					<ForYouView

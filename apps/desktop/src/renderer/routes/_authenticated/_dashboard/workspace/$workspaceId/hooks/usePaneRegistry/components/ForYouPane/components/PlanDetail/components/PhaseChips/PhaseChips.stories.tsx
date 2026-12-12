@@ -1,25 +1,31 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import type { ModelPhase } from "../../../../utils/buildForYouModel";
+import { quietPhaseStatus } from "../../../../utils/phaseStatus";
 import { PhaseChips } from "./PhaseChips";
 
-const phases: ModelPhase[] = [
-	{
-		n: 1,
-		title: "The amount of an estimate",
-		state: "done",
-		sessionName: null,
-	},
-	{ n: 2, title: "Saved amounts", state: "done", sessionName: null },
-	{
-		n: 3,
-		title: "Pick a contact person",
-		state: "running",
-		sessionName: "estimate",
-	},
-	{ n: 4, title: "Several recipients", state: "you", sessionName: null },
-	{ n: 5, title: "Wrap-up", state: "later", sessionName: null },
-];
+const phases: ModelPhase[] = (
+	[
+		{
+			n: 1,
+			title: "The amount of an estimate",
+			state: "done",
+			sessionName: null,
+		},
+		{ n: 2, title: "Saved amounts", state: "done", sessionName: null },
+		{
+			n: 3,
+			title: "Pick a contact person",
+			state: "running",
+			sessionName: "estimate",
+		},
+		{ n: 4, title: "Several recipients", state: "you", sessionName: null },
+		{ n: 5, title: "Wrap-up", state: "later", sessionName: null },
+	] as const
+).map((phase) => ({
+	...phase,
+	status: quietPhaseStatus(phase.state === "done" ? "done" : "todo"),
+}));
 
 const meta = {
 	component: PhaseChips,

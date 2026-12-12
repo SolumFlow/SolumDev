@@ -16,6 +16,7 @@ import {
 } from "../../constants";
 import type { SessionActions } from "../../hooks/useSessionActions";
 import type { SessionStatusState } from "../../hooks/useSessionStatus";
+import { useTabAppearances } from "../../hooks/useTabAppearances";
 import type { SessionRow as SessionRowData } from "../../utils/deriveSessionRows";
 import {
 	nextSessionSort,
@@ -24,6 +25,10 @@ import {
 	type SessionStatusGroup,
 	sortAndGroupSessions,
 } from "../../utils/sortAndGroupSessions";
+import {
+	sessionViewKey,
+	splitSessionsByAgent,
+} from "../../utils/splitSessionsByAgent";
 import { PlanGroup } from "../PlanGroup";
 import { SessionRow } from "../SessionRow";
 import { SessionsSummary } from "../SessionsSummary";
@@ -53,6 +58,7 @@ export function SessionsList({
 	onGroupingChange,
 }: SessionsListProps) {
 	const { t } = useLingui();
+	const tabLook = useTabAppearances();
 	const statusHeading: Record<SessionStatusGroup, string> = {
 		you: t({ message: "Waiting on you" }),
 		failed: t({ message: "Failed" }),
@@ -76,8 +82,9 @@ export function SessionsList({
 	const showIdleId = useId();
 	const [showIdle, setShowIdle] = useState(true);
 	const [openIds, setOpenIds] = useState<ReadonlySet<string>>(new Set());
+	const views = useMemo(() => splitSessionsByAgent(rows), [rows]);
 	const { voorman, groups } = useMemo(() => {
-		const { voorman, groups } = sortAndGroupSessions(rows, sort, grouping);
+		const { voorman, groups } = sortAndGroupSessions(views, sort, grouping);
 		return {
 			voorman,
 			groups: groups
@@ -89,8 +96,8 @@ export function SessionsList({
 				}))
 				.filter((group) => group.rows.length > 0),
 		};
-	}, [rows, showIdle, sort, grouping]);
-	const sessionRows = voorman ? rows.filter((row) => row !== voorman) : rows;
+	}, [views, showIdle, sort, grouping]);
+	const sessionRows = voorman ? views.filter((row) => row !== voorman) : views;
 	const sessionCount = sessionRows.length;
 	const visibleCount = groups.reduce(
 		(total, group) => total + group.rows.length,
@@ -171,14 +178,18 @@ export function SessionsList({
 						{groups.map((group) => {
 							const items = group.rows.map((row) => (
 								<SessionRow
-									key={row.workspaceId}
+									key={sessionViewKey(row)}
 									row={row}
 									voorman={voorman}
 									now={now}
 									statusReady={statusState === "ready"}
-									open={openIds.has(row.workspaceId)}
-									onToggle={() => toggle(row.workspaceId)}
+									open={openIds.has(sessionViewKey(row))}
+									onToggle={() => toggle(sessionViewKey(row))}
 									actions={actions}
+									look={tabLook(
+										row.workspaceId,
+										row.agentSessions[0]?.terminalId ?? row.agentTerminalId,
+									)}
 								/>
 							));
 							return showGroupHeadings ? (

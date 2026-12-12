@@ -49,7 +49,13 @@ export function PlanCommandsMenu({ entry, commands }: PlanCommandsMenuProps) {
 				{buttons.map((kind, index) => (
 					<Fragment key={kind}>
 						{index === firstMark && index > 0 && <DropdownMenuSeparator />}
-						<DropdownMenuItem onSelect={() => void commands.press(kind, entry)}>
+						<DropdownMenuItem
+							disabled={
+								isPlanCommand(kind) &&
+								commands.routeFor(kind, entry).kind === "none"
+							}
+							onSelect={() => void commands.press(kind, entry)}
+						>
 							{i18n._(PLAN_BUTTON_LABELS[kind])}
 						</DropdownMenuItem>
 					</Fragment>

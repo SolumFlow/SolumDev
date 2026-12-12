@@ -1,7 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
+import { isMissingProcedureError } from "@superset/shared/missing-procedure-error";
 import { toast } from "@superset/ui/sonner";
 import { useNavigate, useRouter } from "@tanstack/react-router";
+import { TRPCClientError } from "@trpc/client";
 import { useMemo } from "react";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { reportRendererError } from "renderer/lib/report-renderer-error";
@@ -21,6 +23,16 @@ export interface SessionMessageTarget {
 	workspaceId: string;
 	name: string;
 	terminalId: string;
+	/**
+	 * The agent start the message is for. With it, the host delivers only
+	 * while that same agent runs in the terminal.
+	 */
+	agent?: { agentId: string; launchId?: string; startedAt: number };
+}
+
+export interface SendMessageOptions {
+	/** The same id for a retry of the same message, so it goes out once. */
+	requestId?: string;
 }
 
 export interface SessionActions {
@@ -30,9 +42,18 @@ export interface SessionActions {
 	/** Opens the For you tab on a plan, by folder or title. */
 	openPlan: (workspaceId: string, plan: string) => void;
 	/** Types the text into the agent; resolves true when it was sent. */
-	sendMessage: (target: SessionMessageTarget, text: string) => Promise<boolean>;
+	sendMessage: (
+		target: SessionMessageTarget,
+		text: string,
+		options?: SendMessageOptions,
+	) => Promise<boolean>;
 	startVoorman: (workspaceId: string) => Promise<void>;
 	cleanUp: (workspace: { workspaceId: string; name: string }) => void;
+}
+
+/** No answer came back: the message may or may not have gone out. */
+function isLostAnswer(error: unknown): boolean {
+	return error instanceof TRPCClientError && !error.data;
 }
 
 export function useSessionActions(): SessionActions {
@@ -77,13 +98,22 @@ export function useSessionActions(): SessionActions {
 					});
 				}).catch(reportRendererError);
 			},
-			sendMessage: async (target, text) => {
+			sendMessage: async (target, text, options) => {
 				try {
-					const result = await client().sessionStatus.sendMessage.mutate({
-						workspaceId: target.workspaceId,
-						terminalId: target.terminalId,
-						text,
-					});
+					const { agent } = target;
+					const result = agent
+						? await client().sessionStatus.sendToAgentStart.mutate({
+								requestId: options?.requestId ?? crypto.randomUUID(),
+								workspaceId: target.workspaceId,
+								terminalId: target.terminalId,
+								agent,
+								text,
+							})
+						: await client().sessionStatus.sendMessage.mutate({
+								workspaceId: target.workspaceId,
+								terminalId: target.terminalId,
+								text,
+							});
 					if (result.status === "session-gone") {
 						toast.error(
 							t({ message: `${target.name} has no running agent any more` }),
@@ -93,7 +123,22 @@ export function useSessionActions(): SessionActions {
 					toast.success(t({ message: `Sent to ${target.name}` }));
 					return true;
 				} catch (error) {
-					toast.error(errorMessage(error));
+					if (isMissingProcedureError(error)) {
+						toast.error(
+							t({
+								message:
+									"Not sent: the host on this Mac is too old to check who gets the message. Update the app.",
+							}),
+						);
+					} else if (isLostAnswer(error)) {
+						toast.error(
+							t({
+								message: `Delivery unknown: the host did not answer. Look in ${target.name} before you send again.`,
+							}),
+						);
+					} else {
+						toast.error(errorMessage(error));
+					}
 					return false;
 				}
 			},

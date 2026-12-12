@@ -19,9 +19,16 @@ import {
 	type PlanButtonKind,
 	type PlanCommandKind,
 	type PlanRoute,
+	type PlanTargets,
 	planCommandMessage,
 } from "../../utils/planCommands";
 import { planMessageFromTim } from "../../utils/planMessage";
+import {
+	type LiveAgent,
+	type PlanRecipient,
+	planRecipients,
+	voormanRecipient,
+} from "../../utils/planRecipients";
 import type { PlanStatus } from "../../utils/planStatus";
 import type { StartLoad } from "../../utils/startLoad";
 import type { PlanMarks } from "../usePlanMarks";
@@ -39,13 +46,23 @@ export interface PlanCommandSubject {
 
 export interface PlanCommands {
 	routeFor: (kind: PlanCommandKind, subject: PlanCommandSubject) => PlanRoute;
+	/** Who can get a message about the plan now: the voorman and its sessions. */
+	targetsFor: (subject: PlanCommandSubject) => PlanTargets;
 	/** Sends the command at once; resolves true when it went out. */
 	send: (
 		kind: PlanCommandKind,
 		subject: PlanCommandSubject,
 	) => Promise<boolean>;
-	/** Sends the user's own words about the plan, with the plan named in front. */
-	sendText: (text: string, subject: PlanCommandSubject) => Promise<boolean>;
+	/**
+	 * Sends the user's own words about the plan, with the plan named in
+	 * front, to the one agent start the user chose. Never starts anything.
+	 */
+	sendText: (
+		text: string,
+		subject: PlanCommandSubject,
+		recipient: PlanRecipient,
+		requestId: string,
+	) => Promise<boolean>;
 	markDone: (model: AnyModelPlan) => Promise<void>;
 	reopen: (model: AnyModelPlan) => Promise<void>;
 	/** What a button of the plan does. */
@@ -61,12 +78,14 @@ export interface PlanCommands {
 /** Commands from a plan to the voorman, to its session, or to a new workspace. */
 export function usePlanCommands({
 	rows,
+	agents,
 	now,
 	projectId,
 	sendMessage,
 	marks,
 }: {
 	rows: SessionRow[];
+	agents: LiveAgent[] | null;
 	now: number;
 	projectId: string | null;
 	sendMessage: SessionActions["sendMessage"];
@@ -77,8 +96,26 @@ export function usePlanCommands({
 	const { activeHostUrl, machineId } = useLocalHostService();
 	const { submit } = useWorkspaceCreates();
 	return useMemo(() => {
-		const routeFor = (kind: PlanCommandKind, subject: PlanCommandSubject) =>
-			choosePlanRoute(kind, subject.model, subject.status, rows, now);
+		const voorman = voormanRecipient(
+			findLivingVoorman(rows, now),
+			agents ?? [],
+		);
+		const targetsFor = (subject: PlanCommandSubject): PlanTargets => ({
+			voorman,
+			recipients: planRecipients(subject.model, rows, agents ?? []),
+		});
+		const routeFor = (
+			kind: PlanCommandKind,
+			subject: PlanCommandSubject,
+		): PlanRoute =>
+			agents === null
+				? { kind: "none", reason: "agents-unknown" }
+				: choosePlanRoute(
+						kind,
+						subject.model,
+						subject.status,
+						targetsFor(subject),
+					);
 
 		const deliver = async (
 			route: PlanRoute,
@@ -90,6 +127,7 @@ export function usePlanCommands({
 				case "session":
 					return sendMessage(route, text);
 				case "queue-file":
+				case "none":
 					return false;
 				case "run": {
 					if (!activeHostUrl) {
@@ -184,16 +222,23 @@ export function usePlanCommands({
 			return sent;
 		};
 
-		const sendText = async (text: string, subject: PlanCommandSubject) => {
-			const { model } = subject;
-			return deliver(
-				routeFor("look", subject),
-				i18n._(planMessageFromTim(model.plan, text)),
-				model,
+		const sendText = (
+			text: string,
+			subject: PlanCommandSubject,
+			recipient: PlanRecipient,
+			requestId: string,
+		) =>
+			sendMessage(
+				{
+					workspaceId: recipient.workspaceId,
+					name: recipient.workspaceName,
+					terminalId: recipient.terminalId,
+					agent: recipient.agent,
+				},
+				i18n._(planMessageFromTim(subject.model.plan, text)),
+				{ requestId },
 			);
-		};
 
-		const voorman = findLivingVoorman(rows, now);
 		const markDone = async (model: AnyModelPlan) => {
 			try {
 				await marks.set(model.plan.key, "done");
@@ -202,12 +247,13 @@ export function usePlanCommands({
 				toast.error(errorMessage(error));
 				return;
 			}
-			if (voorman?.agentTerminalId) {
+			if (voorman) {
 				await sendMessage(
 					{
 						workspaceId: voorman.workspaceId,
-						name: voorman.name,
-						terminalId: voorman.agentTerminalId,
+						name: voorman.workspaceName,
+						terminalId: voorman.terminalId,
+						agent: voorman.agent,
 					},
 					i18n._(planCommandMessage("files-done", model, null)),
 				);
@@ -222,6 +268,7 @@ export function usePlanCommands({
 		};
 		return {
 			routeFor,
+			targetsFor,
 			send,
 			sendText,
 			voormanAlive: voorman !== null,
@@ -237,6 +284,7 @@ export function usePlanCommands({
 		};
 	}, [
 		rows,
+		agents,
 		now,
 		projectId,
 		sendMessage,

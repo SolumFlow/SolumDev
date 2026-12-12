@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo } from "react";
 import { getHostEventBus } from "renderer/lib/host-event-bus";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+import { keepWithinProject } from "../../utils/keepWithinProject";
 
 const FALLBACK_REFETCH_MS = 60_000;
 
@@ -42,7 +43,7 @@ export function usePlanMarks(projectId: string | null): PlanMarks {
 			}
 		},
 		refetchInterval: FALLBACK_REFETCH_MS,
-		placeholderData: (previous) => previous,
+		placeholderData: keepWithinProject(projectId),
 	});
 
 	useEffect(() => {

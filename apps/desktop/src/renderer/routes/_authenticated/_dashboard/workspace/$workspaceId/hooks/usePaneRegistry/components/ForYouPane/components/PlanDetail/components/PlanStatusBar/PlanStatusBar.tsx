@@ -66,6 +66,8 @@ export function PlanStatusBar({ entry, commands, now }: PlanStatusBarProps) {
 		isPlanCommand(kind)
 			? routeText(commands.routeFor(kind, entry), kind)
 			: null;
+	const goesNowhere = (kind: PlanButtonKind) =>
+		isPlanCommand(kind) && commands.routeFor(kind, entry).kind === "none";
 	const where = primary ? routeOf(primary) : null;
 	const text = nextText(status.next);
 
@@ -102,7 +104,7 @@ export function PlanStatusBar({ entry, commands, now }: PlanStatusBarProps) {
 											: "ghost"
 								}
 								title={routeOf(kind) ?? undefined}
-								disabled={cooling.has(kind)}
+								disabled={cooling.has(kind) || goesNowhere(kind)}
 								onClick={() => run(kind)}
 							>
 								{i18n._(PLAN_BUTTON_LABELS[kind])}

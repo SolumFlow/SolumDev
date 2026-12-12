@@ -16,6 +16,8 @@ function row(
 		agentStatus: "idle",
 		lastAgentEventAt: null,
 		agentTerminalId: null,
+		terminals: [],
+		agentSessions: [],
 		waitingOn,
 		activity: {
 			unreadable: false,

@@ -1,0 +1,1 @@
+export { VoormanVerdict } from "./VoormanVerdict";
