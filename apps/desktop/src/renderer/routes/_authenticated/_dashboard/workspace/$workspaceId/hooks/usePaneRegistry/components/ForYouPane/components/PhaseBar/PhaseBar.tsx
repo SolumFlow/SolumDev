@@ -48,11 +48,11 @@ export function PhaseBar({ phases, className, onPhaseClick }: PhaseBarProps) {
 				className,
 			)}
 		>
-			{phases.map((phase) => {
+			{phases.map((phase, index) => {
 				const heading = t({ message: `Phase ${phase.n} · ${phase.title}` });
 				const state = stateText(phase);
 				return (
-					<li key={phase.n} className="flex min-w-1 flex-1">
+					<li key={`${phase.n}:${index}`} className="flex min-w-1 flex-1">
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<button
