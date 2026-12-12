@@ -63,7 +63,9 @@ test("a session is linked to its plan by title and to its current phase", () => 
 		],
 	);
 	const result = merged.get("a");
-	expect(result?.sessions).toEqual([{ workspaceId: "ws-1", name: "feature" }]);
+	expect(result?.sessions).toEqual([
+		{ workspaceId: "ws-1", name: "feature", statusFile: true },
+	]);
 	expect(result?.phases[1]?.session).toEqual({
 		workspaceId: "ws-1",
 		name: "feature",
@@ -71,7 +73,7 @@ test("a session is linked to its plan by title and to its current phase", () => 
 	expect(result?.phases[0]?.session).toBeUndefined();
 });
 
-test("a session that names its plan differently still runs the phase it names", () => {
+test("a session that names its plan differently is only a suggestion for the plan its issue points to", () => {
 	const merged = mergePlanSources(
 		new Map([
 			["a", { ...plan("a", ["completed", "pending"]), issue: "SOL-3308" }],
@@ -87,12 +89,12 @@ test("a session that names its plan differently still runs the phase it names", 
 			},
 		],
 	);
-	expect(merged.get("a")?.phases[1]?.session).toEqual({
-		workspaceId: "ws-1",
-		name: "estimate",
-	});
-	expect(merged.get("a")?.sessions).toHaveLength(1);
-	expect(merged.get("b")?.sessions).toHaveLength(0);
+	expect(merged.get("a")?.phases[1]?.session).toBeUndefined();
+	expect(merged.get("a")?.sessions).toHaveLength(0);
+	expect(merged.get("a")?.suggestedSessions).toEqual([
+		{ workspaceId: "ws-1", name: "estimate" },
+	]);
+	expect(merged.get("b")?.suggestedSessions).toHaveLength(0);
 });
 
 test("with two plans in a workspace and an unknown name, no phase is claimed", () => {
@@ -116,6 +118,61 @@ test("with two plans in a workspace and an unknown name, no phase is claimed", (
 	);
 	expect(merged.get("a")?.phases[0]?.session).toBeUndefined();
 	expect(merged.get("b")?.phases[0]?.session).toBeUndefined();
+});
+
+test("a workspace that only holds another plan's files never becomes its session", () => {
+	const plate = plan("plate", ["pending"]);
+	const merged = mergePlanSources(
+		new Map([
+			["plate", plate],
+			["ai", plan("ai", ["pending"])],
+		]),
+		[
+			{
+				workspaceId: "ws-ai",
+				name: "AI",
+				branch: "sol-3129-ai",
+				plans: new Map([["plate", plate]]),
+				session: { plan: "ai", phase: 1 },
+			},
+			{
+				workspaceId: "ws-plate",
+				name: "Plate",
+				branch: "sol-3079",
+				plans: new Map(),
+				session: { plan: "plate", phase: 1 },
+			},
+		],
+	);
+	expect(merged.get("plate")?.sessions).toEqual([
+		{ workspaceId: "ws-plate", name: "Plate", statusFile: true },
+	]);
+	expect(merged.get("plate")?.suggestedSessions).toEqual([]);
+	expect(
+		merged.get("plate")?.workspaces.map((item) => [item.name, item.link]),
+	).toEqual([
+		["AI", "files"],
+		["Plate", "session"],
+	]);
+});
+
+test("two plans with the same title leave a session that names that title unlinked", () => {
+	const merged = mergePlanSources(
+		new Map([
+			["one", { ...plan("one", ["pending"]), title: "Offer" }],
+			["two", { ...plan("two", ["pending"]), title: "Offer" }],
+		]),
+		[
+			{
+				workspaceId: "ws-1",
+				name: "offer",
+				plans: new Map(),
+				session: { plan: "Offer", phase: 1 },
+			},
+		],
+	);
+	expect(merged.get("one")?.sessions).toEqual([]);
+	expect(merged.get("two")?.sessions).toEqual([]);
 });
 
 test("a plan is finished when its status says so or every phase is", () => {
@@ -157,13 +214,28 @@ test("a workspace belongs to a plan by its session, its changed files or its bra
 		],
 	);
 	expect(merged.get("a")?.workspaces).toEqual([
-		{ workspaceId: "ws-session", name: "session", mergedIntoBase: false },
+		{
+			workspaceId: "ws-session",
+			name: "session",
+			mergedIntoBase: false,
+			link: "session",
+		},
 	]);
 	expect(merged.get("b")?.workspaces).toEqual([
-		{ workspaceId: "ws-branch", name: "branch", mergedIntoBase: true },
+		{
+			workspaceId: "ws-branch",
+			name: "branch",
+			mergedIntoBase: true,
+			link: "branch",
+		},
 	]);
 	expect(merged.get("c")?.workspaces).toEqual([
-		{ workspaceId: "ws-files", name: "files", mergedIntoBase: null },
+		{
+			workspaceId: "ws-files",
+			name: "files",
+			mergedIntoBase: null,
+			link: "files",
+		},
 	]);
 });
 
@@ -182,4 +254,39 @@ test("statuses written as in_progress or complete read as the ones they mean", (
 	expect(events?.status).toBe("in-progress");
 	expect(events?.phases[0]?.status).toBe("completed");
 	expect(events && isPlanFinished(events)).toBe(true);
+});
+
+test("two terminals of one workspace on two plans each join their own plan", () => {
+	const first = { agentId: "claude", launchId: "first", startedAt: 1 };
+	const second = { agentId: "claude", launchId: "second", startedAt: 2 };
+	const merged = mergePlanSources(
+		new Map([
+			["plate", plan("plate", ["completed", "pending"])],
+			["ai", plan("ai", ["pending"])],
+		]),
+		[
+			{
+				workspaceId: "ws-1",
+				name: "Both",
+				plans: new Map(),
+				terminals: [
+					{ terminalId: "t-1", agent: first, plan: "plate", phase: 2 },
+					{ terminalId: "t-2", agent: second, plan: "Plan ai", phase: 1 },
+				],
+			},
+		],
+	);
+	expect(merged.get("plate")?.sessions).toEqual([
+		{
+			workspaceId: "ws-1",
+			name: "Both",
+			statusFile: false,
+			terminals: [{ terminalId: "t-1", agent: first, phase: 2 }],
+		},
+	]);
+	expect(merged.get("plate")?.phases[1]?.session?.workspaceId).toBe("ws-1");
+	expect(
+		merged.get("ai")?.sessions[0]?.terminals?.map((item) => item.terminalId),
+	).toEqual(["t-2"]);
+	expect(merged.get("ai")?.workspaces[0]?.link).toBe("session");
 });

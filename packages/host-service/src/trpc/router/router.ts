@@ -24,6 +24,7 @@ import { projectRouter } from "./project";
 import { pullRequestsRouter } from "./pull-requests";
 import { sandboxRouter } from "./sandbox";
 import { sessionActionsRouter } from "./session-actions";
+import { sessionProgressRouter } from "./session-progress";
 import { sessionQuestionsRouter } from "./session-questions";
 import { sessionReportsRouter } from "./session-reports";
 import { sessionStatusRouter } from "./session-status";
@@ -35,6 +36,7 @@ import { teleportRouter } from "./teleport";
 import { terminalRouter } from "./terminal";
 import { terminalAgentsRouter } from "./terminal-agents";
 import { usageRouter } from "./usage";
+import { voormanBoardRouter } from "./voorman-board";
 import { workspaceRouter } from "./workspace";
 import { workspaceCleanupRouter } from "./workspace-cleanup";
 import { workspaceCreationRouter } from "./workspace-creation";
@@ -45,6 +47,8 @@ export const appRouter = router({
 	agentJobs: agentJobsRouter,
 	sessions: sessionsRouter,
 	sessionStatus: sessionStatusRouter,
+	sessionProgress: sessionProgressRouter,
+	voormanBoard: voormanBoardRouter,
 	sessionQuestions: sessionQuestionsRouter,
 	sessionActions: sessionActionsRouter,
 	planProgress: planProgressRouter,

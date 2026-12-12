@@ -1,16 +1,35 @@
+import type { AgentStart } from "../../../terminal-agents/recorded-agent-start";
 import type { PlanPhase, PlanRecord } from "./build-plans-from-files";
 import type { PlanLocation } from "./plan-location";
+
+/** A terminal whose own status file names the plan, with the agent start that wrote it. */
+export interface PlanSessionTerminal {
+	terminalId: string;
+	agent: AgentStart;
+	phase: number | null;
+}
 
 export interface PlanSession {
 	workspaceId: string;
 	name: string;
+	/** The workspace-wide status file names the plan. Absent from older hosts. */
+	statusFile?: boolean;
+	/** Terminals whose own status file names the plan. */
+	terminals?: PlanSessionTerminal[];
 }
+
+/**
+ * How a workspace is tied to a plan. Only "session" is a confirmed tie: its
+ * status file names the plan. "branch" and "files" are read-only hints.
+ */
+export type PlanWorkspaceLink = "session" | "branch" | "files";
 
 export interface PlanWorkspace {
 	workspaceId: string;
 	name: string;
 	/** Whether the workspace's HEAD is in the base branch; `null` when unknown. */
 	mergedIntoBase: boolean | null;
+	link: PlanWorkspaceLink;
 }
 
 export interface ProgressPhase extends PlanPhase {
@@ -21,12 +40,27 @@ export interface ProgressPlan extends Omit<PlanRecord, "phases"> {
 	phases: ProgressPhase[];
 	/** The workspace whose files were newer than the base branch, if any. */
 	sourceWorkspaceId?: string;
-	/** Workspaces whose session works on this plan. */
+	/** Workspaces whose status file names this plan. */
 	sessions: PlanSession[];
+	/**
+	 * Workspaces whose status file names no known plan, but whose issue,
+	 * files or branch point to this one: a link to confirm, never a recipient.
+	 */
+	suggestedSessions: PlanSession[];
 	/** Workspaces that belong to this plan: by session, changed plan files or branch. */
 	workspaces: PlanWorkspace[];
 	/** Where the work is: its own branch, dev or main. Set when the plans are read. */
 	location?: PlanLocation;
+	/** PRs a session or the voorman linked to phases of this plan. */
+	pullRequests: PlanPullRequestRef[];
+}
+
+/** A PR linked to phases; one PR may serve several phases. */
+export interface PlanPullRequestRef {
+	number: number;
+	/** `owner/name`, when the link named it. */
+	repo: string | null;
+	phases: number[];
 }
 
 export interface WorktreePlans {
@@ -37,6 +71,13 @@ export interface WorktreePlans {
 	plans: Map<string, PlanRecord>;
 	/** From the session's status file. */
 	session?: { plan?: string | null; phase?: number | null };
+	/** From each terminal's own status file, when an agent wrote it. */
+	terminals?: {
+		terminalId: string;
+		agent: AgentStart;
+		plan: string | null;
+		phase: number | null;
+	}[];
 }
 
 const STATUS_RANK: Record<string, number> = {
@@ -66,16 +107,18 @@ function mergePhases(base: PlanPhase[], next: PlanPhase[]): PlanPhase[] {
 	return [...byNumber.values()].sort((a, b) => a.n - b.n);
 }
 
+/** The plan with this key, else the one plan with this title; two plans with the title name none. */
 function findPlanKey(
 	plans: Map<string, ProgressPlan>,
 	name: string,
 ): string | null {
 	if (plans.has(name)) return name;
 	const wanted = name.trim().toLowerCase();
-	for (const plan of plans.values()) {
-		if (plan.title.trim().toLowerCase() === wanted) return plan.key;
-	}
-	return null;
+	return onlyOne(
+		[...plans.values()]
+			.filter((plan) => plan.title.trim().toLowerCase() === wanted)
+			.map((plan) => plan.key),
+	);
 }
 
 function sameBranch(planBranch: string | null, branch: string | undefined) {
@@ -98,18 +141,25 @@ function onlyOne(keys: string[]): string | null {
 	return unique.length === 1 ? (unique[0] ?? null) : null;
 }
 
-/**
- * The plan a worktree's session works on: by the name in its status file, or,
- * when that name matches no plan, by the one plan its branch or files point to.
- */
+/** The plan a worktree's session names in its status file. */
 function sessionPlanKey(
 	plans: Map<string, ProgressPlan>,
 	worktree: WorktreePlans,
 ): string | null {
 	const name = worktree.session?.plan?.trim();
-	if (!name) return null;
-	const named = findPlanKey(plans, name);
-	if (named) return named;
+	return name ? findPlanKey(plans, name) : null;
+}
+
+/**
+ * For a session whose status file names no known plan: the one plan its
+ * issue, files or branch point to. Only ever shown as a suggestion.
+ */
+function suggestedPlanKey(
+	plans: Map<string, ProgressPlan>,
+	worktree: WorktreePlans,
+): string | null {
+	const name = worktree.session?.plan?.trim();
+	if (!name || findPlanKey(plans, name)) return null;
 	const all = [...plans.values()];
 	const issue = issueOfBranch(worktree.branch);
 	return (
@@ -136,16 +186,29 @@ export function mergePlanSources(
 ): Map<string, ProgressPlan> {
 	const merged = new Map<string, ProgressPlan>();
 	for (const [key, plan] of base)
-		merged.set(key, { ...plan, sessions: [], workspaces: [] });
+		merged.set(key, {
+			...plan,
+			sessions: [],
+			suggestedSessions: [],
+			workspaces: [],
+			pullRequests: [],
+		});
 	for (const worktree of worktrees) {
 		for (const [key, plan] of worktree.plans) {
 			const current = merged.get(key);
 			merged.set(key, {
-				...(current ?? { sessions: [], workspaces: [] }),
+				...(current ?? {
+					sessions: [],
+					suggestedSessions: [],
+					workspaces: [],
+					pullRequests: [],
+				}),
 				...plan,
 				phases: mergePhases(current?.phases ?? [], plan.phases),
 				sessions: current?.sessions ?? [],
+				suggestedSessions: current?.suggestedSessions ?? [],
 				workspaces: current?.workspaces ?? [],
+				pullRequests: current?.pullRequests ?? [],
 				sourceWorkspaceId: worktree.workspaceId,
 			});
 		}
@@ -156,38 +219,122 @@ export function mergePlanSources(
 			sessionPlanKey(merged, worktree),
 		]),
 	);
+	const terminalKeys = new Map<string, Set<string>>();
 	for (const worktree of worktrees) {
+		const suggested = suggestedPlanKey(merged, worktree);
+		merged.get(suggested ?? "")?.suggestedSessions.push({
+			workspaceId: worktree.workspaceId,
+			name: worktree.name,
+		});
+		const byPlan = new Map<
+			string,
+			{
+				statusFile: boolean;
+				terminals: PlanSessionTerminal[];
+				phases: number[];
+			}
+		>();
+		const entry = (key: string) => {
+			const found = byPlan.get(key) ?? {
+				statusFile: false,
+				terminals: [],
+				phases: [],
+			};
+			byPlan.set(key, found);
+			return found;
+		};
 		const key = sessionKeys.get(worktree.workspaceId);
-		const plan = key ? merged.get(key) : undefined;
-		if (!plan) continue;
-		const session = { workspaceId: worktree.workspaceId, name: worktree.name };
-		plan.sessions.push(session);
-		const phase = plan.phases.find(
-			(item) => item.n === worktree.session?.phase,
-		);
-		if (phase && !phase.session) {
+		if (key && merged.has(key)) {
+			entry(key).statusFile = true;
+			if (worktree.session?.phase != null)
+				entry(key).phases.push(worktree.session.phase);
+		}
+		for (const terminal of worktree.terminals ?? []) {
+			const name = terminal.plan?.trim();
+			const terminalKey = name ? findPlanKey(merged, name) : null;
+			if (!terminalKey) continue;
+			const found = entry(terminalKey);
+			found.terminals.push({
+				terminalId: terminal.terminalId,
+				agent: terminal.agent,
+				phase: terminal.phase,
+			});
+			if (terminal.phase !== null) found.phases.unshift(terminal.phase);
+		}
+		terminalKeys.set(worktree.workspaceId, new Set(byPlan.keys()));
+		for (const [planKey, found] of byPlan) {
+			const plan = merged.get(planKey);
+			if (!plan) continue;
+			const session: PlanSession = {
+				workspaceId: worktree.workspaceId,
+				name: worktree.name,
+				statusFile: found.statusFile,
+				...(found.terminals.length > 0 ? { terminals: found.terminals } : {}),
+			};
+			plan.sessions.push(session);
+			const owned = { workspaceId: session.workspaceId, name: session.name };
 			plan.phases = plan.phases.map((item) =>
-				item === phase ? { ...item, session } : item,
+				found.phases.includes(item.n) && !item.session
+					? { ...item, session: owned }
+					: item,
 			);
 		}
 	}
 	for (const worktree of worktrees) {
-		const sessionKey = sessionKeys.get(worktree.workspaceId) ?? null;
+		const named = terminalKeys.get(worktree.workspaceId) ?? new Set<string>();
 		for (const plan of merged.values()) {
-			if (
-				plan.key === sessionKey ||
-				worktree.plans.has(plan.key) ||
-				sameBranch(plan.branch, worktree.branch)
-			) {
-				plan.workspaces.push({
-					workspaceId: worktree.workspaceId,
-					name: worktree.name,
-					mergedIntoBase: worktree.mergedIntoBase ?? null,
-				});
-			}
+			const link: PlanWorkspaceLink | null = named.has(plan.key)
+				? "session"
+				: sameBranch(plan.branch, worktree.branch)
+					? "branch"
+					: worktree.plans.has(plan.key)
+						? "files"
+						: null;
+			if (!link) continue;
+			plan.workspaces.push({
+				workspaceId: worktree.workspaceId,
+				name: worktree.name,
+				mergedIntoBase: worktree.mergedIntoBase ?? null,
+				link,
+			});
 		}
 	}
 	return merged;
+}
+
+/** Puts each linked PR on the plan its link names; a name two plans share links nothing. */
+export function attachPullRequests(
+	plans: Map<string, ProgressPlan>,
+	links: {
+		plan: string;
+		phases: number[];
+		repo: string | null;
+		number: number;
+	}[],
+): void {
+	for (const link of links) {
+		const key = findPlanKey(plans, link.plan.trim());
+		const plan = key ? plans.get(key) : undefined;
+		if (!plan) continue;
+		const repo = link.repo?.toLowerCase() ?? null;
+		const known = plan.pullRequests.find(
+			(item) =>
+				item.number === link.number &&
+				(item.repo === null || repo === null || item.repo === repo),
+		);
+		if (known) {
+			known.phases = [...new Set([...known.phases, ...link.phases])].sort(
+				(a, b) => a - b,
+			);
+			known.repo ??= repo;
+		} else {
+			plan.pullRequests.push({
+				number: link.number,
+				repo,
+				phases: [...link.phases].sort((a, b) => a - b),
+			});
+		}
+	}
 }
 
 const FINISHED = new Set(["completed", "cancelled", "done"]);

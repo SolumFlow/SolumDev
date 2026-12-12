@@ -4,10 +4,17 @@ import { eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { projects, workspaces } from "../../../db/schema";
 import { getToolEnvironment } from "../../../terminal/clean-shell-env";
+import {
+	expectedAgentOf,
+	isRecordedAgentLive,
+	liveAgentStart,
+} from "../../../terminal-agents/recorded-agent-start";
 import { sendToAgent } from "../../../terminal-agents/send-to-agent";
 import type { HostServiceContext } from "../../../types";
 import { protectedProcedure, queryProcedure, router } from "../../index";
 import { showDesktopNotification } from "../notifications/show-desktop-notification";
+import { reportedPlanOf } from "../session-progress/terminal-progress-file";
+import { resolveGitDir } from "../session-status/read-status-files";
 import { SESSION_GONE_KINDS } from "../session-status/send-session-message";
 import { toTerminalSessionError } from "../terminal/errors";
 import {
@@ -126,25 +133,18 @@ function replaceAction(actions: Action[], next: Action): Action[] {
 	return actions.map((action) => (action.id === next.id ? next : action));
 }
 
-export function isSessionActive(
-	ctx: HostServiceContext,
-	terminalId: string,
-): boolean {
-	const binding = ctx.terminalAgentStore.getChatOrTerminalAgent(terminalId);
-	return binding !== undefined && binding.endedAt === undefined;
-}
-
 /** False when the asking session is gone; the action closes all the same. */
 async function deliverReply(
 	ctx: HostServiceContext,
 	action: Action,
 ): Promise<boolean> {
-	if (!isSessionActive(ctx, action.terminalId)) return false;
+	if (!isRecordedAgentLive(ctx.terminalAgentStore, action)) return false;
 	const sent = await sendToAgent({
 		terminalId: action.terminalId,
 		workspaceId: action.workspaceId,
 		text: formatActionReply(action),
 		submit: true,
+		expectedAgent: expectedAgentOf(action),
 		db: ctx.db,
 		eventBus: ctx.eventBus,
 		terminalAgentStore: ctx.terminalAgentStore,
@@ -269,12 +269,21 @@ export const sessionActionsRouter = router({
 		)
 		.mutation(async ({ ctx, input }) => {
 			const path = await actionsPathFor(ctx, input.workspaceId);
+			const agent = liveAgentStart(ctx.terminalAgentStore, input.terminalId);
+			const gitDir = await resolveGitDir(
+				ctx.runtime.filesystem.resolveWorkspaceRoot(input.workspaceId),
+			).catch(() => null);
+			const reported = gitDir
+				? await reportedPlanOf(gitDir, input.terminalId, agent ?? null)
+				: null;
 			const action: Action = {
 				...input.action,
+				reported,
 				id: randomUUID(),
 				projectId: workspaceRow(ctx, input.workspaceId)?.projectId ?? null,
 				workspaceId: input.workspaceId,
 				terminalId: input.terminalId,
+				agent: agent ?? null,
 				createdAt: Date.now(),
 				createdBy: input.createdBy ?? "agent",
 				status: "open",
@@ -319,7 +328,7 @@ export const sessionActionsRouter = router({
 					}
 					found.push({
 						...action,
-						sessionActive: isSessionActive(ctx, action.terminalId),
+						sessionActive: isRecordedAgentLive(ctx.terminalAgentStore, action),
 					});
 				}
 			}

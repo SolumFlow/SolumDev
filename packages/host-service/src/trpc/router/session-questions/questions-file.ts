@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { z } from "zod";
+import { agentStartSchema } from "../../../terminal-agents/recorded-agent-start";
 
 export const QUESTIONS_FILE = "paradev/questions.json";
 export const MAX_QUESTIONS_FILE_BYTES = 256 * 1024;
@@ -18,6 +19,10 @@ export const questionSchema = z
 		header: z.string().trim().min(1).max(40),
 		question: z.string().trim().min(1).max(1000),
 		why: z.string().trim().max(500).optional(),
+		/** What the answer has to settle, for the report. */
+		need: z.string().trim().max(300).optional(),
+		/** What happens after the answer. */
+		after: z.string().trim().max(300).optional(),
 		options: z.array(questionOptionSchema).min(2).max(4),
 	})
 	.refine(
@@ -28,14 +33,22 @@ export const questionSchema = z
 
 export const questionsSchema = z.array(questionSchema).min(1).max(4);
 
+/** The plan (folder or title) and phase a session reported when it made a record; they never move. */
+export const reportedPlanSchema = z.object({
+	plan: z.string().min(1).max(200),
+	phase: z.number().int().nullable(),
+});
+
 export const askedBySchema = z.enum(["agent", "voorman"]);
 
 export const questionSetSchema = z.object({
 	id: z.string().min(1),
 	workspaceId: z.string().min(1),
 	terminalId: z.string().min(1),
+	agent: agentStartSchema.nullish(),
 	askedAt: z.number(),
 	askedBy: askedBySchema,
+	reported: reportedPlanSchema.nullish(),
 	status: z.enum(["open", "answered", "cancelled"]),
 	questions: questionsSchema,
 	answers: z.array(z.string()).optional(),

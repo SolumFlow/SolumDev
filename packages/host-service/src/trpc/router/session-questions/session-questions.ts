@@ -1,12 +1,19 @@
 import { randomUUID } from "node:crypto";
+import { dirname } from "node:path";
 import { TRPCError } from "@trpc/server";
 import { eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { workspaces } from "../../../db/schema";
+import {
+	expectedAgentOf,
+	isRecordedAgentLive,
+	liveAgentStart,
+} from "../../../terminal-agents/recorded-agent-start";
 import { sendToAgent } from "../../../terminal-agents/send-to-agent";
 import type { HostServiceContext } from "../../../types";
 import { protectedProcedure, queryProcedure, router } from "../../index";
 import { showDesktopNotification } from "../notifications/show-desktop-notification";
+import { reportedPlanOf } from "../session-progress/terminal-progress-file";
 import { resolveGitDir } from "../session-status/read-status-files";
 import { SESSION_GONE_KINDS } from "../session-status/send-session-message";
 import { toTerminalSessionError } from "../terminal/errors";
@@ -111,11 +118,6 @@ function openSet(sets: QuestionSet[], id: string): QuestionSet {
 	return set;
 }
 
-function isSessionActive(ctx: HostServiceContext, terminalId: string): boolean {
-	const binding = ctx.terminalAgentStore.getChatOrTerminalAgent(terminalId);
-	return binding !== undefined && binding.endedAt === undefined;
-}
-
 async function notifyQuestion(
 	ctx: HostServiceContext,
 	set: QuestionSet,
@@ -158,12 +160,20 @@ export const sessionQuestionsRouter = router({
 		)
 		.mutation(async ({ ctx, input }) => {
 			const path = await questionsPathFor(ctx, input.workspaceId);
+			const agent = liveAgentStart(ctx.terminalAgentStore, input.terminalId);
+			const reported = await reportedPlanOf(
+				dirname(dirname(path)),
+				input.terminalId,
+				agent ?? null,
+			);
 			const set: QuestionSet = {
 				id: randomUUID(),
 				workspaceId: input.workspaceId,
 				terminalId: input.terminalId,
+				agent: agent ?? null,
 				askedAt: Date.now(),
 				askedBy: input.askedBy ?? "agent",
+				reported,
 				status: "open",
 				questions: input.questions.map(recommendedFirst),
 			};
@@ -188,7 +198,7 @@ export const sessionQuestionsRouter = router({
 					continue;
 				open.push({
 					...set,
-					sessionActive: isSessionActive(ctx, set.terminalId),
+					sessionActive: isRecordedAgentLive(ctx.terminalAgentStore, set),
 				});
 			}
 		}
@@ -225,7 +235,7 @@ export const sessionQuestionsRouter = router({
 							workspaceId: set.workspaceId,
 						},
 					});
-					if (!isSessionActive(ctx, set.terminalId)) {
+					if (!isRecordedAgentLive(ctx.terminalAgentStore, set)) {
 						return gone("No agent is running in this terminal any more");
 					}
 					const sent = await sendToAgent({
@@ -233,6 +243,7 @@ export const sessionQuestionsRouter = router({
 						workspaceId: set.workspaceId,
 						text: formatAnswerMessage(set.questions, input.answers),
 						submit: true,
+						expectedAgent: expectedAgentOf(set),
 						db: ctx.db,
 						eventBus: ctx.eventBus,
 						terminalAgentStore: ctx.terminalAgentStore,
