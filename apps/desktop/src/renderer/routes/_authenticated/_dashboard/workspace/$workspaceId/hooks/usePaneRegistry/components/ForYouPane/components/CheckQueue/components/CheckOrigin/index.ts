@@ -1,0 +1,1 @@
+export { CheckOrigin } from "./CheckOrigin";

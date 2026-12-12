@@ -21,6 +21,8 @@ import {
 } from "../../utils/buildForYouModel";
 import { planStatus } from "../../utils/planStatus";
 import { ActionCard } from "../ActionCard";
+import { CheckQueue } from "../CheckQueue";
+import { ALLOWED_STATUS, FULL_QUEUE, QUEUE_NOW } from "../CheckQueue/fixtures";
 import type { PlanTableEntry } from "../PlanTable";
 import { ForYouView } from "./ForYouView";
 
@@ -123,5 +125,83 @@ export const HostDown: Story = {
 		model: buildForYouModel([], [MAIL_KEY_ACTION], []),
 		planEntries: [],
 		asOf: null,
+	},
+};
+
+const CHECKS = {
+	count: 6,
+	content: (
+		<CheckQueue
+			status={ALLOWED_STATUS}
+			reading={FULL_QUEUE}
+			readError={null}
+			now={QUEUE_NOW}
+			pending={null}
+			onAllow={async () => {}}
+			onChange={() => {}}
+			onOpenLog={() => {}}
+		/>
+	),
+};
+
+export const ChecksWithWarnings: Story = {
+	args: {
+		state: { view: "checks" },
+		checks: CHECKS,
+		checkWarnings: [
+			{
+				kind: "unreachable",
+				computerId: "home-laptop",
+				name: "Laptop at home",
+				since: QUEUE_NOW - 14 * 60_000,
+			},
+			{ kind: "dev-red", commit: "fedcba9876543", since: null },
+		],
+	},
+	play: async ({ canvasElement, args }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.getByRole("tab", { name: /Checks/ })).toHaveAttribute(
+			"aria-selected",
+			"true",
+		);
+		await expect(canvas.getByRole("tab", { name: /Checks/ })).toHaveTextContent(
+			"6",
+		);
+		await expect(
+			canvas.getByRole("article", { name: "Build server" }),
+		).toBeVisible();
+		await expect(canvas.getByText(/has not answered since/)).toBeVisible();
+		await expect(canvas.getByText(/dev is red at fedcba9876/)).toBeVisible();
+		await expect(canvas.queryByText("Nothing waits on you.")).toBeNull();
+		await userEvent.click(
+			canvas.getAllByRole("button", { name: "Open checks" })[0] as HTMLElement,
+		);
+		await expect(args.onStateChange).toHaveBeenCalledWith({ view: "checks" });
+	},
+};
+
+export const ChecksTabWithoutQueue: Story = {
+	args: { state: { view: "checks" } },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.queryByRole("tab", { name: /Checks/ })).toBeNull();
+		await expect(canvas.getByRole("tab", { name: /Plans/ })).toHaveAttribute(
+			"aria-selected",
+			"true",
+		);
+	},
+};
+
+export const UnknownSavedView: Story = {
+	args: {
+		state: { view: "a-view-from-a-newer-build" } as unknown as {
+			view: "plans";
+		},
+		defaultView: "sessions",
+	},
+	play: async ({ canvasElement }) => {
+		await expect(
+			within(canvasElement).getByRole("tab", { name: /Sessions/ }),
+		).toHaveAttribute("aria-selected", "true");
 	},
 };

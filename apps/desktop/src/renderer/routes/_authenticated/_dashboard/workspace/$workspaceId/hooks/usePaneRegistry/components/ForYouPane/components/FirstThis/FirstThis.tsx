@@ -7,8 +7,10 @@ import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hoo
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import { useQuestionAnswersStore } from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
 import { OVERVIEW_CARD_CLASS } from "../../../OverviewCard";
+import type { CheckQueueWarning } from "../../hooks/useCheckQueue";
 import type { ForYouModel } from "../../utils/buildForYouModel";
 import { AnswerNotice } from "./components/AnswerNotice";
+import { CheckWarnings } from "./components/CheckWarnings";
 
 interface FirstThisProps {
 	model: ForYouModel<ForYouAction, SessionQuestionSet>;
@@ -17,6 +19,9 @@ interface FirstThisProps {
 	renderAction: (action: ForYouAction) => ReactNode;
 	renderQuestions: (set: SessionQuestionSet) => ReactNode;
 	onWithdraw: (setId: string) => Promise<void>;
+	/** What the check computers need from the user. */
+	checkWarnings?: CheckQueueWarning[];
+	onOpenChecks?: () => void;
 }
 
 /** Every open question and action of the project, once, the ones that free the most work first. */
@@ -26,6 +31,8 @@ export function FirstThis({
 	renderAction,
 	renderQuestions,
 	onWithdraw,
+	checkWarnings = [],
+	onOpenChecks = () => {},
 }: FirstThisProps) {
 	const queued = useQuestionAnswersStore((state) => state.bySetId);
 	const undo = useQuestionAnswersStore((state) => state.undo);
@@ -37,7 +44,8 @@ export function FirstThis({
 	const empty =
 		model.first.length === 0 &&
 		notices.length === 0 &&
-		waitingLoose.length === 0;
+		waitingLoose.length === 0 &&
+		checkWarnings.length === 0;
 
 	return (
 		<section aria-labelledby="for-you-first" className="flex flex-col gap-3">
@@ -60,6 +68,7 @@ export function FirstThis({
 					</b>
 				</output>
 			)}
+			<CheckWarnings warnings={checkWarnings} onOpenChecks={onOpenChecks} />
 			{notices.map((entry) => (
 				<AnswerNotice
 					key={entry.setId}

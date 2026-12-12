@@ -8,12 +8,13 @@ import { VoormanCard } from "../../../SessionsPane/components/VoormanCard";
 import type { SessionActions } from "../../../SessionsPane/hooks/useSessionActions";
 import type { SessionStatusState } from "../../../SessionsPane/hooks/useSessionStatus";
 import type { SessionRow } from "../../../SessionsPane/utils/deriveSessionRows";
+import type { CheckQueueWarning } from "../../hooks/useCheckQueue";
 import type { LiveUpdates } from "../../hooks/useLiveUpdates";
 import type { PlanCommands } from "../../hooks/usePlanCommands";
 import type { ForYouModel } from "../../utils/buildForYouModel";
 import type { RecentChange } from "../../utils/recentChanges";
 import { FirstThis } from "../FirstThis";
-import { ForYouTabs } from "../ForYouTabs";
+import { ForYouTabs, isOverviewView } from "../ForYouTabs";
 import { OverviewHeader } from "../OverviewHeader";
 import { PlanList } from "../PlanList";
 import type { PlanTableEntry } from "../PlanTable";
@@ -42,6 +43,9 @@ export interface ForYouViewProps {
 	live?: LiveUpdates;
 	/** What just happened in the project, newest first. */
 	recent?: ReadonlyArray<RecentChange>;
+	/** The project's check queue tab; absent when the project has none. */
+	checks?: { count: number | null; content: ReactNode };
+	checkWarnings?: CheckQueueWarning[];
 }
 
 /** The For you tab: what waits on the user once, then plans or sessions. */
@@ -66,6 +70,8 @@ export function ForYouView({
 	onWithdraw,
 	live,
 	recent = [],
+	checks,
+	checkWarnings,
 }: ForYouViewProps) {
 	const voorman =
 		rows.find(
@@ -95,6 +101,8 @@ export function ForYouView({
 				renderAction={renderAction}
 				renderQuestions={renderQuestions}
 				onWithdraw={onWithdraw}
+				checkWarnings={checkWarnings}
+				onOpenChecks={() => onStateChange({ view: "checks" })}
 			/>
 			<RecentChanges
 				changes={recent}
@@ -103,7 +111,7 @@ export function ForYouView({
 				now={now}
 			/>
 			<ForYouTabs
-				view={state.view ?? defaultView}
+				view={isOverviewView(state.view) ? state.view : defaultView}
 				onViewChange={(view) => onStateChange({ view })}
 				planCount={planEntries.length}
 				sessionCount={rows.length - (voorman ? 1 : 0)}
@@ -134,6 +142,7 @@ export function ForYouView({
 						onGroupingChange={(sessionGroup) => onStateChange({ sessionGroup })}
 					/>
 				}
+				checks={checks}
 			/>
 		</div>
 	);

@@ -5,13 +5,16 @@ import type { OverviewPaneState, OverviewView } from "../../../../types";
 import { QuestionCard } from "../QuestionCard";
 import { useSessionActions } from "../SessionsPane/hooks/useSessionActions";
 import type { SessionRow } from "../SessionsPane/utils/deriveSessionRows";
+import { CheckQueue } from "./components/CheckQueue";
 import {
 	type ActionMutations,
 	ForYouActionCard,
 } from "./components/ForYouActionCard";
+import { isOverviewView } from "./components/ForYouTabs";
 import { ForYouView } from "./components/ForYouView";
 import { PlanDetail } from "./components/PlanDetail";
 import type { PlanTableEntry } from "./components/PlanTable";
+import { useCheckQueue } from "./hooks/useCheckQueue";
 import { useOverviewData } from "./hooks/useOverviewData";
 import { usePlanCommands } from "./hooks/usePlanCommands";
 import { useRecentChanges } from "./hooks/useRecentChanges";
@@ -154,6 +157,43 @@ export function ForYouPane({
 		[now, questions, rowById, forYou.workspaceNames],
 	);
 	const selected = findSelected(planEntries);
+	const view = isOverviewView(state.view) ? state.view : defaultView;
+	const showingChecks = !selected && view === "checks";
+	const checkQueue = useCheckQueue(
+		forYou.projectId,
+		workspaceId,
+		showingChecks,
+	);
+	const queueStatus = checkQueue.status;
+	const liveCount = checkQueue.reading?.snapshot?.computers.reduce(
+		(sum, computer) =>
+			sum +
+			computer.lanes.reduce(
+				(inLane, lane) => inLane + lane.waiting.length + (lane.running ? 1 : 0),
+				0,
+			),
+		0,
+	);
+	const checks =
+		queueStatus && queueStatus.state !== "none"
+			? {
+					count: showingChecks
+						? (liveCount ?? checkQueue.count)
+						: (checkQueue.count ?? liveCount ?? null),
+					content: (
+						<CheckQueue
+							status={queueStatus}
+							reading={checkQueue.reading}
+							readError={checkQueue.readError}
+							now={sessions.now}
+							pending={checkQueue.pending}
+							onAllow={checkQueue.allow}
+							onChange={(change) => void checkQueue.change(change)}
+							onOpenLog={(logId) => void checkQueue.openLog(logId)}
+						/>
+					),
+				}
+			: undefined;
 	const openPlan = (key: string | undefined) => {
 		const { plan: _closed, ...rest } = state;
 		onStateChange(key ? { ...rest, plan: key } : rest);
@@ -195,6 +235,8 @@ export function ForYouPane({
 						onWithdraw={questions.withdraw}
 						live={live}
 						recent={recent}
+						checks={checks}
+						checkWarnings={checkQueue.warnings}
 					/>
 				)}
 			</div>
