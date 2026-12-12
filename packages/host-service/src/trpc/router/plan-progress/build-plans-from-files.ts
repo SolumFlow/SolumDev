@@ -21,6 +21,8 @@ export interface PlanRecord {
 	updated: string | null;
 	/** The `branch` the plan names, if any. */
 	branch: string | null;
+	/** The tracker issue the plan names, such as `SOL-3308`. */
+	issue?: string | null;
 	phases: PlanPhase[];
 }
 
@@ -85,6 +87,7 @@ export function buildPlansFromFiles(
 				created: text(parsed.fields.created),
 				updated: text(parsed.fields.updated),
 				branch: text(parsed.fields.branch),
+				issue: text(parsed.fields.issue),
 				phases: [],
 			});
 			continue;

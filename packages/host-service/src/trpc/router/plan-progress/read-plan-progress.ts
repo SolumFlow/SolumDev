@@ -190,11 +190,14 @@ export async function readPlanProgress({
 	);
 	const now = Date.now();
 	const plans = kept.map((plan) => {
+		const workspaceBranches = (merged: boolean) =>
+			plan.workspaces
+				.filter((workspace) => (workspace.mergedIntoBase === true) === merged)
+				.map((workspace) => branchOf.get(workspace.workspaceId));
 		const branches = [
+			...workspaceBranches(false),
 			plan.branch,
-			...plan.workspaces.map((workspace) =>
-				branchOf.get(workspace.workspaceId),
-			),
+			...workspaceBranches(true),
 		].filter((branch): branch is string => Boolean(branch));
 		const location = locatePlan(
 			refs,

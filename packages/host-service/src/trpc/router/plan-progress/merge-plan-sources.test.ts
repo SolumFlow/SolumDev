@@ -71,6 +71,53 @@ test("a session is linked to its plan by title and to its current phase", () => 
 	expect(result?.phases[0]?.session).toBeUndefined();
 });
 
+test("a session that names its plan differently still runs the phase it names", () => {
+	const merged = mergePlanSources(
+		new Map([
+			["a", { ...plan("a", ["completed", "pending"]), issue: "SOL-3308" }],
+			["b", { ...plan("b", ["pending"]), issue: "SOL-1" }],
+		]),
+		[
+			{
+				workspaceId: "ws-1",
+				name: "estimate",
+				branch: "ascensie/sol-3308-estimate-build",
+				plans: new Map(),
+				session: { plan: "Estimate: contact persons", phase: 2 },
+			},
+		],
+	);
+	expect(merged.get("a")?.phases[1]?.session).toEqual({
+		workspaceId: "ws-1",
+		name: "estimate",
+	});
+	expect(merged.get("a")?.sessions).toHaveLength(1);
+	expect(merged.get("b")?.sessions).toHaveLength(0);
+});
+
+test("with two plans in a workspace and an unknown name, no phase is claimed", () => {
+	const merged = mergePlanSources(
+		new Map([
+			["a", plan("a", ["pending"])],
+			["b", plan("b", ["pending"])],
+		]),
+		[
+			{
+				workspaceId: "ws-1",
+				name: "mixed",
+				branch: "mixed-work",
+				plans: new Map([
+					["a", plan("a", ["pending"])],
+					["b", plan("b", ["pending"])],
+				]),
+				session: { plan: "Something else", phase: 1 },
+			},
+		],
+	);
+	expect(merged.get("a")?.phases[0]?.session).toBeUndefined();
+	expect(merged.get("b")?.phases[0]?.session).toBeUndefined();
+});
+
 test("a plan is finished when its status says so or every phase is", () => {
 	expect(isPlanFinished(plan("a", ["completed", "cancelled"]))).toBe(true);
 	expect(

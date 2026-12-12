@@ -87,6 +87,48 @@ function sameBranch(planBranch: string | null, branch: string | undefined) {
 	);
 }
 
+/** `ascensie/sol-3308-offerte` names issue `SOL-3308`. */
+function issueOfBranch(branch: string | undefined): string | null {
+	const name = branch?.split("/").pop() ?? "";
+	return /^([a-z]+-\d+)(?:-|$)/i.exec(name)?.[1]?.toUpperCase() ?? null;
+}
+
+function onlyOne(keys: string[]): string | null {
+	const unique = [...new Set(keys)];
+	return unique.length === 1 ? (unique[0] ?? null) : null;
+}
+
+/**
+ * The plan a worktree's session works on: by the name in its status file, or,
+ * when that name matches no plan, by the one plan its branch or files point to.
+ */
+function sessionPlanKey(
+	plans: Map<string, ProgressPlan>,
+	worktree: WorktreePlans,
+): string | null {
+	const name = worktree.session?.plan?.trim();
+	if (!name) return null;
+	const named = findPlanKey(plans, name);
+	if (named) return named;
+	const all = [...plans.values()];
+	const issue = issueOfBranch(worktree.branch);
+	return (
+		(issue
+			? onlyOne(
+					all
+						.filter((plan) => plan.issue?.trim().toUpperCase() === issue)
+						.map((plan) => plan.key),
+				)
+			: null) ??
+		onlyOne([...worktree.plans.keys()].filter((key) => plans.has(key))) ??
+		onlyOne(
+			all
+				.filter((plan) => sameBranch(plan.branch, worktree.branch))
+				.map((plan) => plan.key),
+		)
+	);
+}
+
 /** The base branch's plans, overlaid with each worktree's newer files and its session. */
 export function mergePlanSources(
 	base: Map<string, PlanRecord>,
@@ -108,10 +150,14 @@ export function mergePlanSources(
 			});
 		}
 	}
+	const sessionKeys = new Map(
+		worktrees.map((worktree) => [
+			worktree.workspaceId,
+			sessionPlanKey(merged, worktree),
+		]),
+	);
 	for (const worktree of worktrees) {
-		const planName = worktree.session?.plan;
-		if (!planName) continue;
-		const key = findPlanKey(merged, planName);
+		const key = sessionKeys.get(worktree.workspaceId);
 		const plan = key ? merged.get(key) : undefined;
 		if (!plan) continue;
 		const session = { workspaceId: worktree.workspaceId, name: worktree.name };
@@ -126,9 +172,7 @@ export function mergePlanSources(
 		}
 	}
 	for (const worktree of worktrees) {
-		const sessionKey = worktree.session?.plan
-			? findPlanKey(merged, worktree.session.plan)
-			: null;
+		const sessionKey = sessionKeys.get(worktree.workspaceId) ?? null;
 		for (const plan of merged.values()) {
 			if (
 				plan.key === sessionKey ||

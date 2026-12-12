@@ -180,3 +180,39 @@ test("a workspace just made from dev, with no work of its own, is not in dev yet
 	]);
 	expect(plan?.location?.where).toBe("unknown");
 });
+
+test("a plan whose own branch is in dev but whose work is on a workspace branch lives on that branch", async () => {
+	const { repo, git } = await fixture.repoWithDev({
+		"plans/261206-split/plan.md": planFile("Split plan").replace(
+			"status: in-progress",
+			"status: pending\nbranch: plan-branch",
+		),
+		"plans/261206-split/phase-01-a.md": phaseFile(1, "pending"),
+	});
+	await git("push", "origin", "dev:plan-branch");
+	const work = await fixture.tempDir();
+	const wt = join(work, "wt");
+	await git("worktree", "add", "-b", "work-branch", wt);
+	await fixture.write(wt, {
+		"plans/261206-split/phase-01-a.md": phaseFile(1, "in_progress"),
+	});
+	await runGit(wt, ["commit", "-am", "start"]);
+	await runGit(wt, ["push", "origin", "work-branch"]);
+	await git("fetch", "origin");
+	const db = database(repo);
+	db.insert(workspaces)
+		.values({
+			id: "ws-work",
+			projectId: "p-1",
+			worktreePath: wt,
+			branch: "work-branch",
+			name: "work",
+		})
+		.run();
+
+	const result = await listPlanProgress({ db }, "p-1");
+
+	const plan = result.plans.find((item) => item.key === "261206-split");
+	expect(plan?.location?.where).toBe("branch");
+	expect(plan?.location?.branch).toContain("work-branch");
+});
