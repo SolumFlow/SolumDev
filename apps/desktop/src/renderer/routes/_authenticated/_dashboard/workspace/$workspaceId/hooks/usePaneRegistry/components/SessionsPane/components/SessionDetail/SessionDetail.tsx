@@ -98,7 +98,8 @@ export function SessionDetail({
 									<Trans>Phase</Trans>
 								</dt>
 								<dd className="m-0">
-									{activity.phase.current}/{activity.phase.total}
+									{activity.phase.current}
+									{activity.phase.total !== null && `/${activity.phase.total}`}
 									{activity.phase.name ? ` · ${activity.phase.name}` : ""}
 								</dd>
 							</>

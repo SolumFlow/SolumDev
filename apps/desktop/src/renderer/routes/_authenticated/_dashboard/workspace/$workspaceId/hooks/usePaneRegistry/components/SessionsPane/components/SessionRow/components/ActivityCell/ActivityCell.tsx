@@ -44,11 +44,13 @@ export function ActivityCell({ activity, now }: ActivityCellProps) {
 		);
 	}
 	const { plan, phase, step, staleForMs, updatedAt } = activity;
-	const phaseLabel = phase
-		? phase.current > phase.total
-			? t({ message: "done" })
-			: t({ message: `phase ${phase.current}/${phase.total}` })
-		: null;
+	const phaseLabel = !phase
+		? null
+		: phase.total === null
+			? t({ message: `phase ${phase.current}` })
+			: phase.current > phase.total
+				? t({ message: "done" })
+				: t({ message: `phase ${phase.current}/${phase.total}` });
 	return (
 		<span className="flex min-w-0 flex-col gap-1">
 			<span className="truncate font-medium">
@@ -60,7 +62,9 @@ export function ActivityCell({ activity, now }: ActivityCellProps) {
 			</span>
 			{(phase || step) && (
 				<span className="flex min-w-0 items-center gap-2">
-					{phase && <PhasePips current={phase.current} total={phase.total} />}
+					{phase && phase.total !== null && (
+						<PhasePips current={phase.current} total={phase.total} />
+					)}
 					<span className="truncate text-xs text-muted-foreground">
 						{phaseLabel && (
 							<span className="font-semibold tabular-nums text-primary">

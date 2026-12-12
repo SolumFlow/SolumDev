@@ -39,6 +39,8 @@ function row(extra: Partial<SessionRow> = {}): SessionRow {
 		agentStatus: "idle",
 		lastAgentEventAt: null,
 		agentTerminalId: "t-1",
+		terminals: [],
+		agentSessions: [],
 		waitingOn: { kind: "idle" },
 		activity: null,
 		checks: null,
@@ -240,8 +242,11 @@ describe("planStatus", () => {
 		);
 	});
 
-	test("a session that names the plan by title belongs to it", () => {
-		const status = statusOf(plan(["in-progress"], { sessions: [] }), [
+	test("only a workspace the host links by its status file belongs to the plan", () => {
+		const linked = plan(["in-progress"], {
+			sessions: [{ workspaceId: "ws-9", name: "nine", statusFile: true }],
+		});
+		const status = statusOf(linked, [
 			row({
 				workspaceId: "ws-9",
 				agentStatus: "working",
@@ -272,7 +277,6 @@ describe("planStatus", () => {
 
 	test("a finished plan runs again only for a fresh status file that names it", () => {
 		const finished = plan(["completed"], {
-			sessions: [],
 			workspaces: [
 				{ workspaceId: "ws-1", name: "events", mergedIntoBase: false },
 			],
@@ -291,7 +295,9 @@ describe("planStatus", () => {
 			agentStatus: "working",
 			activity: activity({ plan: "Another plan" }),
 		});
-		expect(statusOf(finished, [other]).kind).toBe("done-open");
+		expect(statusOf({ ...finished, sessions: [] }, [other]).kind).toBe(
+			"done-open",
+		);
 	});
 
 	test("plan statuses in other spellings are read as what they mean", () => {
@@ -335,7 +341,35 @@ describe("planStatus", () => {
 				},
 				[row()],
 			),
+		).toBe("no-session");
+		expect(
+			stalled({ sessions: [{ workspaceId: "ws-1", name: "x" }] }, [row()]),
 		).toBe("session-quiet");
+	});
+
+	test("a workspace that only holds the plan's files lends it no state", () => {
+		const status = statusOf(
+			plan(["in-progress"], {
+				sessions: [],
+				workspaces: [
+					{
+						workspaceId: "ws-1",
+						name: "x",
+						mergedIntoBase: false,
+						link: "files",
+					},
+				],
+			}),
+			[
+				row({
+					agentStatus: "working",
+					activity: activity({ plan: "another plan", needs: "a key" }),
+				}),
+			],
+		);
+		expect(status.rows).toEqual([]);
+		expect(status.kind).not.toBe("you");
+		expect(status.kind).not.toBe("running");
 	});
 
 	test("a plan in the voorman's queue waits there until a session works on it", () => {
@@ -343,7 +377,7 @@ describe("planStatus", () => {
 		expect(statusOf(waiting, [], { queued: true }).kind).toBe("queued");
 		expect(
 			statusOf(
-				waiting,
+				{ ...waiting, sessions: [{ workspaceId: "ws-1", name: "feature" }] },
 				[
 					row({
 						agentStatus: "working",

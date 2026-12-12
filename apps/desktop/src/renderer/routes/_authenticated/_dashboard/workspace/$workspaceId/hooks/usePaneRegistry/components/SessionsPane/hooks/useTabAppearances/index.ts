@@ -1,0 +1,1 @@
+export { useTabAppearances } from "./useTabAppearances";

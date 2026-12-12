@@ -14,6 +14,7 @@ import {
 	deriveSessionRows,
 	type SessionRow,
 } from "../../utils/deriveSessionRows";
+import { useLiveAgents } from "../useLiveAgents";
 import { type SessionStatusState, useSessionStatus } from "../useSessionStatus";
 
 const CLOCK_TICK_MS = 30_000;
@@ -44,6 +45,7 @@ export function useSessionsOverview(
 	const { all } = useAccessibleWorkspaces({ liveState: "status" });
 	const { workspacePortGroups } = useDashboardSidebarPortsData();
 	const [now, setNow] = useState(() => Date.now());
+	const agents = useLiveAgents();
 	const queued = useQuestionAnswersStore((state) => state.bySetId);
 	const questionCounts = useMemo(
 		() => countQuestions(questions.sets),
@@ -104,6 +106,7 @@ export function useSessionsOverview(
 					portsByWorkspaceId,
 					questionCounts,
 					continuing,
+					agents: agents ?? undefined,
 				},
 				now,
 			),
@@ -114,6 +117,7 @@ export function useSessionsOverview(
 			portsByWorkspaceId,
 			questionCounts,
 			continuing,
+			agents,
 			now,
 		],
 	);

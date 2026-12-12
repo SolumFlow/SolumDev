@@ -142,3 +142,103 @@ describe("buildForYouModel", () => {
 		expect(model.waitingPlanCount).toBe(1);
 	});
 });
+
+test("a question keeps the plan and phase it was asked in when the session moves on", () => {
+	const plate = {
+		key: "plate",
+		title: "Plate",
+		description: null,
+		status: "in-progress",
+		created: null,
+		updated: null,
+		phases: [
+			{ n: 12, title: "Twelve", status: "in-progress" },
+			{
+				n: 13,
+				title: "Thirteen",
+				status: "in-progress",
+				session: { workspaceId: "ws-1", name: "plate" },
+			},
+		],
+		sessions: [{ workspaceId: "ws-1", name: "plate" }],
+	};
+	const other = {
+		...plate,
+		key: "offer",
+		title: "Offer",
+		phases: [],
+		sessions: [],
+	};
+	const model = buildForYouModel(
+		[plate, other],
+		[],
+		[
+			{
+				id: "q-1",
+				workspaceId: "ws-1",
+				askedAt: 1,
+				questions: [{}],
+				reported: { plan: "Plate", phase: 12 },
+			},
+			{
+				id: "q-2",
+				workspaceId: "ws-1",
+				askedAt: 2,
+				questions: [{}],
+				reported: { plan: "offer", phase: null },
+			},
+		],
+	);
+	const plateModel = model.plans.find((plan) => plan.plan.key === "plate");
+	expect(plateModel?.questionSets.map((set) => set.id)).toEqual(["q-1"]);
+	expect(plateModel?.phases.map((phase) => phase.state)).toEqual([
+		"you",
+		"running",
+	]);
+	expect(
+		model.plans
+			.find((plan) => plan.plan.key === "offer")
+			?.questionSets.map((set) => set.id),
+	).toEqual(["q-2"]);
+});
+
+test("a phase waits for a later phase that its file calls done while its PR is open", () => {
+	const plan = {
+		key: "plate",
+		title: "Plate",
+		description: null,
+		status: "in-progress",
+		created: null,
+		updated: null,
+		phases: [
+			{ n: 1, title: "One", status: "in-progress", dependencies: [4] },
+			{ n: 4, title: "Four", status: "completed" },
+		],
+		sessions: [],
+		pullRequests: [
+			{
+				number: 9,
+				repo: null,
+				phases: [4],
+				confirmed: true,
+				detail: {
+					title: "Four",
+					url: "https://github.com/x/9",
+					state: "open",
+					isDraft: false,
+					headSha: "abcdef1234",
+					reviewDecision: null,
+					checks: [],
+					mergedAt: null,
+					lastFetchedAt: null,
+				},
+			},
+		],
+	};
+	const [model] = buildForYouModel([plan], [], []).plans;
+	expect(model?.phases[0]?.status.signals).toContainEqual({
+		kind: "dependency",
+		phase: 4,
+	});
+	expect(model?.phases[1]?.status.progress).toBe("review");
+});

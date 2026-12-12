@@ -152,6 +152,10 @@ msgstr "{0, plural, one {#個提交} other {#個提交}}"
 msgid "{0, plural, one {# done} other {# done}}"
 msgstr "{0, plural, one {已完成 #} other {已完成 #}}"
 
+#. placeholder {0}: pr.history.length
+msgid "{0, plural, one {# earlier result} other {# earlier results}}"
+msgstr "{0, plural, other {# 個較早的結果}}"
+
 #. placeholder {0}: summary.updated
 msgid "{0, plural, one {# existing theme updated} other {# existing themes updated}}"
 msgstr "{0, plural, one {已更新#個現有主題} other {已更新#個現有主題}}"
@@ -427,6 +431,10 @@ msgstr "{0, plural, other {已暫停 # 個自動化。}}"
 msgid "{0, plural, one {Pauses # automation} other {Pauses # automations}}"
 msgstr "{0, plural, other {暫停 # 個自動化}}"
 
+#. placeholder {0}: pr.phases.length
+msgid "{0, plural, one {phase {list}} other {phases {list}}}"
+msgstr "{0, plural, other {階段 {list}}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Restored # automation. Paused ones stay paused.} other {Restored # automations. Paused ones stay paused.}}"
 msgstr "{0, plural, one {已恢復 # 個自動化。已暫停的仍保持暫停。} other {已恢復 # 個自動化。已暫停的仍保持暫停。}}"
@@ -634,6 +642,11 @@ msgstr "{1}項檢查中有{0}項在執行"
 #. placeholder {1}: gb(resources.memoryLimitMb)
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
+
+#. placeholder {0}: slots.free
+#. placeholder {1}: slots.total
+msgid "{0} of {1} places free"
+msgstr "{1} 個名額中空出 {0} 個"
 
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
@@ -1296,6 +1309,9 @@ msgstr "{minutes} 分 {rest} 秒"
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "你有{myFailedCount}個自動化上次執行失敗"
 
+msgid "{n}. {title} · {label}"
+msgstr "{n}. {title} · {label}"
+
 msgid "{name} {version} is too old for chat"
 msgstr "{name} {version} 版本太舊，無法用於聊天"
 
@@ -1403,6 +1419,9 @@ msgstr "{name} 要求更多存取權限"
 
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} 會根據別人告訴它的內容自行寫下這些筆記。若要修改某一則,請在聊天中告訴它。"
+
+msgid "{name}: {error}"
+msgstr "{name}：{error}"
 
 msgid "{name}: {hours} hours ({gbHours} GB-hours) per seat"
 msgstr "{name}：每席位 {hours} 小時（{gbHours} GB 小時）"
@@ -1619,9 +1638,6 @@ msgstr "{teardownFailureCount, plural, one {仍然刪除} other {仍然刪除#�
 
 msgid "{threshold, plural, one {# agent PR merged} other {# agent PRs merged}}"
 msgstr "{threshold, plural, other {已合併 # 個智慧代理 PR}}"
-
-msgid "{title} · works on it now"
-msgstr "{title} · 正在處理"
 
 msgid "{title} (copy)"
 msgstr "{title}（副本）"
@@ -2055,8 +2071,8 @@ msgstr "多數生產變更在無人閱讀差異的情況下合併。"
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "一個資訊清單檔加幾個技能檔案。Paradev 會把它放到每個代理程式查找的位置。"
 
-msgid "A message to the voorman about this plan…"
-msgstr "給 voorman 的關於此計畫的訊息…"
+msgid "A message about this plan…"
+msgstr "關於此計畫的訊息…"
 
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev 已有新版本。請重新載入以繼續。"
@@ -2099,6 +2115,9 @@ msgstr "重建的代理程式驅動聊天介面：更豐富的工具輸出、更
 
 msgid "A repository is not connected to this organization, or the repositories come from different GitHub installations"
 msgstr "某個儲存庫未連結至此組織，或這些儲存庫來自不同的 GitHub 安裝"
+
+msgid "a required check did not run"
+msgstr "一項必要的檢查沒有執行"
 
 msgid "A routine can run at most once an hour."
 msgstr "例行任務每小時最多執行一次。"
@@ -2993,6 +3012,9 @@ msgstr "已有 {MAX_ADDED} 個新增的 Dev"
 msgid "Already have an account? <0>Sign in</0>"
 msgstr "已有帳戶？<0>登入</0>"
 
+msgid "already in progress"
+msgstr "已在進行"
+
 msgid "Already in tasks"
 msgstr "已在任務中"
 
@@ -3116,6 +3138,9 @@ msgstr "另一個 Dev"
 
 msgid "another device"
 msgstr "另一臺裝置"
+
+msgid "another reason"
+msgstr "其他原因"
 
 msgid "Another row already uses this name."
 msgstr "其他列已使用此名稱。"
@@ -3529,6 +3554,10 @@ msgstr "說明要做的修改，用@提及檔案，用/執行命令"
 msgid "Ask what your agents are up to, or tell one what to do next."
 msgstr "問問代理程式在做什麼，或告訴它下一步該做什麼。"
 
+#. placeholder {0}: formatRelativeTime(lastRequest.requestedAt, now)
+msgid "Asked {0}; he looks in his next round"
+msgstr "已於{0}請求；他會在下一輪查看"
+
 msgid "Asked <0>{name}</0>"
 msgstr "已詢問 <0>{name}</0>"
 
@@ -3924,6 +3953,12 @@ msgstr "落後main ?個提交，需要變基"
 
 msgid "Being built right now."
 msgstr "正在構建中。"
+
+msgid "Being merged"
+msgstr "正在合併"
+
+msgid "Being repaired"
+msgstr "正在修復"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "再往後：F5不是近期的主張"
@@ -4510,6 +4545,10 @@ msgstr "輪播"
 msgid "Category"
 msgstr "分類"
 
+#. placeholder {0}: failure.cause
+msgid "cause: {0}"
+msgstr "原因：{0}"
+
 msgid "Caution"
 msgstr "當心"
 
@@ -4611,6 +4650,9 @@ msgstr "工作區喚醒後將載入更改"
 msgid "Changes open target"
 msgstr "變更檢視開啟位置"
 
+msgid "changes requested"
+msgstr "已要求變更"
+
 msgid "Changes requested"
 msgstr "要求修改"
 
@@ -4702,6 +4744,9 @@ msgstr "檢查 {checkName} 在 {name} 中通過"
 msgid "Check again"
 msgstr "重新檢查"
 
+msgid "check failed"
+msgstr "檢查失敗"
+
 msgid "Check for Update"
 msgstr "檢查更新"
 
@@ -4723,6 +4768,9 @@ msgstr "在 iPhone、iPad 或 Android 上查看代理程式並審查它們的工
 msgid "Check on running agents and read what they changed from your iPhone, iPad, or Android phone."
 msgstr "在 iPhone、iPad 或 Android 手機上查看執行中的代理程式，並閱讀它們做出的變更。"
 
+msgid "check outstanding"
+msgstr "檢查待定"
+
 msgid "Check plans and balances"
 msgstr "查看方案和餘額"
 
@@ -4731,6 +4779,15 @@ msgstr "檢查資源"
 
 msgid "Check Resources"
 msgstr "檢視資源"
+
+msgid "check running"
+msgstr "檢查執行中"
+
+msgid "check runs or waits"
+msgstr "檢查執行中或等待中"
+
+msgid "check waits in the queue"
+msgstr "檢查在佇列中等待"
 
 msgid "Check without word"
 msgstr "無消息的檢查"
@@ -4822,11 +4879,17 @@ msgstr "檢查"
 msgid "Checks completed"
 msgstr "檢查完成"
 
+msgid "checks failed"
+msgstr "檢查失敗"
+
 msgid "Checks failed"
 msgstr "檢查失敗"
 
 msgid "Checks failing"
 msgstr "檢查失敗"
+
+msgid "checks passed"
+msgstr "檢查通過"
 
 msgid "Checks passed"
 msgstr "檢查通過"
@@ -4911,6 +4974,9 @@ msgstr "選擇Paradev在什麼時候通知你。"
 
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "選擇從留言、設計模式和 Pages 啟動的代理程式的開啟位置。"
+
+msgid "Choose who gets the message."
+msgstr "選擇誰接收這則訊息。"
 
 msgid "Choose your default skin tone"
 msgstr "選擇預設膚色"
@@ -5261,6 +5327,9 @@ msgstr "目前關閉，你的時間 {range} 開放 · 每分鐘量測一次"
 msgctxt "Paradev tool"
 msgid "Closed terminal"
 msgstr "已關閉終端"
+
+msgid "closed without merge"
+msgstr "未合併即關閉"
 
 msgctxt "Paradev tool"
 msgid "Closing terminal"
@@ -5713,6 +5782,10 @@ msgstr "退出前確認"
 
 msgid "Confirm switch"
 msgstr "確認切換"
+
+#. placeholder {0}: verdict.conflict
+msgid "Conflict: {0}"
+msgstr "衝突：{0}"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -7479,6 +7552,9 @@ msgstr "資料與 API"
 msgid "Data display"
 msgstr "資料展示"
 
+msgid "data is missing"
+msgstr "缺少資料"
+
 msgid "Date"
 msgstr "日期"
 
@@ -7835,6 +7911,10 @@ msgstr "正在刪除..."
 
 msgid "Deleting…"
 msgstr "正在刪除…"
+
+#. placeholder {0}: target.name
+msgid "Delivery unknown: the host did not answer. Look in {0} before you send again."
+msgstr "傳送狀態不明：主機沒有回應。再次傳送前請先查看 {0}。"
 
 msgid "Demote yourself?"
 msgstr "降低自己的角色？"
@@ -8384,6 +8464,9 @@ msgstr "下載"
 msgid "DPA"
 msgstr "DPA"
 
+msgid "draft"
+msgstr "草稿"
+
 msgid "Draft"
 msgstr "草稿"
 
@@ -8930,6 +9013,9 @@ msgstr "{hostName}上的已有儲存庫路徑"
 
 msgid "Existing task"
 msgstr "現有任務"
+
+msgid "existing work is to be resumed"
+msgstr "應繼續既有工作"
 
 msgid "Existing worktrees under the old path will be orphaned. You can re-import them from the worktrees flow."
 msgstr "舊路徑下已有的worktree將被孤立。你可以通過worktree流程重新匯入它們。"
@@ -10134,6 +10220,9 @@ msgstr "完整更新日誌 →"
 msgid "Full Disk Access"
 msgstr "完全磁碟存取權限"
 
+msgid "Full log"
+msgstr "完整紀錄"
+
 msgid "Full name"
 msgstr "姓名"
 
@@ -11086,6 +11175,9 @@ msgstr "（在此主機的終端中）。"
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "在 Apple 的視窗中按一下「安裝」。需要幾分鐘，完成後此頁面會自動更新。"
 
+msgid "In dev · acceptance open"
+msgstr "已在 dev · 待驗收"
+
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "短短幾個月，<0>數萬名工程師</0>把Paradev當作主力IDE，他們來自Wix、DoorDash、Netflix這樣的公司。"
 
@@ -11112,6 +11204,9 @@ msgstr "進行中"
 msgid "In Progress"
 msgstr "進行中"
 
+msgid "in review"
+msgstr "審查中"
+
 msgid "In review"
 msgstr "審查中"
 
@@ -11123,6 +11218,9 @@ msgstr "在{appName}桌面應用程式中開啟「設定 → 遠端存取」，�
 
 msgid "in the last 30 days"
 msgstr "過去 30 天內"
+
+msgid "in the merge queue"
+msgstr "在合併佇列中"
 
 msgid "In the merge queue"
 msgstr "在合併佇列中"
@@ -11585,6 +11683,9 @@ msgstr "裝置可能處於睡眠狀態"
 msgid "It may have been deleted, or it belongs to another organization."
 msgstr "它可能已被刪除，或屬於另一個組織。"
 
+msgid "It may merge without a new run"
+msgstr "不需新的執行即可合併"
+
 msgid "It must join again and pass its checks to merge."
 msgstr "要合併，它必須重新加入佇列並通過檢查。"
 
@@ -11620,6 +11721,9 @@ msgstr "其留言和歷史記錄也會一併刪除。"
 
 msgid "Its connected accounts were disconnected."
 msgstr "其已連接的帳號已中斷連線。"
+
+msgid "its file list is missing"
+msgstr "缺少檔案清單"
 
 msgid "Its instructions"
 msgstr "它的指示"
@@ -11874,6 +11978,15 @@ msgstr "每月最後一天"
 msgid "Last day of each month at {time}"
 msgstr "每月最後一天{time}"
 
+#. placeholder {0}: formatRelativeTime(roundAt, now)
+msgid "Last round {0}"
+msgstr "上一輪 {0}"
+
+#. placeholder {0}: formatRelativeTime(roundAt, now)
+#. placeholder {1}: formatRelativeTime(nextAt, now)
+msgid "Last round {0} · next {1}"
+msgstr "上一輪 {0} · 下一輪 {1}"
+
 msgid "Last run"
 msgstr "上次執行"
 
@@ -11885,6 +11998,10 @@ msgstr "上次執行（時間）"
 
 msgid "Last seen"
 msgstr "最後上線"
+
+#. placeholder {0}: formatRelativeTime(lastSeen, now)
+msgid "last seen {0}"
+msgstr "最後看到於 {0}"
 
 msgid "Last seen {lastSeen}"
 msgstr "上次上線：{lastSeen}"
@@ -12051,8 +12168,15 @@ msgstr "允許代理程式使用你的 {browserName} 登入資訊嗎？"
 msgid "Let it act in Paradev as you"
 msgstr "允許它以你的身分在 Paradev 中操作"
 
+msgid "Let it be repaired"
+msgstr "請人修復"
+
 msgid "Let the agent drive."
 msgstr "讓代理程式來操作。"
+
+#. placeholder {0}: toRepair.count
+msgid "Let the red PRs be repaired ({0})"
+msgstr "請人修復紅色 PR（{0}）"
 
 msgid "Let your cloud workspaces reach this host?"
 msgstr "允許你的雲端工作區存取此主機？"
@@ -12826,6 +12950,10 @@ msgstr "最大的推理投入"
 msgid "Maximum size is 256 KB."
 msgstr "最大為256 KB。"
 
+#. placeholder {0}: formatList( (model.plan.suggestedSessions ?? []).map((item) => item.name), )
+msgid "Maybe also on this plan: {0}. Its status file names no known plan, so it gets nothing from here until it names this one."
+msgstr "可能也在處理此計畫：{0}。其狀態檔未指明已知計畫，因此在指明此計畫之前不會從這裡收到任何內容。"
+
 msgid "MCP"
 msgstr "MCP"
 
@@ -12919,12 +13047,23 @@ msgstr "選單"
 msgid "Merge"
 msgstr "合併"
 
+#. placeholder {0}: formatList(toMerge.numbers.map((n) => `#${n}`))
+msgid "Merge {0} now, in this order?"
+msgstr "現在依此順序合併 {0}？"
+
 #. placeholder {0}: data.number
 msgid "Merge #{0}?"
 msgstr "合併#{0}？"
 
+msgid "Merge #{number} now?"
+msgstr "現在合併 #{number}？"
+
 msgid "Merge #{prNumber}?"
 msgstr "合併 #{prNumber}？"
+
+#. placeholder {0}: formatRelativeTime(progress.at, now)
+msgid "Merge asked {0}"
+msgstr "已請求合併 {0}"
 
 msgid "Merge commit"
 msgstr "合併提交"
@@ -12954,8 +13093,15 @@ msgstr "合併狀態待定"
 msgid "Merge status unknown"
 msgstr "合併狀態不明"
 
+#. placeholder {0}: toMerge.numbers.length
+msgid "Merge the green PRs ({0})"
+msgstr "合併綠色 PR（{0}）"
+
 msgid "Mergeable with failing checks"
 msgstr "可合併，但檢查失敗"
+
+msgid "merged"
+msgstr "已合併"
 
 msgid "Merged"
 msgstr "已合併"
@@ -12973,6 +13119,9 @@ msgstr "已合併到 dev"
 
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "已合併，但無法重新整理PR狀態。請稍後重試"
+
+msgid "Merging cannot be done here yet."
+msgstr "此處暫時無法合併。"
 
 msgid "Merging PR..."
 msgstr "正在合併PR..."
@@ -13394,6 +13543,9 @@ msgstr "姓名、電子郵件或團隊"
 msgid "Nameless Foreman"
 msgstr "無名工頭"
 
+msgid "names no plan"
+msgstr "未指明計畫"
+
 msgid "Names, emails, or teams"
 msgstr "姓名、電子郵件或團隊"
 
@@ -13450,6 +13602,9 @@ msgstr "需要輸入"
 
 msgid "Needs me"
 msgstr "需要我處理"
+
+msgid "needs permission"
+msgstr "需要許可"
 
 msgid "Needs tests"
 msgstr "需要測試"
@@ -13676,6 +13831,10 @@ msgstr "下一個問題"
 msgid "Next Right Sidebar Tab"
 msgstr "右側邊欄下一個分頁"
 
+#. placeholder {0}: formatClockTime(nextRoundAt)
+msgid "Next round of the voorman: ± {0}"
+msgstr "Voorman 的下一輪：± {0}"
+
 #. placeholder {0}: formatDateTimeInTimezone( new Date(automation.nextRunAt), automation.timezone ?? "UTC", )
 msgid "Next run {0}"
 msgstr "下次執行{0}"
@@ -13701,8 +13860,32 @@ msgstr "下一代聊天"
 msgid "Next:"
 msgstr "下一節："
 
+msgid "Next: {name} works on it"
+msgstr "下一步：{name} 正在處理"
+
 msgid "Next: {nextLabel}"
 msgstr "下一級：{nextLabel}"
+
+msgid "Next: the session fixes PR #{pr}"
+msgstr "下一步：工作階段修正 PR #{pr}"
+
+msgid "Next: the voorman has PR #{pr} fixed"
+msgstr "下一步：voorman 安排修正 PR #{pr}"
+
+msgid "Next: the voorman merges"
+msgstr "下一步：voorman 合併"
+
+msgid "Next: the voorman merges PR #{pr}"
+msgstr "下一步：voorman 合併 PR #{pr}"
+
+msgid "Next: you accept the phase in dev"
+msgstr "下一步：你在 dev 中驗收此階段"
+
+msgid "Next: you answer the session's question"
+msgstr "下一步：你回答工作階段的問題"
+
+msgid "Next: you do “{title}”"
+msgstr "下一步：你完成「{title}」"
 
 msgid "Nice approach"
 msgstr "想法不錯"
@@ -13712,6 +13895,9 @@ msgstr "不錯，準備好就開個PR。"
 
 msgid "Nightly audit"
 msgstr "夜間稽核"
+
+msgid "no"
+msgstr "否"
 
 msgid "No"
 msgstr "否"
@@ -13820,6 +14006,9 @@ msgstr "沒有可顯示的改動。"
 
 msgid "No chats found"
 msgstr "找不到聊天"
+
+msgid "no check result yet"
+msgstr "尚無檢查結果"
 
 msgid "No checks"
 msgstr "無檢查"
@@ -14282,6 +14471,9 @@ msgstr "沒有審查"
 msgid "No role fits me. Should I still reach out?"
 msgstr "沒有適合我的職位，還可以聯絡你們嗎？"
 
+msgid "No route to test again: the queue cannot do it here, and the voorman is not there."
+msgstr "無法重新測試：此處佇列做不到，且 Voorman 不在。"
+
 msgid "No runs yet"
 msgstr "還沒有執行過"
 
@@ -14290,6 +14482,12 @@ msgstr "沒有已儲存的工作區"
 
 msgid "No screenshots yet"
 msgstr "暫無截圖"
+
+msgid "No session of this plan runs, and the voorman is not there."
+msgstr "此計畫沒有執行中的工作階段，voorman 也不在。"
+
+msgid "No session works on this plan and the voorman is not there. Start one first."
+msgstr "沒有工作階段在處理此計畫，voorman 也不在。請先啟動一個工作階段。"
 
 msgid "No sessions"
 msgstr "沒有會話"
@@ -14426,6 +14624,9 @@ msgstr "尚無動靜，也沒有工作區"
 msgid "No word yet; the workspace has no session"
 msgstr "尚無動靜；工作區沒有工作階段"
 
+msgid "No workspace of its own is left, and the voorman is not there."
+msgstr "已沒有專屬工作區，voorman 也不在。"
+
 msgid "No workspace of this project is open to run it in."
 msgstr "沒有開啟此專案的工作區可用來執行它。"
 
@@ -14473,6 +14674,9 @@ msgstr "還沒有人加入榜單。"
 
 msgid "Nobody here by that name."
 msgstr "找不到這個名字的人。"
+
+msgid "Nobody knows if the test started. Look in Checks before you try again."
+msgstr "沒人知道測試是否已開始。重試前請先查看檢查。"
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "團隊裡還沒有人共享自動化。"
@@ -14573,8 +14777,18 @@ msgstr "未安裝 · 用於執行你的聊天和任務"
 msgid "Not installed. Add it in Plugins first."
 msgstr "尚未安裝。請先在外掛中新增。"
 
+msgid "not linked to a phase"
+msgstr "未連結到階段"
+
 msgid "Not loaded"
 msgstr "未載入"
+
+msgid "Not merged"
+msgstr "未合併"
+
+#. placeholder {0}: progress.answer
+msgid "Not merged: {0}"
+msgstr "未合併：{0}"
 
 msgid "Not now"
 msgstr "暫不"
@@ -14585,11 +14799,17 @@ msgstr "不在排行榜中。請先加入。"
 msgid "Not on this version"
 msgstr "不在此版本中"
 
+msgid "not on Todo"
+msgstr "不在 Todo"
+
 msgid "Not passed to workspaces"
 msgstr "不會傳給工作區"
 
 msgid "not reachable"
 msgstr "無法連線"
+
+msgid "not read yet"
+msgstr "尚未讀取"
 
 msgid "not readable"
 msgstr "無法讀取"
@@ -14609,6 +14829,9 @@ msgstr "你還沒有審查"
 
 msgid "Not sent"
 msgstr "未傳送"
+
+msgid "Not sent: the host on this Mac is too old to check who gets the message. Update the app."
+msgstr "未傳送：這台 Mac 上的主機版本太舊，無法確認接收者。請更新 App。"
 
 msgid "not set up"
 msgstr "未設定"
@@ -15535,6 +15758,9 @@ msgstr "開啟新工作區即可查看每個聊天。未移動的聊天仍在原
 msgid "Open the original workspace"
 msgstr "開啟原工作區"
 
+msgid "Open the PR"
+msgstr "開啟 PR"
+
 msgid "Open the resource usage view in the command palette"
 msgstr "在命令面板中開啟資源用量檢視"
 
@@ -16351,6 +16577,10 @@ msgstr "幽靈堆高機"
 msgid "Phase"
 msgstr "階段"
 
+#. placeholder {0}: phase.current
+msgid "phase {0}"
+msgstr "階段 {0}"
+
 #. placeholder {0}: phase.n
 msgid "Phase {0}"
 msgstr "階段 {0}"
@@ -16366,6 +16596,12 @@ msgstr "階段 {0} · {1}"
 #. placeholder {1}: phase.total
 msgid "phase {0}/{1}"
 msgstr "階段 {0}/{1}"
+
+msgid "Phase {n}: {reason}"
+msgstr "階段 {n}：{reason}"
+
+msgid "phase {phase}"
+msgstr "階段 {phase}"
 
 msgid "Phases"
 msgstr "階段"
@@ -16690,6 +16926,9 @@ msgstr "PR #{0}（{1}）"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "已建立PR #{0}"
+
+msgid "PR #{number}"
+msgstr "PR #{number}"
 
 msgid "PR Closed"
 msgstr "PR已關閉"
@@ -17587,6 +17826,12 @@ msgstr "已就緒"
 msgid "Ready on every machine you sign into and in every cloud workspace."
 msgstr "在你登入的每台裝置上和每個雲端工作區中都已就緒。"
 
+msgid "ready to merge"
+msgstr "可以合併"
+
+msgid "Ready to merge"
+msgstr "可以合併"
+
 msgctxt "stack verdict"
 msgid "Ready to merge"
 msgstr "可以合併"
@@ -17605,6 +17850,9 @@ msgstr "重新套用所有提交"
 
 msgid "Reasoning"
 msgstr "推理"
+
+msgid "Reassess"
+msgstr "重新評估"
 
 msgid "Reassign"
 msgstr "重新分配"
@@ -18105,6 +18353,16 @@ msgstr "正在重新開啟…"
 
 msgid "reorder agents"
 msgstr "重新排序代理程式"
+
+#. placeholder {0}: formatRelativeTime(repair.at, now)
+msgid "Repair asked {0}; the voorman starts a session."
+msgstr "已請求修復 {0}；Voorman 會啟動一個工作階段。"
+
+msgid "Repair needs the voorman, and he is not there."
+msgstr "修復需要 Voorman，但他不在。"
+
+msgid "Repaired, test again"
+msgstr "已修復，請重新測試"
 
 msgid "Replace"
 msgstr "替換"
@@ -19961,6 +20219,9 @@ msgstr "設定已停止。原因請見下方輸出。"
 msgid "Several GitHub accounts are connected. Choose the one to disconnect in the web app, or update the CLI."
 msgstr "已連接多個 GitHub 帳號。請在網頁應用程式中選擇要中斷連線的帳號，或更新 CLI。"
 
+msgid "Several sessions work on this plan. Write to one of them below."
+msgstr "有多個工作階段在處理此計畫。請在下方選擇其中一個傳送。"
+
 msgid "Sexual content"
 msgstr "色情內容"
 
@@ -20036,6 +20297,9 @@ msgstr "與我共用"
 
 msgid "Shared with your organization"
 msgstr "與你的組織共享"
+
+msgid "shares files with running work"
+msgstr "與進行中的工作共用檔案"
 
 msgid "Sheet"
 msgstr "側邊面板"
@@ -21756,6 +22020,12 @@ msgstr "終端"
 msgid "Terminal"
 msgstr "終端"
 
+msgid "terminal {n}"
+msgstr "終端機 {n}"
+
+msgid "terminal {terminalNumber}"
+msgstr "終端機 {terminalNumber}"
+
 msgid "Terminal agent launch configuration"
 msgstr "終端代理程式啟動配置"
 
@@ -21818,6 +22088,20 @@ msgstr "條款"
 
 msgid "Terms of Service"
 msgstr "服務條款"
+
+msgid "Test again"
+msgstr "重新測試"
+
+#. placeholder {0}: formatRelativeTime(retestProgress.at, now)
+msgid "Test asked {0}; it shows in the queue soon."
+msgstr "已請求測試 {0}；很快會出現在佇列中。"
+
+#. placeholder {0}: formatRelativeTime(retestProgress.at, now)
+msgid "Test asked of the voorman {0}."
+msgstr "已請 Voorman 測試 {0}。"
+
+msgid "Test current version ({short})"
+msgstr "測試目前版本（{short}）"
 
 msgid "Test server"
 msgstr "測試伺服器"
@@ -21984,6 +22268,9 @@ msgstr "聊天保持不變。自本輪以來被任何人編輯過的檔案將保
 msgid "The check {0} has said running for {quietFor} without word. Fetch its result and write the new state."
 msgstr "檢查 {0} 已顯示執行中 {quietFor} 且無消息。請取得結果並寫入新狀態。"
 
+msgid "The check did not start again"
+msgstr "檢查沒有重新開始"
+
 msgid "The check queue of the main checkout cannot be used: {reason}"
 msgstr "主簽出的檢查佇列無法使用：{reason}"
 
@@ -22016,6 +22303,9 @@ msgstr "Paradev 在設定、執行及封存此專案的工作區時執行的命�
 
 msgid "The company raised an $11.5M seed round led by Union Square Ventures, with Y Combinator and Paul Graham. TechCrunch named it one of the standout startups from YC Demo Day."
 msgstr "公司完成了 1,150 萬美元的種子輪募資，由 Union Square Ventures 領投，Y Combinator 與 Paul Graham 參投。TechCrunch 將其評為 YC Demo Day 的傑出新創公司之一。"
+
+msgid "the computer is busy"
+msgstr "電腦忙碌"
 
 msgid "The connection timed out"
 msgstr "連線已逾時"
@@ -22138,6 +22428,9 @@ msgstr "主機以 {0} 而非 {targetVersion} 恢復。"
 msgid "The host did not come back within fifteen minutes."
 msgstr "主機未在十五分鐘內恢復。"
 
+msgid "The host has not said yet which sessions run. Wait a moment."
+msgstr "主機尚未告知哪些工作階段正在執行。請稍候。"
+
 msgid "The host hasn't answered."
 msgstr "主機未回應。"
 
@@ -22215,6 +22508,9 @@ msgstr "本地主機服務未執行，因此此裝置上沒有任何服務能提
 
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "本地主機服務剛剛啟動。正在重新連線。"
+
+msgid "the main issue is closed"
+msgstr "主 issue 已關閉"
 
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "多數已合併的代理程式PR只需審查，無需任何人工修改。"
@@ -22307,6 +22603,9 @@ msgstr "Paradev主機服務意外停止（{cause}），且無法自動重啟。"
 msgid "serverError.plugins.pluginSourcePathOutside"
 msgstr "路徑必須位於儲存庫內"
 
+msgid "the plan has its two sessions"
+msgstr "此計畫已有兩個工作階段"
+
 msgid "The plan's workspace is in dev, not in main yet."
 msgstr "此計畫的工作區已在 dev 中，尚未進入 main。"
 
@@ -22350,11 +22649,17 @@ msgstr "寫報告的工作階段已不再執行；回覆會等待下一個工作
 msgid "The request failed."
 msgstr "請求失敗。"
 
+msgid "The required checks are green on the head"
+msgstr "必要的檢查在 head 上為綠色"
+
 msgid "The response: agents review agents, and humans sample instead of reading everything. Trust is earned statistically, not per diff."
 msgstr "應對辦法是：讓代理程式審查代理程式，人類改為抽樣而不是通讀。信任靠統計建立，而不是逐個差異建立。"
 
 msgid "The rest was left out: this turn did more than is kept."
 msgstr "其餘內容已省略：這一輪所做的超出了保留的範圍。"
+
+msgid "The review covers the head"
+msgstr "審查涵蓋了 head"
 
 msgid "The rubric"
 msgstr "評分表"
@@ -22393,6 +22698,9 @@ msgstr "提問的會話已不再執行。voorman 會接手處理。"
 msgid "The session that wrote this report no longer runs. Your answer stays with the report until a session picks it up."
 msgstr "寫此報告的工作階段已不再執行。你的回覆會留在報告中，直到有工作階段接手。"
 
+msgid "The session you chose stopped. Your text stays; choose who gets it."
+msgstr "你選擇的工作階段已停止。文字仍保留，請重新選擇接收者。"
+
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "登入連結不完整。請重試。"
 
@@ -22426,6 +22734,13 @@ msgstr "團隊"
 msgid "The team invitation has either expired or doesn't exist. Request a new link from the team owner or check the URL to make sure it is entered correctly."
 msgstr "該團隊邀請已過期或不存在。請向團隊擁有者索取新連結，或檢查URL是否輸入正確。"
 
+#. placeholder {0}: retestProgress.message
+msgid "The test did not start: {0}"
+msgstr "測試未開始：{0}"
+
+msgid "The test did not start."
+msgstr "測試未開始。"
+
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "標題會顯示在此頁面列出的所有位置以及連結預覽中。"
 
@@ -22446,11 +22761,46 @@ msgstr "使用者希望提示框只顯示快捷鍵。\n"
 "2. 移除標籤，保留 `HotkeyLabel` 鍵帽。\n"
 "3. 確認 Kbd 樣式在標籤背景上仍然可見。"
 
+msgid "The voorman did not do it"
+msgstr "Voorman 沒有執行"
+
+#. placeholder {0}: repair.answer
+msgid "The voorman did not start a repair: {0}"
+msgstr "Voorman 沒有啟動修復：{0}"
+
+msgid "The voorman did not start a repair."
+msgstr "Voorman 沒有啟動修復。"
+
+#. placeholder {0}: retestProgress.answer
+msgid "The voorman did not test again: {0}"
+msgstr "Voorman 沒有重新測試：{0}"
+
+msgid "The voorman did not test again."
+msgstr "Voorman 沒有重新測試。"
+
+msgid "The voorman has not written a round yet"
+msgstr "Voorman 尚未寫出任何一輪"
+
+msgid "The voorman is on it"
+msgstr "Voorman 正在處理"
+
 msgid "The voorman is starting"
 msgstr "voorman 正在啟動"
 
+msgid "The voorman may take phase {next} next"
+msgstr "Voorman 接下來可以接手階段 {next}"
+
+msgid "The voorman reassessed the plan"
+msgstr "Voorman 已重新評估計畫"
+
 msgid "The voorman starts no session of his own from 5 working sessions, 15% free memory or a load of 1.5 per core. Starting it yourself still works."
 msgstr "當有 5 個工作階段正在工作、可用記憶體為 15% 或每核負載達到 1.5 時，voorman 不會再自行啟動工作階段。你自己啟動仍然可以。"
+
+msgid "The voorman starts nothing in this plan now"
+msgstr "Voorman 目前不在此計畫中啟動任何內容"
+
+msgid "the week budget is used up"
+msgstr "本週預算已用完"
 
 msgid "The work is on branch {name} and not in dev yet."
 msgstr "工作在分支 {name} 上，尚未進入 dev。"
@@ -22475,6 +22825,9 @@ msgstr "工作區可能仍已建立。如果出現，此畫面會開啟它。"
 
 msgid "The workspace started while it was being saved. Try again."
 msgstr "工作區在儲存時啟動了。請再試一次。"
+
+msgid "The workspace that asked for this is gone. Choose where it runs."
+msgstr "提出此請求的工作區已不存在。請選擇在哪裡執行。"
 
 msgid "The workspace this automation is pinned to no longer exists on its host. Pin a different one in the automation's settings."
 msgstr "此自動化所釘選的工作區在其主機上已不存在。請在自動化設定中釘選另一個工作區。"
@@ -22715,6 +23068,9 @@ msgstr "此主機尚未回報版本。"
 
 msgid "This host is behind the app you are using. Workspaces still open, but newer features may fail on it."
 msgstr "此主機落後於你正在使用的應用程式。工作區仍可開啟，但較新的功能可能無法使用。"
+
+msgid "This host is too old to start a check again. Update the Paradev app on it."
+msgstr "此主機太舊，無法重新開始檢查。請在其上更新 Paradev 應用程式。"
 
 msgid "This host needs an update"
 msgstr "此主機需要更新"
@@ -23098,6 +23454,9 @@ msgstr "若要恢復其他與代理的對話，請在其資料夾中執行："
 
 msgid "To show its queue, the project runs these commands from its main checkout, with your own keys. They run every few seconds while this tab is open. When a command changes, you are asked again."
 msgstr "為顯示佇列，專案會用你自己的金鑰從主簽出執行這些命令。此分頁開啟時，它們每隔幾秒執行一次。命令變更時會再次詢問你。"
+
+msgid "To:"
+msgstr "傳送給："
 
 msgid "Toast (Sonner)"
 msgstr "Toast（Sonner）"
@@ -24413,6 +24772,37 @@ msgstr "正在等你"
 msgid "Waiting on you"
 msgstr "正在等你"
 
+msgid "Waits for “{title}”"
+msgstr "等待「{title}」"
+
+msgid "waits for a check"
+msgstr "等待檢查"
+
+msgid "waits for a merge"
+msgstr "等待合併"
+
+msgid "waits for another phase"
+msgstr "等待其他階段"
+
+msgid "Waits for merge"
+msgstr "等待合併"
+
+#. placeholder {0}: verdict.firstReason
+msgid "Waits for merge · not yet: {0}"
+msgstr "等待合併 · 尚未：{0}"
+
+msgid "Waits for phase {phase}"
+msgstr "等待階段 {phase}"
+
+msgid "Waits for the check of PR #{pr}"
+msgstr "等待 PR #{pr} 的檢查"
+
+msgid "Waits for the review of PR #{pr}"
+msgstr "等待 PR #{pr} 的審查"
+
+msgid "waits for you"
+msgstr "等你處理"
+
 #. placeholder {0}: action.waitsFor
 #. placeholder {0}: step.label
 msgid "Waits for: {0}"
@@ -24677,6 +25067,9 @@ msgstr "還需要發生的事"
 msgid "What teams automate"
 msgstr "團隊都在自動化什麼"
 
+msgid "What the voorman checks"
+msgstr "Voorman 檢查的內容"
+
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "這些評論所針對的內容已不在頁面上，因此沒有標記。"
 
@@ -24743,6 +25136,9 @@ msgstr "我的程式碼在哪裡執行？"
 msgid "Where it goes"
 msgstr "放在哪裡"
 
+msgid "Where it runs"
+msgstr "執行位置"
+
 msgid "Where serious teams are"
 msgstr "認真的團隊都在這裡"
 
@@ -24782,8 +25178,14 @@ msgstr "此環境中雲端代理程式可使用哪些外掛的MCP伺服器。"
 msgid "Who can open it"
 msgstr "誰可以開啟"
 
+msgid "Who gets the message"
+msgstr "誰接收這則訊息"
+
 msgid "Whole Task"
 msgstr "整任務"
+
+msgid "Why other phases wait"
+msgstr "其他階段為何等待"
 
 msgid "Width"
 msgstr "寬度"
@@ -24886,6 +25288,9 @@ msgstr "支援"
 
 msgid "Works in every agent"
 msgstr "適用於所有代理程式"
+
+msgid "works on it now"
+msgstr "正在處理"
 
 msgid "Works when environments are clean. Environments are rarely clean."
 msgstr "環境乾淨時可行。而環境很少乾淨。"
@@ -25086,6 +25491,9 @@ msgstr "黃色"
 msgctxt "tab color"
 msgid "Yellow"
 msgstr "黃色"
+
+msgid "yes"
+msgstr "是"
 
 msgid "Yes"
 msgstr "是"

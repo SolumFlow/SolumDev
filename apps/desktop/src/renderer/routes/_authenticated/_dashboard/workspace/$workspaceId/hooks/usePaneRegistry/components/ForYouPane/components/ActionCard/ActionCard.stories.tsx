@@ -43,6 +43,10 @@ function CardStory({
 					command={action.run.command}
 					label={action.run.label}
 					workspaceName="invoice-reminders"
+					ownWorkspaceGone={false}
+					choices={[]}
+					pickedId={null}
+					onPick={fn()}
 					ready={action.ready}
 					waitsFor={action.waitsFor ?? null}
 					runResult={action.runResult ?? null}

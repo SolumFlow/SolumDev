@@ -1,0 +1,1 @@
+export { recipientKey } from "./recipientKey";

@@ -1,6 +1,13 @@
 import type { DashboardSidebarPort } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useDashboardSidebarPortsData";
 import type { PaneStatus } from "shared/tabs-types";
 import type { WorkspaceSessionStatus } from "../../hooks/useSessionStatus";
+import {
+	type AgentStart,
+	agentStartOf,
+	type LiveAgent,
+	ranBefore,
+	sameAgentStart,
+} from "../agentSessions";
 
 type ReadStatus<T> =
 	Extract<NonNullable<T>, { unreadable: false }> extends {
@@ -8,9 +15,12 @@ type ReadStatus<T> =
 	}
 		? V
 		: never;
-type SessionStatus = ReadStatus<WorkspaceSessionStatus["session"]>;
 type ChecksStatus = ReadStatus<WorkspaceSessionStatus["checks"]>;
 type WorktreeSummary = NonNullable<WorkspaceSessionStatus["worktree"]>;
+/** One terminal's own status file. A host from before these files sends none. */
+export type TerminalReport = NonNullable<
+	WorkspaceSessionStatus["terminals"]
+>[number];
 
 export const NO_STEP_AFTER_MS = 15 * 60_000;
 export const STALE_ACTIVITY_AFTER_MS = 2 * 60 * 60_000;
@@ -54,7 +64,11 @@ export type SessionActivity =
 	| {
 			unreadable: false;
 			plan: string | null;
-			phase: SessionStatus["phase"] | null;
+			phase: {
+				current: number;
+				total: number | null;
+				name?: string | null;
+			} | null;
 			step: string | null;
 			needs: string | null;
 			isVoorman: boolean;
@@ -62,6 +76,18 @@ export type SessionActivity =
 			/** Set when the agent last reported more than two hours ago. */
 			staleForMs: number | null;
 	  };
+
+/** One agent that runs in a terminal of the workspace now. */
+export interface AgentSession {
+	terminalId: string;
+	agent: AgentStart;
+	/** 1-based among the agents of the workspace; null when it is the only one. */
+	number: number | null;
+	/** The terminal's own status file, when this agent start wrote it. */
+	report: TerminalReport | null;
+	/** What it works on: its own report, else the workspace status it already ran under. */
+	activity: SessionActivity | null;
+}
 
 export interface SessionRow {
 	workspaceId: string;
@@ -76,6 +102,10 @@ export interface SessionRow {
 	checks: SessionCheck[] | "unreadable" | null;
 	worktree: WorktreeSummary | null;
 	ports: DashboardSidebarPort[];
+	/** Each terminal's own status file, with the agent start that wrote it. */
+	terminals: TerminalReport[];
+	/** The agents that run in it now, oldest first; empty until the host said. */
+	agentSessions: AgentSession[];
 }
 
 const WAITING_ORDER: Record<WaitingOn["kind"], number> = {
@@ -137,8 +167,24 @@ function deriveWaitingOn(
 	return { kind: "idle" };
 }
 
+interface ReportedStatus {
+	plan?: string | null;
+	phase?: {
+		current: number;
+		total?: number | null;
+		name?: string | null;
+	} | null;
+	step?: string | null;
+	needs?: string | null;
+	role?: string | null;
+	updatedAt: string;
+}
+
 function deriveActivity(
-	session: WorkspaceSessionStatus["session"],
+	session:
+		| { unreadable: true }
+		| { unreadable: false; value: ReportedStatus }
+		| undefined,
 	now: number,
 ): SessionActivity | null {
 	if (!session) return null;
@@ -149,7 +195,9 @@ function deriveActivity(
 	return {
 		unreadable: false,
 		plan: plan ?? null,
-		phase: phase ?? null,
+		phase: phase
+			? { current: phase.current, total: phase.total ?? null, name: phase.name }
+			: null,
 		step: step ?? null,
 		needs: needs?.trim() || null,
 		isVoorman: role === VOORMAN_ROLE,
@@ -170,6 +218,39 @@ function markStaleChecks(
 				check.state === "running" &&
 				!Number.isNaN(since) &&
 				now - since > STALE_CHECK_AFTER_MS,
+		};
+	});
+}
+
+function deriveAgentSessions(
+	agents: LiveAgent[],
+	reports: TerminalReport[],
+	workspaceActivity: SessionActivity | null,
+	now: number,
+): AgentSession[] {
+	const sorted = [...agents].sort((a, b) => a.startedAt - b.startedAt);
+	return sorted.map((agent, index) => {
+		const report =
+			reports.find(
+				(item) =>
+					item.terminalId === agent.terminalId &&
+					item.agent !== null &&
+					sameAgentStart(item.agent, agent),
+			) ?? null;
+		const inherited =
+			workspaceActivity &&
+			!workspaceActivity.unreadable &&
+			ranBefore(agent, workspaceActivity.updatedAt)
+				? workspaceActivity
+				: null;
+		return {
+			terminalId: agent.terminalId,
+			agent: agentStartOf(agent),
+			number: sorted.length > 1 ? index + 1 : null,
+			report,
+			activity: report
+				? deriveActivity({ unreadable: false, value: report }, now)
+				: inherited,
 		};
 	});
 }
@@ -198,6 +279,8 @@ export function deriveSessionRows(
 		questionCounts?: Map<string, number>;
 		/** Workspaces whose answers were just sent. */
 		continuing?: ReadonlySet<string>;
+		/** The agents that run now; absent until the host said. */
+		agents?: LiveAgent[];
 	},
 	now: number,
 ): SessionRow[] {
@@ -242,6 +325,15 @@ export function deriveSessionRows(
 						: checks,
 				worktree: status?.worktree ?? null,
 				ports: input.portsByWorkspaceId.get(workspace.id) ?? [],
+				terminals: status?.terminals ?? [],
+				agentSessions: deriveAgentSessions(
+					(input.agents ?? []).filter(
+						(agent) => agent.workspaceId === workspace.id,
+					),
+					status?.terminals ?? [],
+					activity,
+					now,
+				),
 			};
 		});
 	return rows.sort(

@@ -1,1 +1,5 @@
-export { type SessionActions, useSessionActions } from "./useSessionActions";
+export {
+	type SessionActions,
+	type SessionMessageTarget,
+	useSessionActions,
+} from "./useSessionActions";

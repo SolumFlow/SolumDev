@@ -181,3 +181,34 @@ export const NewerReportWhileAnswering: Story = {
 		).toBeVisible();
 	},
 };
+
+const repairAll = fn(async () => {});
+
+export const RedPullRequestsToRepair: Story = {
+	args: { toRepair: { count: 2, onRepair: repairAll } },
+	play: async ({ canvasElement }) => {
+		await userEvent.click(
+			within(canvasElement).getByRole("button", {
+				name: "Let the red PRs be repaired (2)",
+			}),
+		);
+		await expect(repairAll).toHaveBeenCalledTimes(1);
+	},
+};
+
+const mergeAll = fn(async () => {});
+
+export const GreenPullRequestsToMerge: Story = {
+	args: { toMerge: { numbers: [530, 533], onMerge: mergeAll } },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Merge the green PRs (2)" }),
+		);
+		await expect(
+			canvas.getByText("Merge #530 and #533 now, in this order?"),
+		).toBeInTheDocument();
+		await userEvent.click(canvas.getByRole("button", { name: "Merge" }));
+		await expect(mergeAll).toHaveBeenCalledTimes(1);
+	},
+};

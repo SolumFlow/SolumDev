@@ -5,11 +5,13 @@ export {
 	findLivingVoorman,
 	firstOpenPhase,
 	isPlanCommand,
+	type NoRouteReason,
 	PLAN_BUTTON_LABELS,
 	type PlanButtonKind,
 	type PlanButtons,
 	type PlanCommandKind,
 	type PlanRoute,
+	type PlanTargets,
 	planCommandMessage,
 	workspaceNameFor,
 } from "./planCommands";

@@ -10,15 +10,22 @@ import { LuRefreshCw } from "react-icons/lu";
 import { useDescribeCheck } from "../../../../../SessionsPane/hooks/useDescribeCheck";
 import type { SessionActions } from "../../../../../SessionsPane/hooks/useSessionActions";
 import type { SessionRow } from "../../../../../SessionsPane/utils/deriveSessionRows";
+import type { AgentStart } from "../../../../utils/planRecipients";
 
 interface RunningPhaseProps {
 	rows: SessionRow[];
+	agentOf: (row: SessionRow) => AgentStart | null;
 	now: number;
 	actions: SessionActions;
 }
 
 /** What runs for a phase now: the session, its step, what it needs, and its checks. */
-export function RunningPhase({ rows, now, actions }: RunningPhaseProps) {
+export function RunningPhase({
+	rows,
+	agentOf,
+	now,
+	actions,
+}: RunningPhaseProps) {
 	const { t } = useLingui();
 	const describeCheck = useDescribeCheck(now);
 	const passedText = (name: string) => t({ message: `${name} passed` });
@@ -47,6 +54,7 @@ export function RunningPhase({ rows, now, actions }: RunningPhaseProps) {
 				const passed = checks.filter((check) => check.state === "passed");
 				const open = checks.filter((check) => check.state !== "passed");
 				const stale = open.find((check) => check.stale && check.since);
+				const agent = agentOf(row);
 				const openTerminal = () =>
 					actions.openTerminal(row.workspaceId, row.agentTerminalId);
 				return (
@@ -119,7 +127,7 @@ export function RunningPhase({ rows, now, actions }: RunningPhaseProps) {
 								)}
 							</ul>
 						)}
-						{stale?.since && row.agentTerminalId && (
+						{stale?.since && row.agentTerminalId && agent && (
 							<Button
 								size="xs"
 								variant="outline"
@@ -132,6 +140,7 @@ export function RunningPhase({ rows, now, actions }: RunningPhaseProps) {
 											workspaceId: row.workspaceId,
 											name: row.name,
 											terminalId: row.agentTerminalId,
+											agent,
 										},
 										t({
 											message: `The check ${stale.name} has said running for ${quietFor} without word. Fetch its result and write the new state.`,

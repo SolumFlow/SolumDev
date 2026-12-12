@@ -19,30 +19,22 @@ const workspace = (
 const action = { workspaceId: "creator", projectId: "p-1" };
 
 describe("chooseRunWorkspace", () => {
-	test("the workspace that made the action comes first", () => {
+	test("the workspace that made the action runs it", () => {
 		expect(
-			chooseRunWorkspace(action, "plan", [
+			chooseRunWorkspace(action, [
 				workspace("main", { type: "local" }),
-				workspace("plan"),
 				workspace("creator"),
-			])?.id,
-		).toBe("creator");
+			]),
+		).toEqual({ own: workspace("creator"), choices: [] });
 	});
 
-	test("a gone creator falls back to the plan's workspace, then the main checkout", () => {
+	test("a gone creator chooses nothing; the project's workspaces are offered", () => {
 		const main = workspace("main", { type: "local" });
-		const archived = workspace("creator", { archivedAt: 1 });
-		expect(
-			chooseRunWorkspace(action, "plan", [main, archived, workspace("plan")])
-				?.id,
-		).toBe("plan");
-		expect(chooseRunWorkspace(action, "plan", [main, archived])?.id).toBe(
-			"main",
-		);
-		expect(
-			chooseRunWorkspace(action, null, [
-				workspace("other-main", { type: "local", projectId: "p-2" }),
-			]),
-		).toBeNull();
+		const result = chooseRunWorkspace(action, [
+			main,
+			workspace("creator", { archivedAt: 1 }),
+			workspace("elsewhere", { projectId: "p-2" }),
+		]);
+		expect(result).toEqual({ own: null, choices: [main] });
 	});
 });

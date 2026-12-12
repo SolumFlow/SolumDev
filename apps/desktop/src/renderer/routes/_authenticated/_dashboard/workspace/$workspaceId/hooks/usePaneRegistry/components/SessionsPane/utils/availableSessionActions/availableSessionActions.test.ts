@@ -2,6 +2,18 @@ import { describe, expect, test } from "bun:test";
 import type { SessionRow } from "../deriveSessionRows";
 import { availableSessionActions } from "./availableSessionActions";
 
+const STARTED = Date.parse("2026-12-10T20:00:00Z");
+
+function agentSession(terminalId: string) {
+	return {
+		terminalId,
+		agent: { agentId: "claude", startedAt: STARTED },
+		number: null,
+		report: null,
+		activity: null,
+	};
+}
+
 function row(overrides: Partial<SessionRow> = {}): SessionRow {
 	return {
 		workspaceId: "ws",
@@ -10,6 +22,8 @@ function row(overrides: Partial<SessionRow> = {}): SessionRow {
 		agentStatus: "review",
 		lastAgentEventAt: null,
 		agentTerminalId: "term",
+		terminals: [],
+		agentSessions: [agentSession("term")],
 		waitingOn: { kind: "review" },
 		activity: {
 			unreadable: false,
@@ -34,6 +48,8 @@ const voorman = row({
 	workspaceId: "dev",
 	agentStatus: "idle",
 	agentTerminalId: "voorman-term",
+	terminals: [],
+	agentSessions: [agentSession("voorman-term")],
 	worktree: { uncommitted: 0, unpushed: 0, hasUpstream: true, files: [] },
 	activity: {
 		unreadable: false,
@@ -48,6 +64,16 @@ const voorman = row({
 });
 
 describe("availableSessionActions", () => {
+	test("a workspace where no agent runs gets no button that types into it", () => {
+		const actions = availableSessionActions(
+			row({ agentSessions: [] }),
+			null,
+			NOW,
+		);
+		expect(actions.continue).toBe(false);
+		expect(actions.message).toBe(false);
+	});
+
 	test("a finished session with a plan can go on or get a message", () => {
 		const actions = availableSessionActions(row(), null, NOW);
 		expect(actions.continue).toBe(true);

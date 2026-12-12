@@ -10,7 +10,11 @@ import {
 	LuRefreshCw,
 	LuSend,
 } from "react-icons/lu";
-import type { SessionActions } from "../../hooks/useSessionActions";
+import type {
+	SessionActions,
+	SessionMessageTarget,
+} from "../../hooks/useSessionActions";
+import { voormanAgentSession } from "../../utils/agentSessions";
 import { availableSessionActions } from "../../utils/availableSessionActions";
 import type { SessionRow } from "../../utils/deriveSessionRows";
 
@@ -31,26 +35,28 @@ export function SessionActionsBar({
 	const [text, setText] = useState("");
 	const [sending, setSending] = useState(false);
 	const available = availableSessionActions(row, voorman, now);
-	const terminalId = row.agentTerminalId;
 	const activity =
 		row.activity && !row.activity.unreadable ? row.activity : null;
 
-	const send = async (
-		target: { workspaceId: string; name: string; terminalId: string | null },
-		message: string,
-	) => {
-		if (!target.terminalId || sending) return false;
+	const send = async (target: SessionMessageTarget | null, message: string) => {
+		if (!target || sending) return false;
 		setSending(true);
 		try {
-			return await actions.sendMessage(
-				{ ...target, terminalId: target.terminalId },
-				message,
-			);
+			return await actions.sendMessage(target, message);
 		} finally {
 			setSending(false);
 		}
 	};
-	const self = { workspaceId: row.workspaceId, name: row.name, terminalId };
+	const own = row.agentSessions.length === 1 ? row.agentSessions[0] : null;
+	const self: SessionMessageTarget | null = own
+		? {
+				workspaceId: row.workspaceId,
+				name: row.name,
+				terminalId: own.terminalId,
+				agent: own.agent,
+			}
+		: null;
+	const voormanAgent = voorman ? voormanAgentSession(voorman) : null;
 
 	return (
 		<div className="flex flex-col gap-2">
@@ -98,10 +104,11 @@ export function SessionActionsBar({
 						disabled={sending}
 						onClick={() =>
 							void send(
-								{
+								voormanAgent && {
 									workspaceId: voorman.workspaceId,
 									name: voorman.name,
-									terminalId: voorman.agentTerminalId,
+									terminalId: voormanAgent.terminalId,
+									agent: voormanAgent.agent,
 								},
 								activity?.needs
 									? t({

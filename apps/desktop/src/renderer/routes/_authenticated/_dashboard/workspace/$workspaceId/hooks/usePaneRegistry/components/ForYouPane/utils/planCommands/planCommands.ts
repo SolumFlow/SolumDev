@@ -7,6 +7,11 @@ import type {
 	ModelPlan,
 	QuestionSetInput,
 } from "../buildForYouModel";
+import type {
+	AgentStart,
+	PlanRecipient,
+	PlanRecipients,
+} from "../planRecipients";
 import type { PlanStatus } from "../planStatus";
 
 type AnyModelPlan = ModelPlan<ActionInput, QuestionSetInput>;
@@ -39,13 +44,39 @@ export interface PlanButtons {
 	others: PlanButtonKind[];
 }
 
-/** Where a command goes. */
+/** Why a command has no place to go; the button stays off and says so. */
+export type NoRouteReason =
+	| "no-session"
+	| "several-sessions"
+	| "no-workspace"
+	| "agents-unknown";
+
+/** Where a command goes. A message only ever goes to one agent start. */
 export type PlanRoute =
-	| { kind: "voorman"; workspaceId: string; name: string; terminalId: string }
-	| { kind: "session"; workspaceId: string; name: string; terminalId: string }
+	| {
+			kind: "voorman";
+			workspaceId: string;
+			name: string;
+			terminalId: string;
+			agent: AgentStart;
+	  }
+	| {
+			kind: "session";
+			workspaceId: string;
+			name: string;
+			terminalId: string;
+			agent: AgentStart;
+	  }
 	| { kind: "run"; workspaceId: string; name: string }
 	| { kind: "create"; name: string; branch: string | null }
-	| { kind: "queue-file" };
+	| { kind: "queue-file" }
+	| { kind: "none"; reason: NoRouteReason };
+
+/** Who can get a command about a plan right now. */
+export interface PlanTargets {
+	voorman: PlanRecipient | null;
+	recipients: PlanRecipients;
+}
 
 /** The buttons a plan shows in its state; the primary one moves it on. */
 export function availablePlanCommands(
@@ -148,35 +179,56 @@ export function workspaceNameFor(plan: {
 	return plan.branch?.split("/").filter(Boolean).at(-1) ?? plan.key;
 }
 
-function mergedWorkspaceIds(model: Pick<AnyModelPlan, "plan">): Set<string> {
-	return new Set(
-		(model.plan.workspaces ?? [])
-			.filter((workspace) => workspace.mergedIntoBase === true)
-			.map((workspace) => workspace.workspaceId),
-	);
+function sessionRoute(recipient: PlanRecipient): PlanRoute {
+	return {
+		kind: "session",
+		workspaceId: recipient.workspaceId,
+		name: recipient.workspaceName,
+		terminalId: recipient.terminalId,
+		agent: recipient.agent,
+	};
+}
+
+/** The one session whose status file names this plan; none or two give a reason. */
+function confirmedSessionRoute(recipients: PlanRecipients): PlanRoute {
+	const confirmed = recipients.sessions.filter((item) => item.confirmed);
+	const [only] = confirmed;
+	if (confirmed.length === 1 && only) return sessionRoute(only);
+	return {
+		kind: "none",
+		reason: confirmed.length === 0 ? "no-session" : "several-sessions",
+	};
 }
 
 /**
- * Where work on the plan starts without the voorman: its session when it has
- * one, else a new session in its workspace, else a new workspace on its branch.
+ * A workspace a new session may start in: tied by its session or its
+ * branch. A workspace that only holds the plan's files is not one.
+ */
+function ownWorkspaces(model: Pick<AnyModelPlan, "plan">) {
+	const own = (model.plan.workspaces ?? []).filter(
+		(workspace) => workspace.link === "session" || workspace.link === "branch",
+	);
+	return [
+		...own.filter((workspace) => workspace.link === "session"),
+		...own.filter((workspace) => workspace.link === "branch"),
+	];
+}
+
+/**
+ * Where work on the plan starts without the voorman: its one confirmed
+ * session, else a new session in its own workspace, else a new workspace on
+ * its branch.
  */
 export function chooseStartRoute(
 	model: Pick<AnyModelPlan, "plan">,
-	planRows: SessionRow[],
+	recipients: PlanRecipients,
 ): PlanRoute {
-	const merged = mergedWorkspaceIds(model);
-	const session = planRows.find(
-		(row) => row.agentTerminalId !== null && !merged.has(row.workspaceId),
-	);
-	if (session?.agentTerminalId) {
-		return {
-			kind: "session",
-			workspaceId: session.workspaceId,
-			name: session.name,
-			terminalId: session.agentTerminalId,
-		};
+	const session = confirmedSessionRoute(recipients);
+	if (session.kind === "session") return session;
+	if (session.kind === "none" && session.reason === "several-sessions") {
+		return session;
 	}
-	const open = (model.plan.workspaces ?? []).find(
+	const open = ownWorkspaces(model).find(
 		(workspace) => workspace.mergedIntoBase !== true,
 	);
 	if (open) {
@@ -193,43 +245,48 @@ export function chooseStartRoute(
 export function choosePlanRoute(
 	kind: PlanCommandKind,
 	model: Pick<AnyModelPlan, "plan">,
-	status: Pick<PlanStatus, "rows" | "next">,
-	allRows: SessionRow[],
-	now: number,
+	status: Pick<PlanStatus, "next">,
+	targets: PlanTargets,
 ): PlanRoute {
-	const voorman = findLivingVoorman(allRows, now);
-	const toVoorman: PlanRoute | null = voorman?.agentTerminalId
+	const { voorman } = targets;
+	const toVoorman: PlanRoute | null = voorman
 		? {
 				kind: "voorman",
 				workspaceId: voorman.workspaceId,
-				name: voorman.name,
-				terminalId: voorman.agentTerminalId,
+				name: voorman.workspaceName,
+				terminalId: voorman.terminalId,
+				agent: voorman.agent,
 			}
 		: null;
 	switch (kind) {
 		case "start":
 		case "continue":
-			return chooseStartRoute(model, status.rows);
+			return chooseStartRoute(model, targets.recipients);
 		case "queue":
 			return toVoorman ?? { kind: "queue-file" };
 		case "files-done":
 			return toVoorman ?? { kind: "queue-file" };
 		case "clean-up": {
 			if (toVoorman) return toVoorman;
+			const own = ownWorkspaces(model);
 			const workspace =
-				status.next?.kind === "clean-up"
-					? status.next.workspace
-					: model.plan.workspaces?.[0];
+				(status.next?.kind === "clean-up"
+					? own.find(
+							(item) =>
+								status.next?.kind === "clean-up" &&
+								item.workspaceId === status.next.workspace.workspaceId,
+						)
+					: undefined) ?? own[0];
 			return workspace
 				? {
 						kind: "run",
 						workspaceId: workspace.workspaceId,
 						name: workspace.name,
 					}
-				: chooseStartRoute(model, status.rows);
+				: { kind: "none", reason: "no-workspace" };
 		}
 		case "look":
-			return toVoorman ?? chooseStartRoute(model, status.rows);
+			return toVoorman ?? confirmedSessionRoute(targets.recipients);
 	}
 }
 

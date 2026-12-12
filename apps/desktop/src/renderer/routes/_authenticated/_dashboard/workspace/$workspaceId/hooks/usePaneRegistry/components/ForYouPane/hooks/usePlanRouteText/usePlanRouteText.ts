@@ -30,6 +30,29 @@ export function usePlanRouteText(): (
 						message:
 							"Puts it in the voorman's queue; he takes it on his next round.",
 					});
+				case "none":
+					switch (route.reason) {
+						case "no-session":
+							return t({
+								message:
+									"No session works on this plan and the voorman is not there. Start one first.",
+							});
+						case "several-sessions":
+							return t({
+								message:
+									"Several sessions work on this plan. Write to one of them below.",
+							});
+						case "no-workspace":
+							return t({
+								message:
+									"No workspace of its own is left, and the voorman is not there.",
+							});
+						case "agents-unknown":
+							return t({
+								message:
+									"The host has not said yet which sessions run. Wait a moment.",
+							});
+					}
 			}
 		},
 		[t],

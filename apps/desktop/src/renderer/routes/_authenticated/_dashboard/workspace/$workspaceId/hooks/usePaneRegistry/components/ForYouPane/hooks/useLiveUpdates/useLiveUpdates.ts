@@ -22,10 +22,23 @@ export function useLiveUpdates(
 		if (!hostUrl || !projectId) return;
 		const bus = getHostEventBus(hostUrl);
 		const releaseBus = bus.retain();
-		setConnected(bus.getConnectionStatus().state === "open");
-		const stopStatus = bus.subscribeConnectionStatus((status) =>
-			setConnected(status.state === "open"),
-		);
+		let open = bus.getConnectionStatus().state === "open";
+		setConnected(open);
+		const refetchAll = () => {
+			void queryClient.invalidateQueries({
+				queryKey: ["session-status", hostUrl],
+			});
+			void queryClient.invalidateQueries({
+				queryKey: ["for-you-plans", hostUrl, projectId],
+			});
+		};
+		const stopStatus = bus.subscribeConnectionStatus((status) => {
+			const nowOpen = status.state === "open";
+			// Changes during the gap were never sent: read everything once again.
+			if (nowOpen && !open) refetchAll();
+			open = nowOpen;
+			setConnected(nowOpen);
+		});
 		const stopSessions = bus.on("session-status:changed", projectId, () => {
 			setLastChangeAt(Date.now());
 			void queryClient.invalidateQueries({
@@ -36,6 +49,9 @@ export function useLiveUpdates(
 			setLastChangeAt(Date.now());
 			void queryClient.invalidateQueries({
 				queryKey: ["for-you-plans", hostUrl, projectId],
+			});
+			void queryClient.invalidateQueries({
+				queryKey: ["voorman-board", hostUrl, projectId],
 			});
 		});
 		return () => {

@@ -53,7 +53,10 @@ export function roadToDone<A extends ActionInput, Q extends QuestionSetInput>(
 		}
 		for (const set of model.questionSets) {
 			if (placedSets.has(set.id)) continue;
-			if (sessionWorkspaceOfPhase(phase.n) !== set.workspaceId) continue;
+			const asks = set.reported
+				? set.reported.phase === phase.n
+				: sessionWorkspaceOfPhase(phase.n) === set.workspaceId;
+			if (!asks) continue;
 			steps.push({ kind: "questions", actor: "you", set, phase: phase.n });
 			placedSets.add(set.id);
 		}

@@ -3,8 +3,19 @@ import type { inferRouterOutputs } from "@trpc/server";
 
 type RouterOutputs = inferRouterOutputs<AppRouter>;
 
-export type CheckQueueStatus = RouterOutputs["checkQueue"]["status"];
-export type CheckQueueReading = RouterOutputs["checkQueue"]["read"];
+type HostStatus = RouterOutputs["checkQueue"]["status"];
+type HostReading = RouterOutputs["checkQueue"]["read"];
+
+/** An older host sends no `canRetest`, and no `retests` in a read. */
+export type CheckQueueStatus = HostStatus extends infer Each
+	? Each extends HostStatus
+		? Omit<Each, "canRetest"> & { canRetest?: boolean }
+		: never
+	: never;
+export type CheckQueueReading = Omit<HostReading, "retests"> & {
+	retests?: HostReading["retests"];
+};
+export type CheckRetest = HostReading["retests"][number];
 export type CheckQueueWarning =
 	RouterOutputs["checkQueue"]["warnings"]["warnings"][number];
 export type CheckQueueSnapshot = NonNullable<CheckQueueReading["snapshot"]>;

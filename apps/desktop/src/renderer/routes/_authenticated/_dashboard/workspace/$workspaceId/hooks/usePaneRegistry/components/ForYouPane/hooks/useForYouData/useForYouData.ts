@@ -18,6 +18,9 @@ import {
 	type ForYouModel,
 } from "../../utils/buildForYouModel";
 import type { RunWorkspaceCandidate } from "../../utils/chooseRunWorkspace";
+import { keepWithinProject } from "../../utils/keepWithinProject";
+import { agedCheckEvidence, checkEvidenceOf } from "../../utils/phaseStatus";
+import { type CheckQueueReading, checkQueueReadKey } from "../useCheckQueue";
 
 type RouterOutputs = inferRouterOutputs<AppRouter>;
 export type PlanProgressResult = RouterOutputs["planProgress"]["list"];
@@ -53,6 +56,21 @@ export function useForYouData(
 		return () => clearInterval(timer);
 	}, []);
 
+	// Only observes the read the check queue hook makes; it never reads by itself.
+	const checkReading = useQuery<CheckQueueReading>({
+		queryKey: checkQueueReadKey(activeHostUrl, projectId),
+		enabled: false,
+	});
+	const checks = useMemo(
+		() =>
+			agedCheckEvidence(
+				checkEvidenceOf(checkReading.data?.snapshot),
+				checkReading.dataUpdatedAt,
+				now,
+			),
+		[checkReading.data, checkReading.dataUpdatedAt, now],
+	);
+
 	const plansQuery = useQuery({
 		queryKey: ["for-you-plans", activeHostUrl, projectId],
 		enabled: !!activeHostUrl && !!projectId,
@@ -64,7 +82,7 @@ export function useForYouData(
 		},
 		refetchInterval: PLAN_REFETCH_MS,
 		refetchOnMount: "always",
-		placeholderData: (previous) => previous,
+		placeholderData: keepWithinProject(projectId),
 	});
 	const actions = useForYouActions();
 
@@ -94,6 +112,7 @@ export function useForYouData(
 				questions.sets.filter((set) =>
 					projectWorkspaceIds.has(set.workspaceId),
 				),
+				checks,
 			),
 		[
 			plansQuery.data,
@@ -101,6 +120,7 @@ export function useForYouData(
 			questions.sets,
 			projectId,
 			projectWorkspaceIds,
+			checks,
 		],
 	);
 

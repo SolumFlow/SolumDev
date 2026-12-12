@@ -8,7 +8,7 @@ import {
 	type StartedRun,
 	useRunActionCommand,
 } from "../../hooks/useRunActionCommand";
-import type { RunWorkspaceCandidate } from "../../utils/chooseRunWorkspace";
+import type { RunWorkspaceChoice } from "../../utils/chooseRunWorkspace";
 import { ActionCard } from "../ActionCard";
 import { DoneForm } from "../ActionCard/components/DoneForm";
 import { RunCommandBlock } from "../ActionCard/components/RunCommandBlock";
@@ -31,7 +31,7 @@ export interface ActionMutations {
 interface ForYouActionCardProps {
 	action: ForYouAction;
 	now: number;
-	runWorkspace: RunWorkspaceCandidate | null;
+	runWorkspace: RunWorkspaceChoice;
 	mutations: ActionMutations;
 }
 
@@ -47,6 +47,11 @@ export function ForYouActionCard({
 	const { copyToClipboard } = useCopyToClipboard();
 	const [started, setStarted] = useState<StartedRun | null>(null);
 	const [busy, setBusy] = useState(false);
+	const [pickedId, setPickedId] = useState<string | null>(null);
+	const target =
+		runWorkspace.own ??
+		runWorkspace.choices.find((workspace) => workspace.id === pickedId) ??
+		null;
 
 	const attempt = async (work: () => Promise<unknown>) => {
 		setBusy(true);
@@ -68,7 +73,11 @@ export function ForYouActionCard({
 				<RunCommandBlock
 					command={action.run.command}
 					label={action.run.label}
-					workspaceName={runWorkspace?.name ?? null}
+					workspaceName={target?.name ?? null}
+					ownWorkspaceGone={runWorkspace.own === null}
+					choices={runWorkspace.choices}
+					pickedId={target?.id ?? null}
+					onPick={setPickedId}
 					ready={action.ready}
 					waitsFor={action.waitsFor ?? null}
 					runResult={action.runResult ?? null}
@@ -76,8 +85,8 @@ export function ForYouActionCard({
 					busy={busy}
 					onRun={() =>
 						attempt(async () => {
-							if (!runWorkspace) return;
-							setStarted(await run(action, runWorkspace.id));
+							if (!target) return;
+							setStarted(await run(action, target.id));
 						})
 					}
 					onReadyNow={() => attempt(() => mutations.ready(action.id))}
