@@ -325,6 +325,7 @@ export const AnotherProject: Story = {
 			canvas.getByText("The planner does not read this project."),
 		).toBeVisible();
 		await expect(canvas.getByText("Running now · 1")).toBeVisible();
+		await expect(canvas.queryByText(/^Next · /)).toBeNull();
 	},
 };
 

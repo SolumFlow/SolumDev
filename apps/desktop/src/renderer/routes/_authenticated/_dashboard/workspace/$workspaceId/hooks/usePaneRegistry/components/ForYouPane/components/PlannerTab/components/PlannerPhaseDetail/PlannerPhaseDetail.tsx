@@ -92,7 +92,7 @@ export function PlannerPhaseDetail({
 				<Line label={<Trans>Owner</Trans>}>{owner}</Line>
 				<Line label={<Trans>Next check</Trans>}>{nextCheck}</Line>
 				{phase.previous && (
-					<Line label={<Trans>Before</Trans>}>
+					<Line label={<Trans>Before this</Trans>}>
 						{words.decision(phase.previous.decision)}:{" "}
 						{words.reason(phase.previous.reason)}
 					</Line>

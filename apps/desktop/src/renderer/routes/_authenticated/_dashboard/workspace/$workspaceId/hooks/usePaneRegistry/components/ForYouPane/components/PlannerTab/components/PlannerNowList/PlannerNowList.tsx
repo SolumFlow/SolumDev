@@ -16,7 +16,7 @@ interface PlannerNowListProps {
 	/** The planner's places; null while it is off or has not finished a round. */
 	rounds: PlannerBoardData["rounds"] | null;
 	/** What stands below this card, so an empty list can point at it. */
-	below: "off" | "can-start" | "cannot-start";
+	below: "off" | "held" | "can-start" | "cannot-start";
 	now: number;
 	actions: SessionActions;
 	lookOf: (row: SessionRow) => TabLook | null;
@@ -75,15 +75,20 @@ export function PlannerNowList({
 					<p className="m-0 mt-0.5 text-muted-foreground">
 						{below === "off"
 							? t({ message: "No session works and no check runs." })
-							: below === "can-start"
+							: below === "held"
 								? t({
 										message:
-											"No session works and no check runs. Below is what can start first.",
+											"No session works, and no row offers a start now. The notice above says why.",
 									})
-								: t({
-										message:
-											"No session works, and nothing can start now either. Below is why.",
-									})}
+								: below === "can-start"
+									? t({
+											message:
+												"No session works and no check runs. Below is what can start first.",
+										})
+									: t({
+											message:
+												"No session works, and nothing can start now either. Below is why.",
+										})}
 					</p>
 				</div>
 			) : (
