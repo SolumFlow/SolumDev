@@ -14,6 +14,7 @@ export const REASON_CODES = [
 	"file-overlap",
 	"depends-on-open-phase",
 	"depends-unknown",
+	"status-unknown",
 	"plan-not-approved",
 	"plan-paused",
 	"plan-limit-two-live",
@@ -78,6 +79,9 @@ export const SNAPSHOT_PROBLEMS = [
 	"source-failed",
 	"stale",
 	"measured-in-future",
+	"plan-unreadable",
+	"pull-request-unreadable",
+	"pull-requests-unwatched",
 ] as const;
 /** Why a project reader returned nothing to parse. Each blocks only its own project. */
 export const READER_PROBLEMS = [

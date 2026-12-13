@@ -1,6 +1,10 @@
+import type { z } from "zod";
 import {
+	listedPullRequestSchema,
 	type PlanningSnapshotInput,
-	planningSnapshotSchema,
+	planningSnapshotEnvelopeSchema,
+	planSchema,
+	pullRequestSchema,
 	SNAPSHOT_VERSION,
 	type SnapshotPlan,
 	type SnapshotPullRequest,
@@ -28,6 +32,10 @@ export interface SnapshotProblem {
 	source: string | null;
 	blocks: BlockedAction[];
 	measuredAt: number | null;
+	/** Where the input did not fit, in the reader's words. It is data, never an instruction. */
+	detail?: string | null;
+	/** How many items the problem is about, when it is about more than one. */
+	count?: number | null;
 }
 
 export interface SnapshotSource {
@@ -62,6 +70,50 @@ export interface ParseSnapshotOptions {
 	maxAgeMs?: number;
 }
 
+const firstIssue = (error: z.ZodError): string => {
+	const issue = error.issues[0];
+	if (!issue) return "";
+	return `${issue.path.join(".")}: ${issue.message}`.slice(0, 200);
+};
+
+const idOf = (raw: unknown): string | null => {
+	const id =
+		raw && typeof raw === "object" ? (raw as { id?: unknown }).id : null;
+	return typeof id === "string" && id.trim() ? id.trim().slice(0, 200) : null;
+};
+
+/**
+ * A phase without an id of its own is named by its path. A key holds no slash, so the
+ * slashes of such an id become colons, in the id and in the dependencies that name it.
+ */
+function withSlashFreePhaseIds(raw: unknown): unknown {
+	const phases =
+		raw && typeof raw === "object"
+			? (raw as { phases?: unknown }).phases
+			: null;
+	if (!Array.isArray(phases)) return raw;
+	const renamed = new Map<string, string>();
+	for (const phase of phases) {
+		const id = idOf(phase);
+		if (id?.includes("/")) renamed.set(id, id.replaceAll("/", ":"));
+	}
+	if (renamed.size === 0) return raw;
+	const rename = (value: unknown) =>
+		typeof value === "string" ? (renamed.get(value.trim()) ?? value) : value;
+	return {
+		...(raw as object),
+		phases: phases.map((phase) => {
+			if (!phase || typeof phase !== "object") return phase;
+			const { id, dependsOn } = phase as { id?: unknown; dependsOn?: unknown };
+			return {
+				...phase,
+				id: rename(id),
+				dependsOn: Array.isArray(dependsOn) ? dependsOn.map(rename) : dependsOn,
+			};
+		}),
+	};
+}
+
 export function parsePlanningSnapshot(
 	raw: unknown,
 	options: ParseSnapshotOptions,
@@ -83,7 +135,7 @@ export function parsePlanningSnapshot(
 			},
 		};
 	}
-	const parsed = planningSnapshotSchema.safeParse(raw);
+	const parsed = planningSnapshotEnvelopeSchema.safeParse(raw);
 	if (!parsed.success) {
 		return {
 			ok: false,
@@ -92,6 +144,7 @@ export function parsePlanningSnapshot(
 				source: null,
 				blocks: EVERYTHING,
 				measuredAt: null,
+				detail: firstIssue(parsed.error),
 			},
 		};
 	}
@@ -112,7 +165,13 @@ export function parsePlanningSnapshot(
 	const problems: SnapshotProblem[] = [];
 	const sources: SnapshotSource[] = Object.entries(input.sources).map(
 		([name, value]) => {
-			const status = typeof value === "string" ? value : value.status;
+			const reported = typeof value === "string" ? value : value.status;
+			const status: SourceState =
+				reported === "error"
+					? "failed"
+					: reported === "missing"
+						? "unknown"
+						: reported;
 			const at =
 				typeof value === "string" || value.measuredAt === null
 					? measuredAt
@@ -131,7 +190,7 @@ export function parsePlanningSnapshot(
 					blocks: STARTS,
 					measuredAt: Math.min(at, readAt),
 				});
-			} else if (readAt - at > maxAgeMs) {
+			} else if (status === "stale" || readAt - at > maxAgeMs) {
 				problems.push({
 					code: "stale",
 					source: name,
@@ -145,6 +204,62 @@ export function parsePlanningSnapshot(
 	if (readAt - measuredAt > maxAgeMs) {
 		problems.push({ code: "stale", source: null, blocks: STARTS, measuredAt });
 	}
+	const plans: SnapshotPlan[] = [];
+	input.plans.forEach((item, index) => {
+		const plan = planSchema.safeParse(withSlashFreePhaseIds(item));
+		if (plan.success) {
+			plans.push(plan.data);
+			return;
+		}
+		problems.push({
+			code: "plan-unreadable",
+			source: idOf(item) ?? `#${index + 1}`,
+			blocks: STARTS,
+			measuredAt,
+			detail: firstIssue(plan.error),
+		});
+	});
+	const pullRequests: SnapshotPullRequest[] = [];
+	let unwatched = 0;
+	let unreadable = 0;
+	let unreadableDetail: string | null = null;
+	for (const item of input.pullRequests ?? []) {
+		const checked = pullRequestSchema.safeParse(item);
+		if (checked.success) {
+			const pr = checked.data;
+			pullRequests.push({
+				...pr,
+				errorSignature:
+					pr.errorSignature == null
+						? pr.errorSignature
+						: redactSecrets(pr.errorSignature),
+			});
+		} else if (listedPullRequestSchema.safeParse(item).success) {
+			unwatched += 1;
+		} else {
+			unreadable += 1;
+			unreadableDetail ??= firstIssue(checked.error);
+		}
+	}
+	if (unwatched > 0) {
+		problems.push({
+			code: "pull-requests-unwatched",
+			source: "pullRequests",
+			blocks: [],
+			measuredAt,
+			count: unwatched,
+		});
+	}
+	if (unreadable > 0) {
+		problems.push({
+			code: "pull-request-unreadable",
+			source: "pullRequests",
+			blocks: STARTS,
+			measuredAt,
+			detail: unreadableDetail,
+			count: unreadable,
+		});
+	}
 	return {
 		ok: true,
 		snapshot: {
@@ -154,15 +269,9 @@ export function parsePlanningSnapshot(
 			readAt,
 			baseSha: input.baseSha,
 			sources,
-			plans: input.plans,
+			plans,
 			sessions: input.sessions ?? [],
-			pullRequests: (input.pullRequests ?? []).map((pr) => ({
-				...pr,
-				errorSignature:
-					pr.errorSignature == null
-						? pr.errorSignature
-						: redactSecrets(pr.errorSignature),
-			})),
+			pullRequests,
 			legacy: input.legacy,
 			problems,
 		},

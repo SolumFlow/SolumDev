@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import demo from "../contract/examples/demo-001.json";
+import demo from "../contract/example-snapshots/demo-001.json";
+import unknownStatuses from "../contract/example-snapshots/unknown-statuses-and-listed-pull-requests.json";
 import {
 	type PlanningSnapshot,
 	parsePlanningSnapshot,
@@ -506,5 +507,103 @@ describe("compare with the voorman", () => {
 			compareWithLegacy(snapshot, out.decisions, out.proposals)?.decisiveRule
 				?.code,
 		).toBe("file-overlap");
+	});
+});
+
+describe("a project that says what it does not know", () => {
+	const decided = (limits: Partial<DecideInput["limits"]> = {}) =>
+		decidePhases(
+			input({
+				projects: [
+					{
+						projectId: "shop",
+						snapshot: snapshotOf(unknownStatuses),
+						problem: null,
+					},
+				],
+				limits: { ...input().limits, maxLivePerPlan: 5, ...limits },
+			}),
+		);
+
+	test("a phase without a status is done when its own file says so, or when its plan is done", () => {
+		const { decisions } = decided();
+		expect(byPhase(decisions, "SHOP-11").decision).toBe("done");
+		expect(byPhase(decisions, "SHOP-31").decision).toBe("done");
+	});
+
+	test("a decision says where its plan and phase live", () => {
+		const { decisions } = decided();
+		expect(byPhase(decisions, "SHOP-13").about).toEqual({
+			planTitle: null,
+			planPath: "plans/261201-checkout/plan.md",
+			phaseNumber: 3,
+			phasePath: "plans/261201-checkout/phase-03-receipt.md",
+			pullRequest: null,
+			workspace: null,
+		});
+	});
+
+	test("a phase that waited on a phase finished by its file is ready", () => {
+		const { decisions, proposals } = decided();
+		expect(byPhase(decisions, "SHOP-13")).toMatchObject({
+			decision: "start",
+			reason: { code: "ready" },
+		});
+		expect(proposals).toContain("shop/SHOP-10/SHOP-13");
+	});
+
+	test("a phase nobody knows the status of does not start, and what depends on it waits for a decision", () => {
+		const { decisions, proposals } = decided();
+		expect(byPhase(decisions, "SHOP-14")).toMatchObject({
+			decision: "needs-review",
+			reason: {
+				code: "status-unknown",
+				params: { of: "phase", fileStatus: "pending" },
+			},
+			nextAction: "decide",
+			group: "queue",
+		});
+		expect(byPhase(decisions, "SHOP-18")).toMatchObject({
+			decision: "needs-review",
+			reason: { code: "depends-unknown", params: { phase: "SHOP-14" } },
+		});
+		expect(proposals).not.toContain("shop/SHOP-10/SHOP-14");
+	});
+
+	test("a plan nobody knows the status of does not count as approved", () => {
+		expect(byPhase(decided().decisions, "SHOP-21")).toMatchObject({
+			decision: "needs-review",
+			reason: { code: "status-unknown", params: { of: "plan" } },
+		});
+	});
+
+	test("a session on the plan makes the phase running and fills a place of the plan", () => {
+		expect(byPhase(decided().decisions, "SHOP-12")).toMatchObject({
+			decision: "wait",
+			reason: { code: "running", params: { owner: null } },
+			group: "running",
+		});
+		expect(
+			byPhase(decided({ maxLivePerPlan: 1 }).decisions, "SHOP-13"),
+		).toMatchObject({
+			decision: "wait",
+			reason: { code: "plan-limit-two-live" },
+		});
+	});
+
+	test("work on a branch without a session is unattended work to resume, never a new start", () => {
+		expect(byPhase(decided().decisions, "SHOP-15")).toMatchObject({
+			decision: "resume",
+			group: "unattended",
+		});
+	});
+
+	test("a file list with a route in it is unknown, so the phase does not run beside other work", () => {
+		const { decisions } = decided();
+		expect(byPhase(decisions, "SHOP-17").files).toBeNull();
+		expect(byPhase(decisions, "SHOP-17")).toMatchObject({
+			decision: "needs-review",
+			reason: { code: "depends-unknown" },
+		});
 	});
 });
