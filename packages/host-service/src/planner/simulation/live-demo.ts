@@ -13,7 +13,14 @@ export const LIVE_DEMO_PROJECTS = ["sim-crm-test", "sim-verouderd"] as const;
 export function loadLiveDemo(reader: FixtureProjectReader): void {
 	reader.set(
 		"sim-crm-test",
-		{ ...structuredClone(demo), projectId: "sim-crm-test" },
+		{
+			...structuredClone(demo),
+			projectId: "sim-crm-test",
+			plans: demo.plans.map((plan) => ({
+				...structuredClone(plan),
+				title: "Search in the inbox",
+			})),
+		},
 		{ restamp: true },
 	);
 	reader.set("sim-verouderd", {
@@ -23,6 +30,7 @@ export function loadLiveDemo(reader: FixtureProjectReader): void {
 		plans: [
 			{
 				id: "Q",
+				title: "Reminders in the agenda",
 				status: "In Progress",
 				phases: [
 					{
