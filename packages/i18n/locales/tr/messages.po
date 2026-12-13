@@ -185,10 +185,6 @@ msgstr "{0, plural, one {# dosya} other {# dosya}}"
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {# dosya} other {# dosya}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, other {# tamamlanmış plan gizlendi}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {# gizli proje} other {# gizli proje}}"
@@ -1008,8 +1004,14 @@ msgstr "{count, plural, one {# yorum} other {# yorum}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# dosya} other {# dosya}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, other {# tamamlanmış plan gizlendi}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {# öğe daha} other {# öğe daha}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, other {iki günden uzun süredir haber alınmayan # plan gizlendi}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# PR dev'e geldi:} other {# PR dev'e geldi:}}"
@@ -1666,6 +1668,9 @@ msgstr "{total} içinden {received}"
 msgid "{red} red"
 msgstr "{red} kırmızı"
 
+msgid "{red} red"
+msgstr "{red} kırmızı"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR kırmızı.} other {# PR kırmızı.}}"
 
@@ -1859,6 +1864,9 @@ msgstr "{workspaceName}: kapatma başarısız"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "Kullanıcı başına {yearlyTotal}, yıllık faturalandırılır"
+
+msgid "{yours} yours"
+msgstr "{yours} sizde"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8711,6 +8719,10 @@ msgstr "bitti"
 msgid "Done"
 msgstr "Tamamlandı"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "Bitti"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "Tamamlandı"
@@ -11460,6 +11472,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Boşta"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "Duruyor"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "Duruyor"
+
 msgid "Idle · branch pushed"
 msgstr "Boşta · dal push edildi"
 
@@ -12529,6 +12549,9 @@ msgstr "Son kullanılan"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "son söz {0}"
+
+msgid "last word {lastWord}"
+msgstr "son haber {lastWord}"
 
 msgid "Late 2026"
 msgstr "2026 sonu"
@@ -14027,6 +14050,10 @@ msgstr "\"{name}\", {group} grubuna taşındı"
 msgid "Moved {name} to {destination}"
 msgstr "{name}, {destination} hedefine taşındı"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "Sürüyor"
+
 msgid "Moving {name} to {destination}"
 msgstr "{name}, {destination} hedefine taşınıyor"
 
@@ -14377,6 +14404,10 @@ msgstr "Paradev ekibinden paralel kodlama ajanları, Git worktree'leri ve ajan i
 
 msgid "Next"
 msgstr "Sonraki"
+
+msgctxt "plan group"
+msgid "Next"
+msgstr "Sırada"
 
 msgid "Next (Enter)"
 msgstr "Sonraki (Enter)"
@@ -15474,6 +15505,9 @@ msgstr "Notlar"
 
 msgid "Nothing finished yet."
 msgstr "Henüz biten bir şey yok."
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "Bu planlarda iki günden uzun süredir hiçbir şey olmadı. Sıra kendiliğinden gelmez; satırdaki düğme birini başlatır."
 
 msgid "Nothing here yet."
 msgstr "Burada henüz bir şey yok."
@@ -17103,10 +17137,6 @@ msgstr "Animasyonu duraklat"
 msgid "Pause the nightly cleanup automation"
 msgstr "Gece temizlik otomasyonunu duraklat"
 
-msgid "Paused"
-msgstr "Duraklatıldı"
-
-msgctxt "plan status"
 msgid "Paused"
 msgstr "Duraklatıldı"
 
@@ -21674,6 +21704,14 @@ msgstr "Bu host'ta yeni bir profilde oturum açar. Diğer oturumlarınız etkile
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "Kayıt çalışıyor. Hoş geldiniz ekranı yükleniyor ve konsol temiz."
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "Uzun süredir haber yok"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "Uzun süredir haber yok"
+
 msgid "Simple pricing for every team"
 msgstr "Her takım için basit fiyatlandırma"
 
@@ -22101,10 +22139,6 @@ msgstr "Dosyayı hazırla"
 
 msgid "Staged"
 msgstr "Hazırlanmış"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "Durdu"
 
 msgid "Standard action strip for pane headers"
 msgstr "Bölme başlıkları için standart eylem şeridi"
@@ -27012,6 +27046,10 @@ msgstr "Seviyen, senin için ölçülen {0} eksenin ağırlıklı puanıdır; g�
 
 msgid "Your tokens"
 msgstr "Token'larınız"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "Sıra sizde"
 
 msgid "Your usage by day"
 msgstr "Güne göre kullanımınız"

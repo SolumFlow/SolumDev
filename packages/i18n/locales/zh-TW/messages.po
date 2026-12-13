@@ -185,10 +185,6 @@ msgstr "{0, plural, one {#個檔案} other {#個檔案}}"
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {#個檔案} other {#個檔案}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, other {已隱藏 # 個完成的計畫}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {# 個已隱藏的專案} other {# 個已隱藏的專案}}"
@@ -1008,8 +1004,14 @@ msgstr "{count, plural, one {#條評論} other {#條評論}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {#個檔案} other {#個檔案}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, other {已隱藏 # 個完成的計畫}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {另外 # 項}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, other {已隱藏 # 個超過兩天沒有消息的計畫}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# 個 PR 進入了 dev：} other {# 個 PR 進入了 dev：}}"
@@ -1666,6 +1668,9 @@ msgstr "{received}/{total}"
 msgid "{red} red"
 msgstr "{red} 個紅色"
 
+msgid "{red} red"
+msgstr "{red} 個紅色"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# 個 PR 為紅色。} other {# 個 PR 為紅色。}}"
 
@@ -1859,6 +1864,9 @@ msgstr "{workspaceName}：清理失敗"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "每使用者{yearlyTotal}，按年計費"
+
+msgid "{yours} yours"
+msgstr "{yours} 個等你"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8711,6 +8719,10 @@ msgstr "已完成"
 msgid "Done"
 msgstr "完成"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "已完成"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "已完成"
@@ -11460,6 +11472,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "閒置"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "停著"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "停著"
+
 msgid "Idle · branch pushed"
 msgstr "空閒 · 分支已推送"
 
@@ -12529,6 +12549,9 @@ msgstr "上次使用"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "最後發言 {0}"
+
+msgid "last word {lastWord}"
+msgstr "最後消息 {lastWord}"
 
 msgid "Late 2026"
 msgstr "2026年末"
@@ -14027,6 +14050,10 @@ msgstr "已將「{name}」移動到 {group}"
 msgid "Moved {name} to {destination}"
 msgstr "已將 {name} 移至{destination}"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "進行中"
+
 msgid "Moving {name} to {destination}"
 msgstr "正在將 {name} 移至{destination}"
 
@@ -14377,6 +14404,10 @@ msgstr "來自 Paradev 團隊的新聞、產品更新與工程深度解析，涵
 
 msgid "Next"
 msgstr "下一頁"
+
+msgctxt "plan group"
+msgid "Next"
+msgstr "接下來"
 
 msgid "Next (Enter)"
 msgstr "下一個匹配項（Enter）"
@@ -15474,6 +15505,9 @@ msgstr "筆記"
 
 msgid "Nothing finished yet."
 msgstr "尚無已完成的任務。"
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "這些計畫超過兩天沒有任何動靜。它們不會自動輪到；列上的按鈕可以啟動其中一個。"
 
 msgid "Nothing here yet."
 msgstr "這裡還沒有內容。"
@@ -17103,10 +17137,6 @@ msgstr "暫停動畫"
 msgid "Pause the nightly cleanup automation"
 msgstr "暫停每晚的清理自動化"
 
-msgid "Paused"
-msgstr "已暫停"
-
-msgctxt "plan status"
 msgid "Paused"
 msgstr "已暫停"
 
@@ -21674,6 +21704,14 @@ msgstr "在此主機上登入新的設定檔。你的其他登入不受影響。
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "註冊正常。歡迎畫面已載入，主控台沒有錯誤。"
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "很久沒有消息"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "很久沒有消息"
+
 msgid "Simple pricing for every team"
 msgstr "適合每支團隊的簡單定價"
 
@@ -22101,10 +22139,6 @@ msgstr "暫存檔案"
 
 msgid "Staged"
 msgstr "已暫存"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "停滯"
 
 msgid "Standard action strip for pane headers"
 msgstr "面板標題欄的標準操作條"
@@ -27012,6 +27046,10 @@ msgstr "你的等級是為你測得的 {0} 個面向的加權分數，強項可�
 
 msgid "Your tokens"
 msgstr "你的 token 數"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "輪到你"
 
 msgid "Your usage by day"
 msgstr "你的按天用量"

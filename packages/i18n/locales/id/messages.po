@@ -185,10 +185,6 @@ msgstr "{0, plural, one {# file} other {# file}}"
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {# File} other {# File}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, other {# rencana selesai disembunyikan}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {# proyek tersembunyi} other {# proyek tersembunyi}}"
@@ -1008,8 +1004,14 @@ msgstr "{count, plural, one {# komentar} other {# komentar}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# file} other {# file}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, other {# rencana selesai disembunyikan}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {# item lainnya}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, other {# rencana tanpa kabar lebih dari dua hari, disembunyikan}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# PR masuk ke dev:} other {# PR masuk ke dev:}}"
@@ -1666,6 +1668,9 @@ msgstr "{received} dari {total}"
 msgid "{red} red"
 msgstr "{red} merah"
 
+msgid "{red} red"
+msgstr "{red} merah"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR merah.} other {# PR merah.}}"
 
@@ -1859,6 +1864,9 @@ msgstr "{workspaceName}: teardown gagal"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "{yearlyTotal} per pengguna, ditagih tahunan"
+
+msgid "{yours} yours"
+msgstr "{yours} untuk Anda"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8711,6 +8719,10 @@ msgstr "selesai"
 msgid "Done"
 msgstr "Selesai"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "Selesai"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "Selesai"
@@ -11460,6 +11472,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Menganggur"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "Diam"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "Diam"
+
 msgid "Idle · branch pushed"
 msgstr "Idle · branch sudah di-push"
 
@@ -12529,6 +12549,9 @@ msgstr "Terakhir digunakan"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "kata terakhir {0}"
+
+msgid "last word {lastWord}"
+msgstr "kabar terakhir {lastWord}"
 
 msgid "Late 2026"
 msgstr "Akhir 2026"
@@ -14027,6 +14050,10 @@ msgstr "\"{name}\" dipindahkan ke {group}"
 msgid "Moved {name} to {destination}"
 msgstr "{name} dipindahkan ke {destination}"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "Berjalan"
+
 msgid "Moving {name} to {destination}"
 msgstr "Memindahkan {name} ke {destination}"
 
@@ -14375,6 +14402,10 @@ msgstr "Berita dan ulasan mendalam"
 msgid "News, product updates, and engineering deep dives from the Paradev team on parallel coding agents, Git worktrees, and agent workflows."
 msgstr "Berita, pembaruan produk, dan ulasan teknis mendalam dari tim Paradev tentang agen coding paralel, Git worktree, dan alur kerja agen."
 
+msgid "Next"
+msgstr "Berikutnya"
+
+msgctxt "plan group"
 msgid "Next"
 msgstr "Berikutnya"
 
@@ -15474,6 +15505,9 @@ msgstr "Catatan"
 
 msgid "Nothing finished yet."
 msgstr "Belum ada yang selesai."
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "Tidak ada yang terjadi pada rencana ini selama lebih dari dua hari. Rencana ini tidak mendapat giliran dengan sendirinya; tombol pada baris memulai salah satunya."
 
 msgid "Nothing here yet."
 msgstr "Belum ada apa-apa di sini."
@@ -17103,10 +17137,6 @@ msgstr "Jeda animasi"
 msgid "Pause the nightly cleanup automation"
 msgstr "Jeda otomatisasi pembersihan malam"
 
-msgid "Paused"
-msgstr "Dijeda"
-
-msgctxt "plan status"
 msgid "Paused"
 msgstr "Dijeda"
 
@@ -21674,6 +21704,14 @@ msgstr "Memasukkan profil baru di host ini. Login Anda yang lain tidak terpengar
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "Pendaftaran berhasil. Layar sambutan termuat dan konsol bersih."
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "Lama tanpa kabar"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "Lama tanpa kabar"
+
 msgid "Simple pricing for every team"
 msgstr "Harga sederhana untuk tiap tim"
 
@@ -22101,10 +22139,6 @@ msgstr "Stage file"
 
 msgid "Staged"
 msgstr "Sudah di-stage"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "Terhenti"
 
 msgid "Standard action strip for pane headers"
 msgstr "Strip aksi standar untuk header panel"
@@ -27012,6 +27046,10 @@ msgstr "Peringkat Anda adalah skor berbobot dari {0} sumbu yang terukur untuk An
 
 msgid "Your tokens"
 msgstr "Token Anda"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "Giliran Anda"
 
 msgid "Your usage by day"
 msgstr "Penggunaan Anda per hari"

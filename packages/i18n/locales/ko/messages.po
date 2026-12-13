@@ -185,10 +185,6 @@ msgstr "{0, plural, one {파일 #개} other {파일 #개}}"
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {파일 #개} other {파일 #개}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, other {완료된 계획 #개 숨김}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {숨긴 프로젝트 #개} other {숨긴 프로젝트 #개}}"
@@ -1008,8 +1004,14 @@ msgstr "{count, plural, one {댓글 #개} other {댓글 #개}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {파일 #개} other {파일 #개}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, other {완료된 계획 #개 숨김}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {외 #개}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, other {이틀 넘게 소식이 없는 계획 #개 숨김}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# PR가 dev에 들어왔습니다:} other {# PR가 dev에 들어왔습니다:}}"
@@ -1666,6 +1668,9 @@ msgstr "{total} 중 {received}"
 msgid "{red} red"
 msgstr "빨간색 {red}개"
 
+msgid "{red} red"
+msgstr "빨간색 {red}"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR가 빨간색입니다.} other {# PR가 빨간색입니다.}}"
 
@@ -1859,6 +1864,9 @@ msgstr "{workspaceName}: 정리에 실패했습니다"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "사용자당 {yearlyTotal}, 연간 결제"
+
+msgid "{yours} yours"
+msgstr "내 차례 {yours}"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8711,6 +8719,10 @@ msgstr "완료"
 msgid "Done"
 msgstr "완료"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "완료"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "완료"
@@ -11460,6 +11472,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "유휴"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "멈춰 있음"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "멈춰 있음"
+
 msgid "Idle · branch pushed"
 msgstr "유휴 · 브랜치 푸시됨"
 
@@ -12529,6 +12549,9 @@ msgstr "최근 사용"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "마지막 말 {0}"
+
+msgid "last word {lastWord}"
+msgstr "마지막 소식 {lastWord}"
 
 msgid "Late 2026"
 msgstr "2026년 말"
@@ -14027,6 +14050,10 @@ msgstr "\"{name}\"을(를) {group}(으)로 이동했습니다"
 msgid "Moved {name} to {destination}"
 msgstr "{name}을(를) {destination}(으)로 옮겼습니다"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "진행 중"
+
 msgid "Moving {name} to {destination}"
 msgstr "{name}을(를) {destination}(으)로 옮기는 중"
 
@@ -14375,6 +14402,10 @@ msgstr "뉴스와 심층 분석"
 msgid "News, product updates, and engineering deep dives from the Paradev team on parallel coding agents, Git worktrees, and agent workflows."
 msgstr "병렬 코딩 에이전트, Git worktree, 에이전트 워크플로에 대한 Paradev 팀의 소식, 제품 업데이트, 엔지니어링 심층 분석입니다."
 
+msgid "Next"
+msgstr "다음"
+
+msgctxt "plan group"
 msgid "Next"
 msgstr "다음"
 
@@ -15474,6 +15505,9 @@ msgstr "노트"
 
 msgid "Nothing finished yet."
 msgstr "아직 완료된 작업이 없습니다."
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "이 계획들은 이틀 넘게 아무 일도 없었습니다. 저절로 차례가 오지 않으며, 행의 버튼으로 하나를 시작합니다."
 
 msgid "Nothing here yet."
 msgstr "아직 아무것도 없습니다."
@@ -17103,10 +17137,6 @@ msgstr "애니메이션 일시 정지"
 msgid "Pause the nightly cleanup automation"
 msgstr "야간 정리 자동화를 일시 중지해 줘"
 
-msgid "Paused"
-msgstr "일시 중지됨"
-
-msgctxt "plan status"
 msgid "Paused"
 msgstr "일시 중지됨"
 
@@ -21674,6 +21704,14 @@ msgstr "이 호스트에서 새 프로필로 로그인합니다. 다른 로그�
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "가입이 잘 됩니다. 환영 화면이 열리고 콘솔에 오류가 없습니다."
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "오래 소식 없음"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "오래 소식 없음"
+
 msgid "Simple pricing for every team"
 msgstr "모든 팀을 위한 간단한 가격"
 
@@ -22101,10 +22139,6 @@ msgstr "파일 스테이징"
 
 msgid "Staged"
 msgstr "스테이징됨"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "멈춤"
 
 msgid "Standard action strip for pane headers"
 msgstr "패널 헤더용 표준 동작 스트립"
@@ -27012,6 +27046,10 @@ msgstr "티어는 측정된 {0}개 축의 가중 점수라서 강한 축이 약�
 
 msgid "Your tokens"
 msgstr "내 토큰"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "내 차례"
 
 msgid "Your usage by day"
 msgstr "내 일별 사용량"

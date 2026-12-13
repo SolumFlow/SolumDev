@@ -185,10 +185,6 @@ msgstr "{0, plural, one {# soubor} few {# soubory} many {# souboru} other {# sou
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {# soubor} few {# soubory} many {# souboru} other {# souborů}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, one {# dokončený plán skrytý} few {# dokončené plány skryté} many {# dokončeného plánu skryto} other {# dokončených plánů skryto}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {# skrytý projekt} few {# skryté projekty} many {# skrytého projektu} other {# skrytých projektů}}"
@@ -1008,8 +1004,14 @@ msgstr "{count, plural, one {# komentář} few {# komentáře} many {# komentá�
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# soubor} few {# soubory} many {# souboru} other {# souborů}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, one {# dokončený plán skrytý} few {# dokončené plány skryté} many {# dokončeného plánu skryto} other {# dokončených plánů skryto}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {# další položka} few {# další položky} many {# další položky} other {# dalších položek}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, one {# plán bez zprávy déle než dva dny, skrytý} few {# plány bez zprávy déle než dva dny, skryté} many {# plánu bez zprávy déle než dva dny, skryto} other {# plánů bez zprávy déle než dva dny, skryto}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# PR se dostal do dev:} few {# PR se dostaly do dev:} many {# PR se dostalo do dev:} other {# PR se dostalo do dev:}}"
@@ -1666,6 +1668,9 @@ msgstr "{received} z {total}"
 msgid "{red} red"
 msgstr "{red} červených"
 
+msgid "{red} red"
+msgstr "{red} červeně"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR je červený.} few {# PR jsou červené.} many {# PR je červených.} other {# PR je červených.}}"
 
@@ -1859,6 +1864,9 @@ msgstr "{workspaceName}: teardown selhal"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "{yearlyTotal} na uživatele, účtováno ročně"
+
+msgid "{yours} yours"
+msgstr "{yours} na vás"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8711,6 +8719,10 @@ msgstr "hotovo"
 msgid "Done"
 msgstr "Hotovo"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "Hotovo"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "Hotovo"
@@ -11460,6 +11472,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Nečinný"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "Stojí"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "Stojí"
+
 msgid "Idle · branch pushed"
 msgstr "Nečinné · větev odeslána"
 
@@ -12529,6 +12549,9 @@ msgstr "Naposledy použito"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "poslední slovo {0}"
+
+msgid "last word {lastWord}"
+msgstr "poslední zpráva {lastWord}"
 
 msgid "Late 2026"
 msgstr "Konec 2026"
@@ -14027,6 +14050,10 @@ msgstr "„{name}“ přesunuto do skupiny {group}"
 msgid "Moved {name} to {destination}"
 msgstr "{name} přesunuto do: {destination}"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "Běží"
+
 msgid "Moving {name} to {destination}"
 msgstr "Přesouvání {name} do: {destination}"
 
@@ -14377,6 +14404,10 @@ msgstr "Novinky, produktové aktualizace a technické rozbory od týmu Paradev o
 
 msgid "Next"
 msgstr "Další"
+
+msgctxt "plan group"
+msgid "Next"
+msgstr "Na řadě"
 
 msgid "Next (Enter)"
 msgstr "Další (Enter)"
@@ -15474,6 +15505,9 @@ msgstr "Poznámky"
 
 msgid "Nothing finished yet."
 msgstr "Zatím nic dokončeného."
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "S těmito plány se déle než dva dny nic nedělo. Samy na řadu nepřijdou; tlačítko na řádku jeden spustí."
 
 msgid "Nothing here yet."
 msgstr "Zatím tu nic není."
@@ -17103,10 +17137,6 @@ msgstr "Pozastavit animaci"
 msgid "Pause the nightly cleanup automation"
 msgstr "Pozastav noční úklidovou automatizaci"
 
-msgid "Paused"
-msgstr "Pozastaveno"
-
-msgctxt "plan status"
 msgid "Paused"
 msgstr "Pozastaveno"
 
@@ -21674,6 +21704,14 @@ msgstr "Přihlásí nový profil na tomto hostiteli. Vaše ostatní přihlášen
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "Registrace funguje. Uvítací obrazovka se načte a konzole je čistá."
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "Dlouho bez zprávy"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "Dlouho bez zprávy"
+
 msgid "Simple pricing for every team"
 msgstr "Jednoduchý ceník pro každý tým"
 
@@ -22101,10 +22139,6 @@ msgstr "Připravit soubor"
 
 msgid "Staged"
 msgstr "Připravené"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "Stojí"
 
 msgid "Standard action strip for pane headers"
 msgstr "Standardní pruh akcí pro záhlaví panelů"
@@ -27012,6 +27046,10 @@ msgstr "Tvoje úroveň je vážené skóre z os, kterých bylo změřeno {0}, ta
 
 msgid "Your tokens"
 msgstr "Vaše tokeny"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "Na vás"
 
 msgid "Your usage by day"
 msgstr "Vaše využití podle dnů"

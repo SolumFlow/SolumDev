@@ -2,10 +2,14 @@ import { describe, expect, test } from "bun:test";
 import type { PlanStatusKind } from "../planStatus";
 import {
 	nextPlanSort,
+	planTurn,
 	type SortablePlan,
 	sortAndGroupPlans,
 	sortPlans,
 } from "./sortAndGroupPlans";
+
+const DAY = 24 * 60 * 60_000;
+const NOW = 100 * DAY;
 
 function entry(
 	title: string,
@@ -53,27 +57,67 @@ describe("sortPlans", () => {
 	});
 });
 
+describe("planTurn", () => {
+	const turn = (kind: PlanStatusKind, updatedAt: number | null = NOW) =>
+		planTurn({ kind, updatedAt }, NOW);
+
+	test("a plan with something for the user is the user's, whatever else runs", () => {
+		expect(turn("you")).toBe("you");
+	});
+
+	test("a session or a check moves it; the voorman's queue comes next", () => {
+		expect(turn("running")).toBe("moving");
+		expect(turn("check")).toBe("moving");
+		expect(turn("queued")).toBe("next");
+	});
+
+	test("two days without word turns idle into silent, also for a plan that never started", () => {
+		expect(turn("paused")).toBe("idle");
+		expect(turn("stuck")).toBe("silent");
+		expect(turn("later", NOW - DAY)).toBe("idle");
+		expect(turn("later", NOW - 3 * DAY)).toBe("silent");
+		expect(turn("later", null)).toBe("silent");
+	});
+
+	test("done is done, cleaned up or not", () => {
+		expect(turn("done")).toBe("finished");
+		expect(turn("done-open")).toBe("finished");
+	});
+});
+
 describe("sortAndGroupPlans", () => {
-	test("groups by status in status order, with finished plans last", () => {
+	test("groups by whose turn it is, with finished plans last", () => {
 		const groups = sortAndGroupPlans(
-			[CHARLIE, ALPHA, DELTA, BRAVO, entry("Echo", "running", 0, 1, 1)],
+			[
+				CHARLIE,
+				ALPHA,
+				DELTA,
+				BRAVO,
+				entry("Echo", "check", 0, 1, 1),
+				entry("Foxtrot", "paused", 1, 2, NOW - DAY),
+				entry("Golf", "queued", 0, 2, NOW),
+			],
 			{ column: "plan", direction: "asc" },
 			"status",
+			NOW,
 		);
 		expect(groups.map((group) => group.key)).toEqual([
 			"you",
-			"running",
-			"later",
-			"done",
+			"moving",
+			"next",
+			"idle",
+			"silent",
+			"finished",
 		]);
 		expect(titles(groups[1]?.entries ?? [])).toEqual(["Alpha", "Echo"]);
+		expect(titles(groups[4]?.entries ?? [])).toEqual(["Delta"]);
 	});
 
 	test("one group without grouping, none when there are no plans", () => {
 		expect(
-			sortAndGroupPlans(ALL, undefined, "none").map((group) => group.key),
+			sortAndGroupPlans(ALL, undefined, "none", NOW).map((group) => group.key),
 		).toEqual(["all"]);
-		expect(sortAndGroupPlans([], undefined, "none")).toEqual([]);
+		expect(sortAndGroupPlans([], undefined, "none", NOW)).toEqual([]);
 	});
 });
 
@@ -103,6 +147,7 @@ describe("grouping by where the work is", () => {
 			[at(ALPHA, "main"), at(BRAVO, "branch"), CHARLIE, at(DELTA, "main")],
 			undefined,
 			"where",
+			NOW,
 		);
 		expect(groups.map((group) => group.key)).toEqual([
 			"branch",

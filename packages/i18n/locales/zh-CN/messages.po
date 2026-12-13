@@ -185,10 +185,6 @@ msgstr "{0, plural, one {#个文件} other {#个文件}}"
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {#个文件} other {#个文件}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, other {已隐藏 # 个完成的计划}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {# 个已隐藏的项目} other {# 个已隐藏的项目}}"
@@ -1008,8 +1004,14 @@ msgstr "{count, plural, one {#条评论} other {#条评论}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {#个文件} other {#个文件}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, other {已隐藏 # 个完成的计划}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {另外 # 项}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, other {已隐藏 # 个超过两天没有消息的计划}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# 个 PR 进入了 dev：} other {# 个 PR 进入了 dev：}}"
@@ -1666,6 +1668,9 @@ msgstr "{received}/{total}"
 msgid "{red} red"
 msgstr "{red} 个红色"
 
+msgid "{red} red"
+msgstr "{red} 个红色"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# 个 PR 为红色。} other {# 个 PR 为红色。}}"
 
@@ -1859,6 +1864,9 @@ msgstr "{workspaceName}：清理失败"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "每用户{yearlyTotal}，按年计费"
+
+msgid "{yours} yours"
+msgstr "{yours} 个等你"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8711,6 +8719,10 @@ msgstr "已完成"
 msgid "Done"
 msgstr "完成"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "已完成"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "已完成"
@@ -11460,6 +11472,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "空闲"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "停着"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "停着"
+
 msgid "Idle · branch pushed"
 msgstr "空闲 · 分支已推送"
 
@@ -12529,6 +12549,9 @@ msgstr "上次使用"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "最后发言 {0}"
+
+msgid "last word {lastWord}"
+msgstr "最后消息 {lastWord}"
 
 msgid "Late 2026"
 msgstr "2026年末"
@@ -14027,6 +14050,10 @@ msgstr "已将“{name}”移动到 {group}"
 msgid "Moved {name} to {destination}"
 msgstr "已将 {name} 移至{destination}"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "进行中"
+
 msgid "Moving {name} to {destination}"
 msgstr "正在将 {name} 移至{destination}"
 
@@ -14377,6 +14404,10 @@ msgstr "来自 Paradev 团队的新闻、产品更新与工程深度解析，涵
 
 msgid "Next"
 msgstr "下一页"
+
+msgctxt "plan group"
+msgid "Next"
+msgstr "接下来"
 
 msgid "Next (Enter)"
 msgstr "下一个匹配项（Enter）"
@@ -15474,6 +15505,9 @@ msgstr "笔记"
 
 msgid "Nothing finished yet."
 msgstr "暂无已完成的任务。"
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "这些计划超过两天没有任何动静。它们不会自动轮到；行上的按钮可以启动其中一个。"
 
 msgid "Nothing here yet."
 msgstr "这里还没有内容。"
@@ -17103,10 +17137,6 @@ msgstr "暂停动画"
 msgid "Pause the nightly cleanup automation"
 msgstr "暂停每晚的清理自动化"
 
-msgid "Paused"
-msgstr "已暂停"
-
-msgctxt "plan status"
 msgid "Paused"
 msgstr "已暂停"
 
@@ -21674,6 +21704,14 @@ msgstr "在此主机上登录一个新的配置文件。你的其他登录不受
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "注册正常。欢迎页面已加载，控制台没有错误。"
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "很久没有消息"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "很久没有消息"
+
 msgid "Simple pricing for every team"
 msgstr "适合每支团队的简单定价"
 
@@ -22101,10 +22139,6 @@ msgstr "暂存文件"
 
 msgid "Staged"
 msgstr "已暂存"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "停滞"
 
 msgid "Standard action strip for pane headers"
 msgstr "面板标题栏的标准操作条"
@@ -27012,6 +27046,10 @@ msgstr "你的等级是为你测得的 {0} 个维度的加权得分，强项可�
 
 msgid "Your tokens"
 msgstr "你的token数"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "轮到你"
 
 msgid "Your usage by day"
 msgstr "你的按天用量"
