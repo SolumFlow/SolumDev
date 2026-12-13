@@ -3,9 +3,9 @@
 The host-service can run a planner that decides, for every phase of every linked project,
 whether it may start, why it waits, and what happens next. It also watches pull request
 checks, groups failures that share a cause, and keeps notifications in an outbox. The code
-lives in `packages/host-service/src/planner/`; the board is the top of For you → Plans.
-The board gets the open phases, each with where its plan and phase file live, and a count of
-the finished ones.
+lives in `packages/host-service/src/planner/`; the desktop app shows it on the Planner tab
+of For you. The board gets the open phases, each with where its plan and phase file live, a
+count of the finished ones, and which app project each planner project is.
 
 In this build the planner never hands out real work. It is **off** by default.
 
@@ -33,6 +33,30 @@ refuses when `PLANNER_MODE` names the mode, when the planner runs the simulation
 
 `PLANNER_DIR`, `PLANNER_DB_PATH` and `PLANNER_SIM_DB_PATH` move the files, for tests and a
 local trial.
+
+## The Planner tab
+
+For you opens on the Planner tab. It answers two questions.
+
+- **Running now** comes from the app itself: the sessions that work and the checks that run.
+  It does not come from the planner, so it stays right when the planner is off, stands still
+  or reads another project.
+- **Next** is the order the planner set for the project of the pane, each row with its reason.
+  Per plan it shows the first phase that waits, and every phase that can start.
+- **Does not come up by itself** lists the phases no round will start, grouped by the reason,
+  with what the user can do about each group.
+
+Where a project calls a phase running and the app sees no session on it, the tab lists the
+phase as work nobody is on.
+
+A start on a row is the user's own act and goes through the route the plan list uses; the
+planner starts nothing. When the order may be wrong, a notice says why and no row offers a
+start: the coordinator missed its heartbeat, the database is from another version, the data
+of the project is old, the project's script is not trusted, or the host service does not
+answer.
+
+"Turn on: watches" sets `read-only`, "Turn the planner off" sets `off`. In simulation the tab
+shows the fictive projects and no switch.
 
 ## One coordinator
 
@@ -133,12 +157,13 @@ and that the snapshot marks as shared infrastructure, becomes one incident, with
 Every notification gets a stable id from its kind, subject, head commit and occurrence, and
 is stored in the outbox in the same transaction as the event. Delivery runs after the round.
 Delivery is **at least once**: a real channel (a card or notification in the desktop app)
-must deduplicate on the notification id. In this build the only channel is local: the board.
+must deduplicate on the notification id. In this build the only channel is local: the
+Planner tab.
 
 ## External watchdog
 
 `bun run --cwd packages/host-service planner:watchdog` reads the lease every two minutes. After
-three missed heartbeats it writes `<planner dir>/planner-alarm.json`, which the board shows. A
+three missed heartbeats it writes `<planner dir>/planner-alarm.json`; the Planner tab then says the planner stands still. A
 gap longer than twice the interval counts as sleep, not as a missed round. Add `--simulation` to
 watch `planner-sim.db`. It is a command, not a service.
 
@@ -146,7 +171,7 @@ watch `planner-sim.db`. It is a command, not a service.
 
 ```bash
 bun run --cwd packages/host-service planner:simulate   # all scenarios, prints the decisions
-PLANNER_MODE=simulation bun dev                         # the app with the planner board
+PLANNER_MODE=simulation bun dev                         # the app with the Planner tab
 bun run --cwd packages/host-service planner:watchdog --simulation
 ```
 
