@@ -14,16 +14,10 @@ export function hostProjectOf(
 	projectId: string,
 ): { id: string; repoPath: string } | null {
 	const rows = hostDb
-		.select({
-			id: projects.id,
-			repoPath: projects.repoPath,
-			repoName: projects.repoName,
-		})
+		.select({ id: projects.id, repoPath: projects.repoPath })
 		.from(projects)
 		.all();
-	const found = rows.find(
-		(row) => row.repoName === projectId || basename(row.repoPath) === projectId,
-	);
+	const found = rows.find((row) => basename(row.repoPath) === projectId);
 	return found ? { id: found.id, repoPath: found.repoPath } : null;
 }
 

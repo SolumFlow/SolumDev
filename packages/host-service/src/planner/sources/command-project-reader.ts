@@ -209,9 +209,9 @@ export class CommandProjectReader implements ProjectReader {
 			PATH: PRODUCER_PATH,
 			GIT_DIR: gitDir,
 			GIT_WORK_TREE: checkout,
+			ELECTRON_RUN_AS_NODE: "1",
 			...command.env?.(checkout),
 		};
-		if (process.versions.electron) env.ELECTRON_RUN_AS_NODE = "1";
 		return new Promise((resolve) => {
 			const child = spawn(executable, [script, ...command.args], {
 				cwd: checkout,
