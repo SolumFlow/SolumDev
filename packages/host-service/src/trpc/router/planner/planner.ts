@@ -28,6 +28,7 @@ export const plannerRouter = router({
 				db: planner?.db ?? null,
 				holder: planner?.holder ?? "",
 				projectIds: planner?.projectIds ?? [],
+				hostProjects: planner?.hostProjects ?? {},
 				alarmFile: planner?.paths.alarmFile ?? "",
 			},
 			Date.now(),

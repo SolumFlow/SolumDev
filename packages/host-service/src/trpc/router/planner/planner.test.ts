@@ -61,6 +61,7 @@ async function hostWithPlanner(
 		coordinator: sim.coordinator,
 		holder: "simulation",
 		projectIds: ["sim-crm-test"],
+		hostProjects: { "sim-crm-test": "host-project-1" },
 		problem: null,
 		ready: Promise.resolve(),
 		setMode,
@@ -98,6 +99,7 @@ describe("planner router", () => {
 			board.notifications.map((x) => [x.kind, x.params.waitedMinutes]),
 		).toEqual([["check-stuck", 120]]);
 		expect(board.rounds.slots).toMatchObject({ most: 5 });
+		expect(board.hostProjects).toEqual({ "sim-crm-test": "host-project-1" });
 		await close(sim);
 	});
 

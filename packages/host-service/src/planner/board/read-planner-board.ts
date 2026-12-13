@@ -85,6 +85,7 @@ export interface BoardSource {
 	db: PlannerDatabase | null;
 	holder: string;
 	projectIds: readonly string[];
+	hostProjects: Readonly<Record<string, string>>;
 	alarmFile: string;
 }
 
@@ -100,6 +101,7 @@ export async function readPlannerBoard(source: BoardSource, now: number) {
 		simulation: source.mode === "simulation",
 		problem: source.problem,
 		projectIds: [...source.projectIds],
+		hostProjects: { ...source.hostProjects },
 		watchdog,
 		readAt: now,
 	};

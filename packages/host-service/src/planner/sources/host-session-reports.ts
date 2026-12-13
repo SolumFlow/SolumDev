@@ -21,6 +21,19 @@ export function hostProjectOf(
 	return found ? { id: found.id, repoPath: found.repoPath } : null;
 }
 
+/** Each linked project with the host project it is, so the app can match its own project. */
+export function hostProjectIdsOf(
+	hostDb: HostDb,
+	projectIds: readonly string[],
+): Record<string, string> {
+	const linked: Record<string, string> = {};
+	for (const projectId of projectIds) {
+		const host = hostProjectOf(hostDb, projectId);
+		if (host) linked[projectId] = host.id;
+	}
+	return linked;
+}
+
 /**
  * Every progress report in the workspaces of a linked project. The plan is the reported title
  * and the phase its number; the coordinator matches them to the snapshot. Who started a
