@@ -8,9 +8,18 @@ import type { IconType } from "react-icons";
 import { LuCheck, LuCircleX, LuClock, LuGitMerge } from "react-icons/lu";
 import { usePhaseStatusText } from "../../../../hooks/usePhaseStatusText";
 import type { SessionReport } from "../../../../hooks/useSessionReports";
+import type { PullRequestStatus } from "../../../../utils/phaseStatus";
 import type { ReportAbout } from "../../utils/reportLines";
 import { ReportMerged } from "../ReportMerged";
-import type { ReportPullRequest } from "../ReportPullRequests";
+
+export interface ReportPullRequest {
+	pr: PullRequestStatus;
+	planTitle: string | null;
+	/** Green on the head shown, and the voorman would merge it. */
+	canMerge: boolean;
+	/** Red, and no session repairs it yet. */
+	onRepair?: () => void;
+}
 
 /** More red PRs than this are one line with a way to the checks, not a line each. */
 const MAX_RED_LINES = 2;

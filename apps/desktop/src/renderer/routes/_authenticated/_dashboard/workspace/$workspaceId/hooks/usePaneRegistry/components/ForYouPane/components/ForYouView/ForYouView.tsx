@@ -60,8 +60,8 @@ export interface ForYouViewProps {
 	live?: LiveUpdates;
 	/** What just happened in the project, newest first. */
 	recent?: ReadonlyArray<RecentChange>;
-	/** The project's check queue tab; absent when the project has none. */
-	checks?: { count: number | null; content: ReactNode };
+	/** The tab with checks and open PRs; it is always there. */
+	checks: { count: number | null; content: ReactNode };
 	checkWarnings?: CheckQueueWarning[];
 	/** The report tab; absent when no session wrote a report. */
 	report?: { unread: boolean; content: ReactNode };

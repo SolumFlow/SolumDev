@@ -1097,6 +1097,9 @@ msgstr "{count, plural, one {выполнена # команда} few {выпо�
 msgid "{count, plural, one {read # file} other {read # files}}"
 msgstr "{count, plural, one {прочитан # файл} few {прочитано # файла} many {прочитано # файлов} other {прочитано # файла}}"
 
+msgid "{count, plural, one {Red · # pull request · one cause} other {Red · # pull requests · one cause}}"
+msgstr "{count, plural, one {Красный · # PR · одна причина} few {Красные · # PR · одна причина} many {Красные · # PR · одна причина} other {Красные · # PR · одна причина}}"
+
 msgid "{count, plural, one {Removed # automation from its group} other {Removed # automations from their groups}}"
 msgstr "{count, plural, one {# автоматизация убрана из группы} few {# автоматизации убраны из групп} many {# автоматизаций убрано из групп} other {# автоматизации убрано из групп}}"
 
@@ -3698,6 +3701,9 @@ msgstr "Попросить {0} начать заново"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Попросите участника добавить вас в этот канал"
+
+msgid "Ask again"
+msgstr "Спросить снова"
 
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Попросите агента подготовить дизайн-документ или отчёт. Он создаст страницу и опубликует её."
@@ -14725,6 +14731,9 @@ msgstr "Человек не записан"
 msgid "No phase of this plan has started yet."
 msgstr "Ни одна фаза этого плана ещё не началась."
 
+msgid "No plan of this project has an open pull request."
+msgstr "Ни у одного плана этого проекта нет открытого PR."
+
 msgid "No plugins available yet."
 msgstr "Плагинов пока нет."
 
@@ -15058,6 +15067,15 @@ msgstr "Никого с таким именем здесь нет."
 
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "Никто не знает, начался ли тест. Посмотрите в Проверках, прежде чем пробовать снова."
+
+msgid "Nobody looks for the cause yet."
+msgstr "Причину пока никто не ищет."
+
+msgid "Nobody looks for the cause: the emergency stop is on, so the planner started no session for it."
+msgstr "Причину никто не ищет: включена аварийная остановка, поэтому планировщик не запустил для этого сессию."
+
+msgid "Nobody looks for the cause: the planner only reads here, so it started no session for it."
+msgstr "Причину никто не ищет: планировщик здесь только читает, поэтому не запустил для этого сессию."
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "Никто в команде пока не поделился автоматизациями."
@@ -15528,6 +15546,9 @@ msgstr "Один плагин. Любой агент для программир
 
 msgid "One run takes {average} on average."
 msgstr "Один запуск в среднем занимает {average}."
+
+msgid "One session looks for the cause. A repair of each pull request apart would do the same work {count} times."
+msgstr "Одна сессия ищет причину. Чинить каждый PR отдельно значило бы сделать одну и ту же работу {count} раз."
 
 msgid "One step left"
 msgstr "Остался один шаг"
@@ -16072,6 +16093,9 @@ msgstr "Открыть пул-реквест #{0}"
 
 msgid "Open pull request options"
 msgstr "Открыть параметры пул-реквеста"
+
+msgid "Open pull requests · {count}"
+msgstr "Открытые PR · {count}"
 
 msgid "Open recent"
 msgstr "Открыть недавние"
@@ -19742,6 +19766,9 @@ msgstr "Работает, пока вы спите"
 msgid "Same as Switch Workspace"
 msgstr "То же, что «Сменить рабочую область»"
 
+msgid "Same cause, see above"
+msgstr "Та же причина, см. выше"
+
 msgid "Same session"
 msgstr "Та же сессия"
 
@@ -23006,8 +23033,14 @@ msgstr "Хост сообщил о неудачном обновлении."
 msgid "The host service did not give the plans. Actions and questions still show."
 msgstr "Служба хоста не предоставила планы. Действия и вопросы всё равно показываются."
 
+msgid "The host service did not say whether this project has a check queue: {reason}"
+msgstr "Служба хоста не сообщила, есть ли у этого проекта очередь проверок: {reason}"
+
 msgid "The host service does not answer"
 msgstr "Служба хоста не отвечает"
+
+msgid "The host service does not answer, so nobody knows whether this project has a check queue."
+msgstr "Служба хоста не отвечает, поэтому неизвестно, есть ли у этого проекта очередь проверок."
 
 msgid "The host service does not answer, so plan, checks and worktree are missing. Agent status and ports stay live."
 msgstr "Служба хоста не отвечает, поэтому план, проверки и worktree недоступны. Статус агента и порты остаются актуальными."
@@ -23290,6 +23323,9 @@ msgstr "Отправная точка, с которой загружается 
 
 msgid "The status file of this session is not readable."
 msgstr "Файл статуса этой сессии не читается."
+
+msgid "The step {step} fails in all of them with the same error, since {since}."
+msgstr "Шаг {step} падает во всех с одной и той же ошибкой, с {since}."
 
 msgid "the target host"
 msgstr "целевой хост"
@@ -23656,6 +23692,9 @@ msgstr "Этот хост слишком старый, чтобы перезап
 
 msgid "This host needs an update"
 msgstr "Этому хосту нужно обновление"
+
+msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
+msgstr "Эта служба хоста слишком старая, чтобы показать очередь проверок. Обновите приложение Paradev на компьютере, где она работает."
 
 msgid "This invitation has already been accepted."
 msgstr "Это приглашение уже принято."

@@ -1097,6 +1097,9 @@ msgstr "{count, plural, one {#件のコマンドを実行} other {#件のコマ�
 msgid "{count, plural, one {read # file} other {read # files}}"
 msgstr "{count, plural, one {#件のファイルを読み取り} other {#件のファイルを読み取り}}"
 
+msgid "{count, plural, one {Red · # pull request · one cause} other {Red · # pull requests · one cause}}"
+msgstr "{count, plural, other {赤 · PR # 件 · 原因は 1 つ}}"
+
 msgid "{count, plural, one {Removed # automation from its group} other {Removed # automations from their groups}}"
 msgstr "{count, plural, one {#件のオートメーションをグループから外しました} other {#件のオートメーションをグループから外しました}}"
 
@@ -3698,6 +3701,9 @@ msgstr "{0} にやり直しを依頼"
 
 msgid "Ask a member to add you to this channel"
 msgstr "メンバーにこのチャンネルへの追加を依頼してください"
+
+msgid "Ask again"
+msgstr "もう一度問い合わせる"
 
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "エージェントにデザインドキュメントやレポートを頼みます。ページを作って公開します。"
@@ -14725,6 +14731,9 @@ msgstr "記録された人物なし"
 msgid "No phase of this plan has started yet."
 msgstr "この計画のフェーズはまだ始まっていません。"
 
+msgid "No plan of this project has an open pull request."
+msgstr "このプロジェクトのどのプランにもオープンな PR はありません。"
+
 msgid "No plugins available yet."
 msgstr "利用できるプラグインはまだありません。"
 
@@ -15058,6 +15067,15 @@ msgstr "その名前の人は見つかりません。"
 
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "テストが開始したか誰にも分かりません。再試行する前にチェックを確認してください。"
+
+msgid "Nobody looks for the cause yet."
+msgstr "まだ誰も原因を調べていません。"
+
+msgid "Nobody looks for the cause: the emergency stop is on, so the planner started no session for it."
+msgstr "誰も原因を調べていません。緊急停止が有効なため、プランナーはそのためのセッションを開始していません。"
+
+msgid "Nobody looks for the cause: the planner only reads here, so it started no session for it."
+msgstr "誰も原因を調べていません。ここではプランナーは読み取りのみのため、そのためのセッションを開始していません。"
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "チームで共有されたオートメーションはまだありません。"
@@ -15528,6 +15546,9 @@ msgstr "ひとつのプラグインを、すべてのコーディングエージ
 
 msgid "One run takes {average} on average."
 msgstr "1 回の実行は平均 {average} かかります。"
+
+msgid "One session looks for the cause. A repair of each pull request apart would do the same work {count} times."
+msgstr "1 つのセッションが原因を調べています。PR を 1 件ずつ修復すると、同じ作業を {count} 回行うことになります。"
 
 msgid "One step left"
 msgstr "あと1ステップ"
@@ -16072,6 +16093,9 @@ msgstr "プルリクエスト#{0}を開く"
 
 msgid "Open pull request options"
 msgstr "プルリクエストのオプションを開く"
+
+msgid "Open pull requests · {count}"
+msgstr "オープンな PR · {count}"
 
 msgid "Open recent"
 msgstr "最近使った項目を開く"
@@ -19742,6 +19766,9 @@ msgstr "寝ている間も動く"
 msgid "Same as Switch Workspace"
 msgstr "「ワークスペースを切り替え」と同じ"
 
+msgid "Same cause, see above"
+msgstr "同じ原因（上を参照）"
+
 msgid "Same session"
 msgstr "同じセッション"
 
@@ -23006,8 +23033,14 @@ msgstr "ホストが更新の失敗を報告しました。"
 msgid "The host service did not give the plans. Actions and questions still show."
 msgstr "ホストサービスから計画を取得できませんでした。アクションと質問は表示されたままです。"
 
+msgid "The host service did not say whether this project has a check queue: {reason}"
+msgstr "ホストサービスは、このプロジェクトにチェックキューがあるかどうかを返しませんでした：{reason}"
+
 msgid "The host service does not answer"
 msgstr "ホストサービスが応答しません"
+
+msgid "The host service does not answer, so nobody knows whether this project has a check queue."
+msgstr "ホストサービスが応答しないため、このプロジェクトにチェックキューがあるかどうかわかりません。"
 
 msgid "The host service does not answer, so plan, checks and worktree are missing. Agent status and ports stay live."
 msgstr "ホストサービスが応答しないため、計画、チェック、ワークツリーを表示できません。エージェントのステータスとポートはリアルタイムのままです。"
@@ -23290,6 +23323,9 @@ msgstr "クラウドワークスペースの起動元となる出発点 — ベ�
 
 msgid "The status file of this session is not readable."
 msgstr "このセッションのステータスファイルを読み取れません。"
+
+msgid "The step {step} fails in all of them with the same error, since {since}."
+msgstr "ステップ {step} が {since} からすべてで同じエラーで失敗しています。"
 
 msgid "the target host"
 msgstr "対象ホスト"
@@ -23656,6 +23692,9 @@ msgstr "このホストは古すぎてチェックを再開できません。そ
 
 msgid "This host needs an update"
 msgstr "このホストは更新が必要です"
+
+msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
+msgstr "このホストサービスは古すぎてチェックキューを表示できません。実行しているコンピューターで Paradev アプリを更新してください。"
 
 msgid "This invitation has already been accepted."
 msgstr "この招待はすでに承諾されています。"

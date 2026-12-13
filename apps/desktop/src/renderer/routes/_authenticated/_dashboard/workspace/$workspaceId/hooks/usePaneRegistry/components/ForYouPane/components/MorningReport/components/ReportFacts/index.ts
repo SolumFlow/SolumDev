@@ -1,1 +1,1 @@
-export { ReportFacts } from "./ReportFacts";
+export { ReportFacts, type ReportPullRequest } from "./ReportFacts";

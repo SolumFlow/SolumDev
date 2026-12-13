@@ -1097,6 +1097,9 @@ msgstr "{count, plural, one {đã chạy # lệnh} other {đã chạy # lệnh}}
 msgid "{count, plural, one {read # file} other {read # files}}"
 msgstr "{count, plural, one {đã đọc # tệp} other {đã đọc # tệp}}"
 
+msgid "{count, plural, one {Red · # pull request · one cause} other {Red · # pull requests · one cause}}"
+msgstr "{count, plural, other {Đỏ · # PR · một nguyên nhân}}"
+
 msgid "{count, plural, one {Removed # automation from its group} other {Removed # automations from their groups}}"
 msgstr "{count, plural, one {Đã xóa # tự động hóa khỏi nhóm} other {Đã xóa # tự động hóa khỏi nhóm}}"
 
@@ -3698,6 +3701,9 @@ msgstr "Yêu cầu {0} bắt đầu lại"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Hãy nhờ một thành viên thêm bạn vào kênh này"
+
+msgid "Ask again"
+msgstr "Hỏi lại"
 
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Nhờ agent viết tài liệu thiết kế hoặc báo cáo. Agent tạo trang và xuất bản."
@@ -14725,6 +14731,9 @@ msgstr "Không ghi nhận người dùng"
 msgid "No phase of this plan has started yet."
 msgstr "Chưa có giai đoạn nào của kế hoạch này bắt đầu."
 
+msgid "No plan of this project has an open pull request."
+msgstr "Không kế hoạch nào của dự án này có PR đang mở."
+
 msgid "No plugins available yet."
 msgstr "Chưa có plugin nào."
 
@@ -15058,6 +15067,15 @@ msgstr "Không có ai mang tên đó."
 
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "Không ai biết bài kiểm tra đã bắt đầu chưa. Xem trong Kiểm tra trước khi thử lại."
+
+msgid "Nobody looks for the cause yet."
+msgstr "Chưa ai tìm nguyên nhân."
+
+msgid "Nobody looks for the cause: the emergency stop is on, so the planner started no session for it."
+msgstr "Không ai tìm nguyên nhân: dừng khẩn cấp đang bật nên bộ lập kế hoạch không bắt đầu phiên nào cho việc đó."
+
+msgid "Nobody looks for the cause: the planner only reads here, so it started no session for it."
+msgstr "Không ai tìm nguyên nhân: ở đây bộ lập kế hoạch chỉ đọc nên không bắt đầu phiên nào cho việc đó."
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "Chưa ai trong nhóm chia sẻ tự động hóa nào."
@@ -15528,6 +15546,9 @@ msgstr "Một plugin. Mọi agent lập trình."
 
 msgid "One run takes {average} on average."
 msgstr "Một lượt chạy mất trung bình {average}."
+
+msgid "One session looks for the cause. A repair of each pull request apart would do the same work {count} times."
+msgstr "Một phiên đang tìm nguyên nhân. Sửa riêng từng PR sẽ làm cùng một việc {count} lần."
 
 msgid "One step left"
 msgstr "Còn một bước nữa"
@@ -16072,6 +16093,9 @@ msgstr "Mở pull request #{0}"
 
 msgid "Open pull request options"
 msgstr "Mở tùy chọn pull request"
+
+msgid "Open pull requests · {count}"
+msgstr "PR đang mở · {count}"
 
 msgid "Open recent"
 msgstr "Mở gần đây"
@@ -19742,6 +19766,9 @@ msgstr "Chạy cả khi bạn ngủ"
 msgid "Same as Switch Workspace"
 msgstr "Giống “Chuyển workspace”"
 
+msgid "Same cause, see above"
+msgstr "Cùng nguyên nhân, xem ở trên"
+
 msgid "Same session"
 msgstr "Cùng phiên"
 
@@ -23006,8 +23033,14 @@ msgstr "Máy chủ báo cáo cập nhật thất bại."
 msgid "The host service did not give the plans. Actions and questions still show."
 msgstr "Dịch vụ host không cung cấp các kế hoạch. Hành động và câu hỏi vẫn hiển thị."
 
+msgid "The host service did not say whether this project has a check queue: {reason}"
+msgstr "Dịch vụ host không cho biết dự án này có hàng đợi kiểm tra hay không: {reason}"
+
 msgid "The host service does not answer"
 msgstr "Dịch vụ máy chủ không phản hồi"
+
+msgid "The host service does not answer, so nobody knows whether this project has a check queue."
+msgstr "Dịch vụ host không trả lời nên không ai biết dự án này có hàng đợi kiểm tra hay không."
 
 msgid "The host service does not answer, so plan, checks and worktree are missing. Agent status and ports stay live."
 msgstr "Dịch vụ máy chủ không phản hồi nên thiếu kế hoạch, check và worktree. Trạng thái agent và cổng vẫn cập nhật trực tiếp."
@@ -23290,6 +23323,9 @@ msgstr "Điểm khởi đầu mà một workspace cloud boot lên — một base
 
 msgid "The status file of this session is not readable."
 msgstr "Không đọc được tệp trạng thái của phiên này."
+
+msgid "The step {step} fails in all of them with the same error, since {since}."
+msgstr "Bước {step} thất bại ở tất cả với cùng một lỗi, từ {since}."
 
 msgid "the target host"
 msgstr "host đích"
@@ -23656,6 +23692,9 @@ msgstr "Máy chủ này quá cũ để chạy lại kiểm tra. Hãy cập nhậ
 
 msgid "This host needs an update"
 msgstr "Host này cần được cập nhật"
+
+msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
+msgstr "Dịch vụ host này quá cũ để hiển thị hàng đợi kiểm tra. Hãy cập nhật ứng dụng Paradev trên máy tính đang chạy nó."
 
 msgid "This invitation has already been accepted."
 msgstr "Lời mời này đã được chấp nhận."

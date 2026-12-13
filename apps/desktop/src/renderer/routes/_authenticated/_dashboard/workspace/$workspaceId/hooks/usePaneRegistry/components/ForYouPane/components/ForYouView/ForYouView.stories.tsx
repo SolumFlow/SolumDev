@@ -44,6 +44,25 @@ function entriesOf(
 	}));
 }
 
+const CHECKS_WITHOUT_QUEUE = {
+	count: null,
+	content: (
+		<CheckQueue
+			pullRequests={[]}
+			causes={[]}
+			status={{ state: "none" }}
+			reading={undefined}
+			readError={null}
+			now={QUEUE_NOW}
+			pending={null}
+			onAllow={async () => {}}
+			onRetry={() => {}}
+			onChange={() => {}}
+			onOpenLog={() => {}}
+		/>
+	),
+};
+
 const meta = {
 	component: ForYouView,
 	decorators: [
@@ -67,6 +86,7 @@ const meta = {
 			SESSION_ROWS.map((row) => [row.workspaceId, row.name]),
 		),
 		state: {},
+		checks: CHECKS_WITHOUT_QUEUE,
 		onStateChange: fn(),
 		defaultView: "plans",
 		onOpenPlan: fn(),
@@ -171,12 +191,15 @@ const CHECKS = {
 	count: 6,
 	content: (
 		<CheckQueue
+			pullRequests={[]}
+			causes={[]}
 			status={ALLOWED_STATUS}
 			reading={FULL_QUEUE}
 			readError={null}
 			now={QUEUE_NOW}
 			pending={null}
 			onAllow={async () => {}}
+			onRetry={() => {}}
 			onChange={() => {}}
 			onOpenLog={() => {}}
 		/>
@@ -223,11 +246,13 @@ export const ChecksTabWithoutQueue: Story = {
 	args: { state: { view: "checks" } },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await expect(canvas.queryByRole("tab", { name: /Checks/ })).toBeNull();
-		await expect(canvas.getByRole("tab", { name: /Plans/ })).toHaveAttribute(
+		await expect(canvas.getByRole("tab", { name: /Checks/ })).toHaveAttribute(
 			"aria-selected",
 			"true",
 		);
+		await expect(
+			canvas.getByText(/This project has no check queue/),
+		).toBeVisible();
 	},
 };
 

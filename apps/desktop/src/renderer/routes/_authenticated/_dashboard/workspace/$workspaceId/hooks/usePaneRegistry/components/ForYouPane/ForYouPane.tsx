@@ -4,7 +4,7 @@ import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboa
 import type { OverviewPaneState, OverviewView } from "../../../../types";
 import { useLiveAgents } from "../SessionsPane/hooks/useLiveAgents";
 import { useSessionActions } from "../SessionsPane/hooks/useSessionActions";
-import { CheckQueue } from "./components/CheckQueue";
+import { ChecksTab } from "./components/ChecksTab";
 import type { WaitingRowControl } from "./components/FirstThis";
 import {
 	type ActionMutations,
@@ -246,7 +246,6 @@ export function ForYouPane({
 		showingChecks,
 		!!selected,
 	);
-	const queueStatus = checkQueue.status;
 	const liveCount = checkQueue.reading?.snapshot?.computers.reduce(
 		(sum, computer) =>
 			sum +
@@ -338,28 +337,25 @@ export function ForYouPane({
 				),
 			}
 		: undefined;
-	const checks =
-		queueStatus && queueStatus.state !== "none"
-			? {
-					count: showingChecks
-						? (liveCount ?? checkQueue.count)
-						: (checkQueue.count ?? liveCount ?? null),
-					content: (
-						<CheckQueue
-							status={queueStatus}
-							reading={checkQueue.reading}
-							readError={checkQueue.readError}
-							now={sessions.now}
-							pending={checkQueue.pending}
-							onAllow={checkQueue.allow}
-							onChange={(change) => void checkQueue.change(change)}
-							onOpenLog={(logId) => void checkQueue.openLog(logId)}
-							sessionOf={sessionOf}
-							onOpenPlan={(key) => openPlan(key)}
-						/>
-					),
-				}
-			: undefined;
+	const checks = {
+		count: showingChecks
+			? (liveCount ?? checkQueue.count)
+			: (checkQueue.count ?? liveCount ?? null),
+		content: (
+			<ChecksTab
+				checkQueue={checkQueue}
+				voorman={voorman}
+				planner={planner.state}
+				projectId={forYou.projectId}
+				plans={model.plans}
+				rows={rows}
+				voormanAlive={commands.voormanAlive}
+				now={sessions.now}
+				sessionOf={sessionOf}
+				onOpenPlan={(key) => openPlan(key)}
+			/>
+		),
+	};
 	const openPlan = (key: string | undefined) => {
 		const { plan: _closed, ...rest } = state;
 		onStateChange(key ? { ...rest, plan: key } : rest);

@@ -11,8 +11,8 @@ interface ForYouTabsProps {
 	sessionCount: number;
 	plans: ReactNode;
 	sessions: ReactNode;
-	/** The project's check queue; without one the tab stays away. */
-	checks?: { count: number | null; content: ReactNode };
+	/** Checks and open PRs; the count is absent while there is no queue to count. */
+	checks: { count: number | null; content: ReactNode };
 	/** The reports sessions wrote; without one the tab stays away. */
 	report?: { unread: boolean; content: ReactNode };
 }
@@ -46,10 +46,7 @@ export function ForYouTabs({
 	report,
 }: ForYouTabsProps) {
 	const { t } = useLingui();
-	const shown =
-		(view === "checks" && !checks) || (view === "report" && !report)
-			? "plans"
-			: view;
+	const shown = view === "report" && !report ? "plans" : view;
 	return (
 		<Tabs
 			value={shown}
@@ -67,12 +64,10 @@ export function ForYouTabs({
 					<Trans>Sessions</Trans>
 					<TabCount value={sessionCount} />
 				</TabsTrigger>
-				{checks && (
-					<TabsTrigger value="checks" className={TRIGGER_CLASS}>
-						<Trans context="the tab with the check queue">Checks</Trans>
-						{checks.count !== null && <TabCount value={checks.count} />}
-					</TabsTrigger>
-				)}
+				<TabsTrigger value="checks" className={TRIGGER_CLASS}>
+					<Trans context="the tab with the check queue">Checks</Trans>
+					{checks.count !== null && <TabCount value={checks.count} />}
+				</TabsTrigger>
 				{report && (
 					<TabsTrigger value="report" className={TRIGGER_CLASS}>
 						<Trans context="the tab with the morning report">Report</Trans>
@@ -88,7 +83,7 @@ export function ForYouTabs({
 			</TabsList>
 			<TabsContent value="plans">{plans}</TabsContent>
 			<TabsContent value="sessions">{sessions}</TabsContent>
-			{checks && <TabsContent value="checks">{checks.content}</TabsContent>}
+			<TabsContent value="checks">{checks.content}</TabsContent>
 			{report && <TabsContent value="report">{report.content}</TabsContent>}
 		</Tabs>
 	);

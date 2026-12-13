@@ -5,6 +5,12 @@ import type {
 	CheckQueueReading,
 	CheckQueueStatus,
 } from "../../hooks/useCheckQueue";
+import {
+	type PhasePullRequestInput,
+	pullRequestStatus,
+} from "../../utils/phaseStatus";
+import type { OpenPullRequest } from "./components/OpenPullRequests";
+import type { SharedCause } from "./utils/sharedCausesOf";
 
 export const QUEUE_NOW = Date.parse("2026-03-10T11:00:00Z");
 const iso = (minutesAgo: number) =>
@@ -268,3 +274,136 @@ export const EMPTY_QUEUE = readingOf([
 	},
 	HOME_LAPTOP,
 ]);
+
+const REPO = "example/shop";
+const headOf = (number: number) => `c0ffee${number}a1`;
+
+function openPullRequest(
+	number: number,
+	title: string,
+	phases: number[],
+	detail: Partial<NonNullable<PhasePullRequestInput["detail"]>> = {},
+) {
+	return pullRequestStatus(
+		{
+			number,
+			repo: REPO,
+			phases,
+			confirmed: true,
+			detail: {
+				title,
+				url: `https://github.com/${REPO}/pull/${number}`,
+				state: "open",
+				isDraft: false,
+				headSha: headOf(number),
+				reviewDecision: null,
+				checks: [],
+				mergedAt: null,
+				lastFetchedAt: QUEUE_NOW - 5 * 60_000,
+				...detail,
+			},
+		},
+		{ attempts: [], live: [] },
+	);
+}
+
+const red = [{ name: "ci", status: "failure", url: null }];
+const green = [{ name: "ci", status: "success", url: null }];
+
+const row = (
+	pr: OpenPullRequest["pr"],
+	planKey: string,
+	planTitle: string,
+	canMerge = false,
+): OpenPullRequest => ({
+	pr,
+	planKey,
+	planTitle,
+	canMerge,
+	sharedCause: false,
+});
+
+export const GREEN_PULL_REQUEST = openPullRequest(
+	38,
+	"Search in the customer list",
+	[1],
+	{ checks: green },
+);
+
+/** Green first in the list on purpose: the tab sorts red to the top. */
+export const OPEN_PULL_REQUESTS: OpenPullRequest[] = [
+	row(GREEN_PULL_REQUEST, "customer-search", "Customer search", true),
+	row(
+		openPullRequest(47, "Bulk edit of prices", [2], {
+			checks: [{ name: "ci", status: "pending", url: null }],
+		}),
+		"price-list",
+		"Price list",
+	),
+	row(
+		openPullRequest(36, "Address check at checkout", [5], {
+			checks: green,
+			reviewDecision: "CHANGES_REQUESTED",
+		}),
+		"checkout",
+		"Checkout",
+	),
+	row(
+		openPullRequest(45, "Late fee on a reminder", [4], { checks: red }),
+		"reminder-mails",
+		"Reminder mails",
+	),
+	row(
+		openPullRequest(41, "Invoice export to CSV", [3], { checks: red }),
+		"invoice-export",
+		"Invoice export",
+	),
+	row(
+		openPullRequest(
+			44,
+			"Reminder mails in the language of the customer",
+			[2, 3],
+			{ checks: red },
+		),
+		"reminder-mails",
+		"Reminder mails",
+	),
+];
+
+export const SHARED_CAUSE: SharedCause = {
+	id: "inc_example",
+	numbers: [41, 44, 45],
+	failingStep: "unit",
+	errorSignature: "Test timed out in 5000ms",
+	cause: null,
+	openedAt: QUEUE_NOW - 52 * 60_000,
+	diagnosis: "started",
+};
+
+export const PULL_REQUESTS_ON_ONE_CAUSE: OpenPullRequest[] =
+	OPEN_PULL_REQUESTS.map((item) => ({
+		...item,
+		sharedCause: SHARED_CAUSE.numbers.includes(item.pr.number),
+	}));
+
+const yes = (name: "checks" | "review" | "no-rerun") => ({
+	name,
+	value: "yes" as const,
+	reason: null,
+});
+
+/** The voorman's round in which the green PR may merge. */
+export const VOORMAN_ROUND = {
+	roundAt: new Date(QUEUE_NOW - 10 * 60_000).toISOString(),
+	nextRoundAt: new Date(QUEUE_NOW + 20 * 60_000).toISOString(),
+	pullRequests: [
+		{
+			number: GREEN_PULL_REQUEST.number,
+			repo: REPO,
+			head: headOf(GREEN_PULL_REQUEST.number),
+			conditions: [yes("checks"), yes("review"), yes("no-rerun")],
+			conflict: null,
+			measuredAt: new Date(QUEUE_NOW - 10 * 60_000).toISOString(),
+		},
+	],
+};

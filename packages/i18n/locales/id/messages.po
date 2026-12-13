@@ -1097,6 +1097,9 @@ msgstr "{count, plural, one {menjalankan # perintah} other {menjalankan # perint
 msgid "{count, plural, one {read # file} other {read # files}}"
 msgstr "{count, plural, one {membaca # file} other {membaca # file}}"
 
+msgid "{count, plural, one {Red · # pull request · one cause} other {Red · # pull requests · one cause}}"
+msgstr "{count, plural, other {Merah · # PR · satu penyebab}}"
+
 msgid "{count, plural, one {Removed # automation from its group} other {Removed # automations from their groups}}"
 msgstr "{count, plural, one {# otomatisasi dikeluarkan dari grupnya} other {# otomatisasi dikeluarkan dari grupnya}}"
 
@@ -3698,6 +3701,9 @@ msgstr "Minta {0} memulai ulang"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Minta anggota untuk menambahkan Anda ke kanal ini"
+
+msgid "Ask again"
+msgstr "Tanya lagi"
 
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Minta agen membuat dokumen desain atau laporan. Agen membuat halamannya lalu menerbitkannya."
@@ -14725,6 +14731,9 @@ msgstr "Tidak ada orang yang tercatat"
 msgid "No phase of this plan has started yet."
 msgstr "Belum ada fase dari rencana ini yang dimulai."
 
+msgid "No plan of this project has an open pull request."
+msgstr "Tidak ada rencana proyek ini yang punya PR terbuka."
+
 msgid "No plugins available yet."
 msgstr "Belum ada plugin yang tersedia."
 
@@ -15058,6 +15067,15 @@ msgstr "Tidak ada orang dengan nama itu."
 
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "Tidak ada yang tahu apakah tes sudah mulai. Lihat di Pemeriksaan sebelum mencoba lagi."
+
+msgid "Nobody looks for the cause yet."
+msgstr "Belum ada yang mencari penyebabnya."
+
+msgid "Nobody looks for the cause: the emergency stop is on, so the planner started no session for it."
+msgstr "Tidak ada yang mencari penyebabnya: penghentian darurat aktif, jadi perencana tidak memulai sesi untuk itu."
+
+msgid "Nobody looks for the cause: the planner only reads here, so it started no session for it."
+msgstr "Tidak ada yang mencari penyebabnya: perencana hanya membaca di sini, jadi tidak memulai sesi untuk itu."
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "Belum ada anggota tim Anda yang membagikan otomatisasi."
@@ -15528,6 +15546,9 @@ msgstr "Satu plugin. Setiap agen coding."
 
 msgid "One run takes {average} on average."
 msgstr "Satu proses rata-rata memakan {average}."
+
+msgid "One session looks for the cause. A repair of each pull request apart would do the same work {count} times."
+msgstr "Satu sesi mencari penyebabnya. Memperbaiki tiap PR satu per satu akan mengulang pekerjaan yang sama {count} kali."
 
 msgid "One step left"
 msgstr "Tinggal satu langkah"
@@ -16072,6 +16093,9 @@ msgstr "Buka pull request #{0}"
 
 msgid "Open pull request options"
 msgstr "Buka opsi pull request"
+
+msgid "Open pull requests · {count}"
+msgstr "PR terbuka · {count}"
 
 msgid "Open recent"
 msgstr "Buka yang terbaru"
@@ -19742,6 +19766,9 @@ msgstr "Berjalan saat Anda tidur"
 msgid "Same as Switch Workspace"
 msgstr "Sama seperti “Ganti workspace”"
 
+msgid "Same cause, see above"
+msgstr "Penyebab sama, lihat di atas"
+
 msgid "Same session"
 msgstr "Sesi yang sama"
 
@@ -23006,8 +23033,14 @@ msgstr "Host melaporkan pembaruan yang gagal."
 msgid "The host service did not give the plans. Actions and questions still show."
 msgstr "Layanan host tidak memberikan rencana. Aksi dan pertanyaan tetap ditampilkan."
 
+msgid "The host service did not say whether this project has a check queue: {reason}"
+msgstr "Layanan host tidak memberi tahu apakah proyek ini punya antrean pemeriksaan: {reason}"
+
 msgid "The host service does not answer"
 msgstr "Layanan host tidak merespons"
+
+msgid "The host service does not answer, so nobody knows whether this project has a check queue."
+msgstr "Layanan host tidak menjawab, jadi tidak ada yang tahu apakah proyek ini punya antrean pemeriksaan."
 
 msgid "The host service does not answer, so plan, checks and worktree are missing. Agent status and ports stay live."
 msgstr "Layanan host tidak merespons, jadi rencana, check, dan worktree tidak tersedia. Status agen dan port tetap live."
@@ -23290,6 +23323,9 @@ msgstr "Titik awal booting sebuah workspace cloud — sebuah image dasar, atau s
 
 msgid "The status file of this session is not readable."
 msgstr "File status sesi ini tidak dapat dibaca."
+
+msgid "The step {step} fails in all of them with the same error, since {since}."
+msgstr "Langkah {step} gagal di semuanya dengan galat yang sama, sejak {since}."
 
 msgid "the target host"
 msgstr "host tujuan"
@@ -23656,6 +23692,9 @@ msgstr "Host ini terlalu lama untuk memulai ulang pemeriksaan. Perbarui aplikasi
 
 msgid "This host needs an update"
 msgstr "Host ini perlu diperbarui"
+
+msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
+msgstr "Layanan host ini terlalu lama untuk menampilkan antrean pemeriksaan. Perbarui aplikasi Paradev di komputer yang menjalankannya."
 
 msgid "This invitation has already been accepted."
 msgstr "Undangan ini sudah diterima."

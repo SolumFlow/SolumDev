@@ -1091,6 +1091,9 @@ msgstr "{count, plural, one {виконано # команду} few {викон�
 msgid "{count, plural, one {read # file} other {read # files}}"
 msgstr "{count, plural, one {прочитано # файл} few {прочитано # файли} many {прочитано # файлів} other {прочитано # файлу}}"
 
+msgid "{count, plural, one {Red · # pull request · one cause} other {Red · # pull requests · one cause}}"
+msgstr "{count, plural, one {Червоний · # PR · одна причина} few {Червоні · # PR · одна причина} many {Червоні · # PR · одна причина} other {Червоні · # PR · одна причина}}"
+
 msgid "{count, plural, one {Removed # automation from its group} other {Removed # automations from their groups}}"
 msgstr "{count, plural, one {# автоматизацію прибрано з групи} few {# автоматизації прибрано з груп} many {# автоматизацій прибрано з груп} other {# автоматизації прибрано з груп}}"
 
@@ -3692,6 +3695,9 @@ msgstr "Попросити {0} почати знову"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Попросіть учасника додати вас до цього каналу"
+
+msgid "Ask again"
+msgstr "Запитати знову"
 
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Попросіть агента підготувати дизайн-документ або звіт. Він створить сторінку й опублікує її."
@@ -14719,6 +14725,9 @@ msgstr "Особу не записано"
 msgid "No phase of this plan has started yet."
 msgstr "Жодна фаза цього плану ще не почалася."
 
+msgid "No plan of this project has an open pull request."
+msgstr "Жоден план цього проєкту не має відкритого PR."
+
 msgid "No plugins available yet."
 msgstr "Доступних плагінів ще немає."
 
@@ -15052,6 +15061,15 @@ msgstr "Тут немає нікого з таким ім'ям."
 
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "Ніхто не знає, чи почався тест. Подивіться в Перевірках, перш ніж пробувати знову."
+
+msgid "Nobody looks for the cause yet."
+msgstr "Причину поки ніхто не шукає."
+
+msgid "Nobody looks for the cause: the emergency stop is on, so the planner started no session for it."
+msgstr "Причину ніхто не шукає: увімкнено аварійну зупинку, тому планувальник не запустив для цього сесію."
+
+msgid "Nobody looks for the cause: the planner only reads here, so it started no session for it."
+msgstr "Причину ніхто не шукає: планувальник тут лише читає, тому не запустив для цього сесію."
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "Ніхто з вашої команди ще не поділився автоматизаціями."
@@ -15522,6 +15540,9 @@ msgstr "Один плагін. Кожен кодинг-агент."
 
 msgid "One run takes {average} on average."
 msgstr "Один запуск у середньому триває {average}."
+
+msgid "One session looks for the cause. A repair of each pull request apart would do the same work {count} times."
+msgstr "Одна сесія шукає причину. Лагодити кожен PR окремо означало б зробити ту саму роботу {count} разів."
 
 msgid "One step left"
 msgstr "Залишився один крок"
@@ -16066,6 +16087,9 @@ msgstr "Відкрити пул-реквест #{0}"
 
 msgid "Open pull request options"
 msgstr "Відкрити параметри пул-реквесту"
+
+msgid "Open pull requests · {count}"
+msgstr "Відкриті PR · {count}"
 
 msgid "Open recent"
 msgstr "Відкрити нещодавні"
@@ -19736,6 +19760,9 @@ msgstr "Працює, поки ви спите"
 msgid "Same as Switch Workspace"
 msgstr "Те саме, що «Змінити робочий простір»"
 
+msgid "Same cause, see above"
+msgstr "Та сама причина, див. вище"
+
 msgid "Same session"
 msgstr "Той самий сеанс"
 
@@ -23000,8 +23027,14 @@ msgstr "Хост повідомив про невдале оновлення."
 msgid "The host service did not give the plans. Actions and questions still show."
 msgstr "Служба хоста не надала плани. Дії та запитання все одно показуються."
 
+msgid "The host service did not say whether this project has a check queue: {reason}"
+msgstr "Служба хоста не повідомила, чи має цей проєкт чергу перевірок: {reason}"
+
 msgid "The host service does not answer"
 msgstr "Служба хоста не відповідає"
+
+msgid "The host service does not answer, so nobody knows whether this project has a check queue."
+msgstr "Служба хоста не відповідає, тож невідомо, чи має цей проєкт чергу перевірок."
 
 msgid "The host service does not answer, so plan, checks and worktree are missing. Agent status and ports stay live."
 msgstr "Хост-сервіс не відповідає, тож план, перевірки та worktree недоступні. Статус агента і порти залишаються актуальними."
@@ -23284,6 +23317,9 @@ msgstr "Початкова точка, з якої завантажується 
 
 msgid "The status file of this session is not readable."
 msgstr "Файл статусу цього сеансу не читається."
+
+msgid "The step {step} fails in all of them with the same error, since {since}."
+msgstr "Крок {step} падає в усіх з тією самою помилкою, з {since}."
 
 msgid "the target host"
 msgstr "цільовий хост"
@@ -23650,6 +23686,9 @@ msgstr "Цей хост застарий, щоб перезапустити пе
 
 msgid "This host needs an update"
 msgstr "Цей хост потребує оновлення"
+
+msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
+msgstr "Ця служба хоста застара, щоб показати чергу перевірок. Оновіть застосунок Paradev на комп'ютері, де вона працює."
 
 msgid "This invitation has already been accepted."
 msgstr "Це запрошення вже прийнято."

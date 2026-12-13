@@ -1097,6 +1097,9 @@ msgstr "{count, plural, one {명령 #개 실행} other {명령 #개 실행}}"
 msgid "{count, plural, one {read # file} other {read # files}}"
 msgstr "{count, plural, one {파일 #개 읽음} other {파일 #개 읽음}}"
 
+msgid "{count, plural, one {Red · # pull request · one cause} other {Red · # pull requests · one cause}}"
+msgstr "{count, plural, other {빨간색 · PR #건 · 원인 하나}}"
+
 msgid "{count, plural, one {Removed # automation from its group} other {Removed # automations from their groups}}"
 msgstr "{count, plural, one {자동화 #개를 그룹에서 제거했습니다} other {자동화 #개를 그룹에서 제거했습니다}}"
 
@@ -3698,6 +3701,9 @@ msgstr "{0}에게 다시 시작 요청"
 
 msgid "Ask a member to add you to this channel"
 msgstr "멤버에게 이 채널에 추가해 달라고 요청하세요"
+
+msgid "Ask again"
+msgstr "다시 묻기"
 
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "에이전트에게 디자인 문서나 보고서를 요청하세요. 페이지를 만들고 게시합니다."
@@ -14725,6 +14731,9 @@ msgstr "기록된 사용자 없음"
 msgid "No phase of this plan has started yet."
 msgstr "이 계획의 단계가 아직 시작되지 않았습니다."
 
+msgid "No plan of this project has an open pull request."
+msgstr "이 프로젝트의 플랜 중 열린 PR이 있는 것은 없습니다."
+
 msgid "No plugins available yet."
 msgstr "아직 사용할 수 있는 플러그인이 없습니다."
 
@@ -15058,6 +15067,15 @@ msgstr "그런 이름을 가진 사람이 없습니다."
 
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "테스트가 시작됐는지 아무도 모릅니다. 다시 시도하기 전에 검사를 확인하세요."
+
+msgid "Nobody looks for the cause yet."
+msgstr "아직 아무도 원인을 찾고 있지 않습니다."
+
+msgid "Nobody looks for the cause: the emergency stop is on, so the planner started no session for it."
+msgstr "아무도 원인을 찾고 있지 않습니다. 비상 정지가 켜져 있어 플래너가 이를 위한 세션을 시작하지 않았습니다."
+
+msgid "Nobody looks for the cause: the planner only reads here, so it started no session for it."
+msgstr "아무도 원인을 찾고 있지 않습니다. 여기서 플래너는 읽기만 하므로 이를 위한 세션을 시작하지 않았습니다."
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "아직 팀에서 공유한 자동화가 없습니다."
@@ -15528,6 +15546,9 @@ msgstr "하나의 플러그인. 모든 코딩 에이전트."
 
 msgid "One run takes {average} on average."
 msgstr "한 번 실행에 평균 {average} 걸립니다."
+
+msgid "One session looks for the cause. A repair of each pull request apart would do the same work {count} times."
+msgstr "세션 하나가 원인을 찾고 있습니다. PR을 하나씩 따로 수리하면 같은 작업을 {count}번 하게 됩니다."
 
 msgid "One step left"
 msgstr "한 단계 남았습니다"
@@ -16072,6 +16093,9 @@ msgstr "풀 리퀘스트 #{0} 열기"
 
 msgid "Open pull request options"
 msgstr "풀 리퀘스트 옵션 열기"
+
+msgid "Open pull requests · {count}"
+msgstr "열린 PR · {count}"
 
 msgid "Open recent"
 msgstr "최근 항목 열기"
@@ -19742,6 +19766,9 @@ msgstr "잠든 사이에도 실행"
 msgid "Same as Switch Workspace"
 msgstr "‘워크스페이스 전환’과(와) 동일"
 
+msgid "Same cause, see above"
+msgstr "같은 원인, 위 참조"
+
 msgid "Same session"
 msgstr "같은 세션"
 
@@ -23006,8 +23033,14 @@ msgstr "호스트가 업데이트 실패를 보고했습니다."
 msgid "The host service did not give the plans. Actions and questions still show."
 msgstr "호스트 서비스가 계획 정보를 주지 않았습니다. 동작과 질문은 계속 표시됩니다."
 
+msgid "The host service did not say whether this project has a check queue: {reason}"
+msgstr "호스트 서비스가 이 프로젝트에 검사 대기열이 있는지 알려주지 않았습니다: {reason}"
+
 msgid "The host service does not answer"
 msgstr "호스트 서비스가 응답하지 않습니다"
+
+msgid "The host service does not answer, so nobody knows whether this project has a check queue."
+msgstr "호스트 서비스가 응답하지 않아 이 프로젝트에 검사 대기열이 있는지 알 수 없습니다."
 
 msgid "The host service does not answer, so plan, checks and worktree are missing. Agent status and ports stay live."
 msgstr "호스트 서비스가 응답하지 않아 계획, 검사, worktree가 없습니다. 에이전트 상태와 포트는 계속 실시간으로 표시됩니다."
@@ -23290,6 +23323,9 @@ msgstr "클라우드 워크스페이스가 부팅되는 시작점입니다 — �
 
 msgid "The status file of this session is not readable."
 msgstr "이 세션의 상태 파일을 읽을 수 없습니다."
+
+msgid "The step {step} fails in all of them with the same error, since {since}."
+msgstr "{step} 단계가 {since}부터 모두에서 같은 오류로 실패하고 있습니다."
 
 msgid "the target host"
 msgstr "대상 호스트"
@@ -23656,6 +23692,9 @@ msgstr "이 호스트는 너무 오래되어 검사를 다시 시작할 수 없�
 
 msgid "This host needs an update"
 msgstr "이 호스트에 업데이트가 필요합니다"
+
+msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
+msgstr "이 호스트 서비스는 너무 오래되어 검사 대기열을 표시할 수 없습니다. 실행 중인 컴퓨터에서 Paradev 앱을 업데이트하세요."
 
 msgid "This invitation has already been accepted."
 msgstr "이 초대는 이미 수락되었습니다."

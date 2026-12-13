@@ -12,6 +12,11 @@ export type CheckQueueStatus = HostStatus extends infer Each
 		? Omit<Each, "canRetest"> & { canRetest?: boolean }
 		: never
 	: never;
+/** Why there is no queue to show when the host gave no status of its own. */
+export type CheckQueueAbsence =
+	| { state: "old-host" }
+	| { state: "unreadable"; message: string | null };
+export type CheckQueueView = CheckQueueStatus | CheckQueueAbsence;
 export type CheckQueueReading = Omit<HostReading, "retests"> & {
 	retests?: HostReading["retests"];
 };

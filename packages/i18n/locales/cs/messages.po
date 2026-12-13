@@ -1097,6 +1097,9 @@ msgstr "{count, plural, one {spuštěn # příkaz} few {spuštěny # příkazy} 
 msgid "{count, plural, one {read # file} other {read # files}}"
 msgstr "{count, plural, one {přečten # soubor} few {přečteny # soubory} many {přečteno # souboru} other {přečteno # souborů}}"
 
+msgid "{count, plural, one {Red · # pull request · one cause} other {Red · # pull requests · one cause}}"
+msgstr "{count, plural, one {Červený · # PR · jedna příčina} few {Červené · # PR · jedna příčina} many {Červené · # PR · jedna příčina} other {Červené · # PR · jedna příčina}}"
+
 msgid "{count, plural, one {Removed # automation from its group} other {Removed # automations from their groups}}"
 msgstr "{count, plural, one {# automatizace odebrána ze skupiny} few {# automatizace odebrány ze skupin} many {# automatizace odebráno ze skupin} other {# automatizací odebráno ze skupin}}"
 
@@ -3698,6 +3701,9 @@ msgstr "Požádat {0} o restart"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Požádejte člena, aby vás do kanálu přidal"
+
+msgid "Ask again"
+msgstr "Zeptat se znovu"
 
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Požádejte agenta o designový dokument nebo report. Vytvoří stránku a publikuje ji."
@@ -14725,6 +14731,9 @@ msgstr "Osoba nezaznamenána"
 msgid "No phase of this plan has started yet."
 msgstr "Žádná fáze tohoto plánu zatím nezačala."
 
+msgid "No plan of this project has an open pull request."
+msgstr "Žádný plán tohoto projektu nemá otevřený PR."
+
 msgid "No plugins available yet."
 msgstr "Zatím nejsou k dispozici žádné pluginy."
 
@@ -15058,6 +15067,15 @@ msgstr "Nikdo takový tu není."
 
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "Nikdo neví, jestli test začal. Než to zkusíte znovu, podívejte se do Kontrol."
+
+msgid "Nobody looks for the cause yet."
+msgstr "Příčinu zatím nikdo nehledá."
+
+msgid "Nobody looks for the cause: the emergency stop is on, so the planner started no session for it."
+msgstr "Příčinu nikdo nehledá: nouzové zastavení je zapnuté, takže plánovač pro ni nespustil žádnou relaci."
+
+msgid "Nobody looks for the cause: the planner only reads here, so it started no session for it."
+msgstr "Příčinu nikdo nehledá: plánovač zde jen čte, takže pro ni nespustil žádnou relaci."
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "Nikdo z vašeho týmu zatím nesdílel automatizace."
@@ -15528,6 +15546,9 @@ msgstr "Jeden plugin. Každý programovací agent."
 
 msgid "One run takes {average} on average."
 msgstr "Jeden běh trvá průměrně {average}."
+
+msgid "One session looks for the cause. A repair of each pull request apart would do the same work {count} times."
+msgstr "Příčinu hledá jedna relace. Oprava každého PR zvlášť by udělala stejnou práci {count}krát."
 
 msgid "One step left"
 msgstr "Zbývá jeden krok"
@@ -16072,6 +16093,9 @@ msgstr "Otevřít pull request #{0}"
 
 msgid "Open pull request options"
 msgstr "Otevřít možnosti pull requestu"
+
+msgid "Open pull requests · {count}"
+msgstr "Otevřené PR · {count}"
 
 msgid "Open recent"
 msgstr "Otevřít nedávné"
@@ -19742,6 +19766,9 @@ msgstr "Běží, i když spíte"
 msgid "Same as Switch Workspace"
 msgstr "Stejné jako „Přepnout pracovní prostor“"
 
+msgid "Same cause, see above"
+msgstr "Stejná příčina, viz výše"
+
 msgid "Same session"
 msgstr "Stejná relace"
 
@@ -23006,8 +23033,14 @@ msgstr "Hostitel nahlásil neúspěšnou aktualizaci."
 msgid "The host service did not give the plans. Actions and questions still show."
 msgstr "Služba hostitele neposkytla plány. Akce a otázky se stále zobrazují."
 
+msgid "The host service did not say whether this project has a check queue: {reason}"
+msgstr "Host service neřekla, zda má tento projekt frontu kontrol: {reason}"
+
 msgid "The host service does not answer"
 msgstr "Hostitelská služba neodpovídá"
+
+msgid "The host service does not answer, so nobody knows whether this project has a check queue."
+msgstr "Host service neodpovídá, takže nikdo neví, zda má tento projekt frontu kontrol."
 
 msgid "The host service does not answer, so plan, checks and worktree are missing. Agent status and ports stay live."
 msgstr "Hostitelská služba neodpovídá, proto chybí plán, kontroly a worktree. Stav agenta a porty zůstávají aktuální."
@@ -23290,6 +23323,9 @@ msgstr "Výchozí bod, ze kterého se spouští cloudový pracovní prostor — 
 
 msgid "The status file of this session is not readable."
 msgstr "Stavový soubor této relace nelze přečíst."
+
+msgid "The step {step} fails in all of them with the same error, since {since}."
+msgstr "Krok {step} selhává ve všech se stejnou chybou, od {since}."
 
 msgid "the target host"
 msgstr "cílový host"
@@ -23656,6 +23692,9 @@ msgstr "Tento host je příliš starý na opětovné spuštění kontroly. Aktua
 
 msgid "This host needs an update"
 msgstr "Tento host potřebuje aktualizaci"
+
+msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
+msgstr "Tato host service je příliš stará na zobrazení fronty kontrol. Aktualizujte aplikaci Paradev na počítači, kde běží."
 
 msgid "This invitation has already been accepted."
 msgstr "Tato pozvánka už byla přijata."

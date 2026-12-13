@@ -1097,6 +1097,9 @@ msgstr "{count, plural, one {executou # comando} other {executou # comandos}}"
 msgid "{count, plural, one {read # file} other {read # files}}"
 msgstr "{count, plural, one {leu # arquivo} other {leu # arquivos}}"
 
+msgid "{count, plural, one {Red · # pull request · one cause} other {Red · # pull requests · one cause}}"
+msgstr "{count, plural, one {Vermelha · # PR · uma causa} other {Vermelhas · # PRs · uma causa}}"
+
 msgid "{count, plural, one {Removed # automation from its group} other {Removed # automations from their groups}}"
 msgstr "{count, plural, one {# automação removida do grupo} other {# automações removidas dos grupos}}"
 
@@ -3698,6 +3701,9 @@ msgstr "Pedir para {0} recomeçar"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Peça a um membro para adicionar você a este canal"
+
+msgid "Ask again"
+msgstr "Perguntar de novo"
 
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Peça a um agente um documento de design ou um relatório. Ele cria a página e publica."
@@ -14725,6 +14731,9 @@ msgstr "Nenhuma pessoa registrada"
 msgid "No phase of this plan has started yet."
 msgstr "Nenhuma fase deste plano começou ainda."
 
+msgid "No plan of this project has an open pull request."
+msgstr "Nenhum plano deste projeto tem uma PR aberta."
+
 msgid "No plugins available yet."
 msgstr "Nenhum plugin disponível ainda."
 
@@ -15058,6 +15067,15 @@ msgstr "Ninguém por aqui com esse nome."
 
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "Ninguém sabe se o teste começou. Veja em Verificações antes de tentar de novo."
+
+msgid "Nobody looks for the cause yet."
+msgstr "Ninguém procura a causa ainda."
+
+msgid "Nobody looks for the cause: the emergency stop is on, so the planner started no session for it."
+msgstr "Ninguém procura a causa: a parada de emergência está ativa, então o planejador não iniciou sessão para isso."
+
+msgid "Nobody looks for the cause: the planner only reads here, so it started no session for it."
+msgstr "Ninguém procura a causa: aqui o planejador só lê, então não iniciou sessão para isso."
 
 msgid "Nobody on your team has shared automations yet."
 msgstr "Ninguém da sua equipe compartilhou automações ainda."
@@ -15528,6 +15546,9 @@ msgstr "Um plugin. Todos os agentes de código."
 
 msgid "One run takes {average} on average."
 msgstr "Uma execução leva em média {average}."
+
+msgid "One session looks for the cause. A repair of each pull request apart would do the same work {count} times."
+msgstr "Uma sessão procura a causa. Reparar cada PR separadamente faria o mesmo trabalho {count} vezes."
 
 msgid "One step left"
 msgstr "Falta um passo"
@@ -16072,6 +16093,9 @@ msgstr "Abrir o pull request #{0}"
 
 msgid "Open pull request options"
 msgstr "Abrir opções do pull request"
+
+msgid "Open pull requests · {count}"
+msgstr "PRs abertas · {count}"
 
 msgid "Open recent"
 msgstr "Abrir recente"
@@ -19742,6 +19766,9 @@ msgstr "Roda enquanto você dorme"
 msgid "Same as Switch Workspace"
 msgstr "Igual a “Trocar de área de trabalho”"
 
+msgid "Same cause, see above"
+msgstr "Mesma causa, veja acima"
+
 msgid "Same session"
 msgstr "Mesma sessão"
 
@@ -23006,8 +23033,14 @@ msgstr "O host relatou uma falha na atualização."
 msgid "The host service did not give the plans. Actions and questions still show."
 msgstr "O serviço de host não forneceu os planos. Ações e perguntas continuam aparecendo."
 
+msgid "The host service did not say whether this project has a check queue: {reason}"
+msgstr "O serviço de host não disse se este projeto tem fila de verificações: {reason}"
+
 msgid "The host service does not answer"
 msgstr "O serviço do host não responde"
+
+msgid "The host service does not answer, so nobody knows whether this project has a check queue."
+msgstr "O serviço de host não responde, então ninguém sabe se este projeto tem fila de verificações."
 
 msgid "The host service does not answer, so plan, checks and worktree are missing. Agent status and ports stay live."
 msgstr "O serviço de host não responde, então plano, verificações e worktree estão ausentes. O status do agente e as portas continuam ao vivo."
@@ -23290,6 +23323,9 @@ msgstr "O ponto de partida a partir do qual uma área de trabalho na nuvem inici
 
 msgid "The status file of this session is not readable."
 msgstr "O arquivo de status desta sessão está ilegível."
+
+msgid "The step {step} fails in all of them with the same error, since {since}."
+msgstr "A etapa {step} falha em todas com o mesmo erro, desde {since}."
 
 msgid "the target host"
 msgstr "o host de destino"
@@ -23656,6 +23692,9 @@ msgstr "Este host é antigo demais para reiniciar uma verificação. Atualize o 
 
 msgid "This host needs an update"
 msgstr "Este host precisa de atualização"
+
+msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
+msgstr "Este serviço de host é antigo demais para mostrar uma fila de verificações. Atualize o app Paradev no computador que o executa."
 
 msgid "This invitation has already been accepted."
 msgstr "Este convite já foi aceito."
