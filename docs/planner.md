@@ -57,6 +57,10 @@ coordinator that runs now has not finished a round of its own (after it was turn
 a restart, or when its last round is older than the oldest data it accepts), the data of the
 project is old, the project's script is not trusted, or the host service does not answer.
 
+For a project the planner does not read, the tab says so and shows Running now only: there is
+no order to show. While the coordinator works on its first round, the pane asks for the board
+every two seconds for at most ninety seconds, then every minute as usual.
+
 "Turn on: watches" sets `read-only`, "Turn the planner off" sets `off`. In simulation the tab
 shows the fictive projects and no switch.
 
