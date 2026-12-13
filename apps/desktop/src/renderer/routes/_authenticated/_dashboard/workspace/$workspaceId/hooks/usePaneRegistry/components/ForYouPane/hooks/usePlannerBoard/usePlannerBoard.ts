@@ -3,9 +3,10 @@ import { errorMessage } from "@superset/i18n/errors";
 import { toast } from "@superset/ui/sonner";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useRef } from "react";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+import { awaitsOwnRound } from "../../utils/plannerLists";
 
 type Outputs = inferRouterOutputs<AppRouter>["planner"];
 type Inputs = inferRouterInputs<AppRouter>["planner"];
@@ -15,6 +16,8 @@ export type PlannerPhase = PlannerBoardData["phases"][number];
 export type PlannerReason = PlannerPhase["reason"];
 
 const REFRESH_MS = 60_000;
+const FIRST_ROUND_REFRESH_MS = 2_000;
+const FIRST_ROUND_WAIT_MS = 90_000;
 
 export function plannerBoardKey(hostUrl: string | null | undefined) {
 	return ["planner-board", hostUrl] as const;
@@ -68,6 +71,7 @@ export function usePlannerBoard(): {
 	const { activeHostUrl } = useLocalHostService();
 	const queryClient = useQueryClient();
 	const key = plannerBoardKey(activeHostUrl);
+	const waitsSince = useRef<number | null>(null);
 	const board = useQuery({
 		queryKey: key,
 		enabled: !!activeHostUrl,
@@ -82,7 +86,20 @@ export function usePlannerBoard(): {
 				throw error;
 			}
 		},
-		refetchInterval: REFRESH_MS,
+		refetchInterval: ({ state }) => {
+			const waits =
+				!!state.data &&
+				state.data !== UNSUPPORTED &&
+				awaitsOwnRound(state.data);
+			if (!waits) {
+				waitsSince.current = null;
+				return REFRESH_MS;
+			}
+			waitsSince.current ??= Date.now();
+			return Date.now() - waitsSince.current < FIRST_ROUND_WAIT_MS
+				? FIRST_ROUND_REFRESH_MS
+				: REFRESH_MS;
+		},
 		refetchIntervalInBackground: false,
 	});
 

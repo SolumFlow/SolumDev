@@ -4,6 +4,7 @@ import type {
 	PlannerPhase,
 } from "../../hooks/usePlannerBoard";
 import {
+	awaitsOwnRound,
 	holdsStarts,
 	phaseRef,
 	plannerConditionOf,
@@ -239,6 +240,16 @@ describe("plannerConditionOf", () => {
 			problem: null,
 		});
 		expect(holdsStarts(behind)).toBe(true);
+	});
+
+	test("the pane waits for the first round of a planner that runs, not for one that could not start", () => {
+		const waiting = {
+			...board(),
+			rounds: { lastAt: null, lastOkAt: null, fresh: false },
+		} as unknown as PlannerBoardData;
+		expect(awaitsOwnRound(waiting)).toBe(true);
+		expect(awaitsOwnRound({ ...waiting, problem: "no lease" })).toBe(false);
+		expect(awaitsOwnRound(board())).toBe(false);
 	});
 
 	test("a host from before the board said whether its order is fresh is taken at its word", () => {
