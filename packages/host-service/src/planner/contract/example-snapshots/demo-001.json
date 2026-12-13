@@ -1,0 +1,41 @@
+{
+	"version": 1,
+	"projectId": "crm-test",
+	"snapshotId": "demo-001",
+	"measuredAt": "2026-12-13T12:00:00Z",
+	"baseSha": "1111111111111111111111111111111111111111",
+	"sources": { "plan": "ok", "linear": "ok", "git": "ok", "sessions": "ok" },
+	"plans": [
+		{
+			"id": "P",
+			"status": "In Progress",
+			"phases": [
+				{
+					"id": "F1",
+					"status": "In Review",
+					"dependsOn": [],
+					"files": ["inbox.ts"],
+					"pr": 101,
+					"work": "review"
+				},
+				{
+					"id": "F2",
+					"status": "Todo",
+					"dependsOn": [],
+					"files": ["inbox.ts"],
+					"pr": null,
+					"work": "none"
+				},
+				{
+					"id": "F3",
+					"status": "Todo",
+					"dependsOn": [],
+					"files": ["taal.ts"],
+					"pr": null,
+					"work": "none"
+				}
+			]
+		}
+	],
+	"legacy": { "candidate": null, "reason": "file_conflict" }
+}

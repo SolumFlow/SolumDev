@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
 import type { PlannerConfig } from "../config/planner-config";
-import demo from "../contract/examples/demo-001.json";
+import demo from "../contract/example-snapshots/demo-001.json";
 import {
 	ASSIGNMENT_WEEKLY_USAGE_TABLE,
 	capacityFromWeeklyUsage,

@@ -2,7 +2,7 @@ import { afterAll, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import demo from "../contract/examples/demo-001.json";
+import demo from "../contract/example-snapshots/demo-001.json";
 import {
 	createSimulatedPlanner,
 	type SimulatedPlanner,
