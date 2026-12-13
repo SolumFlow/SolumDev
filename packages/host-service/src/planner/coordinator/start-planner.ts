@@ -117,6 +117,10 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 				organizationId: options.organizationId,
 				mode: config.mode,
 			},
+			holderIsGone: (current) =>
+				current.holder.startsWith(`${hostname()}:`) &&
+				current.pid !== process.pid &&
+				!processIsAlive(current.pid),
 			config,
 			reader,
 			projectIds: async () => [...handle.projectIds],
@@ -160,4 +164,14 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 		options.log?.("planner failed to start", error);
 	});
 	return handle;
+}
+
+function processIsAlive(pid: number): boolean {
+	if (!Number.isInteger(pid) || pid <= 0) return true;
+	try {
+		process.kill(pid, 0);
+		return true;
+	} catch (error) {
+		return (error as NodeJS.ErrnoException).code !== "ESRCH";
+	}
 }

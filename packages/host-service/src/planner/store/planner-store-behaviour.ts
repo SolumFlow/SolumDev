@@ -141,6 +141,30 @@ export const STORE_CASES: Record<
 		db.close();
 	},
 
+	"a holder whose process is gone is replaced at once, a live one is not":
+		async (open, check) => {
+			const db = await open();
+			migratePlannerDatabase(db, 0);
+			const first = acquireLease(db, holder("a"), 0, 5_000) as number;
+			check(
+				acquireLease(db, holder("b"), 1_000, 5_000, () => false) === null,
+				"a live holder keeps its lease",
+			);
+			const taken = acquireLease(
+				db,
+				holder("b"),
+				1_000,
+				5_000,
+				(current) => current.holder === "a",
+			);
+			check(
+				taken === first + 1,
+				"the gone holder is replaced with a new generation",
+			);
+			check(readLease(db)?.holder === "b", "b holds it");
+			db.close();
+		},
+
 	"the same choice twice gives one row": async (open, check) => {
 		const db = await open();
 		migratePlannerDatabase(db, 0);
