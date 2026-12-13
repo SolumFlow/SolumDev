@@ -47,13 +47,15 @@ For you opens on the Planner tab. It answers two questions.
   with what the user can do about each group.
 
 Where a project calls a phase running and the app sees no session on it, the tab lists the
-phase as work nobody is on.
+phase as work nobody is on. It says so only for a phase the app's own plan list has.
 
 A start on a row is the user's own act and goes through the route the plan list uses; the
-planner starts nothing. When the order may be wrong, a notice says why and no row offers a
-start: the coordinator missed its heartbeat, the database is from another version, the data
-of the project is old, the project's script is not trusted, or the host service does not
-answer.
+planner starts nothing. That route acts on the first open phase of a plan, so only the row of
+that phase offers it. When the order may be wrong, a notice says why and no row offers a
+start: the coordinator missed its heartbeat, the database is from another version, the
+coordinator that runs now has not finished a round of its own (after it was turned on, after
+a restart, or when its last round is older than the oldest data it accepts), the data of the
+project is old, the project's script is not trusted, or the host service does not answer.
 
 "Turn on: watches" sets `read-only`, "Turn the planner off" sets `off`. In simulation the tab
 shows the fictive projects and no switch.
