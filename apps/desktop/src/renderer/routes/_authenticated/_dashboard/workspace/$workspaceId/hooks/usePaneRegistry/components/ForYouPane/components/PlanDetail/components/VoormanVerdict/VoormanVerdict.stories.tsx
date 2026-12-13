@@ -122,7 +122,9 @@ export const AskedAndWaiting: Story = {
 	},
 	play: async ({ canvasElement }) => {
 		await expect(
-			within(canvasElement).getByRole("button", { name: "Reassess" }),
+			within(canvasElement).getByRole("button", {
+				name: "Comes in his next round",
+			}),
 		).toBeDisabled();
 	},
 };

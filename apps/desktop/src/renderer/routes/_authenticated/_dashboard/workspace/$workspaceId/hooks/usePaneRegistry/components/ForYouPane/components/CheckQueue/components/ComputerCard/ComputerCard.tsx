@@ -1,11 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import {
-	formatClockTime,
-	formatCompactRelativeTime,
-	formatNumber,
-} from "@superset/i18n/format";
+import { formatClockTime, formatList } from "@superset/i18n/format";
 import { cn } from "@superset/ui/utils";
-import { ResourceSparkline } from "renderer/routes/_authenticated/components/ResourceSparkline";
+import { toneChipClass } from "../../../../../SessionsPane/utils/sessionTone";
 import type {
 	CheckQueueComputer,
 	CheckQueueLane,
@@ -13,11 +9,12 @@ import type {
 	CheckQueueMetricPoint,
 	PendingChange,
 } from "../../../../hooks/useCheckQueue";
+import { ForYouCard } from "../../../ForYouCard";
+import type { CheckContextLookup } from "../CheckContext";
+import { ComputerMeter } from "../ComputerMeter";
 import { type QueueEntryMoves, QueueEntryRow } from "../QueueEntryRow";
 import { RecentChecks } from "../RecentChecks";
 import { HoursLine } from "./components/HoursLine";
-
-export const LOW_DISK_FRACTION = 0.1;
 
 interface ComputerCardProps {
 	computer: CheckQueueComputer;
@@ -30,16 +27,8 @@ interface ComputerCardProps {
 	canMove: boolean;
 	canCancel: boolean;
 	onOpenLog: ((logId: string) => void) | null;
+	lookup: CheckContextLookup;
 }
-
-const percent = (value: number) =>
-	formatNumber(value / 100, { style: "percent", maximumFractionDigits: 0 });
-const gigabytes = (bytes: number) =>
-	formatNumber(bytes / 1e9, {
-		style: "unit",
-		unit: "gigabyte",
-		maximumFractionDigits: 0,
-	});
 
 function movesFor(
 	lane: CheckQueueLane,
@@ -73,7 +62,7 @@ function movesFor(
 	};
 }
 
-/** One check computer: how busy it is, what runs on it, what waits, what just finished. */
+/** One check computer: its name and load, what runs on it, what waits, what just finished. */
 export function ComputerCard({
 	computer,
 	history,
@@ -84,6 +73,7 @@ export function ComputerCard({
 	canMove,
 	canCancel,
 	onOpenLog,
+	lookup,
 }: ComputerCardProps) {
 	const { t } = useLingui();
 	const measuredAt = Date.parse(computer.measuredAt);
@@ -92,150 +82,124 @@ export function ComputerCard({
 		? formatClockTime(measuredAt)
 		: null;
 	const reason = computer.error ?? "";
-	const updated = Number.isFinite(measuredAt)
-		? formatCompactRelativeTime(measuredAt, now)
-		: null;
-	const lowDisk =
-		!!metrics &&
-		metrics.diskTotalBytes > 0 &&
-		metrics.diskFreeBytes / metrics.diskTotalBytes < LOW_DISK_FRACTION;
 	const linkOf = (branch: string | null) =>
 		branch ? links[branch] : undefined;
 	const lanes = computer.lanes;
+	const busy = lanes.some((lane) => lane.running);
 	const nothing = lanes.every(
 		(lane) => !lane.running && lane.waiting.length === 0,
 	);
 
-	return (
-		<article
-			aria-label={computer.name}
-			className="flex min-w-0 flex-col gap-3 rounded-lg border p-3"
-		>
-			<header className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-				<span
-					role="img"
-					aria-label={
-						computer.reachable
-							? t({ message: "reachable" })
-							: t({ message: "not reachable" })
-					}
-					className={cn(
-						"size-2 shrink-0 translate-y-[-1px] rounded-full",
-						computer.reachable ? "bg-emerald-500" : "bg-muted-foreground/40",
-					)}
+	if (!computer.reachable) {
+		return (
+			<ForYouCard className="border-dashed shadow-none">
+				<article
+					aria-label={computer.name}
+					className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3"
+				>
+					<h3 className="m-0 text-[13.5px] font-bold">{computer.name}</h3>
+					<span className={toneChipClass("mute", "border-dashed")}>
+						<Trans>not reachable</Trans>
+					</span>
+					<span className="min-w-0 text-xs text-muted-foreground">
+						{lastAnswer ? (
+							<Trans>
+								No answer since {lastAnswer}. {reason}
+							</Trans>
+						) : (
+							reason
+						)}
+					</span>
+				</article>
+				<RecentChecks
+					recent={computer.recent}
+					links={links}
+					now={now}
+					onOpenLog={onOpenLog}
+					lookup={lookup}
 				/>
-				<h3 className="font-semibold">{computer.name}</h3>
-				{computer.hours && (
-					<span className="text-xs text-muted-foreground">
-						<HoursLine hours={computer.hours} now={now} />
-					</span>
-				)}
-				{updated && (
-					<span className="ml-auto text-xs tabular-nums text-muted-foreground">
-						<Trans>updated {updated}</Trans>
-					</span>
-				)}
-			</header>
+			</ForYouCard>
+		);
+	}
 
-			{!computer.reachable ? (
-				<p className="text-xs text-muted-foreground">
-					{lastAnswer ? (
-						<Trans>
-							No answer since {lastAnswer}. {reason}
-						</Trans>
-					) : (
-						reason
-					)}
-				</p>
-			) : (
-				<>
-					{metrics && (
-						<div className="grid grid-cols-3 gap-2">
-							<ResourceSparkline
-								compact
-								label={t({ message: "CPU" })}
-								current={percent(metrics.cpuPercent)}
-								color="var(--chart-1)"
-								samples={history}
-								getValue={(point) => point.cpuPercent}
-								formatValue={percent}
-							/>
-							<ResourceSparkline
-								compact
-								label={t({ message: "Memory" })}
-								current={percent(metrics.memoryPercent)}
-								color="var(--chart-2)"
-								samples={history}
-								getValue={(point) => point.memoryPercent}
-								formatValue={percent}
-							/>
-							<div
-								className={cn(lowDisk && "text-amber-700 dark:text-amber-300")}
-							>
-								<ResourceSparkline
-									compact
-									label={t({ message: "Free disk" })}
-									current={gigabytes(metrics.diskFreeBytes)}
-									color={lowDisk ? "var(--color-amber-500)" : "var(--chart-3)"}
-									samples={history}
-									getValue={(point) => point.diskFreeBytes}
-									formatValue={gigabytes}
-								/>
-							</div>
-						</div>
-					)}
-					{nothing ? (
-						<p className="text-xs text-muted-foreground">
-							<Trans>Nothing runs or waits here.</Trans>
-						</p>
-					) : (
-						lanes.map((lane) =>
-							!lane.running && lane.waiting.length === 0 ? null : (
-								<section key={lane.id} className="flex flex-col">
-									{lanes.length > 1 && (
-										<h4 className="text-xs font-medium text-muted-foreground">
-											{lane.name}
-										</h4>
+	return (
+		<ForYouCard className="overflow-hidden">
+			<article aria-label={computer.name}>
+				<header className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-border px-4 py-3">
+					<h3 className="m-0 text-[13.5px] font-bold">{computer.name}</h3>
+					<span className={toneChipClass(busy ? "info" : "mute")}>
+						{busy && (
+							<span className="size-1.5 shrink-0 rounded-full bg-current" />
+						)}
+						{busy ? <Trans>busy</Trans> : <Trans>idle</Trans>}
+					</span>
+					<span className="min-w-0 text-xs text-muted-foreground">
+						{computer.hours ? (
+							<HoursLine hours={computer.hours} now={now} />
+						) : computer.can.length > 0 ? (
+							t({ message: `runs ${formatList(computer.can)}` })
+						) : null}
+					</span>
+					{metrics && <ComputerMeter metrics={metrics} history={history} />}
+				</header>
+				{nothing ? (
+					<p className="m-0 px-4 py-3 text-xs text-muted-foreground">
+						<Trans>Nothing runs or waits here.</Trans>
+					</p>
+				) : (
+					lanes.map((lane) =>
+						!lane.running && lane.waiting.length === 0 ? null : (
+							<section key={lane.id}>
+								{lanes.length > 1 && (
+									<h4 className="m-0 border-b border-border bg-muted/40 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-muted-foreground">
+										{lane.name}
+									</h4>
+								)}
+								<ul
+									className={cn(
+										"m-0 flex list-none flex-col divide-y divide-border p-0",
 									)}
-									<ul className="flex flex-col divide-y divide-border/50">
-										{lane.running && (
-											<QueueEntryRow
-												entry={lane.running}
-												position={null}
-												link={linkOf(lane.running.branch)}
-												now={now}
-												faded={false}
-												moves={{}}
-											/>
-										)}
-										{lane.waiting.map((entry, index) => (
-											<QueueEntryRow
-												key={entry.id}
-												entry={entry}
-												position={index + 1}
-												link={linkOf(entry.branch)}
-												now={now}
-												faded={pendingIds.has(entry.id)}
-												moves={movesFor(lane, index, {
-													onChange,
-													canMove,
-													canCancel,
-												})}
-											/>
-										))}
-									</ul>
-								</section>
-							),
-						)
-					)}
-				</>
-			)}
-			<RecentChecks
-				recent={computer.recent}
-				links={links}
-				now={now}
-				onOpenLog={onOpenLog}
-			/>
-		</article>
+								>
+									{lane.running && (
+										<QueueEntryRow
+											entry={lane.running}
+											position={null}
+											link={linkOf(lane.running.branch)}
+											now={now}
+											faded={false}
+											moves={{}}
+											lookup={lookup}
+										/>
+									)}
+									{lane.waiting.map((entry, index) => (
+										<QueueEntryRow
+											key={entry.id}
+											entry={entry}
+											position={index + 1}
+											link={linkOf(entry.branch)}
+											now={now}
+											faded={pendingIds.has(entry.id)}
+											moves={movesFor(lane, index, {
+												onChange,
+												canMove,
+												canCancel,
+											})}
+											lookup={lookup}
+										/>
+									))}
+								</ul>
+							</section>
+						),
+					)
+				)}
+				<RecentChecks
+					recent={computer.recent}
+					links={links}
+					now={now}
+					onOpenLog={onOpenLog}
+					lookup={lookup}
+				/>
+			</article>
+		</ForYouCard>
 	);
 }

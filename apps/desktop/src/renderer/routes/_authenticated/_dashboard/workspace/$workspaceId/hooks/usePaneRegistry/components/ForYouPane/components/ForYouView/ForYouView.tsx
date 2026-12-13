@@ -1,12 +1,12 @@
 import { Trans } from "@lingui/react/macro";
-import type { ReactNode } from "react";
+import { type ReactNode, useMemo } from "react";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import type { OverviewPaneState } from "../../../../../../types";
-import { SessionsList } from "../../../SessionsPane/components/SessionsList";
-import { VoormanCard } from "../../../SessionsPane/components/VoormanCard";
+import { SessionTabChip } from "../../../SessionsPane/components/SessionTabChip";
 import type { SessionActions } from "../../../SessionsPane/hooks/useSessionActions";
 import type { SessionStatusState } from "../../../SessionsPane/hooks/useSessionStatus";
+import { useTabAppearances } from "../../../SessionsPane/hooks/useTabAppearances";
 import type { SessionRow } from "../../../SessionsPane/utils/deriveSessionRows";
 import type { CheckQueueWarning } from "../../hooks/useCheckQueue";
 import type { LiveUpdates } from "../../hooks/useLiveUpdates";
@@ -16,9 +16,12 @@ import type { RecentChange } from "../../utils/recentChanges";
 import { FirstThis } from "../FirstThis";
 import { ForYouTabs, isOverviewView } from "../ForYouTabs";
 import { OverviewHeader } from "../OverviewHeader";
+import { overviewCounts } from "../OverviewHeader/utils/overviewCounts";
 import { PlanList } from "../PlanList";
 import type { PlanTableEntry } from "../PlanTable";
 import { RecentChanges } from "../RecentChanges";
+import { SessionTable } from "../SessionTable";
+import { VoormanStrip } from "../VoormanStrip";
 
 export interface ForYouViewProps {
 	projectName: string | null;
@@ -37,8 +40,12 @@ export interface ForYouViewProps {
 	defaultView: NonNullable<OverviewPaneState["view"]>;
 	onOpenPlan: (key: string) => void;
 	actions: SessionActions;
-	renderAction: (action: ForYouAction) => ReactNode;
-	renderQuestions: (set: SessionQuestionSet) => ReactNode;
+	/** One row for an action; `meta` says where it comes from. */
+	renderAction: (action: ForYouAction, meta: ReactNode) => ReactNode;
+	/** One row for the questions of a session. */
+	renderQuestions: (set: SessionQuestionSet, meta: ReactNode) => ReactNode;
+	/** The voorman's last round and the next one, from his assessment file. */
+	voormanRound?: { at: number | null; nextAt: number | null } | null;
 	onWithdraw: (setId: string) => Promise<void>;
 	live?: LiveUpdates;
 	/** What just happened in the project, newest first. */
@@ -69,6 +76,7 @@ export function ForYouView({
 	actions,
 	renderAction,
 	renderQuestions,
+	voormanRound = null,
 	onWithdraw,
 	live,
 	recent = [],
@@ -81,11 +89,29 @@ export function ForYouView({
 			(row) =>
 				row.activity && !row.activity.unreadable && row.activity.isVoorman,
 		) ?? null;
+	const tabLook = useTabAppearances();
+	const rowById = useMemo(
+		() => new Map(rows.map((row) => [row.workspaceId, row])),
+		[rows],
+	);
+	const counts = useMemo(() => overviewCounts(model, rows), [model, rows]);
+	const renderSessionChip = (workspaceId: string) => {
+		const row = rowById.get(workspaceId);
+		const name = row?.name ?? workspaceNames.get(workspaceId);
+		if (!name) return null;
+		return (
+			<SessionTabChip
+				name={name}
+				look={row ? tabLook(row.workspaceId, row.agentTerminalId) : null}
+				working={row?.agentStatus === "working"}
+			/>
+		);
+	};
 	return (
-		<div className="flex flex-col gap-6">
+		<div className="flex flex-col gap-[18px]">
 			<OverviewHeader
 				projectName={projectName}
-				model={model}
+				counts={counts}
 				live={live}
 				now={now}
 			/>
@@ -97,22 +123,27 @@ export function ForYouView({
 					</Trans>
 				</output>
 			)}
-			{voorman && <VoormanCard row={voorman} now={now} actions={actions} />}
 			<FirstThis
 				model={model}
 				workspaceNames={workspaceNames}
 				renderAction={renderAction}
 				renderQuestions={renderQuestions}
+				renderSessionChip={renderSessionChip}
+				onOpenPlan={onOpenPlan}
 				onWithdraw={onWithdraw}
 				checkWarnings={checkWarnings}
 				onOpenChecks={() => onStateChange({ view: "checks" })}
 			/>
-			<RecentChanges
-				changes={recent}
-				open={state.feedOpen ?? true}
-				onOpenChange={(feedOpen) => onStateChange({ feedOpen })}
-				now={now}
-			/>
+			{voorman && (
+				<VoormanStrip
+					row={voorman}
+					now={now}
+					actions={actions}
+					look={tabLook(voorman.workspaceId, voorman.agentTerminalId)}
+					round={voormanRound}
+				/>
+			)}
+			<RecentChanges changes={recent} />
 			<ForYouTabs
 				view={isOverviewView(state.view) ? state.view : defaultView}
 				onViewChange={(view) => onStateChange({ view })}
@@ -126,22 +157,20 @@ export function ForYouView({
 						plansState={plansState}
 						sort={state.planSort}
 						grouping={state.planGroup ?? "status"}
-						onSortChange={(planSort) => onStateChange({ planSort })}
 						onGroupingChange={(planGroup) => onStateChange({ planGroup })}
 						commands={commands}
 						onOpenPlan={onOpenPlan}
 					/>
 				}
 				sessions={
-					<SessionsList
+					<SessionTable
 						rows={rows}
 						projectName={projectName}
 						statusState={statusState}
 						now={now}
 						actions={actions}
 						sort={state.sessionSort}
-						grouping={state.sessionGroup ?? "plan"}
-						onSortChange={(sessionSort) => onStateChange({ sessionSort })}
+						grouping={state.sessionGroup ?? "none"}
 						onGroupingChange={(sessionGroup) => onStateChange({ sessionGroup })}
 					/>
 				}

@@ -63,6 +63,21 @@ describe("recentChanges", () => {
 		]);
 	});
 
+	test("each kind of change has its own tone", () => {
+		const tones = (after: ChangeSnapshot) =>
+			recentChanges(snapshot(), after, AT).map((change) => change.tone);
+		expect(tones(snapshot({ phase: { current: 4, name: null } }))).toEqual([
+			"busy",
+		]);
+		expect(
+			tones(snapshot({ checks: [{ name: "e2e", state: "passed" }] })),
+		).toEqual(["ok"]);
+		expect(
+			tones(snapshot({ checks: [{ name: "e2e", state: "failed" }] })),
+		).toEqual(["bad"]);
+		expect(tones(snapshot({ questions: 1 }))).toEqual(["you"]);
+	});
+
 	test("no line for the first snapshot or for nothing that changed", () => {
 		expect(lines(null, snapshot())).toEqual([]);
 		expect(lines(snapshot(), snapshot())).toEqual([]);

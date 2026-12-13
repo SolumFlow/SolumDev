@@ -1,5 +1,9 @@
 import type { SessionReport } from "../../hooks/useSessionReports";
-import type { ReportPlan, ReportWaitingItem } from "./MorningReport";
+import type {
+	ReportPlan,
+	ReportPullRequest,
+	ReportWaitingItem,
+} from "./MorningReport";
 
 export const REPORT_NOW = Date.parse("2026-03-10T10:05:00Z");
 
@@ -154,7 +158,13 @@ export const UNDELIVERED_REPORT: SessionReport = {
 };
 
 export const REPORT_WAITING: ReportWaitingItem[] = [
-	{ id: "a-1", text: "Add the mail key", context: "Invoice export" },
+	{
+		id: "a-1",
+		text: "Add the mail key",
+		context: "Invoice export",
+		needed: "An API key from the mail provider, pasted in the field.",
+		after: "The session gets only an op:// reference and tries it on dev.",
+	},
 	{
 		id: "q-1",
 		text: "Which calendar wins when both changed?",
@@ -162,9 +172,87 @@ export const REPORT_WAITING: ReportWaitingItem[] = [
 	},
 ];
 
+const phases = (states: ("done" | "running" | "you" | "later")[]) =>
+	states.map((state, index) => ({
+		n: index + 1,
+		state,
+		title: `Phase ${index + 1}`,
+	}));
+
 export const REPORT_PLANS: ReportPlan[] = [
-	{ key: "plans/invoice-export", title: "Invoice export", kind: "done-open" },
-	{ key: "plans/calendar-sync", title: "Calendar sync", kind: "check" },
-	{ key: "plans/search-filters", title: "Search filters", kind: "running" },
-	{ key: "plans/notes-archive", title: "Notes archive", kind: "later" },
+	{
+		key: "plans/invoice-export",
+		title: "Invoice export",
+		kind: "done-open",
+		phases: phases(["done", "done", "done"]),
+	},
+	{
+		key: "plans/calendar-sync",
+		title: "Calendar sync",
+		kind: "check",
+		phases: phases(["done", "done", "running", "later", "later", "later"]),
+	},
+	{
+		key: "plans/search-filters",
+		title: "Search filters",
+		kind: "running",
+		phases: phases(["done", "you", "later", "later"]),
+	},
+	{
+		key: "plans/notes-archive",
+		title: "Notes archive",
+		kind: "later",
+		phases: phases(["later", "later"]),
+	},
+];
+
+function pullRequest(
+	number: number,
+	title: string,
+	overrides: Partial<ReportPullRequest["pr"]>,
+): ReportPullRequest["pr"] {
+	return {
+		number,
+		repo: "example/app",
+		url: `https://github.com/example/app/pull/${number}`,
+		title,
+		head: `${number}`.padStart(7, "a"),
+		phases: [2],
+		confirmed: true,
+		stage: "open",
+		checks: "missing",
+		failures: [],
+		lastSeen: null,
+		history: [],
+		...overrides,
+	};
+}
+
+export const REPORT_PULL_REQUESTS: ReportPullRequest[] = [
+	{
+		pr: pullRequest(503, "Notes on a document", { checks: "failed" }),
+		planTitle: "Notes archive",
+		canMerge: false,
+		onRepair: () => {},
+	},
+	{
+		pr: pullRequest(505, "Import and export", { checks: "running" }),
+		planTitle: "Invoice export",
+		canMerge: false,
+	},
+	{
+		pr: pullRequest(522, "Mail upload", { phases: [4, 8] }),
+		planTitle: "Calendar sync",
+		canMerge: false,
+	},
+	{
+		pr: pullRequest(531, "Field preset", { checks: "passed" }),
+		planTitle: "Search filters",
+		canMerge: true,
+	},
+	{
+		pr: pullRequest(495, "Already in dev", { stage: "merged" }),
+		planTitle: "Search filters",
+		canMerge: false,
+	},
 ];

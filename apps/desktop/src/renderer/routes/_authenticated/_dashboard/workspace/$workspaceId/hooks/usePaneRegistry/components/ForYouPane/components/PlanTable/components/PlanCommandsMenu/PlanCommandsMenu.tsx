@@ -40,7 +40,7 @@ export function PlanCommandsMenu({ entry, commands }: PlanCommandsMenuProps) {
 				<button
 					type="button"
 					aria-label={t({ message: `Commands for ${model.plan.title}` })}
-					className="relative z-10 inline-flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 				>
 					<LuEllipsis className="size-4" />
 				</button>

@@ -12,14 +12,14 @@ import {
 	AlertDialogTrigger,
 } from "@superset/ui/alert-dialog";
 import { Button } from "@superset/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
-import { LuArrowDown, LuArrowUp, LuChevronsUp, LuX } from "react-icons/lu";
+import { LuArrowDown, LuChevronsUp } from "react-icons/lu";
 import type {
 	CheckQueueEntry,
 	CheckQueueLink,
 } from "../../../../hooks/useCheckQueue";
-import { CheckOrigin } from "../CheckOrigin";
+import { CheckContext, type CheckContextLookup } from "../CheckContext";
+import { QueuePosition } from "../QueuePosition";
 import { QueueIconButton } from "./components/QueueIconButton";
 
 export interface QueueEntryMoves {
@@ -37,6 +37,7 @@ interface QueueEntryRowProps {
 	now: number;
 	faded: boolean;
 	moves: QueueEntryMoves;
+	lookup: CheckContextLookup;
 }
 
 function moment(iso: string | null): number | null {
@@ -45,7 +46,7 @@ function moment(iso: string | null): number | null {
 	return Number.isFinite(at) ? at : null;
 }
 
-/** One check in a computer's line: what it is, for which change, and since when. */
+/** One check in a computer's line: what it is, how long it takes, for whom, and how to change it. */
 export function QueueEntryRow({
 	entry,
 	position,
@@ -53,89 +54,88 @@ export function QueueEntryRow({
 	now,
 	faded,
 	moves,
+	lookup,
 }: QueueEntryRowProps) {
 	const { t } = useLingui();
 	const since = moment(entry.since);
 	const startsAt = moment(entry.estimate?.startsAt ?? null);
 	const endsAt = moment(entry.estimate?.endsAt ?? null);
-	const workspace = link?.workspace?.name ?? entry.worktree;
 	const waiting = position !== null;
-	const elapsed = since === null ? null : formatElapsed(since, now);
-	const startClock = startsAt === null ? null : formatClockTime(startsAt);
-	const endClock = endsAt === null ? null : formatClockTime(endsAt);
 	const name = entry.label || entry.task;
+	const timing: string[] = [];
+	if (since !== null) {
+		const elapsed = formatElapsed(since, now);
+		timing.push(
+			waiting
+				? t({ message: `waiting ${elapsed}` })
+				: t({ message: `running ${elapsed}` }),
+		);
+	}
+	if (waiting && startsAt !== null) {
+		timing.push(t({ message: `start ~${formatClockTime(startsAt)}` }));
+	}
+	if (!waiting && endsAt !== null && endsAt > now) {
+		timing.push(t({ message: `about ${formatElapsed(now, endsAt)} left` }));
+	}
+	if (endsAt !== null) {
+		timing.push(t({ message: `done ~${formatClockTime(endsAt)}` }));
+	}
 	return (
 		<li
 			className={cn(
-				"flex min-w-0 items-center gap-2 py-1.5 transition-opacity",
+				"group grid grid-cols-[26px_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2.5 transition-opacity",
 				faded && "opacity-50",
 			)}
 		>
-			<span className="w-5 shrink-0 text-right text-xs tabular-nums text-muted-foreground">
-				{waiting ? position : "▶"}
-			</span>
-			<span className="shrink-0 font-medium">{name}</span>
-			<CheckOrigin branch={entry.branch} link={link} />
-			{workspace && (
-				<span className="hidden min-w-0 truncate text-muted-foreground @[640px]:inline">
-					{workspace}
+			<QueuePosition position={position} />
+			<span className="flex min-w-0 flex-col gap-1">
+				<span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+					<span className="font-semibold">{name}</span>
+					{timing.length > 0 && (
+						<span className="text-xs tabular-nums text-muted-foreground">
+							{timing.join(" · ")}
+						</span>
+					)}
 				</span>
-			)}
-			<span className="ml-auto flex shrink-0 items-center gap-2 text-xs tabular-nums text-muted-foreground">
-				{waiting && startClock && endClock && (
-					<span className="hidden @[640px]:inline">
-						<Trans>
-							start ~{startClock} · done ~{endClock}
-						</Trans>
-					</span>
-				)}
-				{elapsed &&
-					(waiting ? (
-						<span className="hidden @[640px]:inline">
-							<Trans>waiting {elapsed}</Trans>
-						</span>
-					) : (
-						<span>
-							<Trans>running {elapsed}</Trans>
-						</span>
-					))}
+				<CheckContext
+					branch={entry.branch}
+					commit={entry.commit}
+					link={link}
+					workspaceName={link?.workspace?.name ?? entry.worktree}
+					lookup={lookup}
+				/>
 			</span>
 			{waiting && (
-				<span className="flex shrink-0 items-center">
-					<QueueIconButton label={t({ message: "Move up" })} onClick={moves.up}>
-						<LuArrowUp className="size-3.5" />
-					</QueueIconButton>
-					<QueueIconButton
-						label={t({ message: "Move down" })}
-						onClick={moves.down}
+				<span className="flex shrink-0 items-center gap-0.5">
+					<span className="flex opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
+						<QueueIconButton
+							label={t({ message: "Move down" })}
+							onClick={moves.down}
+						>
+							<LuArrowDown className="size-3.5" />
+						</QueueIconButton>
+						<QueueIconButton
+							label={t({ message: "Move to the front" })}
+							onClick={moves.toFront}
+						>
+							<LuChevronsUp className="size-3.5" />
+						</QueueIconButton>
+					</span>
+					<Button
+						variant="ghost"
+						size="xs"
+						disabled={!moves.up}
+						onClick={moves.up}
 					>
-						<LuArrowDown className="size-3.5" />
-					</QueueIconButton>
-					<QueueIconButton
-						label={t({ message: "Move to the front" })}
-						onClick={moves.toFront}
-					>
-						<LuChevronsUp className="size-3.5" />
-					</QueueIconButton>
+						<Trans>Move up</Trans>
+					</Button>
 					{moves.cancel ? (
 						<AlertDialog>
-							<Tooltip>
-								<TooltipTrigger asChild>
-									<AlertDialogTrigger asChild>
-										<Button
-											variant="ghost"
-											size="icon"
-											className="size-6 text-muted-foreground hover:text-destructive"
-											aria-label={t({ message: "Cancel" })}
-										>
-											<LuX className="size-3.5" />
-										</Button>
-									</AlertDialogTrigger>
-								</TooltipTrigger>
-								<TooltipContent>
+							<AlertDialogTrigger asChild>
+								<Button variant="ghost" size="xs">
 									<Trans>Cancel</Trans>
-								</TooltipContent>
-							</Tooltip>
+								</Button>
+							</AlertDialogTrigger>
 							<AlertDialogContent>
 								<AlertDialogHeader>
 									<AlertDialogTitle>
@@ -163,7 +163,9 @@ export function QueueEntryRow({
 							</AlertDialogContent>
 						</AlertDialog>
 					) : (
-						<span className="size-6" />
+						<Button variant="ghost" size="xs" disabled>
+							<Trans>Cancel</Trans>
+						</Button>
 					)}
 				</span>
 			)}

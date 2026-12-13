@@ -2,11 +2,13 @@ import { Trans } from "@lingui/react/macro";
 import { formatClockTime } from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
 import { useMemo, useState } from "react";
+import { useTabAppearances } from "../../../SessionsPane/hooks/useTabAppearances";
 import type {
 	CheckQueueReading,
 	CheckQueueStatus,
 	PendingChange,
 } from "../../hooks/useCheckQueue";
+import type { CheckContextLookup } from "./components/CheckContext";
 import { ComputerCard } from "./components/ComputerCard";
 import { QueueNotice } from "./components/QueueNotice";
 import {
@@ -24,6 +26,9 @@ export interface CheckQueueProps {
 	onAllow: () => Promise<void>;
 	onChange: (change: PendingChange) => void;
 	onOpenLog: (logId: string) => void;
+	/** The session of a workspace: its terminal, plan and phase. */
+	sessionOf?: CheckContextLookup["sessionOf"];
+	onOpenPlan?: (plan: string) => void;
 }
 
 /** Each check computer of the project: its load, what runs, what waits, and the order. */
@@ -36,7 +41,14 @@ export function CheckQueue({
 	onAllow,
 	onChange,
 	onOpenLog,
+	sessionOf,
+	onOpenPlan,
 }: CheckQueueProps) {
+	const tabLook = useTabAppearances();
+	const lookup = useMemo<CheckContextLookup>(
+		() => ({ sessionOf, lookOf: tabLook, onOpenPlan }),
+		[sessionOf, tabLook, onOpenPlan],
+	);
 	const [allowing, setAllowing] = useState(false);
 	const snapshot = useMemo(
 		() =>
@@ -138,7 +150,7 @@ export function CheckQueue({
 					<Trans>The project lists no check computers.</Trans>
 				</p>
 			) : (
-				<div className="grid gap-3 @[900px]:grid-cols-2">
+				<div className="flex flex-col gap-3.5">
 					{snapshot.computers.map((computer) => (
 						<ComputerCard
 							key={computer.id}
@@ -151,6 +163,7 @@ export function CheckQueue({
 							canMove={status.canMove}
 							canCancel={status.canCancel}
 							onOpenLog={status.canShowLog ? onOpenLog : null}
+							lookup={lookup}
 						/>
 					))}
 				</div>

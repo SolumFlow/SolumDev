@@ -1,59 +1,56 @@
 import { useLingui } from "@lingui/react/macro";
-import { formatCompactRelativeTime } from "@superset/i18n/format";
-import { LuChevronDown, LuChevronRight } from "react-icons/lu";
-import { OverviewCard } from "../../../OverviewCard";
+import { formatClockTime } from "@superset/i18n/format";
+import { Button } from "@superset/ui/button";
+import { useState } from "react";
 import type { RecentChange } from "../../utils/recentChanges";
+import { ForYouCard } from "../ForYouCard";
+import { TimelineNode } from "./components/TimelineNode";
+
+const FIRST_LINES = 5;
 
 interface RecentChangesProps {
 	changes: ReadonlyArray<RecentChange>;
-	open: boolean;
-	onOpenChange: (open: boolean) => void;
-	now: number;
 }
 
-/** The last few things that happened in the project, newest first. */
-export function RecentChanges({
-	changes,
-	open,
-	onOpenChange,
-	now,
-}: RecentChangesProps) {
+/** The last things that happened in the project, newest first, on a timeline. */
+export function RecentChanges({ changes }: RecentChangesProps) {
 	const { t, i18n } = useLingui();
+	const [all, setAll] = useState(false);
 	if (changes.length === 0) return null;
-	const Chevron = open ? LuChevronDown : LuChevronRight;
+	const shown = all ? changes : changes.slice(0, FIRST_LINES);
 	return (
-		<OverviewCard
-			label={t({ message: "Just happened" })}
-			title={
-				<button
-					type="button"
-					aria-expanded={open}
-					onClick={() => onOpenChange(!open)}
-					className="inline-flex items-center gap-1 rounded-sm uppercase hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-				>
-					<Chevron aria-hidden className="size-3" />
-					{t({ message: "Just happened" })}
-				</button>
+		<ForYouCard
+			title={t({ message: "Just happened" })}
+			aside={
+				changes.length > FIRST_LINES && (
+					<Button
+						size="xs"
+						variant="ghost"
+						className="text-muted-foreground"
+						aria-expanded={all}
+						onClick={() => setAll((current) => !current)}
+					>
+						{all ? t({ message: "Less" }) : t({ message: "All" })}
+					</Button>
+				)
 			}
-			count={changes.length}
 		>
-			{open && (
-				<ul className="m-0 list-none p-0">
-					{changes.map((change) => (
-						<li
-							key={change.key}
-							className="flex items-baseline gap-3 border-border border-b px-3 py-1.5 text-xs last:border-b-0"
-						>
-							<span className="min-w-0 flex-1 truncate">
-								{i18n._(change.message)}
-							</span>
-							<span className="shrink-0 tabular-nums text-muted-foreground">
-								{formatCompactRelativeTime(Math.min(change.at, now), now)}
-							</span>
-						</li>
-					))}
-				</ul>
-			)}
-		</OverviewCard>
+			<ol className="m-0 list-none px-4 pt-2 pb-2.5">
+				{shown.map((change) => (
+					<li
+						key={change.key}
+						className="relative grid grid-cols-[44px_24px_minmax(0,1fr)] items-start gap-2 py-[5px] before:absolute before:top-7 before:-bottom-[5px] before:left-[63px] before:w-[1.5px] before:bg-border last:before:hidden"
+					>
+						<span className="pt-[3px] text-xs tabular-nums text-muted-foreground/80">
+							{formatClockTime(change.at)}
+						</span>
+						<TimelineNode tone={change.tone} />
+						<span className="min-w-0 pt-[3px] text-[13px]">
+							{i18n._(change.message)}
+						</span>
+					</li>
+				))}
+			</ol>
+		</ForYouCard>
 	);
 }

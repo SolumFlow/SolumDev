@@ -2,7 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { formatClockTime, formatRelativeTime } from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
 import { useState } from "react";
-import { LuCheck, LuCircleHelp, LuX } from "react-icons/lu";
+import { LuCheck, LuCircleHelp, LuGitMerge, LuX } from "react-icons/lu";
 import type { PullRequestActions } from "../../../../providers/PullRequestActionsProvider";
 import type {
 	MergeConditionName,
@@ -15,10 +15,18 @@ interface MergeControlsProps {
 	state: MergeState;
 	actions: PullRequestActions;
 	now: number;
+	/** A phase row shows the button and keeps the conditions for its details. */
+	show?: "all" | "buttons" | "words";
 }
 
 /** Whether the voorman would merge this PR, why not, and ‘Merge’ with an inline confirmation. */
-export function MergeControls({ pr, state, actions, now }: MergeControlsProps) {
+export function MergeControls({
+	pr,
+	state,
+	actions,
+	now,
+	show = "all",
+}: MergeControlsProps) {
 	const { t } = useLingui();
 	const [confirmedHead, setConfirmedHead] = useState<string | null | false>(
 		false,
@@ -50,6 +58,46 @@ export function MergeControls({ pr, state, actions, now }: MergeControlsProps) {
 						? t({ message: `Not merged: ${progress.answer}` })
 						: t({ message: "Not merged" })
 					: null;
+
+	const button =
+		state.canMerge &&
+		(confirming ? (
+			<span className="flex items-center gap-1.5 rounded-lg border border-border bg-card py-0.5 pr-0.5 pl-2.5 text-xs shadow-sm">
+				<span>{t({ message: `Merge #${number} now?` })}</span>
+				<Button
+					size="sm"
+					className="h-6 px-2 text-xs"
+					disabled={busy}
+					onClick={async () => {
+						setBusy(true);
+						await actions.merge([pr]);
+						setBusy(false);
+						setConfirming(false);
+					}}
+				>
+					<Trans>Merge</Trans>
+				</Button>
+				<Button
+					size="sm"
+					variant="ghost"
+					className="h-6 px-2 text-xs"
+					disabled={busy}
+					onClick={() => setConfirming(false)}
+				>
+					<Trans>Not now</Trans>
+				</Button>
+			</span>
+		) : (
+			<Button
+				size="sm"
+				className="h-6 px-2 text-xs"
+				onClick={() => setConfirming(true)}
+			>
+				<LuGitMerge />
+				<Trans>Merge</Trans>
+			</Button>
+		));
+	if (show === "buttons") return button || null;
 
 	if (verdict.kind === "unknown") {
 		return (
@@ -84,41 +132,12 @@ export function MergeControls({ pr, state, actions, now }: MergeControlsProps) {
 						<Trans>Waits for merge</Trans>
 					)}
 				</span>
-				{state.canMerge &&
-					(confirming ? (
-						<span className="flex items-center gap-1.5">
-							<span>{t({ message: `Merge #${number} now?` })}</span>
-							<Button
-								size="sm"
-								disabled={busy}
-								onClick={async () => {
-									setBusy(true);
-									await actions.merge([pr]);
-									setBusy(false);
-									setConfirming(false);
-								}}
-							>
-								<Trans>Merge</Trans>
-							</Button>
-							<Button
-								size="sm"
-								variant="ghost"
-								disabled={busy}
-								onClick={() => setConfirming(false)}
-							>
-								<Trans>Not now</Trans>
-							</Button>
-						</span>
-					) : (
-						<Button size="sm" onClick={() => setConfirming(true)}>
-							<Trans>Merge</Trans>
-						</Button>
-					))}
+				{show === "all" && button}
 			</span>
 			{progressText && (
 				<span className="text-muted-foreground">{progressText}</span>
 			)}
-			<details className="text-muted-foreground">
+			<details className="text-muted-foreground" open={show === "words"}>
 				<summary className="cursor-pointer select-none">
 					<Trans>What the voorman checks</Trans>
 				</summary>

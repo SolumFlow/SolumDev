@@ -13,7 +13,6 @@ interface PlanListProps {
 	plansState: "loading" | "ready" | "unavailable";
 	sort: PlanSort | undefined;
 	grouping: PlanGrouping;
-	onSortChange: (sort: PlanSort) => void;
 	onGroupingChange: (grouping: PlanGrouping) => void;
 	commands: PlanCommands;
 	onOpenPlan: (key: string) => void;
@@ -27,7 +26,6 @@ export function PlanList({
 	plansState,
 	sort,
 	grouping,
-	onSortChange,
 	onGroupingChange,
 	commands,
 	onOpenPlan,
@@ -36,7 +34,7 @@ export function PlanList({
 	return (
 		<section
 			aria-label={t({ message: "Plans" })}
-			className="flex flex-col gap-2"
+			className="flex flex-col gap-3"
 		>
 			<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
 				{asOf && (
@@ -77,7 +75,6 @@ export function PlanList({
 					entries={entries}
 					sort={sort}
 					grouping={grouping}
-					onSortChange={onSortChange}
 					now={now}
 					commands={commands}
 					onOpenPlan={onOpenPlan}

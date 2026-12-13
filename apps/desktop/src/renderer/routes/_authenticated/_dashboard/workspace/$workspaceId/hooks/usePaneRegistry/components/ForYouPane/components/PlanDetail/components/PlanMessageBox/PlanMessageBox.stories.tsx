@@ -82,9 +82,7 @@ export const NobodyChosenYet: Story = {
 		const canvas = within(canvasElement);
 		await userEvent.type(canvas.getByRole("textbox"), "Hello");
 		await expect(canvas.getByRole("button", { name: /Send/ })).toBeDisabled();
-		await expect(
-			canvas.getByText("Choose who gets the message."),
-		).toBeVisible();
+		await expect(canvas.getByText("Choose who gets it")).toBeVisible();
 	},
 };
 

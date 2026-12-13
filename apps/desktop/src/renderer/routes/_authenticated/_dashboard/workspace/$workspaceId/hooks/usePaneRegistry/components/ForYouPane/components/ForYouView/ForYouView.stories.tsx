@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Button } from "@superset/ui/button";
 import { expect, fn, userEvent, within } from "storybook/test";
-import { QuestionCard } from "../../../QuestionCard";
 import {
 	CALENDAR_PLAN,
 	CALENDAR_QUESTIONS,
@@ -20,10 +20,11 @@ import {
 	type ForYouModel,
 } from "../../utils/buildForYouModel";
 import { planStatus } from "../../utils/planStatus";
-import { ActionCard } from "../ActionCard";
 import { CheckQueue } from "../CheckQueue";
 import { ALLOWED_STATUS, FULL_QUEUE, QUEUE_NOW } from "../CheckQueue/fixtures";
 import type { PlanTableEntry } from "../PlanTable";
+import { QuestionRow } from "../QuestionRow";
+import { WaitingRow } from "../WaitingRow";
 import { ForYouView } from "./ForYouView";
 
 const MODEL = buildForYouModel(
@@ -71,17 +72,27 @@ const meta = {
 		defaultView: "plans",
 		onOpenPlan: fn(),
 		actions: NOOP_SESSION_ACTIONS,
-		renderAction: (action) => <ActionCard action={action} now={NOW} />,
-		renderQuestions: (set) => (
-			<QuestionCard
+		renderAction: (action, meta) => (
+			<WaitingRow
+				title={action.title}
+				why={action.why}
+				meta={meta}
+				side={<Button size="xs">Done</Button>}
+			/>
+		),
+		renderQuestions: (set, meta) => (
+			<QuestionRow
 				set={set}
 				sessionName="calendar-sync"
-				context={null}
 				failed={false}
-				now={NOW}
+				meta={meta}
 				onSend={() => {}}
 			/>
 		),
+		voormanRound: {
+			at: NOW - 10 * 60_000,
+			nextAt: NOW + 20 * 60_000,
+		},
 		onWithdraw: async () => {},
 	},
 } satisfies Meta<typeof ForYouView>;
@@ -94,6 +105,7 @@ export const Plans: Story = {
 		const canvas = within(canvasElement);
 		const question = CALENDAR_QUESTIONS.questions[0]?.question ?? "";
 		await expect(canvas.getAllByText(question)).toHaveLength(1);
+		await expect(canvas.getByText(/Last round/)).toBeVisible();
 		await expect(canvas.getAllByText(MAIL_KEY_ACTION.title).length).toBe(1);
 		await userEvent.click(canvas.getByRole("tab", { name: /Sessions/ }));
 		await expect(args.onStateChange).toHaveBeenCalledWith({ view: "sessions" });
@@ -108,7 +120,9 @@ export const Sessions: Story = {
 			"aria-selected",
 			"true",
 		);
-		await expect(canvas.getByText("invoice-reminders")).toBeVisible();
+		await expect(
+			canvas.getAllByText("invoice-reminders").length,
+		).toBeGreaterThan(1);
 	},
 };
 
@@ -116,6 +130,23 @@ const CALM = buildForYouModel([SEARCH_PLAN, NOTES_PLAN], [], []);
 
 export const NothingWaits: Story = {
 	args: { model: CALM, planEntries: entriesOf(CALM), rows: [] },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.getByText("Nothing waits on you")).toBeVisible();
+		await expect(
+			canvas.getByText("Every session can go on without you."),
+		).toBeVisible();
+	},
+};
+
+export const Narrow: Story = {
+	decorators: [
+		(Story) => (
+			<div className="@container w-[560px] bg-background p-5 text-[13px]">
+				<Story />
+			</div>
+		),
+	],
 };
 
 export const HostDown: Story = {
@@ -172,7 +203,7 @@ export const ChecksWithWarnings: Story = {
 		).toBeVisible();
 		await expect(canvas.getByText(/has not answered since/)).toBeVisible();
 		await expect(canvas.getByText(/dev is red at fedcba9876/)).toBeVisible();
-		await expect(canvas.queryByText("Nothing waits on you.")).toBeNull();
+		await expect(canvas.queryByText("Nothing waits on you")).toBeNull();
 		await userEvent.click(
 			canvas.getAllByRole("button", { name: "Open checks" })[0] as HTMLElement,
 		);

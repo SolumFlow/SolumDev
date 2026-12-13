@@ -1,6 +1,7 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import type { SessionRow } from "../../../SessionsPane/utils/deriveSessionRows";
+import type { SessionTone } from "../../../SessionsPane/utils/sessionTone";
 import type { ModelPhase } from "../buildForYouModel";
 
 export interface ChangeSnapshot {
@@ -22,6 +23,8 @@ export interface RecentChange {
 	key: string;
 	at: number;
 	message: MessageDescriptor;
+	/** The tint of the kind of change; without one the timeline shows it plain. */
+	tone?: SessionTone;
 }
 
 export const RECENT_CHANGES_LIMIT = 6;
@@ -71,8 +74,8 @@ export function recentChanges(
 ): RecentChange[] {
 	if (!before) return [];
 	const changes: RecentChange[] = [];
-	const add = (key: string, message: MessageDescriptor) =>
-		changes.push({ key: `${key}@${at}`, at, message });
+	const add = (key: string, tone: SessionTone, message: MessageDescriptor) =>
+		changes.push({ key: `${key}@${at}`, at, message, tone });
 	const sessionsBefore = new Map(
 		before.sessions.map((session) => [session.id, session]),
 	);
@@ -86,6 +89,7 @@ export function recentChanges(
 			const phaseName = phase.name;
 			add(
 				`${session.id}:phase:${n}`,
+				"busy",
 				phaseName
 					? msg({ message: `${name} started phase ${n} · ${phaseName}` })
 					: msg({ message: `${name} started phase ${n}` }),
@@ -100,17 +104,23 @@ export function recentChanges(
 			if (check.state === "passed") {
 				add(
 					`${session.id}:check:${checkName}`,
+					"ok",
 					msg({ message: `Check ${checkName} passed in ${name}` }),
 				);
 			} else if (check.state === "failed") {
 				add(
 					`${session.id}:check:${checkName}`,
+					"bad",
 					msg({ message: `Check ${checkName} failed in ${name}` }),
 				);
 			}
 		}
 		if (session.questions > old.questions) {
-			add(`${session.id}:questions`, msg({ message: `Question from ${name}` }));
+			add(
+				`${session.id}:questions`,
+				"you",
+				msg({ message: `Question from ${name}` }),
+			);
 		}
 	}
 	const plansBefore = new Map(before.plans.map((plan) => [plan.key, plan]));
@@ -122,6 +132,7 @@ export function recentChanges(
 			if (old.done.includes(n)) continue;
 			add(
 				`${plan.key}:done:${n}`,
+				"ok",
 				msg({ message: `Plan ${title}: phase ${n} done` }),
 			);
 		}

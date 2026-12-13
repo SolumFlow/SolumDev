@@ -1,0 +1,1 @@
+export { ReportFacts } from "./ReportFacts";

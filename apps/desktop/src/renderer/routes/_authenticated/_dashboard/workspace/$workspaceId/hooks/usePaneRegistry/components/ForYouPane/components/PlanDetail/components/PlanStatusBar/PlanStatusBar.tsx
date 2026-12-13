@@ -10,8 +10,6 @@ import {
 	PLAN_BUTTON_LABELS,
 	type PlanButtonKind,
 } from "../../../../utils/planCommands";
-import { PlanLocationChip } from "../../../PlanLocationChip";
-import { PlanStatusChip } from "../../../PlanStatusChip";
 import type { PlanTableEntry } from "../../../PlanTable";
 import { StartLoadLine } from "../../../StartLoadLine";
 
@@ -27,12 +25,12 @@ interface PlanStatusBarProps {
 const startsASession = (kind: PlanButtonKind) =>
 	kind === "start" || kind === "continue";
 
-/** How the plan stands, what it needs, and the buttons that move it on. */
+/** What the plan needs next, and the buttons that move it on. */
 export function PlanStatusBar({ entry, commands, now }: PlanStatusBarProps) {
 	const { t, i18n } = useLingui();
 	const nextText = usePlanNextText(now);
 	const routeText = usePlanRouteText();
-	const { model, status, marked, queued = false } = entry;
+	const { status, marked, queued = false } = entry;
 	const [cooling, setCooling] = useState<ReadonlySet<PlanButtonKind>>(
 		new Set(),
 	);
@@ -74,21 +72,11 @@ export function PlanStatusBar({ entry, commands, now }: PlanStatusBarProps) {
 	return (
 		<section
 			aria-label={t({ message: "Status" })}
-			className="flex flex-wrap items-start gap-x-6 gap-y-3 rounded-[10px] border border-border bg-card px-3.5 py-3"
+			className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-border bg-card px-3.5 py-2.5 shadow-sm"
 		>
-			<div className="flex min-w-0 flex-1 basis-64 flex-col items-start gap-1">
-				<div className="flex flex-wrap items-center gap-1.5">
-					<PlanStatusChip kind={status.kind} />
-					{model.plan.location && model.plan.location.where !== "unknown" && (
-						<PlanLocationChip location={model.plan.location} />
-					)}
-				</div>
-				{text && (
-					<p className="m-0 break-words text-[12.5px] [overflow-wrap:anywhere]">
-						{text}
-					</p>
-				)}
-			</div>
+			<p className="m-0 min-w-48 flex-1 break-words text-[13px] text-muted-foreground [overflow-wrap:anywhere]">
+				{text ?? t({ message: "Nothing to do for this plan now." })}
+			</p>
 			{buttons.length > 0 && (
 				<div className="flex flex-col items-end gap-1.5">
 					<div className="flex flex-wrap justify-end gap-1.5">
