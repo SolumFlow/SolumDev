@@ -222,10 +222,6 @@ msgstr "{0, plural, one {# đang chờ} other {# đang chờ}}"
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, other {# người}}"
 
-#. placeholder {0}: greenNumbers.length
-msgid "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
-msgstr "{0, plural, one {# PR xanh và sẵn sàng merge:} other {# PR xanh và sẵn sàng merge:}}"
-
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# project selected.} other {# projects selected.}}"
 msgstr "{0, plural, one {Đã chọn # dự án.} other {Đã chọn # dự án.}}"
@@ -357,6 +353,10 @@ msgstr "{0, plural, one {Bình luận sẽ được gửi tới agent này} othe
 msgid "{0, plural, one {Couldn’t delete # workspace} other {Couldn’t delete # workspaces}}"
 msgstr "{0, plural, one {Không thể xóa # workspace} other {Không thể xóa # workspace}}"
 
+#. placeholder {0}: summary.listed
+msgid "{0, plural, one {Counted over the # run this report lists.} other {Counted over the # runs this report lists.}}"
+msgstr "{0, plural, other {Đếm trên # lượt chạy mà báo cáo này liệt kê.}}"
+
 #. placeholder {0}: issues.length
 #. placeholder {0}: tasks.length
 msgid "{0, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
@@ -394,6 +394,10 @@ msgstr "{0, plural, one {Diff bị cắt bớt — còn # dòng trên host} othe
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {Không thể đóng # cổng} other {Không thể đóng # cổng}}"
 
+#. placeholder {0}: greenNumbers.length
+msgid "{0, plural, one {Green and ready: # pull request ({list}).} other {Green and ready: # pull requests ({list}).}}"
+msgstr "{0, plural, other {Xanh và sẵn sàng: # PR ({list}).}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {# tự động hóa trong nhóm sẽ chuyển sang Không có nhóm. Bản thân tự động hóa vẫn được giữ.} other {# tự động hóa trong nhóm sẽ chuyển sang Không có nhóm. Bản thân tự động hóa vẫn được giữ.}}"
@@ -428,6 +432,10 @@ msgstr "{0, plural, one {giai đoạn {1}} other {giai đoạn {2}}}"
 msgid "{0, plural, one {phase {list}} other {phases {list}}}"
 msgstr "{0, plural, other {giai đoạn {list}}}"
 
+#. placeholder {0}: red.length
+msgid "{0, plural, one {Red: # pull request.} other {Red: # pull requests.}}"
+msgstr "{0, plural, other {Đỏ: # PR.}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Restored # automation. Paused ones stay paused.} other {Restored # automations. Paused ones stay paused.}}"
 msgstr "{0, plural, one {Đã khôi phục # tự động hóa. Các tự động hóa đang tạm dừng vẫn tạm dừng.} other {Đã khôi phục # tự động hóa. Các tự động hóa đang tạm dừng vẫn tạm dừng.}}"
@@ -446,13 +454,29 @@ msgstr "{0, plural, one {Chạy # workspace} other {Chạy # workspace}}"
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Hiện thêm # dòng} other {Hiện thêm # dòng}}"
 
+#. placeholder {0}: red.length
+msgid "{0, plural, one {Show the # red run} other {Show the # red runs}}"
+msgstr "{0, plural, other {Hiện # lượt chạy đỏ}}"
+
+#. placeholder {0}: summary.names.length
+msgid "{0, plural, one {These are runs, not different tests: the report names # check ({names}), run again and again.} other {These are runs, not different tests: the report names # checks ({names}), run again and again.}}"
+msgstr "{0, plural, other {Đây là các lượt chạy, không phải các bài kiểm thử khác nhau: báo cáo nêu # kiểm tra ({names}), được chạy đi chạy lại.}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Không gian làm việc này đã được chuyển. # cuộc trò chuyện của nó vẫn ở đây.} other {Không gian làm việc này đã được chuyển. # cuộc trò chuyện của nó vẫn ở đây.}}"
 
+#. placeholder {0}: merged.length
+msgid "{0, plural, one {To dev: # pull request.} other {To dev: # pull requests.}}"
+msgstr "{0, plural, other {Vào dev: # PR.}}"
+
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
 msgstr "{0, plural, other {Xem # bình luận đã giải quyết}}"
+
+#. placeholder {0}: waitingOnACheck.length
+msgid "{0, plural, one {Waiting on a check: # pull request.} other {Waiting on a check: # pull requests.}}"
+msgstr "{0, plural, other {Đang chờ kiểm tra: # PR.}}"
 
 #. placeholder {0}: mine.length
 msgid "{0, plural, one {Watching # page for comments} other {Watching # pages for comments}}"
@@ -994,9 +1018,6 @@ msgstr "{count, plural, other {# mục khác}}"
 
 msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
 msgstr "{count, plural, other {Đã ẩn # kế hoạch không có tin hơn hai ngày}}"
-
-msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
-msgstr "{count, plural, one {# PR đã vào dev:} other {# PR đã vào dev:}}"
 
 msgid "{count, plural, one {# question} other {# questions}}"
 msgstr "{count, plural, one {# câu hỏi} other {# câu hỏi}}"
@@ -1612,6 +1633,10 @@ msgstr "{queued, plural, one {# kiểm tra đang chờ đến lượt} other {# 
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# tin nhắn đang chờ trong hàng đợi} other {# tin nhắn đang chờ trong hàng đợi}}"
 
+#. placeholder {0}: cancelled + unknown
+msgid "{ran} runs: {failed} red, {passed} green, {0} without a result"
+msgstr "{ran} lượt chạy: {failed} đỏ, {passed} xanh, {0} không có kết quả"
+
 msgid "{readPercent}% read"
 msgstr "đã đọc {readPercent}%"
 
@@ -1631,9 +1656,6 @@ msgstr "{red, plural, one {# kiểm tra đang đỏ.} other {# kiểm tra đang 
 
 msgid "{red} red"
 msgstr "{red} đỏ"
-
-msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
-msgstr "{redCount, plural, one {# PR đang đỏ.} other {# PR đang đỏ.}}"
 
 msgid "{remaining} tokens left"
 msgstr "Còn {remaining} token"
@@ -1790,8 +1812,8 @@ msgstr "{waiting, plural, one {# việc đang chờ bạn.} other {# việc đan
 msgid "{waiting} Waiting"
 msgstr "{waiting} đang chờ"
 
-msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
-msgstr "{waitingCount, plural, one {# điều đang chờ bạn.} other {# điều đang chờ bạn.}}"
+msgid "{waitingCount, plural, one {Yours: # thing.} other {Yours: # things.}}"
+msgstr "{waitingCount, plural, other {Chờ bạn: # việc.}}"
 
 msgid "{windowLabel} limit {percent} used"
 msgstr "Giới hạn {windowLabel}: đã dùng {percent}"
@@ -1910,9 +1932,29 @@ msgstr "+{hiddenCount}"
 msgid "+{hiddenCount} earlier"
 msgstr "+{hiddenCount} trước đó"
 
+#. placeholder {0}: formatNumber(cancelled)
+msgid "<0>{0}</0> cancelled"
+msgstr "<0>{0}</0> đã hủy"
+
+#. placeholder {0}: formatNumber(passed)
+msgid "<0>{0}</0> green"
+msgstr "<0>{0}</0> xanh"
+
 #. placeholder {0}: remoteHost.name
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> chưa kết nối tới relay của Paradev nên các lần chạy sẽ bị bỏ qua. Kiểm tra <1>cài đặt host</1> và đảm bảo đã bật truy cập relay trong Cài đặt > Truy cập từ xa trên thiết bị đó."
+
+#. placeholder {0}: formatNumber(ran)
+msgid "<0>{0}</0> ran"
+msgstr "<0>{0}</0> lượt chạy"
+
+#. placeholder {0}: formatNumber(failed)
+msgid "<0>{0}</0> red"
+msgstr "<0>{0}</0> đỏ"
+
+#. placeholder {0}: formatNumber(unknown)
+msgid "<0>{0}</0> without a result"
+msgstr "<0>{0}</0> không có kết quả"
 
 msgid "<0>{displayName}</0> is requesting access to your Paradev account"
 msgstr "<0>{displayName}</0> đang yêu cầu truy cập tài khoản Paradev của bạn"
@@ -2983,6 +3025,9 @@ msgstr "tất cả đều xanh"
 msgid "all green · the voorman merges it in his round of ± {0}"
 msgstr "tất cả đều xanh · voorman sẽ merge trong vòng ± {0}"
 
+msgid "All green. Nothing to do."
+msgstr "Tất cả đều xanh. Không có gì phải làm."
+
 msgid "All hosts"
 msgstr "Tất cả host"
 
@@ -3762,6 +3807,9 @@ msgstr "Tối đa {MAX_PREVIEW_PORTS} cổng có thể có bản xem trước."
 msgid "at once"
 msgstr "cùng lúc"
 
+msgid "At the top, with the answers next to each one."
+msgstr "Ở trên cùng, kèm câu trả lời bên cạnh từng việc."
+
 msgid "Attach files"
 msgstr "Đính kèm tệp"
 
@@ -4101,9 +4149,6 @@ msgstr "Đang merge"
 
 msgid "Being repaired"
 msgstr "Đang sửa"
-
-msgid "Below is what each one needs."
-msgstr "Dưới đây là điều mỗi thứ cần."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Xa hơn: F5 không phải tuyên bố cho tương lai gần"
@@ -5043,6 +5088,9 @@ msgstr "Check thất bại"
 
 msgid "Checks failing"
 msgstr "Kiểm tra thất bại"
+
+msgid "Checks last night"
+msgstr "Kiểm tra đêm qua"
 
 msgid "checks passed"
 msgstr "kiểm tra đạt"
@@ -10697,6 +10745,9 @@ msgstr "Tiếp tục"
 msgid "Go on with the next step of your plan."
 msgstr "Tiếp tục với bước tiếp theo trong kế hoạch của bạn."
 
+msgid "Go there"
+msgstr "Đến đó"
+
 msgid "Go through the first-run steps again. Your projects and settings stay as they are."
 msgstr "Đi lại các bước khi mở lần đầu. Dự án và cài đặt của bạn vẫn giữ nguyên."
 
@@ -10849,10 +10900,6 @@ msgstr "Có commit chưa push"
 msgid "Have it fixed"
 msgstr "Yêu cầu sửa"
 
-#. placeholder {0}: repair.count
-msgid "Have the red PRs fixed ({0})"
-msgstr "Yêu cầu sửa các PR đỏ ({0})"
-
 msgid "Head-to-Head Comparisons"
 msgstr "So sánh trực diện"
 
@@ -10959,6 +11006,12 @@ msgstr "Ẩn bình luận đã giải quyết"
 
 msgid "Hide text"
 msgstr "Ẩn văn bản"
+
+msgid "Hide the red runs"
+msgstr "Ẩn các lượt chạy đỏ"
+
+msgid "hide the technical line"
+msgstr "ẩn dòng kỹ thuật"
 
 msgid "Hide workspace activity"
 msgstr "Ẩn hoạt động của workspace"
@@ -12428,6 +12481,9 @@ msgstr "Đã rời tổ chức"
 msgid "Left team"
 msgstr "Đã rời nhóm"
 
+msgid "less"
+msgstr "ẩn bớt"
+
 msgid "Less"
 msgstr "Ít"
 
@@ -12960,6 +13016,9 @@ msgstr "Tooltip chỉ hiện phím tắt khi di chuột lâu; kiểu chip của 
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Các lệnh chạy lâu dài, như dev server. Mỗi workspace mở terminal mặc định khi khởi động."
 
+msgid "Look"
+msgstr "Xem"
+
 msgid "Look at it"
 msgstr "Xem qua"
 
@@ -13387,10 +13446,6 @@ msgstr "Đã merge"
 msgid "Merged by {0}"
 msgstr "Được merge bởi {0}"
 
-#. placeholder {0}: report.sections.merged.length
-msgid "Merged to dev · {0}"
-msgstr "Đã merge vào dev · {0}"
-
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "Đã merge, nhưng không làm mới được trạng thái PR. Hãy thử lại sau giây lát"
 
@@ -13615,6 +13670,9 @@ msgstr "Hàng tháng vào ngày {day, selectordinal, one {#} two {#} few {#} oth
 
 msgid "Months from August 2026"
 msgstr "Số tháng kể từ tháng 8 năm 2026"
+
+msgid "more"
+msgstr "thêm"
 
 msgid "More"
 msgstr "Thêm"
@@ -14190,6 +14248,10 @@ msgstr "Cách tiếp cận hay"
 
 msgid "Nice, open a PR when ready."
 msgstr "Tốt, mở PR khi sẵn sàng nhé."
+
+#. placeholder {0}: lines.length
+msgid "Night log · {0}"
+msgstr "Nhật ký đêm · {0}"
 
 msgid "Nightly audit"
 msgstr "Kiểm tra ban đêm"
@@ -14805,9 +14867,6 @@ msgstr "Không còn phiên nào nữa."
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "Không có phiên nào của kế hoạch này đang chạy và voorman không có mặt."
 
-msgid "No session repairs it yet."
-msgstr "Chưa có phiên nào sửa nó."
-
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "Không có phiên nào làm kế hoạch này và voorman không có mặt. Hãy bắt đầu một phiên trước."
 
@@ -15246,14 +15305,14 @@ msgstr "Hiện không có gì cần làm cho kế hoạch này."
 msgid "Nothing to do in this chat yet."
 msgstr "Cuộc trò chuyện này chưa có việc gì cần làm."
 
+msgid "Nothing to do: no pull request is red or waits."
+msgstr "Không có gì phải làm: không PR nào đỏ hay đang chờ."
+
 msgid "Nothing to do. Add a task from any chat's plus menu."
 msgstr "Không có việc gì cần làm. Thêm nhiệm vụ từ menu dấu cộng của bất kỳ cuộc trò chuyện nào."
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "Chưa có gì để mở. Hãy gửi tin nhắn trước."
-
-msgid "Nothing to report."
-msgstr "Không có gì để báo cáo."
 
 msgid "Nothing waits on you"
 msgstr "Không có gì đang chờ bạn"
@@ -15466,6 +15525,9 @@ msgstr "Một plugin, mọi agent lập trình: Claude Code, Codex, Cursor, Open
 
 msgid "One plugin. Every coding agent."
 msgstr "Một plugin. Mọi agent lập trình."
+
+msgid "One run takes {average} on average."
+msgstr "Một lượt chạy mất trung bình {average}."
 
 msgid "One step left"
 msgstr "Còn một bước nữa"
@@ -15995,10 +16057,6 @@ msgstr "Mở dự án"
 
 msgid "Open Projects"
 msgstr "Mở Dự án"
-
-#. placeholder {0}: openPullRequests.length
-msgid "Open PRs · {0}"
-msgstr "PR đang mở · {0}"
 
 msgid "Open pull request"
 msgstr "Mở pull request"
@@ -17136,13 +17194,13 @@ msgstr "Kế hoạch"
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "Kế hoạch {title} ({key}) đã xong. Kiểm tra rằng không gian làm việc {workspace} đã nằm trong dev và sạch, rồi dọn nó với năm bước kiểm tra quen thuộc của bạn. Nếu một bước thất bại, hãy nói với Tim lý do."
 
-msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
-msgstr "Kế hoạch {title} ({key}) đang đứng yên. Trước tiên hãy kiểm tra xem đã có phiên nào làm việc với nó chưa; chỉ bắt đầu phiên mới khi chưa có."
-
 #. placeholder {0}: phase.n
 #. placeholder {1}: phase.title
 msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
 msgstr "Kế hoạch {title} ({key}) đang đứng ở giai đoạn {0}: {1}. Trước tiên hãy kiểm tra xem đã có phiên nào làm việc với nó chưa; chỉ bắt đầu phiên mới khi chưa có."
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "Kế hoạch {title} ({key}) đang đứng yên. Trước tiên hãy kiểm tra xem đã có phiên nào làm việc với nó chưa; chỉ bắt đầu phiên mới khi chưa có."
 
 msgid "Plan {title}: phase {n} done"
 msgstr "Kế hoạch {title}: giai đoạn {n} đã xong"
@@ -18378,6 +18436,12 @@ msgstr "Đỏ"
 msgctxt "tab color"
 msgid "Red"
 msgstr "Đỏ"
+
+msgid "Red: #{number} {title}."
+msgstr "Đỏ: #{number} {title}."
+
+msgid "Red: #{number}."
+msgstr "Đỏ: #{number}."
 
 msgid "Red/Green (Protanopia)"
 msgstr "Đỏ/Xanh lục (Protanopia)"
@@ -20960,9 +21024,6 @@ msgstr "Hiển thị trạng thái và gửi thông báo cho agent này."
 msgid "Show text"
 msgstr "Hiện văn bản"
 
-msgid "Show the cards"
-msgstr "Hiện các thẻ"
-
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "Hiển thị tab kế tiếp trong thanh bên phải mà không di chuyển tiêu điểm"
 
@@ -22496,6 +22557,9 @@ msgstr "Teardown quá thời gian sau {seconds}s"
 msgid "Technical interview"
 msgstr "Phỏng vấn kỹ thuật"
 
+msgid "technical line"
+msgstr "dòng kỹ thuật"
+
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Bảo bất kỳ agent nào dùng CLI <0>superset</0> để tạo workspace, chạy tác vụ hoặc quản lý tự động hóa."
 
@@ -23136,6 +23200,12 @@ msgstr "Thời hạn khôi phục đã kết thúc. Hãy liên hệ support@para
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "Nhánh remote đã rẽ nhánh khác. Hãy pull trước khi tiếp tục."
 
+msgid "The report gives no outcome for these runs."
+msgstr "Báo cáo không nêu kết quả cho các lượt chạy này."
+
+msgid "The report lists {listed} of them."
+msgstr "Báo cáo liệt kê {listed} trong số đó."
+
 msgid "The reporting session no longer runs; the answer waits for the next one."
 msgstr "Phiên viết báo cáo không còn chạy; câu trả lời sẽ chờ phiên tiếp theo."
 
@@ -23257,6 +23327,9 @@ msgstr "Người dùng muốn chú giải chỉ hiển thị phím tắt.\n"
 "2. Bỏ nhãn, giữ các phím `HotkeyLabel`.\n"
 "3. Kiểm tra kiểu Kbd vẫn hiện rõ trên nền chip."
 
+msgid "The voorman decided these himself. Turn around what you want different and send it to him."
+msgstr "voorman đã tự quyết định những việc này. Đảo lại điều bạn muốn khác đi và gửi cho anh ấy."
+
 msgid "The voorman did not do it"
 msgstr "Voorman đã không làm việc đó"
 
@@ -23288,6 +23361,13 @@ msgstr "Voorman đang khởi động"
 
 msgid "The voorman may take phase {next} next"
 msgstr "Voorman có thể nhận giai đoạn {next} tiếp theo"
+
+#. placeholder {0}: formatClockTime(nextRoundAt)
+msgid "The voorman merges around {0}, or you do it now."
+msgstr "voorman sẽ merge vào khoảng {0}, hoặc bạn làm ngay bây giờ."
+
+msgid "The voorman merges on his next round, or you do it now."
+msgstr "voorman sẽ merge ở vòng kế tiếp, hoặc bạn làm ngay bây giờ."
 
 msgid "The voorman reassessed the plan"
 msgstr "Voorman đã đánh giá lại kế hoạch"
@@ -23947,6 +24027,9 @@ msgstr "Đến"
 
 msgid "to {name}"
 msgstr "tới {name}"
+
+msgid "To Checks"
+msgstr "Đến Kiểm tra"
 
 msgctxt "task status"
 msgid "To do"
@@ -25212,8 +25295,9 @@ msgstr "voorman"
 msgid "Voorman"
 msgstr "Voorman"
 
-msgid "Voorman's choices"
-msgstr "Lựa chọn của voorman"
+#. placeholder {0}: decisions.length
+msgid "Voorman's choices · {0}"
+msgstr "Lựa chọn của voorman · {0}"
 
 msgid "VS Code"
 msgstr "VS Code"
@@ -25307,10 +25391,6 @@ msgstr "đang chờ bạn"
 
 msgid "Waiting on you"
 msgstr "Đang chờ bạn"
-
-#. placeholder {0}: waiting.length
-msgid "Waiting on you · {0}"
-msgstr "Đang chờ bạn · {0}"
 
 msgid "Waiting on you · {waiting}"
 msgstr "Đang chờ bạn · {waiting}"
@@ -26387,6 +26467,9 @@ msgstr "Gói đăng ký và khóa agent của bạn"
 
 msgid "Your answer"
 msgstr "Câu trả lời của bạn"
+
+msgid "Your answer was not sent: {sendError} It is still here; send it again."
+msgstr "Câu trả lời của bạn chưa được gửi: {sendError} Nó vẫn còn ở đây; hãy gửi lại."
 
 msgid "Your answers"
 msgstr "Câu trả lời của bạn"

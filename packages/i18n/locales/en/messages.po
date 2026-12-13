@@ -222,10 +222,6 @@ msgstr "{0, plural, one {# pending} other {# pending}}"
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# person} other {# people}}"
 
-#. placeholder {0}: greenNumbers.length
-msgid "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
-msgstr "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
-
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# project selected.} other {# projects selected.}}"
 msgstr "{0, plural, one {# project selected.} other {# projects selected.}}"
@@ -357,6 +353,10 @@ msgstr "{0, plural, one {Comments go to this agent} other {Comments go to these 
 msgid "{0, plural, one {Couldn’t delete # workspace} other {Couldn’t delete # workspaces}}"
 msgstr "{0, plural, one {Couldn’t delete # workspace} other {Couldn’t delete # workspaces}}"
 
+#. placeholder {0}: summary.listed
+msgid "{0, plural, one {Counted over the # run this report lists.} other {Counted over the # runs this report lists.}}"
+msgstr "{0, plural, one {Counted over the # run this report lists.} other {Counted over the # runs this report lists.}}"
+
 #. placeholder {0}: issues.length
 #. placeholder {0}: tasks.length
 msgid "{0, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
@@ -394,6 +394,10 @@ msgstr "{0, plural, one {Diff truncated — # more line on the host} other {Diff
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 
+#. placeholder {0}: greenNumbers.length
+msgid "{0, plural, one {Green and ready: # pull request ({list}).} other {Green and ready: # pull requests ({list}).}}"
+msgstr "{0, plural, one {Green and ready: # pull request ({list}).} other {Green and ready: # pull requests ({list}).}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
@@ -428,6 +432,10 @@ msgstr "{0, plural, one {phase {1}} other {phases {2}}}"
 msgid "{0, plural, one {phase {list}} other {phases {list}}}"
 msgstr "{0, plural, one {phase {list}} other {phases {list}}}"
 
+#. placeholder {0}: red.length
+msgid "{0, plural, one {Red: # pull request.} other {Red: # pull requests.}}"
+msgstr "{0, plural, one {Red: # pull request.} other {Red: # pull requests.}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Restored # automation. Paused ones stay paused.} other {Restored # automations. Paused ones stay paused.}}"
 msgstr "{0, plural, one {Restored # automation. Paused ones stay paused.} other {Restored # automations. Paused ones stay paused.}}"
@@ -446,13 +454,29 @@ msgstr "{0, plural, one {Run # Workspace} other {Run # Workspaces}}"
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Show # more line} other {Show # more lines}}"
 
+#. placeholder {0}: red.length
+msgid "{0, plural, one {Show the # red run} other {Show the # red runs}}"
+msgstr "{0, plural, one {Show the # red run} other {Show the # red runs}}"
+
+#. placeholder {0}: summary.names.length
+msgid "{0, plural, one {These are runs, not different tests: the report names # check ({names}), run again and again.} other {These are runs, not different tests: the report names # checks ({names}), run again and again.}}"
+msgstr "{0, plural, one {These are runs, not different tests: the report names # check ({names}), run again and again.} other {These are runs, not different tests: the report names # checks ({names}), run again and again.}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 
+#. placeholder {0}: merged.length
+msgid "{0, plural, one {To dev: # pull request.} other {To dev: # pull requests.}}"
+msgstr "{0, plural, one {To dev: # pull request.} other {To dev: # pull requests.}}"
+
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
 msgstr "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
+
+#. placeholder {0}: waitingOnACheck.length
+msgid "{0, plural, one {Waiting on a check: # pull request.} other {Waiting on a check: # pull requests.}}"
+msgstr "{0, plural, one {Waiting on a check: # pull request.} other {Waiting on a check: # pull requests.}}"
 
 #. placeholder {0}: mine.length
 msgid "{0, plural, one {Watching # page for comments} other {Watching # pages for comments}}"
@@ -994,9 +1018,6 @@ msgstr "{count, plural, one {# more item} other {# more items}}"
 
 msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
 msgstr "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
-
-msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
-msgstr "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 
 msgid "{count, plural, one {# question} other {# questions}}"
 msgstr "{count, plural, one {# question} other {# questions}}"
@@ -1612,6 +1633,10 @@ msgstr "{queued, plural, one {# check waits its turn} other {# checks wait their
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 
+#. placeholder {0}: cancelled + unknown
+msgid "{ran} runs: {failed} red, {passed} green, {0} without a result"
+msgstr "{ran} runs: {failed} red, {passed} green, {0} without a result"
+
 msgid "{readPercent}% read"
 msgstr "{readPercent}% read"
 
@@ -1631,9 +1656,6 @@ msgstr "{red, plural, one {# check is red.} other {# checks are red.}}"
 
 msgid "{red} red"
 msgstr "{red} red"
-
-msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
-msgstr "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 
 msgid "{remaining} tokens left"
 msgstr "{remaining} tokens left"
@@ -1790,8 +1812,8 @@ msgstr "{waiting, plural, one {# thing waits on you.} other {# things wait on yo
 msgid "{waiting} Waiting"
 msgstr "{waiting} Waiting"
 
-msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
-msgstr "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgid "{waitingCount, plural, one {Yours: # thing.} other {Yours: # things.}}"
+msgstr "{waitingCount, plural, one {Yours: # thing.} other {Yours: # things.}}"
 
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} limit {percent} used"
@@ -1910,9 +1932,29 @@ msgstr "+{hiddenCount}"
 msgid "+{hiddenCount} earlier"
 msgstr "+{hiddenCount} earlier"
 
+#. placeholder {0}: formatNumber(cancelled)
+msgid "<0>{0}</0> cancelled"
+msgstr "<0>{0}</0> cancelled"
+
+#. placeholder {0}: formatNumber(passed)
+msgid "<0>{0}</0> green"
+msgstr "<0>{0}</0> green"
+
 #. placeholder {0}: remoteHost.name
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
+
+#. placeholder {0}: formatNumber(ran)
+msgid "<0>{0}</0> ran"
+msgstr "<0>{0}</0> ran"
+
+#. placeholder {0}: formatNumber(failed)
+msgid "<0>{0}</0> red"
+msgstr "<0>{0}</0> red"
+
+#. placeholder {0}: formatNumber(unknown)
+msgid "<0>{0}</0> without a result"
+msgstr "<0>{0}</0> without a result"
 
 msgid "<0>{displayName}</0> is requesting access to your Paradev account"
 msgstr "<0>{displayName}</0> is requesting access to your Paradev account"
@@ -2983,6 +3025,9 @@ msgstr "all green"
 msgid "all green · the voorman merges it in his round of ± {0}"
 msgstr "all green · the voorman merges it in his round of ± {0}"
 
+msgid "All green. Nothing to do."
+msgstr "All green. Nothing to do."
+
 msgid "All hosts"
 msgstr "All hosts"
 
@@ -3762,6 +3807,9 @@ msgstr "At most {MAX_PREVIEW_PORTS} ports can have a preview."
 msgid "at once"
 msgstr "at once"
 
+msgid "At the top, with the answers next to each one."
+msgstr "At the top, with the answers next to each one."
+
 msgid "Attach files"
 msgstr "Attach files"
 
@@ -4101,9 +4149,6 @@ msgstr "Being merged"
 
 msgid "Being repaired"
 msgstr "Being repaired"
-
-msgid "Below is what each one needs."
-msgstr "Below is what each one needs."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Beyond: F5 is not a near-term claim"
@@ -5043,6 +5088,9 @@ msgstr "Checks failed"
 
 msgid "Checks failing"
 msgstr "Checks failing"
+
+msgid "Checks last night"
+msgstr "Checks last night"
 
 msgid "checks passed"
 msgstr "checks passed"
@@ -10697,6 +10745,9 @@ msgstr "Go on"
 msgid "Go on with the next step of your plan."
 msgstr "Go on with the next step of your plan."
 
+msgid "Go there"
+msgstr "Go there"
+
 msgid "Go through the first-run steps again. Your projects and settings stay as they are."
 msgstr "Go through the first-run steps again. Your projects and settings stay as they are."
 
@@ -10849,10 +10900,6 @@ msgstr "Has unpushed commits"
 msgid "Have it fixed"
 msgstr "Have it fixed"
 
-#. placeholder {0}: repair.count
-msgid "Have the red PRs fixed ({0})"
-msgstr "Have the red PRs fixed ({0})"
-
 msgid "Head-to-Head Comparisons"
 msgstr "Head-to-Head Comparisons"
 
@@ -10959,6 +11006,12 @@ msgstr "Hide resolved comments"
 
 msgid "Hide text"
 msgstr "Hide text"
+
+msgid "Hide the red runs"
+msgstr "Hide the red runs"
+
+msgid "hide the technical line"
+msgstr "hide the technical line"
 
 msgid "Hide workspace activity"
 msgstr "Hide workspace activity"
@@ -12428,6 +12481,9 @@ msgstr "Left organization"
 msgid "Left team"
 msgstr "Left team"
 
+msgid "less"
+msgstr "less"
+
 msgid "Less"
 msgstr "Less"
 
@@ -12960,6 +13016,9 @@ msgstr "Long-hover shortcut-only tooltip; its chip style is now the TooltipConte
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 
+msgid "Look"
+msgstr "Look"
+
 msgid "Look at it"
 msgstr "Look at it"
 
@@ -13387,10 +13446,6 @@ msgstr "Merged"
 msgid "Merged by {0}"
 msgstr "Merged by {0}"
 
-#. placeholder {0}: report.sections.merged.length
-msgid "Merged to dev · {0}"
-msgstr "Merged to dev · {0}"
-
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "Merged, but couldn't refresh PR state. Try again in a moment"
 
@@ -13615,6 +13670,9 @@ msgstr "Monthly on the {day, selectordinal, one {#st} two {#nd} few {#rd} other 
 
 msgid "Months from August 2026"
 msgstr "Months from August 2026"
+
+msgid "more"
+msgstr "more"
 
 msgid "More"
 msgstr "More"
@@ -14190,6 +14248,10 @@ msgstr "Nice approach"
 
 msgid "Nice, open a PR when ready."
 msgstr "Nice, open a PR when ready."
+
+#. placeholder {0}: lines.length
+msgid "Night log · {0}"
+msgstr "Night log · {0}"
 
 msgid "Nightly audit"
 msgstr "Nightly audit"
@@ -14805,9 +14867,6 @@ msgstr "No session any more."
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "No session of this plan runs, and the voorman is not there."
 
-msgid "No session repairs it yet."
-msgstr "No session repairs it yet."
-
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "No session works on this plan and the voorman is not there. Start one first."
 
@@ -15246,14 +15305,14 @@ msgstr "Nothing to do for this plan now."
 msgid "Nothing to do in this chat yet."
 msgstr "Nothing to do in this chat yet."
 
+msgid "Nothing to do: no pull request is red or waits."
+msgstr "Nothing to do: no pull request is red or waits."
+
 msgid "Nothing to do. Add a task from any chat's plus menu."
 msgstr "Nothing to do. Add a task from any chat's plus menu."
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "Nothing to open yet. Send a message first."
-
-msgid "Nothing to report."
-msgstr "Nothing to report."
 
 msgid "Nothing waits on you"
 msgstr "Nothing waits on you"
@@ -15466,6 +15525,9 @@ msgstr "One plugin, every coding agent: Claude Code, Codex, Cursor, OpenCode and
 
 msgid "One plugin. Every coding agent."
 msgstr "One plugin. Every coding agent."
+
+msgid "One run takes {average} on average."
+msgstr "One run takes {average} on average."
 
 msgid "One step left"
 msgstr "One step left"
@@ -15995,10 +16057,6 @@ msgstr "Open project"
 
 msgid "Open Projects"
 msgstr "Open Projects"
-
-#. placeholder {0}: openPullRequests.length
-msgid "Open PRs · {0}"
-msgstr "Open PRs · {0}"
 
 msgid "Open pull request"
 msgstr "Open pull request"
@@ -17136,13 +17194,13 @@ msgstr "Plan"
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 
-msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
-msgstr "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
-
 #. placeholder {0}: phase.n
 #. placeholder {1}: phase.title
 msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
 msgstr "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
 
 msgid "Plan {title}: phase {n} done"
 msgstr "Plan {title}: phase {n} done"
@@ -18378,6 +18436,12 @@ msgstr "Red"
 msgctxt "tab color"
 msgid "Red"
 msgstr "Red"
+
+msgid "Red: #{number} {title}."
+msgstr "Red: #{number} {title}."
+
+msgid "Red: #{number}."
+msgstr "Red: #{number}."
 
 msgid "Red/Green (Protanopia)"
 msgstr "Red/Green (Protanopia)"
@@ -20960,9 +21024,6 @@ msgstr "Show status and send notifications for this agent."
 msgid "Show text"
 msgstr "Show text"
 
-msgid "Show the cards"
-msgstr "Show the cards"
-
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "Show the next tab in the right sidebar without moving focus"
 
@@ -22496,6 +22557,9 @@ msgstr "Teardown timed out after {seconds}s"
 msgid "Technical interview"
 msgstr "Technical interview"
 
+msgid "technical line"
+msgstr "technical line"
+
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 
@@ -23136,6 +23200,12 @@ msgstr "The recovery period has ended. Contact support@paradev.com."
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "The remote branch has diverged. Pull before continuing."
 
+msgid "The report gives no outcome for these runs."
+msgstr "The report gives no outcome for these runs."
+
+msgid "The report lists {listed} of them."
+msgstr "The report lists {listed} of them."
+
 msgid "The reporting session no longer runs; the answer waits for the next one."
 msgstr "The reporting session no longer runs; the answer waits for the next one."
 
@@ -23257,6 +23327,9 @@ msgstr "The user wants the tooltip to show only the shortcut.\n"
 "2. Drop the label, keep the `HotkeyLabel` keycaps.\n"
 "3. Verify the Kbd styling stays visible on the chip background."
 
+msgid "The voorman decided these himself. Turn around what you want different and send it to him."
+msgstr "The voorman decided these himself. Turn around what you want different and send it to him."
+
 msgid "The voorman did not do it"
 msgstr "The voorman did not do it"
 
@@ -23288,6 +23361,13 @@ msgstr "The voorman is starting"
 
 msgid "The voorman may take phase {next} next"
 msgstr "The voorman may take phase {next} next"
+
+#. placeholder {0}: formatClockTime(nextRoundAt)
+msgid "The voorman merges around {0}, or you do it now."
+msgstr "The voorman merges around {0}, or you do it now."
+
+msgid "The voorman merges on his next round, or you do it now."
+msgstr "The voorman merges on his next round, or you do it now."
 
 msgid "The voorman reassessed the plan"
 msgstr "The voorman reassessed the plan"
@@ -23947,6 +24027,9 @@ msgstr "To"
 
 msgid "to {name}"
 msgstr "to {name}"
+
+msgid "To Checks"
+msgstr "To Checks"
 
 msgctxt "task status"
 msgid "To do"
@@ -25212,8 +25295,9 @@ msgstr "voorman"
 msgid "Voorman"
 msgstr "Voorman"
 
-msgid "Voorman's choices"
-msgstr "Voorman's choices"
+#. placeholder {0}: decisions.length
+msgid "Voorman's choices · {0}"
+msgstr "Voorman's choices · {0}"
 
 msgid "VS Code"
 msgstr "VS Code"
@@ -25307,10 +25391,6 @@ msgstr "waiting on you"
 
 msgid "Waiting on you"
 msgstr "Waiting on you"
-
-#. placeholder {0}: waiting.length
-msgid "Waiting on you · {0}"
-msgstr "Waiting on you · {0}"
 
 msgid "Waiting on you · {waiting}"
 msgstr "Waiting on you · {waiting}"
@@ -26387,6 +26467,9 @@ msgstr "Your agent subscriptions and keys"
 
 msgid "Your answer"
 msgstr "Your answer"
+
+msgid "Your answer was not sent: {sendError} It is still here; send it again."
+msgstr "Your answer was not sent: {sendError} It is still here; send it again."
 
 msgid "Your answers"
 msgstr "Your answers"

@@ -222,10 +222,6 @@ msgstr "{0, plural, one {#项待处理} other {#项待处理}}"
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, other {# 人}}"
 
-#. placeholder {0}: greenNumbers.length
-msgid "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
-msgstr "{0, plural, one {# 个 PR 为绿色且可以合并：} other {# 个 PR 为绿色且可以合并：}}"
-
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# project selected.} other {# projects selected.}}"
 msgstr "{0, plural, one {已选择#个项目。} other {已选择#个项目。}}"
@@ -357,6 +353,10 @@ msgstr "{0, plural, one {评论将发送给此智能体} other {评论将发送�
 msgid "{0, plural, one {Couldn’t delete # workspace} other {Couldn’t delete # workspaces}}"
 msgstr "{0, plural, one {无法删除#个工作区} other {无法删除#个工作区}}"
 
+#. placeholder {0}: summary.listed
+msgid "{0, plural, one {Counted over the # run this report lists.} other {Counted over the # runs this report lists.}}"
+msgstr "{0, plural, other {按本报告列出的 # 次运行统计。}}"
+
 #. placeholder {0}: issues.length
 #. placeholder {0}: tasks.length
 msgid "{0, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
@@ -394,6 +394,10 @@ msgstr "{0, plural, one {差异已截断 — 主机上还有#行} other {差异�
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {关闭#个端口失败} other {关闭#个端口失败}}"
 
+#. placeholder {0}: greenNumbers.length
+msgid "{0, plural, one {Green and ready: # pull request ({list}).} other {Green and ready: # pull requests ({list}).}}"
+msgstr "{0, plural, other {绿色且就绪：# 个 PR（{list}）。}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {其中 # 个自动化将移到“无分组”。自动化本身会保留。} other {其中 # 个自动化将移到“无分组”。自动化本身会保留。}}"
@@ -428,6 +432,10 @@ msgstr "{0, plural, one {阶段 {1}} other {阶段 {2}}}"
 msgid "{0, plural, one {phase {list}} other {phases {list}}}"
 msgstr "{0, plural, other {阶段 {list}}}"
 
+#. placeholder {0}: red.length
+msgid "{0, plural, one {Red: # pull request.} other {Red: # pull requests.}}"
+msgstr "{0, plural, other {红色：# 个 PR。}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Restored # automation. Paused ones stay paused.} other {Restored # automations. Paused ones stay paused.}}"
 msgstr "{0, plural, one {已恢复 # 个自动化。已暂停的仍保持暂停。} other {已恢复 # 个自动化。已暂停的仍保持暂停。}}"
@@ -446,13 +454,29 @@ msgstr "{0, plural, one {运行#个工作区} other {运行#个工作区}}"
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {再显示#行} other {再显示#行}}"
 
+#. placeholder {0}: red.length
+msgid "{0, plural, one {Show the # red run} other {Show the # red runs}}"
+msgstr "{0, plural, other {显示 # 次红色运行}}"
+
+#. placeholder {0}: summary.names.length
+msgid "{0, plural, one {These are runs, not different tests: the report names # check ({names}), run again and again.} other {These are runs, not different tests: the report names # checks ({names}), run again and again.}}"
+msgstr "{0, plural, other {这些是运行次数，不是不同的测试：报告列出了 # 项检查（{names}），反复运行。}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {此工作区已移动。它的 # 个聊天留在了这里。} other {此工作区已移动。它的 # 个聊天留在了这里。}}"
 
+#. placeholder {0}: merged.length
+msgid "{0, plural, one {To dev: # pull request.} other {To dev: # pull requests.}}"
+msgstr "{0, plural, other {进入 dev：# 个 PR。}}"
+
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
 msgstr "{0, plural, other {查看 # 条已解决的评论}}"
+
+#. placeholder {0}: waitingOnACheck.length
+msgid "{0, plural, one {Waiting on a check: # pull request.} other {Waiting on a check: # pull requests.}}"
+msgstr "{0, plural, other {等待检查：# 个 PR。}}"
 
 #. placeholder {0}: mine.length
 msgid "{0, plural, one {Watching # page for comments} other {Watching # pages for comments}}"
@@ -994,9 +1018,6 @@ msgstr "{count, plural, other {另外 # 项}}"
 
 msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
 msgstr "{count, plural, other {已隐藏 # 个超过两天没有消息的计划}}"
-
-msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
-msgstr "{count, plural, one {# 个 PR 进入了 dev：} other {# 个 PR 进入了 dev：}}"
 
 msgid "{count, plural, one {# question} other {# questions}}"
 msgstr "{count, plural, one {# 个问题} other {# 个问题}}"
@@ -1612,6 +1633,10 @@ msgstr "{queued, plural, one {# 个检查排队中} other {# 个检查排队中}
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {队列中有 # 条消息等待} other {队列中有 # 条消息等待}}"
 
+#. placeholder {0}: cancelled + unknown
+msgid "{ran} runs: {failed} red, {passed} green, {0} without a result"
+msgstr "运行 {ran} 次：红色 {failed}，绿色 {passed}，无结果 {0}"
+
 msgid "{readPercent}% read"
 msgstr "已读{readPercent}%"
 
@@ -1631,9 +1656,6 @@ msgstr "{red, plural, one {# 个检查为红色。} other {# 个检查为红色�
 
 msgid "{red} red"
 msgstr "{red} 个红色"
-
-msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
-msgstr "{redCount, plural, one {# 个 PR 为红色。} other {# 个 PR 为红色。}}"
 
 msgid "{remaining} tokens left"
 msgstr "剩余 {remaining} 个 token"
@@ -1790,8 +1812,8 @@ msgstr "{waiting, plural, one {# 件事在等你。} other {# 件事在等你。
 msgid "{waiting} Waiting"
 msgstr "{waiting}人等待"
 
-msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
-msgstr "{waitingCount, plural, one {有 # 件事等着你。} other {有 # 件事等着你。}}"
+msgid "{waitingCount, plural, one {Yours: # thing.} other {Yours: # things.}}"
+msgstr "{waitingCount, plural, other {等你处理：# 件。}}"
 
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} 限额：已使用 {percent}"
@@ -1910,9 +1932,29 @@ msgstr "+{hiddenCount}"
 msgid "+{hiddenCount} earlier"
 msgstr "更早的+{hiddenCount}条"
 
+#. placeholder {0}: formatNumber(cancelled)
+msgid "<0>{0}</0> cancelled"
+msgstr "已取消 <0>{0}</0>"
+
+#. placeholder {0}: formatNumber(passed)
+msgid "<0>{0}</0> green"
+msgstr "绿色 <0>{0}</0>"
+
 #. placeholder {0}: remoteHost.name
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0>没有连接到Paradev中继，它的运行会被跳过。请检查它的<1>主机设置</1>，并确认该设备的“设置>远程访问”中开启了中继访问。"
+
+#. placeholder {0}: formatNumber(ran)
+msgid "<0>{0}</0> ran"
+msgstr "运行 <0>{0}</0>"
+
+#. placeholder {0}: formatNumber(failed)
+msgid "<0>{0}</0> red"
+msgstr "红色 <0>{0}</0>"
+
+#. placeholder {0}: formatNumber(unknown)
+msgid "<0>{0}</0> without a result"
+msgstr "无结果 <0>{0}</0>"
 
 msgid "<0>{displayName}</0> is requesting access to your Paradev account"
 msgstr "<0>{displayName}</0>请求访问你的Paradev账户"
@@ -2983,6 +3025,9 @@ msgstr "全部绿色"
 msgid "all green · the voorman merges it in his round of ± {0}"
 msgstr "全部绿色 · voorman 将在 ± {0} 的轮次中合并"
 
+msgid "All green. Nothing to do."
+msgstr "全部为绿色。无需处理。"
+
 msgid "All hosts"
 msgstr "所有主机"
 
@@ -3762,6 +3807,9 @@ msgstr "最多 {MAX_PREVIEW_PORTS} 个端口可以有预览。"
 msgid "at once"
 msgstr "同时"
 
+msgid "At the top, with the answers next to each one."
+msgstr "在顶部，每一项旁边都有答案。"
+
 msgid "Attach files"
 msgstr "附加文件"
 
@@ -4101,9 +4149,6 @@ msgstr "正在合并"
 
 msgid "Being repaired"
 msgstr "正在修复"
-
-msgid "Below is what each one needs."
-msgstr "下面是每个人需要的内容。"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "再往后：F5不是近期的主张"
@@ -5043,6 +5088,9 @@ msgstr "检查失败"
 
 msgid "Checks failing"
 msgstr "检查失败"
+
+msgid "Checks last night"
+msgstr "昨晚的检查"
 
 msgid "checks passed"
 msgstr "检查通过"
@@ -10697,6 +10745,9 @@ msgstr "继续"
 msgid "Go on with the next step of your plan."
 msgstr "继续执行你计划的下一步。"
 
+msgid "Go there"
+msgstr "前往"
+
 msgid "Go through the first-run steps again. Your projects and settings stay as they are."
 msgstr "重新完成首次使用的步骤。你的项目和设置保持不变。"
 
@@ -10849,10 +10900,6 @@ msgstr "有未推送的提交"
 msgid "Have it fixed"
 msgstr "安排修复"
 
-#. placeholder {0}: repair.count
-msgid "Have the red PRs fixed ({0})"
-msgstr "安排修复红色 PR（{0}）"
-
 msgid "Head-to-Head Comparisons"
 msgstr "一对一对比"
 
@@ -10959,6 +11006,12 @@ msgstr "隐藏已解决的评论"
 
 msgid "Hide text"
 msgstr "隐藏文本"
+
+msgid "Hide the red runs"
+msgstr "隐藏红色运行"
+
+msgid "hide the technical line"
+msgstr "隐藏技术说明"
 
 msgid "Hide workspace activity"
 msgstr "隐藏工作区动态"
@@ -12428,6 +12481,9 @@ msgstr "已退出组织"
 msgid "Left team"
 msgstr "已退出团队"
 
+msgid "less"
+msgstr "收起"
+
 msgid "Less"
 msgstr "少"
 
@@ -12960,6 +13016,9 @@ msgstr "长时间悬停才出现、只显示快捷键的tooltip；它的chip样�
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "长时间运行的命令，例如开发服务器。每个工作区启动时会打开默认终端。"
 
+msgid "Look"
+msgstr "查看"
+
 msgid "Look at it"
 msgstr "看一看"
 
@@ -13387,10 +13446,6 @@ msgstr "已合并"
 msgid "Merged by {0}"
 msgstr "由{0}合并"
 
-#. placeholder {0}: report.sections.merged.length
-msgid "Merged to dev · {0}"
-msgstr "已合并到 dev · {0}"
-
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "已合并，但无法刷新PR状态。请稍后重试"
 
@@ -13615,6 +13670,9 @@ msgstr "每月{day, selectordinal, one {#} two {#} few {#} other {#}}日 {time}"
 
 msgid "Months from August 2026"
 msgstr "自 2026 年 8 月起的月数"
+
+msgid "more"
+msgstr "更多"
 
 msgid "More"
 msgstr "更多"
@@ -14190,6 +14248,10 @@ msgstr "思路不错"
 
 msgid "Nice, open a PR when ready."
 msgstr "不错，准备好就开个PR。"
+
+#. placeholder {0}: lines.length
+msgid "Night log · {0}"
+msgstr "夜间日志 · {0}"
 
 msgid "Nightly audit"
 msgstr "夜间审计"
@@ -14805,9 +14867,6 @@ msgstr "已经没有会话。"
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "此计划没有正在运行的会话，voorman 也不在。"
 
-msgid "No session repairs it yet."
-msgstr "目前还没有会话在修复它。"
-
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "没有会话在处理此计划，voorman 也不在。请先启动一个会话。"
 
@@ -15246,14 +15305,14 @@ msgstr "这个计划现在没有待办事项。"
 msgid "Nothing to do in this chat yet."
 msgstr "此聊天中暂时没有待办事项。"
 
+msgid "Nothing to do: no pull request is red or waits."
+msgstr "无需处理：没有红色或等待中的 PR。"
+
 msgid "Nothing to do. Add a task from any chat's plus menu."
 msgstr "没有待办事项。可从任意聊天的加号菜单添加任务。"
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "暂无可打开的内容。请先发送一条消息。"
-
-msgid "Nothing to report."
-msgstr "没有可报告的内容。"
 
 msgid "Nothing waits on you"
 msgstr "没有什么在等你"
@@ -15466,6 +15525,9 @@ msgstr "一个插件，所有编码智能体：Claude Code、Codex、Cursor、Op
 
 msgid "One plugin. Every coding agent."
 msgstr "一个插件，所有编码智能体。"
+
+msgid "One run takes {average} on average."
+msgstr "一次运行平均耗时 {average}。"
 
 msgid "One step left"
 msgstr "还差一步"
@@ -15995,10 +16057,6 @@ msgstr "打开项目"
 
 msgid "Open Projects"
 msgstr "打开项目"
-
-#. placeholder {0}: openPullRequests.length
-msgid "Open PRs · {0}"
-msgstr "未关闭的 PR · {0}"
 
 msgid "Open pull request"
 msgstr "打开拉取请求"
@@ -17136,13 +17194,13 @@ msgstr "计划"
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "计划 {title}（{key}）已完成。请确认工作区 {workspace} 已在 dev 中且是干净的，然后用你惯用的五项检查清理它。如有一项失败，告诉 Tim 原因。"
 
-msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
-msgstr "计划 {title}（{key}）停滞了。请先检查是否已有会话在处理它；只有在没有时才启动一个。"
-
 #. placeholder {0}: phase.n
 #. placeholder {1}: phase.title
 msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
 msgstr "计划 {title}（{key}）停在阶段 {0}：{1}。请先检查是否已有会话在处理它；只有在没有时才启动一个。"
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "计划 {title}（{key}）停滞了。请先检查是否已有会话在处理它；只有在没有时才启动一个。"
 
 msgid "Plan {title}: phase {n} done"
 msgstr "计划 {title}：第 {n} 阶段完成"
@@ -18378,6 +18436,12 @@ msgstr "红色"
 msgctxt "tab color"
 msgid "Red"
 msgstr "红色"
+
+msgid "Red: #{number} {title}."
+msgstr "红色：#{number} {title}。"
+
+msgid "Red: #{number}."
+msgstr "红色：#{number}。"
 
 msgid "Red/Green (Protanopia)"
 msgstr "红/绿（红色盲）"
@@ -20960,9 +21024,6 @@ msgstr "为此智能体显示状态并发送通知。"
 msgid "Show text"
 msgstr "显示文本"
 
-msgid "Show the cards"
-msgstr "显示卡片"
-
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "显示右侧边栏中的下一个标签页，不移动焦点"
 
@@ -22496,6 +22557,9 @@ msgstr "清理脚本在{seconds}秒后超时"
 msgid "Technical interview"
 msgstr "技术面试"
 
+msgid "technical line"
+msgstr "技术说明"
+
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "让任意智能体用<0>superset</0> CLI来创建工作区、运行任务或管理自动化。"
 
@@ -23136,6 +23200,12 @@ msgstr "恢复期已结束。请联系support@paradev.com。"
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "远程分支已分叉。请先拉取再继续。"
 
+msgid "The report gives no outcome for these runs."
+msgstr "报告没有给出这些运行的结果。"
+
+msgid "The report lists {listed} of them."
+msgstr "报告列出了其中 {listed} 次。"
+
 msgid "The reporting session no longer runs; the answer waits for the next one."
 msgstr "写报告的会话已不再运行；回复会等待下一个会话。"
 
@@ -23257,6 +23327,9 @@ msgstr "用户希望提示框只显示快捷键。\n"
 "2. 去掉标签，保留 `HotkeyLabel` 键帽。\n"
 "3. 确认 Kbd 样式在标签背景上仍然可见。"
 
+msgid "The voorman decided these himself. Turn around what you want different and send it to him."
+msgstr "这些是 voorman 自己决定的。撤回你想改的，然后发给他。"
+
 msgid "The voorman did not do it"
 msgstr "Voorman 没有执行"
 
@@ -23288,6 +23361,13 @@ msgstr "voorman 正在启动"
 
 msgid "The voorman may take phase {next} next"
 msgstr "Voorman 接下来可以接手阶段 {next}"
+
+#. placeholder {0}: formatClockTime(nextRoundAt)
+msgid "The voorman merges around {0}, or you do it now."
+msgstr "voorman 会在 {0} 左右合并，或者你现在就合并。"
+
+msgid "The voorman merges on his next round, or you do it now."
+msgstr "voorman 会在下一轮合并，或者你现在就合并。"
 
 msgid "The voorman reassessed the plan"
 msgstr "Voorman 已重新评估计划"
@@ -23947,6 +24027,9 @@ msgstr "收件人"
 
 msgid "to {name}"
 msgstr "发给 {name}"
+
+msgid "To Checks"
+msgstr "前往检查"
 
 msgctxt "task status"
 msgid "To do"
@@ -25212,8 +25295,9 @@ msgstr "Voorman"
 msgid "Voorman"
 msgstr "Voorman"
 
-msgid "Voorman's choices"
-msgstr "voorman 的选择"
+#. placeholder {0}: decisions.length
+msgid "Voorman's choices · {0}"
+msgstr "voorman 的选择 · {0}"
 
 msgid "VS Code"
 msgstr "VS Code"
@@ -25307,10 +25391,6 @@ msgstr "正在等你"
 
 msgid "Waiting on you"
 msgstr "正在等你"
-
-#. placeholder {0}: waiting.length
-msgid "Waiting on you · {0}"
-msgstr "正在等你 · {0}"
 
 msgid "Waiting on you · {waiting}"
 msgstr "正在等你 · {waiting}"
@@ -26387,6 +26467,9 @@ msgstr "你的智能体订阅和密钥"
 
 msgid "Your answer"
 msgstr "你的回答"
+
+msgid "Your answer was not sent: {sendError} It is still here; send it again."
+msgstr "你的回答未发送：{sendError} 它还在这里；请再发送一次。"
 
 msgid "Your answers"
 msgstr "你的回答"

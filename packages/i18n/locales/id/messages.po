@@ -222,10 +222,6 @@ msgstr "{0, plural, one {# tertunda} other {# tertunda}}"
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, other {# orang}}"
 
-#. placeholder {0}: greenNumbers.length
-msgid "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
-msgstr "{0, plural, one {# PR hijau dan siap di-merge:} other {# PR hijau dan siap di-merge:}}"
-
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# project selected.} other {# projects selected.}}"
 msgstr "{0, plural, one {# proyek dipilih.} other {# proyek dipilih.}}"
@@ -357,6 +353,10 @@ msgstr "{0, plural, one {Komentar masuk ke agen ini} other {Komentar masuk ke ag
 msgid "{0, plural, one {Couldn’t delete # workspace} other {Couldn’t delete # workspaces}}"
 msgstr "{0, plural, one {Tidak bisa menghapus # workspace} other {Tidak bisa menghapus # workspace}}"
 
+#. placeholder {0}: summary.listed
+msgid "{0, plural, one {Counted over the # run this report lists.} other {Counted over the # runs this report lists.}}"
+msgstr "{0, plural, other {Dihitung dari # proses yang tercantum dalam laporan ini.}}"
+
 #. placeholder {0}: issues.length
 #. placeholder {0}: tasks.length
 msgid "{0, plural, one {Creating # workspace...} other {Creating # workspaces...}}"
@@ -394,6 +394,10 @@ msgstr "{0, plural, one {Diff dipotong — # baris lagi ada di host} other {Diff
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {Gagal menutup # port} other {Gagal menutup # port}}"
 
+#. placeholder {0}: greenNumbers.length
+msgid "{0, plural, one {Green and ready: # pull request ({list}).} other {Green and ready: # pull requests ({list}).}}"
+msgstr "{0, plural, other {Hijau dan siap: # PR ({list}).}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {# otomatisasinya pindah ke Tanpa grup. Otomatisasinya tetap ada.} other {# otomatisasinya pindah ke Tanpa grup. Otomatisasinya tetap ada.}}"
@@ -428,6 +432,10 @@ msgstr "{0, plural, one {fase {1}} other {fase {2}}}"
 msgid "{0, plural, one {phase {list}} other {phases {list}}}"
 msgstr "{0, plural, other {fase {list}}}"
 
+#. placeholder {0}: red.length
+msgid "{0, plural, one {Red: # pull request.} other {Red: # pull requests.}}"
+msgstr "{0, plural, other {Merah: # PR.}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Restored # automation. Paused ones stay paused.} other {Restored # automations. Paused ones stay paused.}}"
 msgstr "{0, plural, one {# otomatisasi dipulihkan. Yang dijeda tetap dijeda.} other {# otomatisasi dipulihkan. Yang dijeda tetap dijeda.}}"
@@ -446,13 +454,29 @@ msgstr "{0, plural, one {Jalankan # Workspace} other {Jalankan # Workspace}}"
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Tampilkan # baris lagi} other {Tampilkan # baris lagi}}"
 
+#. placeholder {0}: red.length
+msgid "{0, plural, one {Show the # red run} other {Show the # red runs}}"
+msgstr "{0, plural, other {Tampilkan # proses merah}}"
+
+#. placeholder {0}: summary.names.length
+msgid "{0, plural, one {These are runs, not different tests: the report names # check ({names}), run again and again.} other {These are runs, not different tests: the report names # checks ({names}), run again and again.}}"
+msgstr "{0, plural, other {Ini adalah proses, bukan pengujian yang berbeda: laporan menyebut # pemeriksaan ({names}), dijalankan berulang kali.}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Workspace ini sudah dipindahkan. # chat-nya tetap di sini.} other {Workspace ini sudah dipindahkan. # chat-nya tetap di sini.}}"
 
+#. placeholder {0}: merged.length
+msgid "{0, plural, one {To dev: # pull request.} other {To dev: # pull requests.}}"
+msgstr "{0, plural, other {Ke dev: # PR.}}"
+
 #. placeholder {0}: resolved.length
 msgid "{0, plural, one {View # resolved comment} other {View # resolved comments}}"
 msgstr "{0, plural, other {Lihat # komentar yang terselesaikan}}"
+
+#. placeholder {0}: waitingOnACheck.length
+msgid "{0, plural, one {Waiting on a check: # pull request.} other {Waiting on a check: # pull requests.}}"
+msgstr "{0, plural, other {Menunggu pemeriksaan: # PR.}}"
 
 #. placeholder {0}: mine.length
 msgid "{0, plural, one {Watching # page for comments} other {Watching # pages for comments}}"
@@ -994,9 +1018,6 @@ msgstr "{count, plural, other {# item lainnya}}"
 
 msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
 msgstr "{count, plural, other {# rencana tanpa kabar lebih dari dua hari, disembunyikan}}"
-
-msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
-msgstr "{count, plural, one {# PR masuk ke dev:} other {# PR masuk ke dev:}}"
 
 msgid "{count, plural, one {# question} other {# questions}}"
 msgstr "{count, plural, one {# pertanyaan} other {# pertanyaan}}"
@@ -1612,6 +1633,10 @@ msgstr "{queued, plural, one {# pemeriksaan menunggu giliran} other {# pemeriksa
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# pesan menunggu dalam antrean} other {# pesan menunggu dalam antrean}}"
 
+#. placeholder {0}: cancelled + unknown
+msgid "{ran} runs: {failed} red, {passed} green, {0} without a result"
+msgstr "{ran} proses: {failed} merah, {passed} hijau, {0} tanpa hasil"
+
 msgid "{readPercent}% read"
 msgstr "{readPercent}% dibaca"
 
@@ -1631,9 +1656,6 @@ msgstr "{red, plural, one {# pemeriksaan merah.} other {# pemeriksaan merah.}}"
 
 msgid "{red} red"
 msgstr "{red} merah"
-
-msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
-msgstr "{redCount, plural, one {# PR merah.} other {# PR merah.}}"
 
 msgid "{remaining} tokens left"
 msgstr "Sisa {remaining} token"
@@ -1790,8 +1812,8 @@ msgstr "{waiting, plural, one {# hal menunggu Anda.} other {# hal menunggu Anda.
 msgid "{waiting} Waiting"
 msgstr "{waiting} Menunggu"
 
-msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
-msgstr "{waitingCount, plural, one {# hal menunggu Anda.} other {# hal menunggu Anda.}}"
+msgid "{waitingCount, plural, one {Yours: # thing.} other {Yours: # things.}}"
+msgstr "{waitingCount, plural, other {Untuk Anda: # hal.}}"
 
 msgid "{windowLabel} limit {percent} used"
 msgstr "Batas {windowLabel}: {percent} terpakai"
@@ -1910,9 +1932,29 @@ msgstr "+{hiddenCount}"
 msgid "+{hiddenCount} earlier"
 msgstr "+{hiddenCount} sebelumnya"
 
+#. placeholder {0}: formatNumber(cancelled)
+msgid "<0>{0}</0> cancelled"
+msgstr "<0>{0}</0> dibatalkan"
+
+#. placeholder {0}: formatNumber(passed)
+msgid "<0>{0}</0> green"
+msgstr "<0>{0}</0> hijau"
+
 #. placeholder {0}: remoteHost.name
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> tidak terhubung ke relay Paradev, jadi run-nya akan dilewati. Periksa <1>pengaturan host</1>-nya, dan pastikan akses relay aktif di Pengaturan > Akses Jarak Jauh pada perangkat itu."
+
+#. placeholder {0}: formatNumber(ran)
+msgid "<0>{0}</0> ran"
+msgstr "<0>{0}</0> dijalankan"
+
+#. placeholder {0}: formatNumber(failed)
+msgid "<0>{0}</0> red"
+msgstr "<0>{0}</0> merah"
+
+#. placeholder {0}: formatNumber(unknown)
+msgid "<0>{0}</0> without a result"
+msgstr "<0>{0}</0> tanpa hasil"
 
 msgid "<0>{displayName}</0> is requesting access to your Paradev account"
 msgstr "<0>{displayName}</0> meminta akses ke akun Paradev Anda"
@@ -2983,6 +3025,9 @@ msgstr "semua hijau"
 msgid "all green · the voorman merges it in his round of ± {0}"
 msgstr "semua hijau · voorman akan merge ini di putarannya ± {0}"
 
+msgid "All green. Nothing to do."
+msgstr "Semua hijau. Tidak ada yang perlu dilakukan."
+
 msgid "All hosts"
 msgstr "Semua host"
 
@@ -3762,6 +3807,9 @@ msgstr "Paling banyak {MAX_PREVIEW_PORTS} port dapat memiliki pratinjau."
 msgid "at once"
 msgstr "sekaligus"
 
+msgid "At the top, with the answers next to each one."
+msgstr "Di bagian atas, dengan jawaban di samping masing-masing."
+
 msgid "Attach files"
 msgstr "Lampirkan file"
 
@@ -4101,9 +4149,6 @@ msgstr "Sedang di-merge"
 
 msgid "Being repaired"
 msgstr "Sedang diperbaiki"
-
-msgid "Below is what each one needs."
-msgstr "Di bawah ini yang dibutuhkan masing-masing."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Di luar itu: F5 bukan klaim jangka dekat"
@@ -5043,6 +5088,9 @@ msgstr "Check gagal"
 
 msgid "Checks failing"
 msgstr "Check gagal"
+
+msgid "Checks last night"
+msgstr "Pemeriksaan tadi malam"
 
 msgid "checks passed"
 msgstr "pemeriksaan lulus"
@@ -10697,6 +10745,9 @@ msgstr "Lanjutkan"
 msgid "Go on with the next step of your plan."
 msgstr "Lanjutkan ke langkah berikutnya dari rencanamu."
 
+msgid "Go there"
+msgstr "Ke sana"
+
 msgid "Go through the first-run steps again. Your projects and settings stay as they are."
 msgstr "Ulangi langkah-langkah penggunaan pertama. Proyek dan pengaturan Anda tetap seperti semula."
 
@@ -10849,10 +10900,6 @@ msgstr "Ada commit yang belum di-push"
 msgid "Have it fixed"
 msgstr "Minta diperbaiki"
 
-#. placeholder {0}: repair.count
-msgid "Have the red PRs fixed ({0})"
-msgstr "Minta PR merah diperbaiki ({0})"
-
 msgid "Head-to-Head Comparisons"
 msgstr "Perbandingan Langsung"
 
@@ -10959,6 +11006,12 @@ msgstr "Sembunyikan komentar yang terselesaikan"
 
 msgid "Hide text"
 msgstr "Sembunyikan teks"
+
+msgid "Hide the red runs"
+msgstr "Sembunyikan proses merah"
+
+msgid "hide the technical line"
+msgstr "sembunyikan baris teknis"
 
 msgid "Hide workspace activity"
 msgstr "Sembunyikan aktivitas workspace"
@@ -12428,6 +12481,9 @@ msgstr "Sudah keluar dari organisasi"
 msgid "Left team"
 msgstr "Sudah keluar dari tim"
 
+msgid "less"
+msgstr "lebih sedikit"
+
 msgid "Less"
 msgstr "Lebih sedikit"
 
@@ -12960,6 +13016,9 @@ msgstr "Tooltip khusus pintasan saat hover lama; gaya chip-nya kini menjadi bawa
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Perintah yang berjalan lama, seperti dev server. Setiap workspace membuka terminal bawaan saat dimulai."
 
+msgid "Look"
+msgstr "Lihat"
+
 msgid "Look at it"
 msgstr "Lihat ini"
 
@@ -13387,10 +13446,6 @@ msgstr "Di-merge"
 msgid "Merged by {0}"
 msgstr "Di-merge oleh {0}"
 
-#. placeholder {0}: report.sections.merged.length
-msgid "Merged to dev · {0}"
-msgstr "Sudah di-merge ke dev · {0}"
-
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "Sudah di-merge, tapi status PR tidak bisa disegarkan. Coba lagi sebentar lagi"
 
@@ -13615,6 +13670,9 @@ msgstr "Bulanan pada tanggal {day, selectordinal, one {#} two {#} few {#} other 
 
 msgid "Months from August 2026"
 msgstr "Bulan sejak Agustus 2026"
+
+msgid "more"
+msgstr "selengkapnya"
 
 msgid "More"
 msgstr "Lainnya"
@@ -14190,6 +14248,10 @@ msgstr "Pendekatan yang bagus"
 
 msgid "Nice, open a PR when ready."
 msgstr "Bagus, buka PR kalau sudah siap."
+
+#. placeholder {0}: lines.length
+msgid "Night log · {0}"
+msgstr "Log malam · {0}"
 
 msgid "Nightly audit"
 msgstr "Audit malam"
@@ -14805,9 +14867,6 @@ msgstr "Sudah tidak ada sesi lagi."
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "Tidak ada sesi rencana ini yang berjalan, dan voorman tidak ada."
 
-msgid "No session repairs it yet."
-msgstr "Belum ada sesi yang memperbaikinya."
-
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "Tidak ada sesi yang mengerjakan rencana ini dan voorman tidak ada. Mulai satu dulu."
 
@@ -15246,14 +15305,14 @@ msgstr "Tidak ada yang perlu dilakukan untuk rencana ini sekarang."
 msgid "Nothing to do in this chat yet."
 msgstr "Belum ada yang perlu dikerjakan di chat ini."
 
+msgid "Nothing to do: no pull request is red or waits."
+msgstr "Tidak ada yang perlu dilakukan: tidak ada PR yang merah atau menunggu."
+
 msgid "Nothing to do. Add a task from any chat's plus menu."
 msgstr "Tidak ada yang perlu dikerjakan. Tambahkan tugas dari menu plus di chat mana pun."
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "Belum ada yang bisa dibuka. Kirim pesan dulu."
-
-msgid "Nothing to report."
-msgstr "Tidak ada yang perlu dilaporkan."
 
 msgid "Nothing waits on you"
 msgstr "Tidak ada yang menunggu Anda"
@@ -15466,6 +15525,9 @@ msgstr "Satu plugin, setiap agen coding: Claude Code, Codex, Cursor, OpenCode, d
 
 msgid "One plugin. Every coding agent."
 msgstr "Satu plugin. Setiap agen coding."
+
+msgid "One run takes {average} on average."
+msgstr "Satu proses rata-rata memakan {average}."
 
 msgid "One step left"
 msgstr "Tinggal satu langkah"
@@ -15995,10 +16057,6 @@ msgstr "Buka proyek"
 
 msgid "Open Projects"
 msgstr "Buka Proyek"
-
-#. placeholder {0}: openPullRequests.length
-msgid "Open PRs · {0}"
-msgstr "PR terbuka · {0}"
 
 msgid "Open pull request"
 msgstr "Buka pull request"
@@ -17136,13 +17194,13 @@ msgstr "Rencana"
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "Rencana {title} ({key}) sudah selesai. Pastikan workspace {workspace} sudah ada di dev dan bersih, lalu bersihkan dengan lima pemeriksaan biasamu. Jika ada yang gagal, beri tahu Tim alasannya."
 
-msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
-msgstr "Rencana {title} ({key}) berhenti. Periksa dulu apakah sudah ada sesi yang mengerjakannya; mulai sesi baru hanya jika belum ada."
-
 #. placeholder {0}: phase.n
 #. placeholder {1}: phase.title
 msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
 msgstr "Rencana {title} ({key}) berhenti di fase {0}: {1}. Periksa dulu apakah sudah ada sesi yang mengerjakannya; mulai sesi baru hanya jika belum ada."
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "Rencana {title} ({key}) berhenti. Periksa dulu apakah sudah ada sesi yang mengerjakannya; mulai sesi baru hanya jika belum ada."
 
 msgid "Plan {title}: phase {n} done"
 msgstr "Rencana {title}: fase {n} selesai"
@@ -18378,6 +18436,12 @@ msgstr "Merah"
 msgctxt "tab color"
 msgid "Red"
 msgstr "Merah"
+
+msgid "Red: #{number} {title}."
+msgstr "Merah: #{number} {title}."
+
+msgid "Red: #{number}."
+msgstr "Merah: #{number}."
 
 msgid "Red/Green (Protanopia)"
 msgstr "Merah/Hijau (Protanopia)"
@@ -20960,9 +21024,6 @@ msgstr "Tampilkan status dan kirim notifikasi untuk agen ini."
 msgid "Show text"
 msgstr "Tampilkan teks"
 
-msgid "Show the cards"
-msgstr "Tampilkan kartu"
-
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "Tampilkan tab berikutnya di sidebar kanan tanpa memindahkan fokus"
 
@@ -22496,6 +22557,9 @@ msgstr "Teardown kehabisan waktu setelah {seconds}d"
 msgid "Technical interview"
 msgstr "Wawancara teknis"
 
+msgid "technical line"
+msgstr "baris teknis"
+
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Minta agen mana pun memakai CLI <0>superset</0> untuk menjalankan workspace, run tugas, atau mengelola otomatisasi."
 
@@ -23136,6 +23200,12 @@ msgstr "Masa pemulihan sudah berakhir. Hubungi support@paradev.com."
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "Branch remote sudah menyimpang. Lakukan pull sebelum melanjutkan."
 
+msgid "The report gives no outcome for these runs."
+msgstr "Laporan tidak memberikan hasil untuk proses ini."
+
+msgid "The report lists {listed} of them."
+msgstr "Laporan mencantumkan {listed} di antaranya."
+
 msgid "The reporting session no longer runs; the answer waits for the next one."
 msgstr "Sesi pelapor tidak berjalan lagi; jawaban menunggu sesi berikutnya."
 
@@ -23257,6 +23327,9 @@ msgstr "Pengguna ingin tooltip hanya menampilkan pintasan.\n"
 "2. Hapus label, pertahankan tombol `HotkeyLabel`.\n"
 "3. Pastikan gaya Kbd tetap terlihat di latar belakang chip."
 
+msgid "The voorman decided these himself. Turn around what you want different and send it to him."
+msgstr "Voorman memutuskan ini sendiri. Balikkan yang ingin Anda ubah dan kirimkan kepadanya."
+
 msgid "The voorman did not do it"
 msgstr "Voorman tidak melakukannya"
 
@@ -23288,6 +23361,13 @@ msgstr "Voorman sedang dimulai"
 
 msgid "The voorman may take phase {next} next"
 msgstr "Voorman boleh mengambil fase {next} berikutnya"
+
+#. placeholder {0}: formatClockTime(nextRoundAt)
+msgid "The voorman merges around {0}, or you do it now."
+msgstr "Voorman melakukan merge sekitar {0}, atau Anda lakukan sekarang."
+
+msgid "The voorman merges on his next round, or you do it now."
+msgstr "Voorman melakukan merge pada putaran berikutnya, atau Anda lakukan sekarang."
 
 msgid "The voorman reassessed the plan"
 msgstr "Voorman menilai ulang rencana"
@@ -23947,6 +24027,9 @@ msgstr "Kepada"
 
 msgid "to {name}"
 msgstr "ke {name}"
+
+msgid "To Checks"
+msgstr "Ke Pemeriksaan"
 
 msgctxt "task status"
 msgid "To do"
@@ -25212,8 +25295,9 @@ msgstr "voorman"
 msgid "Voorman"
 msgstr "Voorman"
 
-msgid "Voorman's choices"
-msgstr "Pilihan voorman"
+#. placeholder {0}: decisions.length
+msgid "Voorman's choices · {0}"
+msgstr "Pilihan voorman · {0}"
 
 msgid "VS Code"
 msgstr "VS Code"
@@ -25307,10 +25391,6 @@ msgstr "menunggu Anda"
 
 msgid "Waiting on you"
 msgstr "Menunggu Anda"
-
-#. placeholder {0}: waiting.length
-msgid "Waiting on you · {0}"
-msgstr "Menunggu Anda · {0}"
 
 msgid "Waiting on you · {waiting}"
 msgstr "Menunggu Anda · {waiting}"
@@ -26387,6 +26467,9 @@ msgstr "Langganan dan kunci agen Anda"
 
 msgid "Your answer"
 msgstr "Jawaban Anda"
+
+msgid "Your answer was not sent: {sendError} It is still here; send it again."
+msgstr "Jawaban Anda tidak terkirim: {sendError} Jawaban masih ada di sini; kirim lagi."
 
 msgid "Your answers"
 msgstr "Jawaban Anda"
