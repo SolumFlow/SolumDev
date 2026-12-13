@@ -6,10 +6,15 @@ import type { OverviewCounts } from "../../utils/overviewCounts";
 
 interface OverviewSentenceProps {
 	counts: OverviewCounts;
+	/** Phases the planner would start now; said only while nothing runs. */
+	startable?: number;
 }
 
 /** What is going on, in one sentence: what waits on the user, what runs, what is red. A count of zero is left out. */
-export function OverviewSentence({ counts }: OverviewSentenceProps) {
+export function OverviewSentence({
+	counts,
+	startable = 0,
+}: OverviewSentenceProps) {
 	const { t } = useLingui();
 	const { waiting, working, running, queued, red } = counts;
 	const moving = [
@@ -60,6 +65,19 @@ export function OverviewSentence({ counts }: OverviewSentenceProps) {
 					? t({ message: `${movingList}.` })
 					: t({ message: "Nothing runs now." })}
 			</span>
+			{moving.length === 0 && startable > 0 && (
+				<>
+					{" "}
+					<span>
+						{t({
+							message: plural(startable, {
+								one: "# phase can start.",
+								other: "# phases can start.",
+							}),
+						})}
+					</span>
+				</>
+			)}
 			{red > 0 && (
 				<>
 					{" "}

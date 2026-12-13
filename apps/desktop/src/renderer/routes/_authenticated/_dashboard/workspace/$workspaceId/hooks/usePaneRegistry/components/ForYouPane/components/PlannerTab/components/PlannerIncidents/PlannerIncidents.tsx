@@ -6,7 +6,10 @@ import { usePlannerReasonText } from "../../../../hooks/usePlannerReasonText";
 import { ToneChip } from "../../../ToneChip";
 
 interface PlannerIncidentsProps {
-	data: PlannerBoardData;
+	data: Pick<
+		PlannerBoardData,
+		"simulation" | "incidents" | "checks" | "notifications"
+	>;
 	onMarkRead: (id: string) => void;
 }
 

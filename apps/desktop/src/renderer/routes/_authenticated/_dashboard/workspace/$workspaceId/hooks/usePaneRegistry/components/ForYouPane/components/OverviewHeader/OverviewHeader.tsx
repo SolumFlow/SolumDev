@@ -7,6 +7,8 @@ import type { OverviewCounts } from "./utils/overviewCounts";
 interface OverviewHeaderProps {
 	projectName: string | null;
 	counts: OverviewCounts;
+	/** Phases the planner would start now. */
+	startable?: number;
 	live?: Pick<LiveUpdates, "connected" | "lastChangeAt" | "silentSince">;
 	now?: number;
 }
@@ -15,6 +17,7 @@ interface OverviewHeaderProps {
 export function OverviewHeader({
 	projectName,
 	counts,
+	startable,
 	live,
 	now = Date.now(),
 }: OverviewHeaderProps) {
@@ -29,7 +32,7 @@ export function OverviewHeader({
 						</span>
 					)}
 				</h1>
-				<OverviewSentence counts={counts} />
+				<OverviewSentence counts={counts} startable={startable} />
 			</div>
 			{live && <LiveLine live={live} now={now} />}
 		</header>

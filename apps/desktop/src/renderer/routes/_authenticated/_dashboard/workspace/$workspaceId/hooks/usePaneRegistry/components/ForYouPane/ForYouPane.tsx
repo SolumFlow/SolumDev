@@ -14,7 +14,6 @@ import { isOverviewView } from "./components/ForYouTabs";
 import { ForYouView } from "./components/ForYouView";
 import { MorningReport } from "./components/MorningReport";
 import { PlanDetail } from "./components/PlanDetail";
-import { PlannerBoard } from "./components/PlannerBoard";
 import type { PlanTableEntry } from "./components/PlanTable";
 import { QuestionRow } from "./components/QuestionRow";
 import { WaitingMeta } from "./components/WaitingMeta";
@@ -25,6 +24,7 @@ import { usePlannerBoard } from "./hooks/usePlannerBoard";
 import { useRecentChanges } from "./hooks/useRecentChanges";
 import { useSessionReports } from "./hooks/useSessionReports";
 import { useVoormanBoard } from "./hooks/useVoormanBoard";
+import { OverviewPullRequestActions } from "./providers/OverviewPullRequestActions";
 import { chooseRunWorkspace } from "./utils/chooseRunWorkspace";
 import { mergeState } from "./utils/mergeState";
 import { planStatus } from "./utils/planStatus";
@@ -348,7 +348,6 @@ export function ForYouPane({
 				planner={planner.state}
 				projectId={forYou.projectId}
 				plans={model.plans}
-				rows={rows}
 				voormanAlive={commands.voormanAlive}
 				now={sessions.now}
 				sessionOf={sessionOf}
@@ -382,42 +381,43 @@ export function ForYouPane({
 						checkQueue={checkQueue}
 					/>
 				) : (
-					<ForYouView
-						projectName={forYou.projectName ?? sessions.projectName}
-						model={model}
-						planEntries={planEntries}
-						commands={commands}
+					<OverviewPullRequestActions
+						checkQueue={checkQueue}
+						voorman={voorman}
 						rows={rows}
-						statusState={sessions.statusState}
-						plansState={forYou.plansState}
-						asOf={forYou.asOf}
+						voormanAlive={commands.voormanAlive}
 						now={sessions.now}
-						workspaceNames={projectNames}
-						state={state}
-						onStateChange={(patch) => onStateChange({ ...state, ...patch })}
-						defaultView={defaultView}
-						onOpenPlan={openPlan}
-						actions={actions}
-						renderAction={renderActionRow}
-						renderQuestions={renderQuestionRow}
-						voormanRound={voormanRound}
-						onWithdraw={questions.withdraw}
-						onRetryAnswers={questions.answer}
-						live={live}
-						recent={recent}
-						checks={checks}
-						checkWarnings={checkQueue.warnings}
-						report={report}
-						planner={
-							<PlannerBoard
-								board={planner.state}
-								onCommand={planner.controls.command}
-								onEmergencyStop={planner.controls.emergencyStop}
-								onMarkRead={planner.controls.markRead}
-								onRetry={planner.controls.retry}
-							/>
-						}
-					/>
+					>
+						<ForYouView
+							projectName={forYou.projectName ?? sessions.projectName}
+							projectId={forYou.projectId}
+							model={model}
+							planEntries={planEntries}
+							commands={commands}
+							rows={rows}
+							statusState={sessions.statusState}
+							plansState={forYou.plansState}
+							asOf={forYou.asOf}
+							now={sessions.now}
+							workspaceNames={projectNames}
+							state={state}
+							onStateChange={(patch) => onStateChange({ ...state, ...patch })}
+							defaultView={defaultView}
+							onOpenPlan={openPlan}
+							actions={actions}
+							renderAction={renderActionRow}
+							renderQuestions={renderQuestionRow}
+							voormanRound={voormanRound}
+							onWithdraw={questions.withdraw}
+							onRetryAnswers={questions.answer}
+							live={live}
+							recent={recent}
+							checks={checks}
+							checkWarnings={checkQueue.warnings}
+							report={report}
+							planner={{ board: planner.state, controls: planner.controls }}
+						/>
+					</OverviewPullRequestActions>
 				)}
 			</div>
 		</div>
