@@ -1,4 +1,3 @@
-import { Trans } from "@lingui/react/macro";
 import { type ReactNode, useMemo } from "react";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
@@ -22,6 +21,7 @@ import type { PlanTableEntry } from "../PlanTable";
 import { RecentChanges } from "../RecentChanges";
 import { SessionTable } from "../SessionTable";
 import { VoormanStrip } from "../VoormanStrip";
+import { HostSilentBanner } from "./components/HostSilentBanner";
 
 export interface ForYouViewProps {
 	projectName: string | null;
@@ -109,6 +109,7 @@ export function ForYouView({
 		[rows],
 	);
 	const counts = useMemo(() => overviewCounts(model, rows), [model, rows]);
+	const silentSince = live?.silentSince ?? null;
 	const renderSessionChip = (workspaceId: string) => {
 		const row = rowById.get(workspaceId);
 		const name = row?.name ?? workspaceNames.get(workspaceId);
@@ -129,13 +130,11 @@ export function ForYouView({
 				live={live}
 				now={now}
 			/>
-			{statusState === "unavailable" && (
-				<output className="block rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
-					<Trans>
-						The host service does not answer, so plan, checks and worktree are
-						missing. Agent status and ports stay live.
-					</Trans>
-				</output>
+			{(silentSince !== null || statusState === "unavailable") && (
+				<HostSilentBanner
+					silentSince={silentSince}
+					onReconnect={live?.reconnect}
+				/>
 			)}
 			<FirstThis
 				model={model}
