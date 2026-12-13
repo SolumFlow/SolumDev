@@ -2279,6 +2279,10 @@ msgstr "Ekibimizin seçtiği entegrasyonlardan bir derleme."
 msgid "a session"
 msgstr "bir oturum"
 
+#. placeholder {0}: route.workspaceName
+msgid "A session already runs in {0}. Look there first, so two sessions do not do the same work."
+msgstr "{0} içinde zaten bir oturum çalışıyor. İki oturum aynı işi yapmasın diye önce oraya bak."
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "Bir oturum size bir şey soruyor ya da bu planın bir eylemi sizi bekliyor."
 
@@ -17445,6 +17449,14 @@ msgstr "Plan"
 
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "{title} ({key}) planı bitti. {workspace} çalışma alanının dev'de ve temiz olduğunu kontrol et, sonra her zamanki beş kontrolünle temizle. Biri başarısız olursa Tim'e nedenini söyle."
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "{title} ({key}) planı duruyor. Önce bir oturumun üzerinde çalışıp çalışmadığını kontrol et; yalnızca hiçbiri çalışmıyorsa yeni bir oturum başlat."
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+msgstr "{title} ({key}) planı {0}. aşamada duruyor: {1}. Önce bir oturumun üzerinde çalışıp çalışmadığını kontrol et; yalnızca hiçbiri çalışmıyorsa yeni bir oturum başlat."
 
 msgid "Plan {title}: phase {n} done"
 msgstr "{title} planı: {n}. aşama tamamlandı"

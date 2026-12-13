@@ -2279,6 +2279,10 @@ msgstr "チームが厳選した連携です。"
 msgid "a session"
 msgstr "あるセッション"
 
+#. placeholder {0}: route.workspaceName
+msgid "A session already runs in {0}. Look there first, so two sessions do not do the same work."
+msgstr "{0} ではすでにセッションが動いています。2 つのセッションが同じ作業をしないよう、まずそちらを確認してください。"
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "セッションがあなたに質問しているか、この計画のアクションがあなたを待っています。"
 
@@ -17445,6 +17449,14 @@ msgstr "計画"
 
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "計画 {title}（{key}）は完了しました。ワークスペース {workspace} が dev に入っていてクリーンであることを確認し、いつもの 5 つのチェックで片付けてください。どれかが失敗したら、その理由を Tim に伝えてください。"
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "計画 {title} ({key}) は止まっています。まず、すでに取り組んでいるセッションがないか確認し、ない場合にだけ新しく開始してください。"
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+msgstr "計画 {title} ({key}) はフェーズ {0}: {1} で止まっています。まず、すでに取り組んでいるセッションがないか確認し、ない場合にだけ新しく開始してください。"
 
 msgid "Plan {title}: phase {n} done"
 msgstr "計画 {title}: フェーズ {n} 完了"

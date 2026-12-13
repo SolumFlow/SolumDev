@@ -2279,6 +2279,10 @@ msgstr "我們團隊精選的一組整合。"
 msgid "a session"
 msgstr "某個會話"
 
+#. placeholder {0}: route.workspaceName
+msgid "A session already runs in {0}. Look there first, so two sessions do not do the same work."
+msgstr "{0} 中已有一個工作階段在執行。請先去那裡看看，避免兩個工作階段做同樣的工作。"
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "有會話在問你問題，或此計畫的某項操作在等你。"
 
@@ -17445,6 +17449,14 @@ msgstr "計畫"
 
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "計畫 {title}（{key}）已完成。請確認工作區 {workspace} 已在 dev 中且是乾淨的，然後用你慣用的五項檢查清理它。如有一項失敗，告訴 Tim 原因。"
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "計畫 {title}（{key}）停滯了。請先檢查是否已有工作階段在處理它；只有在沒有時才啟動一個。"
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+msgstr "計畫 {title}（{key}）停在階段 {0}：{1}。請先檢查是否已有工作階段在處理它；只有在沒有時才啟動一個。"
 
 msgid "Plan {title}: phase {n} done"
 msgstr "計畫 {title}：第 {n} 階段完成"

@@ -2279,6 +2279,10 @@ msgstr "Pilihan integrasi yang dikurasi tim kami."
 msgid "a session"
 msgstr "sebuah sesi"
 
+#. placeholder {0}: route.workspaceName
+msgid "A session already runs in {0}. Look there first, so two sessions do not do the same work."
+msgstr "Sudah ada sesi yang berjalan di {0}. Lihat di sana dulu, agar dua sesi tidak mengerjakan hal yang sama."
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "Sebuah sesi menanyakan sesuatu kepada Anda, atau sebuah tindakan dari rencana ini menunggu Anda."
 
@@ -17445,6 +17449,14 @@ msgstr "Rencana"
 
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "Rencana {title} ({key}) sudah selesai. Pastikan workspace {workspace} sudah ada di dev dan bersih, lalu bersihkan dengan lima pemeriksaan biasamu. Jika ada yang gagal, beri tahu Tim alasannya."
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "Rencana {title} ({key}) berhenti. Periksa dulu apakah sudah ada sesi yang mengerjakannya; mulai sesi baru hanya jika belum ada."
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+msgstr "Rencana {title} ({key}) berhenti di fase {0}: {1}. Periksa dulu apakah sudah ada sesi yang mengerjakannya; mulai sesi baru hanya jika belum ada."
 
 msgid "Plan {title}: phase {n} done"
 msgstr "Rencana {title}: fase {n} selesai"

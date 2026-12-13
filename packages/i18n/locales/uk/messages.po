@@ -2273,6 +2273,10 @@ msgstr "Добірка інтеграцій від нашої команди."
 msgid "a session"
 msgstr "сеанс"
 
+#. placeholder {0}: route.workspaceName
+msgid "A session already runs in {0}. Look there first, so two sessions do not do the same work."
+msgstr "У {0} вже працює сесія. Спершу подивись там, щоб дві сесії не робили ту саму роботу."
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "Сеанс щось запитує у вас, або дія цього плану чекає на вас."
 
@@ -17439,6 +17443,14 @@ msgstr "План"
 
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "План {title} ({key}) готовий. Перевір, що робочий простір {workspace} уже в dev і чистий, потім прибери його зі своїми звичними п’ятьма перевірками. Якщо одна не проходить, скажи Тіму чому."
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "План {title} ({key}) стоїть. Спершу перевір, чи над ним уже працює сесія; запускай нову, лише якщо жодна не працює."
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+msgstr "План {title} ({key}) стоїть на фазі {0}: {1}. Спершу перевір, чи над ним уже працює сесія; запускай нову, лише якщо жодна не працює."
 
 msgid "Plan {title}: phase {n} done"
 msgstr "План {title}: фазу {n} завершено"

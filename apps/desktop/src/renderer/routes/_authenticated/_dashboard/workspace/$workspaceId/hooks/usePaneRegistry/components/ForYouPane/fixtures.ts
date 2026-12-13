@@ -438,6 +438,7 @@ export const NOOP_PLAN_COMMANDS: PlanCommands = {
 			terminalNumber: null,
 		},
 		recipients: { sessions: [], defaultTerminalId: null },
+		busyWorkspaceIds: new Set(),
 	}),
 	send: async () => true,
 	sendText: async () => true,

@@ -2279,6 +2279,10 @@ msgstr "Una selección de integraciones elegidas por nuestro equipo."
 msgid "a session"
 msgstr "una sesión"
 
+#. placeholder {0}: route.workspaceName
+msgid "A session already runs in {0}. Look there first, so two sessions do not do the same work."
+msgstr "Ya hay una sesión en {0}. Mira allí primero, para que dos sesiones no hagan el mismo trabajo."
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "Una sesión te pregunta algo, o una acción de este plan te espera."
 
@@ -17445,6 +17449,14 @@ msgstr "Plan"
 
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "El plan {title} ({key}) está terminado. Comprueba que el espacio de trabajo {workspace} está en dev y limpio, y luego límpialo con tus cinco comprobaciones habituales. Si una falla, dile a Tim por qué."
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "El plan {title} ({key}) está parado. Comprueba primero si ya hay una sesión trabajando en él; solo si no hay ninguna, inicia una."
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+msgstr "El plan {title} ({key}) está parado en la fase {0}: {1}. Comprueba primero si ya hay una sesión trabajando en él; solo si no hay ninguna, inicia una."
 
 msgid "Plan {title}: phase {n} done"
 msgstr "Plan {title}: fase {n} terminada"
