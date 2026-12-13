@@ -174,10 +174,6 @@ msgstr "{0, plural, one {# файл} few {# файли} many {# файлів} ot
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, one {# готовий план приховано} few {# готові плани приховано} many {# готових планів приховано} other {# готового плану приховано}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {# прихований проєкт} few {# приховані проєкти} many {# прихованих проєктів} other {# прихованого проєкту}}"
@@ -984,8 +980,14 @@ msgstr "{count, plural, one {# коментар} few {# коментарі} many
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, one {# готовий план приховано} few {# готові плани приховано} many {# готових планів приховано} other {# готового плану приховано}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {ще # елемент} few {ще # елементи} many {ще # елементів} other {ще # елемента}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, one {# план без звісток понад два дні, приховано} few {# плани без звісток понад два дні, приховано} many {# планів без звісток понад два дні, приховано} other {# плану без звісток понад два дні, приховано}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# PR потрапив у dev:} few {# PR потрапили у dev:} many {# PR потрапило у dev:} other {# PR потрапило у dev:}}"
@@ -1621,6 +1623,9 @@ msgstr "{received} з {total}"
 msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
 msgstr "{red, plural, one {# перевірка червона.} few {# перевірки червоні.} many {# перевірок червоні.} other {# перевірки червоні.}}"
 
+msgid "{red} red"
+msgstr "{red} червоних"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR червоний.} few {# PR червоні.} many {# PR червоних.} other {# PR червоного.}}"
 
@@ -1796,6 +1801,9 @@ msgstr "{workspaceName}: не вдалося виконати очищення"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "{yearlyTotal} за користувача в разі річної оплати"
+
+msgid "{yours} yours"
+msgstr "{yours} за вами"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8504,6 +8512,10 @@ msgstr "готово"
 msgid "Done"
 msgstr "Готово"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "Готово"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "Готово"
@@ -11224,6 +11236,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Простій"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "Стоїть"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "Стоїть"
+
 msgid "Idle · branch pushed"
 msgstr "Простоює · гілку запушено"
 
@@ -12263,6 +12283,9 @@ msgstr "Востаннє використано"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "останнє слово {0}"
+
+msgid "last word {lastWord}"
+msgstr "остання звістка {lastWord}"
 
 msgid "Late 2026"
 msgstr "Кінець 2026 року"
@@ -13715,6 +13738,10 @@ msgstr "«{name}» переміщено до {group}"
 msgid "Moved {name} to {destination}"
 msgstr "{name} переміщено: {destination}"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "Триває"
+
 msgid "Moving {name} to {destination}"
 msgstr "Переміщення {name}: {destination}"
 
@@ -14051,6 +14078,10 @@ msgstr "Новини та детальні огляди"
 msgid "News, updates, and insights from the Paradev team about parallel coding agents and developer productivity."
 msgstr "Новини, оновлення й думки команди Paradev про паралельних кодинг-агентів та продуктивність розробників."
 
+msgid "Next"
+msgstr "Далі"
+
+msgctxt "plan group"
 msgid "Next"
 msgstr "Далі"
 
@@ -15162,6 +15193,9 @@ msgstr "Нічого не може розпочатися"
 
 msgid "Nothing finished yet."
 msgstr "Поки нічого не завершено."
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "З цими планами понад два дні нічого не відбувалося. Самі вони до черги не потраплять; кнопка в рядку запускає один із них."
 
 msgid "Nothing here yet."
 msgstr "Тут поки нічого немає."
@@ -16779,10 +16813,6 @@ msgstr "Призупинити анімацію"
 msgid "Pause the nightly cleanup automation"
 msgstr "Призупинити нічну автоматизацію очищення"
 
-msgid "Paused"
-msgstr "Призупинено"
-
-msgctxt "plan status"
 msgid "Paused"
 msgstr "Призупинено"
 
@@ -21147,6 +21177,14 @@ msgstr "Вихід…"
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "Реєстрація працює. Екран привітання завантажується, у консолі немає помилок."
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "Давно без звісток"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "Давно без звісток"
+
 msgid "Simple pricing for every team"
 msgstr "Прості ціни для будь-якої команди"
 
@@ -21577,10 +21615,6 @@ msgstr "Індексувати файл"
 
 msgid "Staged"
 msgstr "Проіндексовано"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "Простоює"
 
 msgid "Standard action strip for pane headers"
 msgstr "Стандартна смуга дій для заголовків панелей"
@@ -26490,6 +26524,10 @@ msgstr "Ваш рівень — це зважена оцінка за вимір
 
 msgid "Your tokens"
 msgstr "Ваші токени"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "Ваш хід"
 
 msgid "Your usage by day"
 msgstr "Ваше використання за днями"

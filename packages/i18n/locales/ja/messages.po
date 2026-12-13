@@ -180,10 +180,6 @@ msgstr "{0, plural, one {#ファイル} other {#ファイル}}"
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {#ファイル} other {#ファイル}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, other {完了したプラン # 件を非表示}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {非表示のプロジェクト #件} other {非表示のプロジェクト #件}}"
@@ -990,8 +986,14 @@ msgstr "{count, plural, one {#件のコメント} other {#件のコメント}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {#件のファイル} other {#件のファイル}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, other {完了したプラン # 件を非表示}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {ほか#件}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, other {2 日以上音沙汰のないプラン # 件を非表示}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# PR が dev に入りました：} other {# PR が dev に入りました：}}"
@@ -1627,6 +1629,9 @@ msgstr "{received}/{total}"
 msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
 msgstr "{red, plural, one {# 件のチェックが赤です。} other {# 件のチェックが赤です。}}"
 
+msgid "{red} red"
+msgstr "赤 {red}"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR が赤です。} other {# PR が赤です。}}"
 
@@ -1802,6 +1807,9 @@ msgstr "{workspaceName}: ティアダウンに失敗しました"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "年払いで1ユーザーあたり{yearlyTotal}"
+
+msgid "{yours} yours"
+msgstr "あなた待ち {yours}"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8510,6 +8518,10 @@ msgstr "完了"
 msgid "Done"
 msgstr "完了"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "完了"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "完了"
@@ -11230,6 +11242,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "アイドル"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "止まっています"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "止まっています"
+
 msgid "Idle · branch pushed"
 msgstr "アイドル · ブランチをプッシュ済み"
 
@@ -12269,6 +12289,9 @@ msgstr "前回使用"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "最後の発言 {0}"
+
+msgid "last word {lastWord}"
+msgstr "最後の連絡 {lastWord}"
 
 msgid "Late 2026"
 msgstr "2026年後半"
@@ -13721,6 +13744,10 @@ msgstr "「{name}」を {group} へ移動しました"
 msgid "Moved {name} to {destination}"
 msgstr "{name} を {destination} に移動しました"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "進行中"
+
 msgid "Moving {name} to {destination}"
 msgstr "{name} を {destination} に移動しています"
 
@@ -14059,6 +14086,10 @@ msgstr "並列コーディングエージェントと開発者の生産性に関
 
 msgid "Next"
 msgstr "次へ"
+
+msgctxt "plan group"
+msgid "Next"
+msgstr "次"
 
 msgid "Next (Enter)"
 msgstr "次へ (Enter)"
@@ -15168,6 +15199,9 @@ msgstr "開始できるものはありません"
 
 msgid "Nothing finished yet."
 msgstr "完了したものはまだありません。"
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "これらのプランは 2 日以上動きがありません。自動では順番が回ってきません。行のボタンで 1 つを開始できます。"
 
 msgid "Nothing here yet."
 msgstr "まだ何もありません。"
@@ -16785,10 +16819,6 @@ msgstr "アニメーションを一時停止"
 msgid "Pause the nightly cleanup automation"
 msgstr "夜間クリーンアップのオートメーションを一時停止して"
 
-msgid "Paused"
-msgstr "一時停止中"
-
-msgctxt "plan status"
 msgid "Paused"
 msgstr "一時停止中"
 
@@ -21153,6 +21183,14 @@ msgstr "サインアウトしています…"
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "登録は正常に動いています。ウェルカム画面が表示され、コンソールにエラーはありません。"
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "長く音沙汰なし"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "長く音沙汰なし"
+
 msgid "Simple pricing for every team"
 msgstr "どのチームにも分かりやすい料金"
 
@@ -21583,10 +21621,6 @@ msgstr "ファイルをステージ"
 
 msgid "Staged"
 msgstr "ステージ済み"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "停滞中"
 
 msgid "Standard action strip for pane headers"
 msgstr "ペインヘッダー用の標準アクションストリップ"
@@ -26496,6 +26530,10 @@ msgstr "あなたのティアは、計測できた{0}軸の加重スコアです
 
 msgid "Your tokens"
 msgstr "あなたのトークン"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "あなたの番"
 
 msgid "Your usage by day"
 msgstr "あなたの日別の使用量"

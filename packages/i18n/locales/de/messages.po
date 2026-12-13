@@ -180,10 +180,6 @@ msgstr "{0, plural, one {# Datei} other {# Dateien}}"
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {# Datei} other {# Dateien}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, one {# abgeschlossener Plan ausgeblendet} other {# abgeschlossene Pläne ausgeblendet}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {# ausgeblendetes Projekt} other {# ausgeblendete Projekte}}"
@@ -990,8 +986,14 @@ msgstr "{count, plural, one {# Kommentar} other {# Kommentare}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# Datei} other {# Dateien}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, one {# abgeschlossener Plan ausgeblendet} other {# abgeschlossene Pläne ausgeblendet}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {# weiteres Element} other {# weitere Elemente}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, one {# Plan seit über zwei Tagen ohne Nachricht, ausgeblendet} other {# Pläne seit über zwei Tagen ohne Nachricht, ausgeblendet}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# PR ist in dev gelandet:} other {# PRs sind in dev gelandet:}}"
@@ -1627,6 +1629,9 @@ msgstr "{received} von {total}"
 msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
 msgstr "{red, plural, one {# Prüfung ist rot.} other {# Prüfungen sind rot.}}"
 
+msgid "{red} red"
+msgstr "{red} rot"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR ist rot.} other {# PRs sind rot.}}"
 
@@ -1802,6 +1807,9 @@ msgstr "{workspaceName}: Teardown fehlgeschlagen"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "{yearlyTotal} pro Nutzer, jährlich abgerechnet"
+
+msgid "{yours} yours"
+msgstr "{yours} bei dir"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8510,6 +8518,10 @@ msgstr "fertig"
 msgid "Done"
 msgstr "Erledigt"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "Erledigt"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "Fertig"
@@ -11230,6 +11242,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Inaktiv"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "Steht still"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "Steht still"
+
 msgid "Idle · branch pushed"
 msgstr "Inaktiv · Branch gepusht"
 
@@ -12269,6 +12289,9 @@ msgstr "Zuletzt verwendet"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "letztes Wort {0}"
+
+msgid "last word {lastWord}"
+msgstr "zuletzt gehört {lastWord}"
 
 msgid "Late 2026"
 msgstr "Ende 2026"
@@ -13721,6 +13744,10 @@ msgstr "„{name}“ nach {group} verschoben"
 msgid "Moved {name} to {destination}"
 msgstr "{name} nach {destination} verschoben"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "Läuft"
+
 msgid "Moving {name} to {destination}"
 msgstr "{name} wird nach {destination} verschoben"
 
@@ -14059,6 +14086,10 @@ msgstr "Neuigkeiten, Updates und Einblicke vom Paradev-Team zu parallelen Coding
 
 msgid "Next"
 msgstr "Weiter"
+
+msgctxt "plan group"
+msgid "Next"
+msgstr "Als Nächstes"
 
 msgid "Next (Enter)"
 msgstr "Weiter (Eingabetaste)"
@@ -15168,6 +15199,9 @@ msgstr "Nichts kann starten"
 
 msgid "Nothing finished yet."
 msgstr "Noch nichts erledigt."
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "An diesen Plänen ist seit über zwei Tagen nichts passiert. Sie kommen nicht von selbst an die Reihe; die Schaltfläche in einer Zeile startet einen."
 
 msgid "Nothing here yet."
 msgstr "Hier ist noch nichts."
@@ -16785,10 +16819,6 @@ msgstr "Animation pausieren"
 msgid "Pause the nightly cleanup automation"
 msgstr "Pausiere die nächtliche Aufräum-Automatisierung"
 
-msgid "Paused"
-msgstr "Pausiert"
-
-msgctxt "plan status"
 msgid "Paused"
 msgstr "Pausiert"
 
@@ -21153,6 +21183,14 @@ msgstr "Abmelden…"
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "Die Registrierung funktioniert. Der Willkommensbildschirm lädt und die Konsole ist sauber."
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "Lange nichts gehört"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "Lange nichts gehört"
+
 msgid "Simple pricing for every team"
 msgstr "Einfache Preise für jedes Team"
 
@@ -21583,10 +21621,6 @@ msgstr "Datei stagen"
 
 msgid "Staged"
 msgstr "Gestaged"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "Steht still"
 
 msgid "Standard action strip for pane headers"
 msgstr "Standard-Aktionsleiste für Bereichs-Kopfzeilen"
@@ -26496,6 +26530,10 @@ msgstr "Dein Rang ist ein gewichteter Wert über die {0} für dich gemessenen Ac
 
 msgid "Your tokens"
 msgstr "Deine Tokens"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "Du bist dran"
 
 msgid "Your usage by day"
 msgstr "Ihre Nutzung nach Tag"

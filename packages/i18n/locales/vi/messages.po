@@ -180,10 +180,6 @@ msgstr "{0, plural, one {# tệp} other {# tệp}}"
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {# tệp} other {# tệp}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, other {Đã ẩn # kế hoạch đã xong}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {# dự án đã ẩn} other {# dự án đã ẩn}}"
@@ -990,8 +986,14 @@ msgstr "{count, plural, one {# bình luận} other {# bình luận}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# tệp} other {# tệp}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, other {Đã ẩn # kế hoạch đã xong}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {# mục khác}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, other {Đã ẩn # kế hoạch không có tin hơn hai ngày}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# PR đã vào dev:} other {# PR đã vào dev:}}"
@@ -1627,6 +1629,9 @@ msgstr "{received} trên {total}"
 msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
 msgstr "{red, plural, one {# kiểm tra đang đỏ.} other {# kiểm tra đang đỏ.}}"
 
+msgid "{red} red"
+msgstr "{red} đỏ"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR đang đỏ.} other {# PR đang đỏ.}}"
 
@@ -1802,6 +1807,9 @@ msgstr "{workspaceName}: teardown thất bại"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "{yearlyTotal} mỗi người, thanh toán theo năm"
+
+msgid "{yours} yours"
+msgstr "{yours} chờ bạn"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8510,6 +8518,10 @@ msgstr "xong"
 msgid "Done"
 msgstr "Xong"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "Đã xong"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "Xong"
@@ -11230,6 +11242,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Nhàn rỗi"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "Đang đứng yên"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "Đang đứng yên"
+
 msgid "Idle · branch pushed"
 msgstr "Rảnh · đã push nhánh"
 
@@ -12269,6 +12289,9 @@ msgstr "Dùng lần cuối"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "lời cuối {0}"
+
+msgid "last word {lastWord}"
+msgstr "tin cuối {lastWord}"
 
 msgid "Late 2026"
 msgstr "Cuối 2026"
@@ -13721,6 +13744,10 @@ msgstr "Đã chuyển \"{name}\" vào {group}"
 msgid "Moved {name} to {destination}"
 msgstr "Đã chuyển {name} sang {destination}"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "Đang chạy"
+
 msgid "Moving {name} to {destination}"
 msgstr "Đang chuyển {name} sang {destination}"
 
@@ -14059,6 +14086,10 @@ msgstr "Tin tức, cập nhật và góc nhìn từ đội ngũ Paradev về cá
 
 msgid "Next"
 msgstr "Tiếp"
+
+msgctxt "plan group"
+msgid "Next"
+msgstr "Tiếp theo"
 
 msgid "Next (Enter)"
 msgstr "Tiếp (Enter)"
@@ -15168,6 +15199,9 @@ msgstr "Không có gì có thể bắt đầu"
 
 msgid "Nothing finished yet."
 msgstr "Chưa có gì hoàn thành."
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "Các kế hoạch này không có gì xảy ra hơn hai ngày. Chúng không tự đến lượt; nút trên một hàng sẽ bắt đầu một kế hoạch."
 
 msgid "Nothing here yet."
 msgstr "Chưa có gì ở đây."
@@ -16787,10 +16821,6 @@ msgstr "Tạm dừng tự động hóa dọn dẹp hằng đêm"
 
 msgid "Paused"
 msgstr "Đã tạm dừng"
-
-msgctxt "plan status"
-msgid "Paused"
-msgstr "Tạm dừng"
 
 msgctxt "project state"
 msgid "Paused"
@@ -21153,6 +21183,14 @@ msgstr "Đang đăng xuất…"
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "Đăng ký hoạt động tốt. Màn hình chào mừng tải xong và console không có lỗi."
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "Lâu không có tin"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "Lâu không có tin"
+
 msgid "Simple pricing for every team"
 msgstr "Giá đơn giản cho mọi đội ngũ"
 
@@ -21583,10 +21621,6 @@ msgstr "Stage tệp"
 
 msgid "Staged"
 msgstr "Đã stage"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "Đang đứng yên"
 
 msgid "Standard action strip for pane headers"
 msgstr "Dải hành động chuẩn cho tiêu đề khung"
@@ -26496,6 +26530,10 @@ msgstr "Hạng của bạn là điểm số có trọng số trên {0} trục đ
 
 msgid "Your tokens"
 msgstr "Token của bạn"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "Đến lượt bạn"
 
 msgid "Your usage by day"
 msgstr "Mức sử dụng của bạn theo ngày"

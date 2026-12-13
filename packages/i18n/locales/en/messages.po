@@ -180,10 +180,6 @@ msgstr "{0, plural, one {# file} other {# files}}"
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {# File} other {# Files}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {# hidden project} other {# hidden projects}}"
@@ -990,8 +986,14 @@ msgstr "{count, plural, one {# comment} other {# comments}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# file} other {# files}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {# more item} other {# more items}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
@@ -1627,6 +1629,9 @@ msgstr "{received} of {total}"
 msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
 msgstr "{red, plural, one {# check is red.} other {# checks are red.}}"
 
+msgid "{red} red"
+msgstr "{red} red"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 
@@ -1802,6 +1807,9 @@ msgstr "{workspaceName}: teardown failed"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "{yearlyTotal} per user, billed yearly"
+
+msgid "{yours} yours"
+msgstr "{yours} yours"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8510,6 +8518,10 @@ msgstr "done"
 msgid "Done"
 msgstr "Done"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "Done"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "Done"
@@ -11230,6 +11242,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Idle"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "Idle"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "Idle"
+
 msgid "Idle · branch pushed"
 msgstr "Idle · branch pushed"
 
@@ -12269,6 +12289,9 @@ msgstr "Last used"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "last word {0}"
+
+msgid "last word {lastWord}"
+msgstr "last word {lastWord}"
 
 msgid "Late 2026"
 msgstr "Late 2026"
@@ -13721,6 +13744,10 @@ msgstr "Moved \"{name}\" to {group}"
 msgid "Moved {name} to {destination}"
 msgstr "Moved {name} to {destination}"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "Moving"
+
 msgid "Moving {name} to {destination}"
 msgstr "Moving {name} to {destination}"
 
@@ -14057,6 +14084,10 @@ msgstr "News and deep dives"
 msgid "News, updates, and insights from the Paradev team about parallel coding agents and developer productivity."
 msgstr "News, updates, and insights from the Paradev team about parallel coding agents and developer productivity."
 
+msgid "Next"
+msgstr "Next"
+
+msgctxt "plan group"
 msgid "Next"
 msgstr "Next"
 
@@ -15168,6 +15199,9 @@ msgstr "Nothing can start"
 
 msgid "Nothing finished yet."
 msgstr "Nothing finished yet."
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
 
 msgid "Nothing here yet."
 msgstr "Nothing here yet."
@@ -16785,10 +16819,6 @@ msgstr "Pause the animation"
 msgid "Pause the nightly cleanup automation"
 msgstr "Pause the nightly cleanup automation"
 
-msgid "Paused"
-msgstr "Paused"
-
-msgctxt "plan status"
 msgid "Paused"
 msgstr "Paused"
 
@@ -21153,6 +21183,14 @@ msgstr "Signing out…"
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "Signup works. The welcome screen loads and the console is clean."
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "Silent for days"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "Silent for days"
+
 msgid "Simple pricing for every team"
 msgstr "Simple pricing for every team"
 
@@ -21583,10 +21621,6 @@ msgstr "Stage file"
 
 msgid "Staged"
 msgstr "Staged"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "Stalled"
 
 msgid "Standard action strip for pane headers"
 msgstr "Standard action strip for pane headers"
@@ -26496,6 +26530,10 @@ msgstr "Your tier is a weighted score across the {0} axes measured for you, so a
 
 msgid "Your tokens"
 msgstr "Your tokens"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "Your turn"
 
 msgid "Your usage by day"
 msgstr "Your usage by day"

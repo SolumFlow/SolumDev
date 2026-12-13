@@ -180,10 +180,6 @@ msgstr "{0, plural, one {# bestand} other {# bestanden}}"
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {# bestand} other {# bestanden}}"
 
-#. placeholder {0}: group.entries.length
-msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
-msgstr "{0, plural, one {# afgerond plan verborgen} other {# afgeronde plannen verborgen}}"
-
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {# verborgen project} other {# verborgen projecten}}"
@@ -990,8 +986,14 @@ msgstr "{count, plural, one {# opmerking} other {# opmerkingen}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# bestand} other {# bestanden}}"
 
+msgid "{count, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{count, plural, one {# afgerond plan verborgen} other {# afgeronde plannen verborgen}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {nog # item} other {nog # items}}"
+
+msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
+msgstr "{count, plural, one {# plan waar langer dan twee dagen niets over gehoord is, verborgen} other {# plannen waar langer dan twee dagen niets over gehoord is, verborgen}}"
 
 msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
 msgstr "{count, plural, one {# PR kwam in dev:} other {# PR's kwamen in dev:}}"
@@ -1627,6 +1629,9 @@ msgstr "{received} van {total}"
 msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
 msgstr "{red, plural, one {# controle is rood.} other {# controles zijn rood.}}"
 
+msgid "{red} red"
+msgstr "{red} rood"
+
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR is rood.} other {# PR's zijn rood.}}"
 
@@ -1802,6 +1807,9 @@ msgstr "{workspaceName}: teardown mislukt"
 
 msgid "{yearlyTotal} per user, billed yearly"
 msgstr "{yearlyTotal} per gebruiker, jaarlijks gefactureerd"
+
+msgid "{yours} yours"
+msgstr "{yours} aan jou"
 
 #. placeholder {0}: connection.login
 msgid "@{0} · cloud workspaces commit, push and open pull requests as you"
@@ -8510,6 +8518,10 @@ msgstr "klaar"
 msgid "Done"
 msgstr "Klaar"
 
+msgctxt "plan group"
+msgid "Done"
+msgstr "Klaar"
+
 msgctxt "subagent status"
 msgid "Done"
 msgstr "Klaar"
@@ -11230,6 +11242,14 @@ msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Inactief"
 
+msgctxt "plan group"
+msgid "Idle"
+msgstr "Staat stil"
+
+msgctxt "plan status"
+msgid "Idle"
+msgstr "Staat stil"
+
 msgid "Idle · branch pushed"
 msgstr "Inactief · branch gepusht"
 
@@ -12269,6 +12289,9 @@ msgstr "Laatst gebruikt"
 #. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last word {0}"
 msgstr "laatste woord {0}"
+
+msgid "last word {lastWord}"
+msgstr "laatst gehoord {lastWord}"
 
 msgid "Late 2026"
 msgstr "Eind 2026"
@@ -13721,6 +13744,10 @@ msgstr "\"{name}\" verplaatst naar {group}"
 msgid "Moved {name} to {destination}"
 msgstr "{name} verplaatst naar {destination}"
 
+msgctxt "plan group"
+msgid "Moving"
+msgstr "Loopt"
+
 msgid "Moving {name} to {destination}"
 msgstr "{name} wordt verplaatst naar {destination}"
 
@@ -14059,6 +14086,10 @@ msgstr "Nieuws, updates en inzichten van het Paradev-team over parallelle coding
 
 msgid "Next"
 msgstr "Volgende"
+
+msgctxt "plan group"
+msgid "Next"
+msgstr "Hierna"
 
 msgid "Next (Enter)"
 msgstr "Volgende (Enter)"
@@ -15168,6 +15199,9 @@ msgstr "Niets kan starten"
 
 msgid "Nothing finished yet."
 msgstr "Nog niets afgerond."
+
+msgid "Nothing happened to these plans for more than two days. They do not get a turn by themselves; the button on a row starts one."
+msgstr "Aan deze plannen gebeurde langer dan twee dagen niets. Ze komen niet vanzelf aan de beurt; de knop op een rij start er één."
 
 msgid "Nothing here yet."
 msgstr "Hier is nog niets."
@@ -16785,10 +16819,6 @@ msgstr "Animatie pauzeren"
 msgid "Pause the nightly cleanup automation"
 msgstr "Pauzeer de nachtelijke opschoonautomatisering"
 
-msgid "Paused"
-msgstr "Gepauzeerd"
-
-msgctxt "plan status"
 msgid "Paused"
 msgstr "Gepauzeerd"
 
@@ -21153,6 +21183,14 @@ msgstr "Afmelden…"
 msgid "Signup works. The welcome screen loads and the console is clean."
 msgstr "Aanmelden werkt. Het welkomstscherm laadt en de console is schoon."
 
+msgctxt "plan group"
+msgid "Silent for days"
+msgstr "Lang niets gehoord"
+
+msgctxt "plan status"
+msgid "Silent for days"
+msgstr "Lang niets gehoord"
+
 msgid "Simple pricing for every team"
 msgstr "Eenvoudige prijzen voor elk team"
 
@@ -21583,10 +21621,6 @@ msgstr "Bestand stagen"
 
 msgid "Staged"
 msgstr "Gestaged"
-
-msgctxt "plan status"
-msgid "Stalled"
-msgstr "Ligt stil"
 
 msgid "Standard action strip for pane headers"
 msgstr "Standaard actiebalk voor paneelkoppen"
@@ -26496,6 +26530,10 @@ msgstr "Je niveau is een gewogen score over de {0} assen die voor jou gemeten zi
 
 msgid "Your tokens"
 msgstr "Je tokens"
+
+msgctxt "plan group"
+msgid "Your turn"
+msgstr "Aan jou"
 
 msgid "Your usage by day"
 msgstr "Jouw gebruik per dag"
