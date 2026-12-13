@@ -1,6 +1,7 @@
 import { hostname } from "node:os";
 import type { HostDb } from "../../db";
 import type { TerminalAgentStore } from "../../terminal-agents/store";
+import { watchPlannerChanges } from "../board/watch-planner-changes";
 import {
 	loadPlannerConfig,
 	type PlannerConfig,
@@ -19,6 +20,7 @@ import {
 } from "../sources/host-session-reports";
 import { readMachine } from "../sources/read-machine";
 import { PRODUCER_COMMANDS } from "../sources/trusted-producers";
+import { readLease } from "../store/coordinator-lease";
 import { openNodePlannerDatabase } from "../store/open-node-planner-database";
 import type { PlannerDatabase } from "../store/planner-database";
 import { migratePlannerDatabase } from "../store/planner-migrations";
@@ -45,6 +47,8 @@ export interface StartPlannerOptions {
 	appHomeDir: string;
 	env?: Record<string, string | undefined>;
 	onChanged?: (projectIds: string[]) => void;
+	/** True while an app listens; another host's writes are then looked for. */
+	hasListeners?: () => boolean;
 	hooks?: (db: PlannerDatabase, config: PlannerConfig) => RoundHook[];
 	log?: (message: string, detail?: unknown) => void;
 }
@@ -70,11 +74,13 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 		ready: Promise.resolve(),
 		stop: async () => {
 			await handle.ready.catch(() => undefined);
+			stopWatching();
 			await handle.coordinator?.stop();
 			handle.db?.close();
 			handle.db = null;
 		},
 	};
+	let stopWatching = () => {};
 	handle.ready = (async () => {
 		const { config, problem } = await loadPlannerConfig(paths, options.env);
 		handle.config = config;
@@ -143,6 +149,12 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 			log: options.log,
 		});
 		handle.coordinator.start();
+		stopWatching = watchPlannerChanges({
+			db: () => handle.db,
+			hasListeners: options.hasListeners ?? (() => false),
+			isHolder: () => readLease(db)?.holder === holder,
+			onChange: () => options.onChanged?.([...handle.projectIds]),
+		});
 	})().catch((error) => {
 		handle.problem = (error as Error).message ?? "planner-start-failed";
 		options.log?.("planner failed to start", error);

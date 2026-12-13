@@ -292,6 +292,13 @@ export interface PlanProgressChangedMessage {
 	occurredAt: number;
 }
 
+/** The planner decided, recorded or received something for this planner project; refetch `planner.board`. */
+export interface PlannerChangedMessage {
+	type: "planner:changed";
+	projectId: string;
+	occurredAt: number;
+}
+
 export type ServerMessage =
 	| FsEventsMessage
 	| GitChangedMessage
@@ -311,6 +318,7 @@ export type ServerMessage =
 	| PlanMarksChangedMessage
 	| SessionStatusChangedMessage
 	| PlanProgressChangedMessage
+	| PlannerChangedMessage
 	| EventBusErrorMessage
 	| EventBusPongMessage;
 

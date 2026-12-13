@@ -1431,6 +1431,12 @@ msgstr "{name}에서 더 많은 접근 권한을 요청합니다"
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name}이(가) 들은 내용을 바탕으로 이 메모를 직접 작성합니다. 바꾸려면 채팅에서 알려 주세요."
 
+msgid "{name}: {code}"
+msgstr "{name}: {code}"
+
+msgid "{name}: {code}, measured at {at}"
+msgstr "{name}: {code}, {at}에 측정"
+
 msgid "{name}: {error}"
 msgstr "{name}: {error}"
 
@@ -1647,6 +1653,9 @@ msgstr "{size}, {memory} GB"
 msgid "{skipped, plural, one {# skipped} other {# skipped}}"
 msgstr "{skipped, plural, one {#개 건너뜀} other {#개 건너뜀}}"
 
+msgid "{source}, measured at {measured}"
+msgstr "{source}, {measured}에 측정"
+
 msgid "{starCount} stars and counting"
 msgstr "스타 {starCount}개, 계속 늘어나는 중"
 
@@ -1724,6 +1733,9 @@ msgstr "{uploading, plural, other {파일 #개 업로드 중…}}"
 
 msgid "{used} of {limit} environments"
 msgstr "환경 {limit}개 중 {used}개"
+
+msgid "{used} of {most} places used · {free} free"
+msgstr "{most}자리 중 {used}자리 사용 · {free}자리 비어 있음"
 
 msgid "{used} of {size} tokens"
 msgstr "{size} 토큰 중 {used}"
@@ -1808,11 +1820,17 @@ msgstr "#{0} {1}\n"
 msgid "#{mergedNumber} merged, and this branch still carries its commits."
 msgstr "#{mergedNumber}이(가) 머지되었지만 이 브랜치에 아직 그 커밋이 남아 있습니다."
 
+msgid "#{number} failed two repairs: decide how to go on"
+msgstr "#{number}이(가) 두 번의 수정 후에도 실패: 진행 방법을 결정하세요"
+
 msgid "#{number} has changes requested."
 msgstr "#{number}에 변경 요청이 있습니다."
 
 msgid "#{number} has conflicts."
 msgstr "#{number}에 충돌이 있습니다."
+
+msgid "#{number} in {project}, for {minutes} minutes"
+msgstr "{project}의 #{number}, {minutes}분째"
 
 msgid "#{number} is closed without being merged."
 msgstr "#{number}이(가) 머지되지 않고 닫혔습니다."
@@ -3448,6 +3466,9 @@ msgstr "편집 승인"
 msgid "Approve for me"
 msgstr "대신 승인"
 
+msgid "Approve the plan"
+msgstr "계획 승인"
+
 msgid "approved"
 msgstr "승인함"
 
@@ -4835,6 +4856,12 @@ msgstr "업데이트 확인..."
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "모바일 앱으로 어디서나 에이전트를 확인하세요. 내 컴퓨터, 클라우드, 원격 머신에서 작업을 시작할 수 있습니다. 네이티브 PR, diff, 페이지 뷰어를 제공합니다."
 
+msgid "Check of #{number} failed"
+msgstr "#{number}의 검사가 실패했습니다"
+
+msgid "Check of #{number} has waited {minutes} minutes"
+msgstr "#{number}의 검사가 {minutes}분째 대기 중입니다"
+
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "iPhone, iPad, Android에서 에이전트를 확인하고 작업을 검토하세요."
 
@@ -4968,6 +4995,9 @@ msgstr "검사 건너뜀"
 
 msgid "Checks unavailable"
 msgstr "검사를 사용할 수 없음"
+
+msgid "Choices waiting for the next round: {waiting}"
+msgstr "다음 라운드를 기다리는 결정: {waiting}"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "{pluginLabel} 계정 선택"
@@ -7663,6 +7693,15 @@ msgstr "실패한 실행 디버그 및 함수 재실행"
 msgid "Debug with production stack traces"
 msgstr "프로덕션 스택 트레이스로 디버깅"
 
+msgid "Decide by hand"
+msgstr "수동으로 결정"
+
+msgid "Deciding rule:"
+msgstr "결정 규칙:"
+
+msgid "Decision for you"
+msgstr "당신의 결정"
+
 msgid "Decline"
 msgstr "거부"
 
@@ -8842,6 +8881,12 @@ msgstr "이메일 지원"
 msgid "Embedded browser improvements"
 msgstr "내장 브라우저 개선"
 
+msgid "Emergency stop"
+msgstr "비상 정지"
+
+msgid "Emergency stop is on: nothing new is handed out"
+msgstr "비상 정지가 켜져 있습니다: 새 작업이 할당되지 않습니다"
+
 msgid "Emoji"
 msgstr "이모지"
 
@@ -8995,6 +9040,9 @@ msgstr "각 에이전트는 자체 Git worktree와 브랜치에서 실행되어 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "모든 축이 다음 등급을 향해 제 몫을 하고 있습니다. 이대로 유지하면 등급은 따라옵니다."
 
+msgid "Every condition for phase {phase} holds"
+msgstr "단계 {phase}의 모든 조건이 충족됨"
+
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "매일 <0>오전 9:00</0>"
 
@@ -9088,6 +9136,9 @@ msgstr "{productName}에 대해 기사를 쓰는 데 필요한 모든 것: 회�
 msgid "Everything you've published is deleted, not hidden. You can rejoin later and it will rebuild from the transcripts still on this machine."
 msgstr "게시한 모든 내용이 숨겨지는 것이 아니라 삭제됩니다. 나중에 다시 참여하면 이 컴퓨터에 남아 있는 기록에서 다시 만들어집니다."
 
+msgid "Evidence"
+msgstr "근거"
+
 msgid "Executable"
 msgstr "실행 파일"
 
@@ -9099,6 +9150,9 @@ msgstr "{hostName}의 기존 리포지토리 경로"
 
 msgid "Existing task"
 msgstr "기존 작업"
+
+msgid "Existing work is resumed instead of a new start"
+msgstr "새로 시작하는 대신 기존 작업을 재개합니다"
 
 msgid "existing work is to be resumed"
 msgstr "기존 작업을 이어가야 함"
@@ -9918,6 +9972,9 @@ msgstr "이 채팅에서 찾기"
 msgid "Find is not available for this page"
 msgstr "이 페이지에서는 찾기를 사용할 수 없습니다"
 
+msgid "Find out who owns the work"
+msgstr "작업 소유자 확인"
+
 msgid "Finder"
 msgstr "Finder"
 
@@ -10528,6 +10585,9 @@ msgstr "이름을 지정하고 용도를 알려 주세요."
 msgid "Give me an example"
 msgstr "예시를 보여주세요"
 
+msgid "Give priority"
+msgstr "우선순위 지정"
+
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "어디에 사용하는 키인지 알 수 있도록 설명이 담긴 이름을 지정하세요."
 
@@ -10680,6 +10740,9 @@ msgstr "가이드와 레퍼런스"
 msgid "Half of merged changes are zero-edit agent code"
 msgstr "머지된 변경의 절반이 수정 없는 에이전트 코드"
 
+msgid "Hand out the assignment"
+msgstr "할당 배정"
+
 msgid "Hand the browser to your agent."
 msgstr "브라우저를 에이전트에게 맡기세요."
 
@@ -10740,6 +10803,12 @@ msgstr "본사"
 
 msgid "Heart"
 msgstr "하트"
+
+msgid "Held by the emergency stop"
+msgstr "비상 정지로 인해 보류됨"
+
+msgid "Held: new starts are paused"
+msgstr "보류됨: 새 시작이 일시 중지되었습니다"
 
 msgid "Help"
 msgstr "도움말"
@@ -11313,6 +11382,9 @@ msgstr "리뷰 중"
 msgid "In review"
 msgstr "리뷰 중"
 
+msgid "In review in pull request #{pr}"
+msgstr "풀 리퀘스트 #{pr}에서 검토 중"
+
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "{appName} 데스크톱 앱에서 설정 → 원격 액세스을 열고 “릴레이를 통해 이 기기에 원격 액세스 허용”을 켜세요."
 
@@ -11359,6 +11431,9 @@ msgstr "앱 내 브라우저"
 
 msgid "In-app PR merge"
 msgstr "앱 내 PR 머지"
+
+msgid "Incident"
+msgstr "인시던트"
 
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "프롬프트에 있는 Linear 티켓 id를 브랜치 이름에 포함하세요 (예: bin-344-fix-login). 작업에 따라 브랜치 이름 앞에 fix/ 또는 feat/를 붙이세요."
@@ -12081,6 +12156,9 @@ msgstr "매월 마지막 날 {time}"
 msgid "Last finished"
 msgstr "마지막 완료"
 
+msgid "Last good round {lastOk}"
+msgstr "마지막으로 성공한 라운드 {lastOk}"
+
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
 msgstr "마지막 라운드 {0}"
@@ -12402,6 +12480,9 @@ msgstr "조직 연결"
 
 msgid "Link task"
 msgstr "작업 연결"
+
+msgid "Link the existing work"
+msgstr "기존 작업에 연결"
 
 msgid "Link this task"
 msgstr "이 작업 연결"
@@ -12995,6 +13076,9 @@ msgstr "완료로 표시"
 
 msgid "Mark as not viewed"
 msgstr "확인 안 함으로 표시"
+
+msgid "Mark as read"
+msgstr "읽음으로 표시"
 
 msgid "Mark as Read"
 msgstr "읽음으로 표시"
@@ -13716,6 +13800,9 @@ msgstr "내 확인 필요"
 msgid "needs permission"
 msgstr "권한 필요"
 
+msgid "needs review"
+msgstr "리뷰 필요"
+
 msgid "Needs tests"
 msgstr "테스트 필요"
 
@@ -13851,6 +13938,9 @@ msgstr "새 셸"
 msgid "New stars"
 msgstr "신규 스타"
 
+msgid "new starts paused"
+msgstr "새 시작 일시 중지됨"
+
 msgid "new tab"
 msgstr "새 탭"
 
@@ -13922,6 +14012,9 @@ msgstr "다음 브랜치"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "다음 결제: {nextDate}에 {nextTotal}, 풀을 넘는 사용량 추가."
+
+msgid "Next check"
+msgstr "다음 검사"
 
 msgid "Next comment"
 msgstr "다음 코멘트"
@@ -14215,6 +14308,15 @@ msgstr "아직 여기에 Dev가 없습니다."
 msgid "No Devs yet"
 msgstr "아직 Dev가 없습니다"
 
+msgid "no diagnosis during the emergency stop"
+msgstr "비상 정지 중에는 진단 없음"
+
+msgid "no diagnosis in read-only"
+msgstr "읽기 전용에서는 진단 없음"
+
+msgid "no diagnosis yet"
+msgstr "아직 진단 없음"
+
 msgid "No downloads yet"
 msgstr "아직 다운로드가 없습니다"
 
@@ -14416,6 +14518,9 @@ msgstr "{organizationName}에 일치하는 사람이 없습니다. 새로운 사
 msgid "No open issues."
 msgstr "열린 이슈가 없습니다."
 
+msgid "No open phases: the projects the planner reads have nothing left to do."
+msgstr "열린 단계가 없습니다: 플래너가 읽는 프로젝트에 더 이상 할 일이 없습니다."
+
 msgid "No open plans found in plans/ of this project."
 msgstr "이 프로젝트의 plans/ 에서 진행 중인 계획을 찾지 못했습니다."
 
@@ -14581,6 +14686,9 @@ msgstr "리뷰 없음"
 
 msgid "No role fits me. Should I still reach out?"
 msgstr "맞는 포지션이 없어요. 그래도 연락해도 될까요?"
+
+msgid "No round finished yet"
+msgstr "아직 완료된 라운드가 없습니다"
 
 msgid "No route to test again: the queue cannot do it here, and the voorman is not there."
 msgstr "다시 테스트할 방법이 없습니다: 여기서는 대기열이 할 수 없고 Voorman도 없습니다."
@@ -14804,6 +14912,9 @@ msgstr "그 때문에 리뷰 방식을 바꾸는 사람은 없습니다."
 msgid "Nobody works on it right now, but the plan or its sessions had word in the last two days."
 msgstr "지금은 아무도 작업하지 않지만, 계획이나 그 세션에서 지난 이틀 사이에 소식이 있었습니다."
 
+msgid "nobody yet"
+msgstr "아직 없음"
+
 msgid "None"
 msgstr "없음"
 
@@ -14989,6 +15100,9 @@ msgstr "세션에 남길 메모(선택)"
 
 msgid "Notes"
 msgstr "노트"
+
+msgid "Nothing can start"
+msgstr "시작할 수 있는 것이 없습니다"
 
 msgid "Nothing finished yet."
 msgstr "아직 완료된 작업이 없습니다."
@@ -15205,6 +15319,9 @@ msgstr "하나의 채팅이 작업을 계획하고, worktree 전반에 에이전
 msgid "One command per row. Add multiple to launch a grouped terminal script."
 msgstr "한 줄에 명령 하나씩 적습니다. 여러 개를 추가하면 묶음 터미널 스크립트로 실행됩니다."
 
+msgid "one diagnosis handed out"
+msgstr "진단 1건 배정됨"
+
 msgid "One engineer sustains 10 or more concurrent workstreams without dropped state."
 msgstr "엔지니어 한 명이 상태를 놓치지 않고 10개 이상의 작업 흐름을 동시에 유지합니다."
 
@@ -15234,6 +15351,9 @@ msgstr "선택한 리포지토리 중 하나"
 
 msgid "One paragraph"
 msgstr "한 단락"
+
+msgid "one place kept for finishing"
+msgstr "완료용으로 자리 1개 확보됨"
 
 msgid "One plugin, every coding agent: Claude Code, Codex, Cursor, OpenCode and more. Install once, use it on your machines and in the cloud."
 msgstr "하나의 플러그인, 모든 코딩 에이전트: Claude Code, Codex, Cursor, OpenCode 등. 한 번 설치하면 내 머신과 클라우드에서 씁니다."
@@ -16582,6 +16702,12 @@ msgstr "일시 중지"
 msgid "Pause automation"
 msgstr "자동화 일시 중지"
 
+msgid "Pause new starts"
+msgstr "새 시작 일시 중지"
+
+msgid "Pause plan"
+msgstr "계획 일시 중지"
+
 msgid "Pause the animation"
 msgstr "애니메이션 일시 정지"
 
@@ -16747,6 +16873,12 @@ msgstr "단계 {phase}"
 msgid "phase {phase} · {time}"
 msgstr "단계 {phase} · {time}"
 
+msgid "Phase {phase} changes no file that running work changes"
+msgstr "단계 {phase}는 실행 중인 작업이 변경하는 파일을 변경하지 않습니다"
+
+msgid "Phase {phaseId} of plan {plan}"
+msgstr "계획 {plan}의 단계 {phaseId}"
+
 msgid "Phases"
 msgstr "단계"
 
@@ -16837,6 +16969,9 @@ msgstr "한 줄 설치를 위해 에이전트를 고르거나 설정을 직접 �
 msgid "Pick your agents"
 msgstr "에이전트 선택"
 
+msgid "picks nothing ({legacyReason})"
+msgstr "아무것도 선택하지 않음 ({legacyReason})"
+
 msgid "PID"
 msgstr "PID"
 
@@ -16910,6 +17045,9 @@ msgstr "계획: <0>SettingsPage</0>를 <1>SettingsDialog</1>로 분리하고, �
 msgctxt "project state"
 msgid "Planned"
 msgstr "계획됨"
+
+msgid "Planner"
+msgstr "플래너"
 
 msgid "Planning the tooltip refactor"
 msgstr "툴팁 리팩터링 계획 중"
@@ -17506,6 +17644,9 @@ msgstr "풀 리퀘스트 #{0}"
 msgid "Pull request #{0}, {1}"
 msgstr "풀 리퀘스트 #{0}, {1}"
 
+msgid "Pull request #{pr} is open"
+msgstr "풀 리퀘스트 #{pr}이(가) 열려 있습니다"
+
 msgid "Pull request actions"
 msgstr "풀 리퀘스트 작업"
 
@@ -17910,6 +18051,9 @@ msgstr "소스 코드와 모든 풀 리퀘스트를 읽어 보세요."
 msgid "Read your browsing history"
 msgstr "방문 기록 읽기"
 
+msgid "Read-only"
+msgstr "읽기 전용"
+
 msgctxt "shell intent"
 msgid "Reading"
 msgstr "읽는 중"
@@ -17996,6 +18140,9 @@ msgstr "머지 준비됨"
 msgid "Ready to send"
 msgstr "보낼 준비 완료"
 
+msgid "Ready to start: nothing blocks it"
+msgstr "시작 준비 완료: 막는 것이 없음"
+
 msgid "Ready to try Paradev?"
 msgstr "Paradev를 사용해 볼 준비가 되셨나요?"
 
@@ -18007,6 +18154,9 @@ msgstr "추론"
 
 msgid "Reassess"
 msgstr "다시 평가"
+
+msgid "Reassess now"
+msgstr "지금 다시 평가"
 
 msgid "Reassign"
 msgstr "다시 지정"
@@ -18188,6 +18338,12 @@ msgstr "릴리스"
 
 msgid "Release control"
 msgstr "제어 해제"
+
+msgid "Release it"
+msgstr "해제"
+
+msgid "Release reservation"
+msgstr "예약 해제"
 
 msgid "Release…"
 msgstr "릴리스…"
@@ -18918,6 +19074,9 @@ msgstr "결과"
 msgid "Results"
 msgstr "결과"
 
+msgid "resume"
+msgstr "재개"
+
 msgid "Resume"
 msgstr "재개"
 
@@ -18932,6 +19091,15 @@ msgstr "초기화 시 재개"
 
 msgid "Resume automation"
 msgstr "자동화 재개"
+
+msgid "Resume new starts"
+msgstr "새 시작 재개"
+
+msgid "Resume plan"
+msgstr "계획 재개"
+
+msgid "Resume the plan"
+msgstr "이 계획 재개"
 
 msgctxt "Paradev tool"
 msgid "Resumed automation"
@@ -19330,6 +19498,9 @@ msgstr "{0}에서 실행 중"
 
 msgid "Running now"
 msgstr "지금 실행 중"
+
+msgid "Running, started by hand"
+msgstr "실행 중, 수동으로 시작됨"
 
 msgid "Running…"
 msgstr "실행 중…"
@@ -20367,6 +20538,9 @@ msgstr "설정이 중지되었습니다. 이유는 아래 출력에 있습니다
 msgid "Several GitHub accounts are connected. Choose the one to disconnect in the web app, or update the CLI."
 msgstr "여러 GitHub 계정이 연결되어 있습니다. 웹 앱에서 연결을 해제할 계정을 선택하거나 CLI를 업데이트하세요."
 
+msgid "Several pull requests fail on the same step"
+msgstr "여러 풀 리퀘스트가 같은 단계에서 실패하고 있습니다"
+
 msgid "Several sessions work on this plan. Write to one of them below."
 msgstr "여러 세션이 이 플랜에서 작업 중입니다. 아래에서 하나를 골라 보내세요."
 
@@ -20899,6 +21073,9 @@ msgstr "업데이트 시뮬레이션: 오류"
 msgid "Simulate update: ready"
 msgstr "업데이트 시뮬레이션: 준비 완료"
 
+msgid "Simulation"
+msgstr "시뮬레이션"
+
 msgid "Simulator"
 msgstr "시뮬레이터"
 
@@ -21361,6 +21538,9 @@ msgstr "하루에 늘어난 스타"
 msgid "Stars gained per week"
 msgstr "한 주에 늘어난 스타"
 
+msgid "start"
+msgstr "시작"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "시작일"
@@ -21574,6 +21754,9 @@ msgstr "진행 중인 턴 방향 전환; ⌘↩로 대기열에 추가"
 msgid "Step"
 msgstr "스텝"
 
+msgid "Step {step} fails in {numbers} since {since}; cause unknown"
+msgstr "{since}부터 {numbers}에서 단계 {step}이(가) 실패 중입니다. 원인 불명."
+
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "페이지가 완성될 때까지 3단계와 4단계를 반복합니다."
 
@@ -21676,6 +21859,15 @@ msgstr "구조, 스크롤, 오버플로 처리"
 
 msgid "Structured progress: chain of thought, tasks, plans"
 msgstr "구조화된 진행 상황: 생각의 흐름, 작업, 계획"
+
+msgid "stuck in the server queue"
+msgstr "서버 대기열에서 멈춤"
+
+msgid "stuck: no progress"
+msgstr "멈춤: 진행 없음"
+
+msgid "stuck: no runner"
+msgstr "멈춤: 러너 없음"
 
 msgid "Subagent"
 msgstr "서브 에이전트"
@@ -22461,6 +22653,12 @@ msgstr "연결이 닫혔습니다"
 msgid "The connection was lost."
 msgstr "연결이 끊어졌습니다."
 
+msgid "The coordinator has not run yet"
+msgstr "코디네이터가 아직 실행되지 않았습니다"
+
+msgid "The coordinator is not running; last heartbeat {at}"
+msgstr "코디네이터가 실행되고 있지 않습니다. 마지막 하트비트: {at}"
+
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "현재 프롬프트가 선택한 버전으로 교체됩니다. 기록에 \"복원됨\" 항목이 새로 추가되므로 되돌릴 수 있습니다."
 
@@ -22747,6 +22945,12 @@ msgstr "플랜에 이미 세션 두 개"
 
 msgid "The plan's workspace is in dev, not in main yet."
 msgstr "계획의 워크스페이스는 dev에 있으며 아직 main에는 없습니다."
+
+msgid "The planner board could not be read from this host."
+msgstr "이 호스트에서 플래너 보드를 읽을 수 없습니다."
+
+msgid "The planner database has version {found}; this build needs {expected}"
+msgstr "플래너 데이터베이스의 버전이 {found}입니다. 이 빌드에는 {expected}가 필요합니다."
 
 msgid "The plugin change did not finish in {seconds} seconds."
 msgstr "플러그인 변경이 {seconds}초 안에 완료되지 않았습니다."
@@ -23207,6 +23411,9 @@ msgstr "이 GitHub 설치는 이미 다른 Paradev 조직에 연결되어 있습
 
 msgid "This host"
 msgstr "이 호스트"
+
+msgid "This host has no planner yet. It comes with a newer host service."
+msgstr "이 호스트에는 아직 플래너가 없습니다. 플래너는 더 최신 host service에서 제공됩니다."
 
 msgid "This host has not reported a version yet."
 msgstr "이 호스트는 아직 버전을 보고하지 않았습니다."
@@ -23919,6 +24126,9 @@ msgstr "터널 연결됨"
 msgid "Turn around"
 msgstr "되돌리기"
 
+msgid "Turn emergency stop off"
+msgstr "비상 정지 해제"
+
 msgid "Turn Fast mode on or off"
 msgstr "빠른 모드 켜기 또는 끄기"
 
@@ -23948,6 +24158,9 @@ msgstr "Codex의 기기 코드 로그인을 켜세요."
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack 대화를 작업으로 바꾸고, 워크스페이스에서 에이전트를 실행하고, 일이 시작되는 곳에서 팀원과 상황을 공유하세요."
+
+msgid "Turn the emergency stop off"
+msgstr "비상 정지 해제하기"
 
 msgid "turn the onboarding findings into a page"
 msgstr "온보딩 조사 결과를 페이지로 만들어 줘"
@@ -24852,8 +25065,29 @@ msgstr "voorman의 선택"
 msgid "VS Code"
 msgstr "VS Code"
 
+msgid "wait"
+msgstr "대기"
+
+msgid "Wait for a free place"
+msgstr "빈 자리 대기"
+
+msgid "Wait for a fresh measurement"
+msgstr "새 측정 대기"
+
+msgid "Wait for the earlier phase"
+msgstr "이전 단계 대기"
+
+msgid "Wait for the pull request"
+msgstr "풀 리퀘스트 대기"
+
+msgid "Wait for the review"
+msgstr "리뷰 대기"
+
 msgid "Wait for workspace setup before starting agents"
 msgstr "에이전트를 시작하기 전에 워크스페이스 설정 기다리기"
+
+msgid "Wait until the Mac is quieter"
+msgstr "Mac이 한가해질 때까지 대기"
 
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
@@ -24940,6 +25174,9 @@ msgstr "병합 대기 중"
 msgid "waits for another phase"
 msgstr "다른 단계 대기 중"
 
+msgid "waits for GitHub"
+msgstr "GitHub 대기 중"
+
 msgid "Waits for merge"
 msgstr "병합 대기 중"
 
@@ -24949,6 +25186,9 @@ msgstr "병합 대기 중 · 아직: {0}"
 
 msgid "Waits for phase {phase}"
 msgstr "단계 {phase} 대기 중"
+
+msgid "Waits for phase {phase} to finish"
+msgstr "단계 {phase}가 끝나기를 기다리는 중"
 
 msgid "Waits for the check of PR #{pr}"
 msgstr "PR #{pr} 검사 대기 중"
@@ -24962,6 +25202,51 @@ msgstr "대기 중: {0}"
 
 msgid "Waits for: {waitsFor}"
 msgstr "대기 중: {waitsFor}"
+
+msgid "waits in the server queue"
+msgstr "서버 대기열에서 대기 중"
+
+msgid "Waits: {file} is also changed by phase {phase}"
+msgstr "대기 중: {file}은(는) 단계 {phase}에서도 변경됩니다"
+
+msgid "Waits: {source} could not be read ({problem})"
+msgstr "대기 중: {source}을(를) 읽을 수 없습니다 ({problem})"
+
+msgid "Waits: {source} was last measured at {at}"
+msgstr "대기 중: {source}을(를) 마지막으로 측정한 시각은 {at}입니다"
+
+msgid "Waits: all places are taken ({used} of {most})"
+msgstr "대기 중: 모든 자리가 찼습니다 ({used}/{most})"
+
+msgid "Waits: at {percent}% weekly use only repairs and small work start"
+msgstr "대기 중: 주간 사용량이 {percent}%이면 수정과 작은 작업만 시작됩니다"
+
+msgid "Waits: at {percent}% weekly use only repairs start"
+msgstr "대기 중: 주간 사용량이 {percent}%이면 수정만 시작됩니다"
+
+msgid "Waits: its dependencies are not known"
+msgstr "대기 중: 종속성을 알 수 없음"
+
+msgid "Waits: nobody is known to own the running work"
+msgstr "대기 중: 실행 중인 작업의 소유자를 알 수 없음"
+
+msgid "Waits: the last place is kept for finishing a plan"
+msgstr "대기 중: 마지막 자리는 계획 완료용으로 확보되어 있습니다"
+
+msgid "Waits: the plan is not approved ({status})"
+msgstr "대기 중: 계획이 승인되지 않음 ({status})"
+
+msgid "Waits: this Mac is busy ({memory}% memory free, load {load})"
+msgstr "대기 중: 이 Mac이 사용 중입니다 (여유 메모리 {memory}%, 부하 {load})"
+
+msgid "Waits: this plan already has {most} live sessions"
+msgstr "대기 중: 이 계획에는 이미 {most}개의 활성 세션이 있습니다"
+
+msgid "Waits: which files this phase changes is not known"
+msgstr "대기 중: 이 단계가 어떤 파일을 변경하는지 알 수 없음"
+
+msgid "Waits: you paused this plan"
+msgstr "대기 중: 이 계획을 일시 중지했습니다"
 
 msgid "Waking up workspace"
 msgstr "워크스페이스 깨우는 중"
@@ -24981,11 +25266,17 @@ msgstr "경고"
 msgid "Warning occurred."
 msgstr "경고가 발생했습니다."
 
+msgid "Warnings"
+msgstr "경고"
+
 msgid "Watch a design review go from comment to new version."
 msgstr "디자인 리뷰가 댓글에서 새 버전으로 이어지는 과정을 확인하세요."
 
 msgid "Watch the Paradev Automations video on YouTube"
 msgstr "YouTube에서 Paradev 자동화 영상 보기"
+
+msgid "Watchdog alarm since {since}: {missed} rounds without a heartbeat"
+msgstr "{since}부터 워치독 경보: 하트비트 없는 라운드 {missed}회"
 
 msgid "Wayfinding and disclosure"
 msgstr "길 찾기와 정보 펼침"
@@ -25340,6 +25631,9 @@ msgstr "메시지를 받는 대상"
 msgid "Whole Task"
 msgstr "작업 완수"
 
+msgid "Why"
+msgstr "이유"
+
 msgid "Why other phases wait"
 msgstr "다른 단계가 기다리는 이유"
 
@@ -25380,11 +25674,20 @@ msgstr "Paradev 모바일 앱 덕분에 어디서든 프로덕션 문제에 대�
 msgid "Withdraw"
 msgstr "철회"
 
+msgid "Withdraw priority"
+msgstr "우선순위 철회"
+
 msgid "Withdraw questions"
 msgstr "질문 철회"
 
+msgid "Without a building session"
+msgstr "작업 중인 세션 없음"
+
 msgid "Without a plan"
 msgstr "계획 없음"
+
+msgid "Without the hold"
+msgstr "보류가 없다면"
 
 msgid "Wordmark, black"
 msgstr "워드마크, 검정"
@@ -25569,6 +25872,9 @@ msgstr "worktree"
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "worktree는 디스크에서 제거되며, 프로젝트 체크아웃에 있는 워크스페이스는 닫히기만 합니다. 체크아웃의 파일은 그대로 유지됩니다."
 
+msgid "would pick {legacy} ({legacyReason})"
+msgstr "{legacy}을(를) 선택할 것임 ({legacyReason})"
+
 msgid "Would you like to reassign it?"
 msgstr "다시 지정할까요?"
 
@@ -25654,6 +25960,9 @@ msgstr "예"
 msgid "Yes, demote me"
 msgstr "네, 강등하겠습니다"
 
+msgid "Yes, hand out work again"
+msgstr "예, 작업 할당 다시 시작"
+
 msgid "Yes, on paid plans."
 msgstr "네, 유료 플랜에서 가능합니다."
 
@@ -25662,6 +25971,9 @@ msgstr "예, 또는 현재 체크아웃"
 
 msgid "Yes, resumes Claude Code sessions"
 msgstr "예, Claude Code 세션 재개 지원"
+
+msgid "Yes, stop handing out work"
+msgstr "예, 작업 할당 중지"
 
 msgid "Yes, under the MIT License. You can fork the code and build it yourself, so you're never locked in."
 msgstr "네, MIT 라이선스입니다. 코드를 포크해 직접 빌드할 수 있으므로 종속될 일이 없습니다."

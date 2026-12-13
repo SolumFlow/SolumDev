@@ -1431,6 +1431,12 @@ msgstr "{name} muốn có thêm quyền truy cập"
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} tự viết các ghi chú này từ những gì được cho biết. Để thay đổi, hãy nói với nó trong cuộc trò chuyện."
 
+msgid "{name}: {code}"
+msgstr "{name}: {code}"
+
+msgid "{name}: {code}, measured at {at}"
+msgstr "{name}: {code}, đo lúc {at}"
+
 msgid "{name}: {error}"
 msgstr "{name}: {error}"
 
@@ -1647,6 +1653,9 @@ msgstr "{size}, {memory} GB"
 msgid "{skipped, plural, one {# skipped} other {# skipped}}"
 msgstr "{skipped, plural, one {# bỏ qua} other {# bỏ qua}}"
 
+msgid "{source}, measured at {measured}"
+msgstr "{source}, đo lúc {measured}"
+
 msgid "{starCount} stars and counting"
 msgstr "{starCount} star và còn tăng"
 
@@ -1724,6 +1733,9 @@ msgstr "{uploading, plural, other {Đang tải lên # tệp…}}"
 
 msgid "{used} of {limit} environments"
 msgstr "{used}/{limit} môi trường"
+
+msgid "{used} of {most} places used · {free} free"
+msgstr "Đã dùng {used}/{most} chỗ · còn trống {free}"
 
 msgid "{used} of {size} tokens"
 msgstr "{used} / {size} token"
@@ -1808,11 +1820,17 @@ msgstr "#{0} {1}\n"
 msgid "#{mergedNumber} merged, and this branch still carries its commits."
 msgstr "#{mergedNumber} đã được merge, nhưng nhánh này vẫn còn các commit của nó."
 
+msgid "#{number} failed two repairs: decide how to go on"
+msgstr "#{number} thất bại sau hai lần sửa: hãy quyết định cách tiếp tục"
+
 msgid "#{number} has changes requested."
 msgstr "#{number} có yêu cầu thay đổi."
 
 msgid "#{number} has conflicts."
 msgstr "#{number} có xung đột."
+
+msgid "#{number} in {project}, for {minutes} minutes"
+msgstr "#{number} trong {project}, trong {minutes} phút"
 
 msgid "#{number} is closed without being merged."
 msgstr "#{number} đã đóng mà không được merge."
@@ -3448,6 +3466,9 @@ msgstr "Duyệt chỉnh sửa"
 msgid "Approve for me"
 msgstr "Duyệt giúp tôi"
 
+msgid "Approve the plan"
+msgstr "Phê duyệt kế hoạch"
+
 msgid "approved"
 msgstr "đã phê duyệt"
 
@@ -4835,6 +4856,12 @@ msgstr "Kiểm tra cập nhật..."
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Theo dõi agent của bạn từ bất cứ đâu với ứng dụng di động của chúng tôi. Bắt đầu công việc trên máy tính, đám mây hoặc máy từ xa. Có sẵn trình xem PR, diff và trang gốc."
 
+msgid "Check of #{number} failed"
+msgstr "Kiểm tra của #{number} thất bại"
+
+msgid "Check of #{number} has waited {minutes} minutes"
+msgstr "Kiểm tra của #{number} đã chờ {minutes} phút"
+
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Theo dõi agent và review công việc của chúng từ iPhone, iPad hoặc Android."
 
@@ -4968,6 +4995,9 @@ msgstr "Check đã bỏ qua"
 
 msgid "Checks unavailable"
 msgstr "Không có thông tin check"
+
+msgid "Choices waiting for the next round: {waiting}"
+msgstr "Lựa chọn đang chờ vòng tiếp theo: {waiting}"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "Chọn một tài khoản {pluginLabel}"
@@ -7663,6 +7693,15 @@ msgstr "Gỡ lỗi các lần chạy thất bại và chạy lại hàm"
 msgid "Debug with production stack traces"
 msgstr "Gỡ lỗi bằng stack trace từ production"
 
+msgid "Decide by hand"
+msgstr "Quyết định thủ công"
+
+msgid "Deciding rule:"
+msgstr "Quy tắc quyết định:"
+
+msgid "Decision for you"
+msgstr "Quyết định cho bạn"
+
 msgid "Decline"
 msgstr "Từ chối"
 
@@ -8842,6 +8881,12 @@ msgstr "Hỗ trợ qua email"
 msgid "Embedded browser improvements"
 msgstr "Cải tiến trình duyệt tích hợp"
 
+msgid "Emergency stop"
+msgstr "Dừng khẩn cấp"
+
+msgid "Emergency stop is on: nothing new is handed out"
+msgstr "Dừng khẩn cấp đang bật: không có việc mới nào được giao"
+
 msgid "Emoji"
 msgstr "Biểu tượng cảm xúc"
 
@@ -8995,6 +9040,9 @@ msgstr "Mỗi tác tử chạy trong worktree và nhánh Git riêng, giữ các 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Mọi trục đều đang góp sức cho hạng tiếp theo. Giữ được như vậy thì hạng sẽ tới."
 
+msgid "Every condition for phase {phase} holds"
+msgstr "Mọi điều kiện cho giai đoạn {phase} đều đạt"
+
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Mỗi ngày lúc <0>9:00 sáng</0>"
 
@@ -9088,6 +9136,9 @@ msgstr "Mọi thứ bạn cần để viết về {productName}: giới thiệu 
 msgid "Everything you've published is deleted, not hidden. You can rejoin later and it will rebuild from the transcripts still on this machine."
 msgstr "Mọi thứ bạn đã đăng sẽ bị xóa, không phải ẩn đi. Bạn có thể tham gia lại sau và dữ liệu sẽ được dựng lại từ các transcript còn trên máy này."
 
+msgid "Evidence"
+msgstr "Bằng chứng"
+
 msgid "Executable"
 msgstr "Tệp thực thi"
 
@@ -9099,6 +9150,9 @@ msgstr "Đường dẫn repo có sẵn trên {hostName}"
 
 msgid "Existing task"
 msgstr "Nhiệm vụ có sẵn"
+
+msgid "Existing work is resumed instead of a new start"
+msgstr "Công việc hiện có được tiếp tục thay vì bắt đầu mới"
 
 msgid "existing work is to be resumed"
 msgstr "cần tiếp tục công việc đã có"
@@ -9918,6 +9972,9 @@ msgstr "Tìm trong cuộc trò chuyện này"
 msgid "Find is not available for this page"
 msgstr "Không thể tìm kiếm trên trang này"
 
+msgid "Find out who owns the work"
+msgstr "Tìm ra ai sở hữu công việc này"
+
 msgid "Finder"
 msgstr "Finder"
 
@@ -10528,6 +10585,9 @@ msgstr "Đặt tên và cho biết nó dùng để làm gì."
 msgid "Give me an example"
 msgstr "Cho tôi một ví dụ"
 
+msgid "Give priority"
+msgstr "Ưu tiên"
+
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "Đặt tên gợi nhớ để biết khóa này dùng ở đâu."
 
@@ -10680,6 +10740,9 @@ msgstr "Hướng dẫn và tài liệu tham khảo"
 msgid "Half of merged changes are zero-edit agent code"
 msgstr "Một nửa thay đổi được merge là code agent không cần chỉnh sửa"
 
+msgid "Hand out the assignment"
+msgstr "Giao nhiệm vụ"
+
 msgid "Hand the browser to your agent."
 msgstr "Giao trình duyệt cho agent của bạn."
 
@@ -10740,6 +10803,12 @@ msgstr "Trụ sở"
 
 msgid "Heart"
 msgstr "Trái tim"
+
+msgid "Held by the emergency stop"
+msgstr "Bị giữ do dừng khẩn cấp"
+
+msgid "Held: new starts are paused"
+msgstr "Bị giữ: khởi động mới đã bị tạm dừng"
 
 msgid "Help"
 msgstr "Trợ giúp"
@@ -11313,6 +11382,9 @@ msgstr "đang review"
 msgid "In review"
 msgstr "Đang xem xét"
 
+msgid "In review in pull request #{pr}"
+msgstr "Đang được xem xét trong pull request #{pr}"
+
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "Trong ứng dụng {appName} trên máy tính, mở Cài đặt → Truy cập từ xa và bật “Cho phép truy cập từ xa vào thiết bị này qua relay”."
 
@@ -11359,6 +11431,9 @@ msgstr "Trình duyệt trong ứng dụng"
 
 msgid "In-app PR merge"
 msgstr "Merge PR ngay trong ứng dụng"
+
+msgid "Incident"
+msgstr "Sự cố"
 
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Đưa id ticket Linear từ prompt vào tên nhánh (ví dụ bin-344-fix-login). Thêm tiền tố fix/ hoặc feat/ cho nhánh tùy theo tác vụ."
@@ -12081,6 +12156,9 @@ msgstr "Ngày cuối mỗi tháng lúc {time}"
 msgid "Last finished"
 msgstr "Hoàn thành gần nhất"
 
+msgid "Last good round {lastOk}"
+msgstr "Vòng thành công gần nhất {lastOk}"
+
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
 msgstr "Vòng gần nhất {0}"
@@ -12402,6 +12480,9 @@ msgstr "Liên kết tổ chức"
 
 msgid "Link task"
 msgstr "Liên kết tác vụ"
+
+msgid "Link the existing work"
+msgstr "Liên kết với công việc hiện có"
 
 msgid "Link this task"
 msgstr "Liên kết tác vụ này"
@@ -12995,6 +13076,9 @@ msgstr "Đánh dấu đã xong"
 
 msgid "Mark as not viewed"
 msgstr "Đánh dấu chưa xem"
+
+msgid "Mark as read"
+msgstr "Đánh dấu đã đọc"
 
 msgid "Mark as Read"
 msgstr "Đánh dấu đã đọc"
@@ -13716,6 +13800,9 @@ msgstr "Cần tôi xử lý"
 msgid "needs permission"
 msgstr "cần cấp phép"
 
+msgid "needs review"
+msgstr "cần review"
+
 msgid "Needs tests"
 msgstr "Cần kiểm thử"
 
@@ -13851,6 +13938,9 @@ msgstr "Shell mới"
 msgid "New stars"
 msgstr "Star mới"
 
+msgid "new starts paused"
+msgstr "khởi động mới đã tạm dừng"
+
 msgid "new tab"
 msgstr "tab mới"
 
@@ -13922,6 +14012,9 @@ msgstr "Nhánh kế tiếp"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Lần thu tiếp theo: {nextTotal} vào {nextDate}, cộng phần sử dụng vượt quỹ."
+
+msgid "Next check"
+msgstr "Lần kiểm tra tiếp theo"
 
 msgid "Next comment"
 msgstr "Bình luận tiếp theo"
@@ -14215,6 +14308,15 @@ msgstr "Chưa có Dev nào ở đây."
 msgid "No Devs yet"
 msgstr "Chưa có Dev nào"
 
+msgid "no diagnosis during the emergency stop"
+msgstr "không có chẩn đoán trong khi dừng khẩn cấp"
+
+msgid "no diagnosis in read-only"
+msgstr "không có chẩn đoán ở chế độ chỉ đọc"
+
+msgid "no diagnosis yet"
+msgstr "chưa có chẩn đoán"
+
 msgid "No downloads yet"
 msgstr "Chưa có lượt tải xuống nào"
 
@@ -14416,6 +14518,9 @@ msgstr "Không có ai trong {organizationName} khớp. Nhập đầy đủ email
 msgid "No open issues."
 msgstr "Không có issue nào đang mở."
 
+msgid "No open phases: the projects the planner reads have nothing left to do."
+msgstr "Không có giai đoạn nào đang mở: các dự án mà bộ lập kế hoạch đọc không còn việc gì để làm."
+
 msgid "No open plans found in plans/ of this project."
 msgstr "Không tìm thấy kế hoạch đang mở nào trong plans/ của dự án này."
 
@@ -14581,6 +14686,9 @@ msgstr "Chưa có review"
 
 msgid "No role fits me. Should I still reach out?"
 msgstr "Không có vị trí nào phù hợp với tôi. Tôi có nên liên hệ không?"
+
+msgid "No round finished yet"
+msgstr "Chưa có vòng nào hoàn tất"
 
 msgid "No route to test again: the queue cannot do it here, and the voorman is not there."
 msgstr "Không có cách kiểm tra lại: hàng đợi ở đây không làm được, và voorman không có mặt."
@@ -14804,6 +14912,9 @@ msgstr "Không ai review khác đi vì điều đó."
 msgid "Nobody works on it right now, but the plan or its sessions had word in the last two days."
 msgstr "Hiện không ai làm, nhưng kế hoạch hoặc các phiên của nó có tin tức trong hai ngày qua."
 
+msgid "nobody yet"
+msgstr "chưa có ai"
+
 msgid "None"
 msgstr "Không có"
 
@@ -14989,6 +15100,9 @@ msgstr "Ghi chú cho phiên (không bắt buộc)"
 
 msgid "Notes"
 msgstr "Ghi chú"
+
+msgid "Nothing can start"
+msgstr "Không có gì có thể bắt đầu"
 
 msgid "Nothing finished yet."
 msgstr "Chưa có gì hoàn thành."
@@ -15205,6 +15319,9 @@ msgstr "Một khung chat lên kế hoạch cho tác vụ, tỏa ra nhiều agent
 msgid "One command per row. Add multiple to launch a grouped terminal script."
 msgstr "Mỗi dòng một lệnh. Thêm nhiều dòng để chạy một script terminal theo nhóm."
 
+msgid "one diagnosis handed out"
+msgstr "đã giao một chẩn đoán"
+
 msgid "One engineer sustains 10 or more concurrent workstreams without dropped state."
 msgstr "Một kỹ sư duy trì từ 10 luồng công việc đồng thời trở lên mà không rớt trạng thái."
 
@@ -15234,6 +15351,9 @@ msgstr "một trong các repository đã chọn"
 
 msgid "One paragraph"
 msgstr "Một đoạn"
+
+msgid "one place kept for finishing"
+msgstr "một chỗ được giữ lại để hoàn tất"
 
 msgid "One plugin, every coding agent: Claude Code, Codex, Cursor, OpenCode and more. Install once, use it on your machines and in the cloud."
 msgstr "Một plugin, mọi agent lập trình: Claude Code, Codex, Cursor, OpenCode và nhiều hơn nữa. Cài một lần, dùng trên máy của bạn và trên cloud."
@@ -16582,6 +16702,12 @@ msgstr "Tạm dừng"
 msgid "Pause automation"
 msgstr "Tạm dừng tự động hóa"
 
+msgid "Pause new starts"
+msgstr "Tạm dừng khởi động mới"
+
+msgid "Pause plan"
+msgstr "Tạm dừng kế hoạch"
+
 msgid "Pause the animation"
 msgstr "Tạm dừng hoạt ảnh"
 
@@ -16747,6 +16873,12 @@ msgstr "giai đoạn {phase}"
 msgid "phase {phase} · {time}"
 msgstr "giai đoạn {phase} · {time}"
 
+msgid "Phase {phase} changes no file that running work changes"
+msgstr "Giai đoạn {phase} không thay đổi tệp nào mà công việc đang chạy cũng thay đổi"
+
+msgid "Phase {phaseId} of plan {plan}"
+msgstr "Giai đoạn {phaseId} của kế hoạch {plan}"
+
 msgid "Phases"
 msgstr "Giai đoạn"
 
@@ -16837,6 +16969,9 @@ msgstr "Chọn agent của bạn để cài bằng một dòng lệnh, hoặc t�
 msgid "Pick your agents"
 msgstr "Chọn agent của bạn"
 
+msgid "picks nothing ({legacyReason})"
+msgstr "không chọn gì cả ({legacyReason})"
+
 msgid "PID"
 msgstr "PID"
 
@@ -16910,6 +17045,9 @@ msgstr "Kế hoạch: tách <0>SettingsPage</0> thành <1>SettingsDialog</1>, đ
 msgctxt "project state"
 msgid "Planned"
 msgstr "Đã lên kế hoạch"
+
+msgid "Planner"
+msgstr "Bộ lập kế hoạch"
 
 msgid "Planning the tooltip refactor"
 msgstr "Lên kế hoạch refactor tooltip"
@@ -17506,6 +17644,9 @@ msgstr "Pull request #{0}"
 msgid "Pull request #{0}, {1}"
 msgstr "Pull request #{0}, {1}"
 
+msgid "Pull request #{pr} is open"
+msgstr "Pull request #{pr} đang mở"
+
 msgid "Pull request actions"
 msgstr "Hành động pull request"
 
@@ -17910,6 +18051,9 @@ msgstr "Đọc mã nguồn và mọi pull request."
 msgid "Read your browsing history"
 msgstr "Đọc lịch sử duyệt web của bạn"
 
+msgid "Read-only"
+msgstr "Chỉ đọc"
+
 msgctxt "shell intent"
 msgid "Reading"
 msgstr "Đang đọc"
@@ -17996,6 +18140,9 @@ msgstr "Sẵn sàng merge"
 msgid "Ready to send"
 msgstr "Sẵn sàng gửi"
 
+msgid "Ready to start: nothing blocks it"
+msgstr "Sẵn sàng bắt đầu: không gì cản trở"
+
 msgid "Ready to try Paradev?"
 msgstr "Sẵn sàng thử Paradev?"
 
@@ -18007,6 +18154,9 @@ msgstr "Suy luận"
 
 msgid "Reassess"
 msgstr "Đánh giá lại"
+
+msgid "Reassess now"
+msgstr "Đánh giá lại ngay"
 
 msgid "Reassign"
 msgstr "Gán lại"
@@ -18188,6 +18338,12 @@ msgstr "Bản phát hành"
 
 msgid "Release control"
 msgstr "Ngừng điều khiển"
+
+msgid "Release it"
+msgstr "Giải phóng"
+
+msgid "Release reservation"
+msgstr "Giải phóng chỗ đã giữ"
 
 msgid "Release…"
 msgstr "Bản phát hành…"
@@ -18918,6 +19074,9 @@ msgstr "Kết quả"
 msgid "Results"
 msgstr "Kết quả"
 
+msgid "resume"
+msgstr "tiếp tục"
+
 msgid "Resume"
 msgstr "Tiếp tục"
 
@@ -18932,6 +19091,15 @@ msgstr "Tiếp tục khi đặt lại"
 
 msgid "Resume automation"
 msgstr "Tiếp tục tự động hóa"
+
+msgid "Resume new starts"
+msgstr "Tiếp tục khởi động mới"
+
+msgid "Resume plan"
+msgstr "Tiếp tục kế hoạch"
+
+msgid "Resume the plan"
+msgstr "Tiếp tục kế hoạch này"
 
 msgctxt "Paradev tool"
 msgid "Resumed automation"
@@ -19330,6 +19498,9 @@ msgstr "đang chạy trong {0}"
 
 msgid "Running now"
 msgstr "Đang chạy ngay"
+
+msgid "Running, started by hand"
+msgstr "Đang chạy, được bắt đầu thủ công"
 
 msgid "Running…"
 msgstr "Đang chạy…"
@@ -20367,6 +20538,9 @@ msgstr "Quá trình thiết lập đã dừng. Lý do có trong output bên dư�
 msgid "Several GitHub accounts are connected. Choose the one to disconnect in the web app, or update the CLI."
 msgstr "Có nhiều tài khoản GitHub đang được kết nối. Hãy chọn tài khoản cần ngắt kết nối trong ứng dụng web hoặc cập nhật CLI."
 
+msgid "Several pull requests fail on the same step"
+msgstr "Nhiều pull request thất bại ở cùng một bước"
+
 msgid "Several sessions work on this plan. Write to one of them below."
 msgstr "Nhiều phiên đang làm kế hoạch này. Hãy viết cho một phiên bên dưới."
 
@@ -20899,6 +21073,9 @@ msgstr "Mô phỏng cập nhật: lỗi"
 msgid "Simulate update: ready"
 msgstr "Mô phỏng cập nhật: sẵn sàng"
 
+msgid "Simulation"
+msgstr "Mô phỏng"
+
 msgid "Simulator"
 msgstr "Trình mô phỏng"
 
@@ -21361,6 +21538,9 @@ msgstr "Số star tăng mỗi ngày"
 msgid "Stars gained per week"
 msgstr "Số star tăng mỗi tuần"
 
+msgid "start"
+msgstr "bắt đầu"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Bắt đầu"
@@ -21574,6 +21754,9 @@ msgstr "Điều hướng lượt đang chạy; ⌘↩ để vào hàng đợi"
 msgid "Step"
 msgstr "Bước"
 
+msgid "Step {step} fails in {numbers} since {since}; cause unknown"
+msgstr "Bước {step} thất bại trong {numbers} kể từ {since}; chưa rõ nguyên nhân"
+
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Bước 3 và 4 lặp lại cho đến khi trang ổn."
 
@@ -21676,6 +21859,15 @@ msgstr "Cấu trúc, cuộn và xử lý tràn nội dung"
 
 msgid "Structured progress: chain of thought, tasks, plans"
 msgstr "Tiến độ có cấu trúc: chuỗi suy luận, tác vụ, kế hoạch"
+
+msgid "stuck in the server queue"
+msgstr "bị kẹt trong hàng đợi của máy chủ"
+
+msgid "stuck: no progress"
+msgstr "bị kẹt: không có tiến triển"
+
+msgid "stuck: no runner"
+msgstr "bị kẹt: không có runner"
 
 msgid "Subagent"
 msgstr "Agent con"
@@ -22461,6 +22653,12 @@ msgstr "Kết nối đã bị đóng"
 msgid "The connection was lost."
 msgstr "Mất kết nối."
 
+msgid "The coordinator has not run yet"
+msgstr "Bộ điều phối chưa từng chạy"
+
+msgid "The coordinator is not running; last heartbeat {at}"
+msgstr "Bộ điều phối không chạy; heartbeat cuối lúc {at}"
+
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "Prompt hiện tại sẽ được thay bằng phiên bản đã chọn. Một mục \"Đã khôi phục\" sẽ được thêm vào lịch sử để bạn có thể hoàn tác."
 
@@ -22747,6 +22945,12 @@ msgstr "kế hoạch đã có đủ hai phiên"
 
 msgid "The plan's workspace is in dev, not in main yet."
 msgstr "Workspace của kế hoạch đã ở dev, chưa ở main."
+
+msgid "The planner board could not be read from this host."
+msgstr "Không thể đọc bảng của bộ lập kế hoạch từ host này."
+
+msgid "The planner database has version {found}; this build needs {expected}"
+msgstr "Cơ sở dữ liệu của bộ lập kế hoạch có phiên bản {found}; bản build này cần {expected}"
 
 msgid "The plugin change did not finish in {seconds} seconds."
 msgstr "Thay đổi plugin chưa hoàn tất trong {seconds} giây."
@@ -23207,6 +23411,9 @@ msgstr "Bản cài đặt GitHub này đã kết nối với một tổ chức P
 
 msgid "This host"
 msgstr "Host này"
+
+msgid "This host has no planner yet. It comes with a newer host service."
+msgstr "Host này chưa có bộ lập kế hoạch. Nó chỉ có trong host service mới hơn."
 
 msgid "This host has not reported a version yet."
 msgstr "Máy chủ này chưa báo cáo phiên bản."
@@ -23919,6 +24126,9 @@ msgstr "Đã thiết lập tunnel"
 msgid "Turn around"
 msgstr "Đảo lại"
 
+msgid "Turn emergency stop off"
+msgstr "Tắt dừng khẩn cấp"
+
 msgid "Turn Fast mode on or off"
 msgstr "Bật hoặc tắt chế độ nhanh"
 
@@ -23948,6 +24158,9 @@ msgstr "Bật đăng nhập bằng mã thiết bị cho Codex."
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Biến hội thoại Slack thành tác vụ, chạy agent từ workspace của bạn và giữ đồng đội nắm thông tin ngay nơi công việc bắt đầu."
+
+msgid "Turn the emergency stop off"
+msgstr "Tắt dừng khẩn cấp này"
 
 msgid "turn the onboarding findings into a page"
 msgstr "biến kết quả nghiên cứu onboarding thành một trang"
@@ -24852,8 +25065,29 @@ msgstr "Lựa chọn của voorman"
 msgid "VS Code"
 msgstr "VS Code"
 
+msgid "wait"
+msgstr "chờ"
+
+msgid "Wait for a free place"
+msgstr "Chờ một chỗ trống"
+
+msgid "Wait for a fresh measurement"
+msgstr "Chờ một phép đo mới"
+
+msgid "Wait for the earlier phase"
+msgstr "Chờ giai đoạn trước"
+
+msgid "Wait for the pull request"
+msgstr "Chờ pull request"
+
+msgid "Wait for the review"
+msgstr "Chờ review"
+
 msgid "Wait for workspace setup before starting agents"
 msgstr "Chờ setup workspace xong rồi mới khởi động agent"
+
+msgid "Wait until the Mac is quieter"
+msgstr "Chờ đến khi Mac bớt bận"
 
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
@@ -24940,6 +25174,9 @@ msgstr "chờ một lần merge"
 msgid "waits for another phase"
 msgstr "chờ giai đoạn khác"
 
+msgid "waits for GitHub"
+msgstr "đang chờ GitHub"
+
 msgid "Waits for merge"
 msgstr "Chờ merge"
 
@@ -24949,6 +25186,9 @@ msgstr "Chờ merge · chưa: {0}"
 
 msgid "Waits for phase {phase}"
 msgstr "Chờ giai đoạn {phase}"
+
+msgid "Waits for phase {phase} to finish"
+msgstr "Đang chờ giai đoạn {phase} hoàn tất"
 
 msgid "Waits for the check of PR #{pr}"
 msgstr "Chờ kiểm tra của PR #{pr}"
@@ -24962,6 +25202,51 @@ msgstr "Đang chờ: {0}"
 
 msgid "Waits for: {waitsFor}"
 msgstr "Đang chờ: {waitsFor}"
+
+msgid "waits in the server queue"
+msgstr "đang chờ trong hàng đợi của máy chủ"
+
+msgid "Waits: {file} is also changed by phase {phase}"
+msgstr "Đang chờ: {file} cũng bị thay đổi bởi giai đoạn {phase}"
+
+msgid "Waits: {source} could not be read ({problem})"
+msgstr "Đang chờ: không thể đọc {source} ({problem})"
+
+msgid "Waits: {source} was last measured at {at}"
+msgstr "Đang chờ: {source} được đo lần cuối lúc {at}"
+
+msgid "Waits: all places are taken ({used} of {most})"
+msgstr "Đang chờ: tất cả chỗ đã kín ({used}/{most})"
+
+msgid "Waits: at {percent}% weekly use only repairs and small work start"
+msgstr "Đang chờ: ở mức {percent}% sử dụng hằng tuần, chỉ các việc sửa lỗi và việc nhỏ được bắt đầu"
+
+msgid "Waits: at {percent}% weekly use only repairs start"
+msgstr "Đang chờ: ở mức {percent}% sử dụng hằng tuần, chỉ việc sửa lỗi được bắt đầu"
+
+msgid "Waits: its dependencies are not known"
+msgstr "Đang chờ: chưa rõ các phụ thuộc của nó"
+
+msgid "Waits: nobody is known to own the running work"
+msgstr "Đang chờ: không rõ ai sở hữu công việc đang chạy"
+
+msgid "Waits: the last place is kept for finishing a plan"
+msgstr "Đang chờ: chỗ cuối cùng được giữ lại để hoàn tất một kế hoạch"
+
+msgid "Waits: the plan is not approved ({status})"
+msgstr "Đang chờ: kế hoạch chưa được phê duyệt ({status})"
+
+msgid "Waits: this Mac is busy ({memory}% memory free, load {load})"
+msgstr "Đang chờ: Mac này đang bận ({memory}% bộ nhớ trống, tải {load})"
+
+msgid "Waits: this plan already has {most} live sessions"
+msgstr "Đang chờ: kế hoạch này đã có {most} phiên đang hoạt động"
+
+msgid "Waits: which files this phase changes is not known"
+msgstr "Đang chờ: chưa rõ giai đoạn này thay đổi tệp nào"
+
+msgid "Waits: you paused this plan"
+msgstr "Đang chờ: bạn đã tạm dừng kế hoạch này"
 
 msgid "Waking up workspace"
 msgstr "Đang đánh thức workspace"
@@ -24981,11 +25266,17 @@ msgstr "Cảnh báo"
 msgid "Warning occurred."
 msgstr "Có cảnh báo."
 
+msgid "Warnings"
+msgstr "Cảnh báo"
+
 msgid "Watch a design review go from comment to new version."
 msgstr "Xem một buổi duyệt thiết kế đi từ bình luận đến phiên bản mới."
 
 msgid "Watch the Paradev Automations video on YouTube"
 msgstr "Xem video Tự động hóa Paradev trên YouTube"
+
+msgid "Watchdog alarm since {since}: {missed} rounds without a heartbeat"
+msgstr "Báo động watchdog từ {since}: {missed} vòng không có heartbeat"
 
 msgid "Wayfinding and disclosure"
 msgstr "Định hướng và mở rộng nội dung"
@@ -25340,6 +25631,9 @@ msgstr "Ai nhận tin nhắn"
 msgid "Whole Task"
 msgstr "Trọn tác vụ"
 
+msgid "Why"
+msgstr "Lý do"
+
 msgid "Why other phases wait"
 msgstr "Vì sao các giai đoạn khác đang chờ"
 
@@ -25380,11 +25674,20 @@ msgstr "Với ứng dụng di động Paradev, tôi có thể xử lý sự cố
 msgid "Withdraw"
 msgstr "Rút lại"
 
+msgid "Withdraw priority"
+msgstr "Rút lại ưu tiên"
+
 msgid "Withdraw questions"
 msgstr "Rút lại câu hỏi"
 
+msgid "Without a building session"
+msgstr "Không có phiên đang làm việc"
+
 msgid "Without a plan"
 msgstr "Không có kế hoạch"
+
+msgid "Without the hold"
+msgstr "Nếu không bị giữ"
 
 msgid "Wordmark, black"
 msgstr "Wordmark, đen"
@@ -25569,6 +25872,9 @@ msgstr "Worktree"
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Các worktree bị xóa khỏi ổ đĩa; các workspace trên checkout của dự án chỉ được đóng. Tệp trong checkout vẫn giữ nguyên."
 
+msgid "would pick {legacy} ({legacyReason})"
+msgstr "sẽ chọn {legacy} ({legacyReason})"
+
 msgid "Would you like to reassign it?"
 msgstr "Bạn có muốn gán lại không?"
 
@@ -25654,6 +25960,9 @@ msgstr "Có"
 msgid "Yes, demote me"
 msgstr "Có, hạ quyền tôi"
 
+msgid "Yes, hand out work again"
+msgstr "Có, giao việc trở lại"
+
 msgid "Yes, on paid plans."
 msgstr "Có, trên các gói trả phí."
 
@@ -25662,6 +25971,9 @@ msgstr "Có, hoặc checkout hiện tại"
 
 msgid "Yes, resumes Claude Code sessions"
 msgstr "Có, tiếp tục được các phiên Claude Code"
+
+msgid "Yes, stop handing out work"
+msgstr "Có, ngừng giao việc"
 
 msgid "Yes, under the MIT License. You can fork the code and build it yourself, so you're never locked in."
 msgstr "Có, theo giấy phép MIT. Bạn có thể fork mã nguồn và tự build, nên không bao giờ bị khóa chặt."

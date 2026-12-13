@@ -31,6 +31,9 @@ export function useLiveUpdates(
 			void queryClient.invalidateQueries({
 				queryKey: ["for-you-plans", hostUrl, projectId],
 			});
+			void queryClient.invalidateQueries({
+				queryKey: ["planner-board", hostUrl],
+			});
 		};
 		const stopStatus = bus.subscribeConnectionStatus((status) => {
 			const nowOpen = status.state === "open";
@@ -54,7 +57,14 @@ export function useLiveUpdates(
 				queryKey: ["voorman-board", hostUrl, projectId],
 			});
 		});
+		const stopPlanner = bus.on("planner:changed", "*", () => {
+			setLastChangeAt(Date.now());
+			void queryClient.invalidateQueries({
+				queryKey: ["planner-board", hostUrl],
+			});
+		});
 		return () => {
+			stopPlanner();
 			stopSessions();
 			stopPlans();
 			stopStatus();

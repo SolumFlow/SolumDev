@@ -1431,6 +1431,12 @@ msgstr "{name} meminta akses lebih"
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} menulis catatan ini sendiri, dari apa yang diberitahukan kepadanya. Untuk mengubahnya, beri tahu di chat."
 
+msgid "{name}: {code}"
+msgstr "{name}: {code}"
+
+msgid "{name}: {code}, measured at {at}"
+msgstr "{name}: {code}, diukur pada {at}"
+
 msgid "{name}: {error}"
 msgstr "{name}: {error}"
 
@@ -1647,6 +1653,9 @@ msgstr "{size}, {memory} GB"
 msgid "{skipped, plural, one {# skipped} other {# skipped}}"
 msgstr "{skipped, plural, one {# dilewati} other {# dilewati}}"
 
+msgid "{source}, measured at {measured}"
+msgstr "{source}, diukur pada {measured}"
+
 msgid "{starCount} stars and counting"
 msgstr "{starCount} star dan terus bertambah"
 
@@ -1724,6 +1733,9 @@ msgstr "{uploading, plural, other {Mengunggah # file…}}"
 
 msgid "{used} of {limit} environments"
 msgstr "{used} dari {limit} lingkungan"
+
+msgid "{used} of {most} places used · {free} free"
+msgstr "{used} dari {most} tempat terpakai · {free} kosong"
 
 msgid "{used} of {size} tokens"
 msgstr "{used} dari {size} token"
@@ -1808,11 +1820,17 @@ msgstr "#{0} {1}\n"
 msgid "#{mergedNumber} merged, and this branch still carries its commits."
 msgstr "#{mergedNumber} sudah di-merge, dan branch ini masih membawa commit-nya."
 
+msgid "#{number} failed two repairs: decide how to go on"
+msgstr "#{number} gagal setelah dua perbaikan: putuskan cara melanjutkan"
+
 msgid "#{number} has changes requested."
 msgstr "#{number} diminta perubahan."
 
 msgid "#{number} has conflicts."
 msgstr "#{number} punya konflik."
+
+msgid "#{number} in {project}, for {minutes} minutes"
+msgstr "#{number} di {project}, selama {minutes} menit"
 
 msgid "#{number} is closed without being merged."
 msgstr "#{number} ditutup tanpa di-merge."
@@ -3448,6 +3466,9 @@ msgstr "Setujui suntingan"
 msgid "Approve for me"
 msgstr "Setujui untuk saya"
 
+msgid "Approve the plan"
+msgstr "Setujui rencana"
+
 msgid "approved"
 msgstr "menyetujui"
 
@@ -4835,6 +4856,12 @@ msgstr "Periksa Pembaruan..."
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Pantau agen Anda dari mana saja dengan aplikasi seluler kami. Mulai pekerjaan di komputer, cloud, atau mesin jarak jauh Anda. Dilengkapi penampil PR, diff, dan halaman native."
 
+msgid "Check of #{number} failed"
+msgstr "Check #{number} gagal"
+
+msgid "Check of #{number} has waited {minutes} minutes"
+msgstr "Check #{number} sudah menunggu {minutes} menit"
+
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Pantau agen dan tinjau pekerjaan mereka dari iPhone, iPad, atau Android."
 
@@ -4968,6 +4995,9 @@ msgstr "Check Dilewati"
 
 msgid "Checks unavailable"
 msgstr "Check tidak tersedia"
+
+msgid "Choices waiting for the next round: {waiting}"
+msgstr "Pilihan menunggu putaran berikutnya: {waiting}"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "Pilih akun {pluginLabel}"
@@ -7663,6 +7693,15 @@ msgstr "Debug run yang gagal dan jalankan ulang fungsi"
 msgid "Debug with production stack traces"
 msgstr "Debug dengan stack trace produksi"
 
+msgid "Decide by hand"
+msgstr "Putuskan secara manual"
+
+msgid "Deciding rule:"
+msgstr "Aturan penentu:"
+
+msgid "Decision for you"
+msgstr "Keputusan untuk Anda"
+
 msgid "Decline"
 msgstr "Tolak"
 
@@ -8842,6 +8881,12 @@ msgstr "Email Dukungan"
 msgid "Embedded browser improvements"
 msgstr "Peningkatan browser tertanam"
 
+msgid "Emergency stop"
+msgstr "Penghentian darurat"
+
+msgid "Emergency stop is on: nothing new is handed out"
+msgstr "Penghentian darurat aktif: tidak ada pekerjaan baru yang dibagikan"
+
 msgid "Emoji"
 msgstr "Emoji"
 
@@ -8995,6 +9040,9 @@ msgstr "Setiap agen berjalan di worktree dan cabang Git masing-masing, sehingga 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Setiap sumbu sudah menopang untuk tingkat berikutnya. Pertahankan, tingkatnya akan menyusul."
 
+msgid "Every condition for phase {phase} holds"
+msgstr "Semua syarat untuk fase {phase} terpenuhi"
+
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Setiap hari pukul <0>09.00</0>"
 
@@ -9088,6 +9136,9 @@ msgstr "Semua yang Anda perlukan untuk menulis tentang {productName}: profil per
 msgid "Everything you've published is deleted, not hidden. You can rejoin later and it will rebuild from the transcripts still on this machine."
 msgstr "Semua yang Anda publikasikan dihapus, bukan disembunyikan. Anda bisa bergabung lagi nanti dan datanya akan dibangun ulang dari transkrip yang masih ada di mesin ini."
 
+msgid "Evidence"
+msgstr "Bukti"
+
 msgid "Executable"
 msgstr "File eksekusi"
 
@@ -9099,6 +9150,9 @@ msgstr "Path repo yang sudah ada di {hostName}"
 
 msgid "Existing task"
 msgstr "Tugas yang sudah ada"
+
+msgid "Existing work is resumed instead of a new start"
+msgstr "Pekerjaan yang ada dilanjutkan, bukan dimulai baru"
 
 msgid "existing work is to be resumed"
 msgstr "pekerjaan yang ada perlu dilanjutkan"
@@ -9918,6 +9972,9 @@ msgstr "Cari di chat ini"
 msgid "Find is not available for this page"
 msgstr "Pencarian tidak tersedia untuk halaman ini"
 
+msgid "Find out who owns the work"
+msgstr "Cari tahu siapa pemilik pekerjaan ini"
+
 msgid "Finder"
 msgstr "Finder"
 
@@ -10528,6 +10585,9 @@ msgstr "Beri nama dan jelaskan kegunaannya."
 msgid "Give me an example"
 msgstr "Beri contoh"
 
+msgid "Give priority"
+msgstr "Beri prioritas"
+
 msgid "Give your key a descriptive name to remember where it's used."
 msgstr "Beri nama deskriptif agar Anda ingat kunci ini dipakai di mana."
 
@@ -10680,6 +10740,9 @@ msgstr "Panduan dan referensi"
 msgid "Half of merged changes are zero-edit agent code"
 msgstr "Separuh perubahan yang di-merge adalah kode agen tanpa suntingan"
 
+msgid "Hand out the assignment"
+msgstr "Bagikan penugasan"
+
 msgid "Hand the browser to your agent."
 msgstr "Serahkan browser ke agen Anda."
 
@@ -10740,6 +10803,12 @@ msgstr "Kantor pusat"
 
 msgid "Heart"
 msgstr "Hati"
+
+msgid "Held by the emergency stop"
+msgstr "Ditahan oleh penghentian darurat"
+
+msgid "Held: new starts are paused"
+msgstr "Ditahan: mulai baru dijeda"
 
 msgid "Help"
 msgstr "Bantuan"
@@ -11313,6 +11382,9 @@ msgstr "dalam tinjauan"
 msgid "In review"
 msgstr "Dalam review"
 
+msgid "In review in pull request #{pr}"
+msgstr "Dalam tinjauan di pull request #{pr}"
+
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "Di aplikasi desktop {appName}, buka Pengaturan → Akses Jarak Jauh dan aktifkan “Izinkan akses jarak jauh ke perangkat ini melalui relay”."
 
@@ -11359,6 +11431,9 @@ msgstr "Browser dalam aplikasi"
 
 msgid "In-app PR merge"
 msgstr "Merge PR di dalam aplikasi"
+
+msgid "Incident"
+msgstr "Insiden"
 
 msgid "Include the Linear ticket id from the prompt in the branch name (e.g. bin-344-fix-login). Prefix branches with fix/ or feat/ based on the task."
 msgstr "Sertakan id tiket Linear dari prompt di nama branch (mis. bin-344-fix-login). Beri prefix fix/ atau feat/ sesuai tugasnya."
@@ -12081,6 +12156,9 @@ msgstr "Hari terakhir tiap bulan pukul {time}"
 msgid "Last finished"
 msgstr "Terakhir selesai"
 
+msgid "Last good round {lastOk}"
+msgstr "Putaran terakhir yang berhasil {lastOk}"
+
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
 msgstr "Putaran terakhir {0}"
@@ -12402,6 +12480,9 @@ msgstr "Hubungkan organisasi"
 
 msgid "Link task"
 msgstr "Tautkan tugas"
+
+msgid "Link the existing work"
+msgstr "Tautkan ke pekerjaan yang ada"
 
 msgid "Link this task"
 msgstr "Tautkan tugas ini"
@@ -12995,6 +13076,9 @@ msgstr "Tandai selesai"
 
 msgid "Mark as not viewed"
 msgstr "Tandai belum dilihat"
+
+msgid "Mark as read"
+msgstr "Tandai sudah dibaca"
 
 msgid "Mark as Read"
 msgstr "Tandai Sudah Dibaca"
@@ -13716,6 +13800,9 @@ msgstr "Butuh saya"
 msgid "needs permission"
 msgstr "perlu izin"
 
+msgid "needs review"
+msgstr "perlu tinjauan"
+
 msgid "Needs tests"
 msgstr "Butuh tes"
 
@@ -13851,6 +13938,9 @@ msgstr "Shell baru"
 msgid "New stars"
 msgstr "Star baru"
 
+msgid "new starts paused"
+msgstr "mulai baru dijeda"
+
 msgid "new tab"
 msgstr "tab baru"
 
@@ -13922,6 +14012,9 @@ msgstr "Branch berikutnya"
 
 msgid "Next charge: {nextTotal} on {nextDate}, plus any usage past the pool."
 msgstr "Tagihan berikutnya: {nextTotal} pada {nextDate}, ditambah pemakaian di luar kumpulan."
+
+msgid "Next check"
+msgstr "Check berikutnya"
 
 msgid "Next comment"
 msgstr "Komentar berikutnya"
@@ -14215,6 +14308,15 @@ msgstr "Belum ada Dev di sini."
 msgid "No Devs yet"
 msgstr "Belum ada Dev"
 
+msgid "no diagnosis during the emergency stop"
+msgstr "tidak ada diagnosis selama penghentian darurat"
+
+msgid "no diagnosis in read-only"
+msgstr "tidak ada diagnosis dalam mode hanya-baca"
+
+msgid "no diagnosis yet"
+msgstr "belum ada diagnosis"
+
 msgid "No downloads yet"
 msgstr "Belum ada unduhan"
 
@@ -14416,6 +14518,9 @@ msgstr "Tidak ada yang cocok di {organizationName}. Ketik email lengkap untuk me
 msgid "No open issues."
 msgstr "Tidak ada issue terbuka."
 
+msgid "No open phases: the projects the planner reads have nothing left to do."
+msgstr "Tidak ada fase terbuka: proyek yang dibaca perencana tidak punya pekerjaan lagi."
+
 msgid "No open plans found in plans/ of this project."
 msgstr "Tidak ditemukan rencana terbuka di plans/ proyek ini."
 
@@ -14581,6 +14686,9 @@ msgstr "Tanpa review"
 
 msgid "No role fits me. Should I still reach out?"
 msgstr "Tidak ada posisi yang cocok untuk saya. Apakah saya tetap boleh menghubungi?"
+
+msgid "No round finished yet"
+msgstr "Belum ada putaran yang selesai"
 
 msgid "No route to test again: the queue cannot do it here, and the voorman is not there."
 msgstr "Tidak ada cara untuk menguji ulang: antrean tidak bisa di sini, dan voorman tidak ada."
@@ -14804,6 +14912,9 @@ msgstr "Tidak ada yang mereview secara berbeda karenanya."
 msgid "Nobody works on it right now, but the plan or its sessions had word in the last two days."
 msgstr "Tidak ada yang mengerjakannya sekarang, tetapi rencana atau sesinya memberi kabar dalam dua hari terakhir."
 
+msgid "nobody yet"
+msgstr "belum ada"
+
 msgid "None"
 msgstr "Tidak ada"
 
@@ -14989,6 +15100,9 @@ msgstr "Catatan untuk sesi (opsional)"
 
 msgid "Notes"
 msgstr "Catatan"
+
+msgid "Nothing can start"
+msgstr "Tidak ada yang bisa dimulai"
 
 msgid "Nothing finished yet."
 msgstr "Belum ada yang selesai."
@@ -15205,6 +15319,9 @@ msgstr "Satu chat yang merencanakan tugas, menyebar agen paralel ke seluruh work
 msgid "One command per row. Add multiple to launch a grouped terminal script."
 msgstr "Satu perintah per baris. Tambahkan beberapa untuk menjalankan skrip terminal berkelompok."
 
+msgid "one diagnosis handed out"
+msgstr "satu diagnosis dibagikan"
+
 msgid "One engineer sustains 10 or more concurrent workstreams without dropped state."
 msgstr "Satu engineer menjalankan 10 atau lebih alur kerja bersamaan tanpa kehilangan konteks."
 
@@ -15234,6 +15351,9 @@ msgstr "salah satu repositori yang dipilih"
 
 msgid "One paragraph"
 msgstr "Satu paragraf"
+
+msgid "one place kept for finishing"
+msgstr "satu tempat disisakan untuk menyelesaikan"
 
 msgid "One plugin, every coding agent: Claude Code, Codex, Cursor, OpenCode and more. Install once, use it on your machines and in the cloud."
 msgstr "Satu plugin, setiap agen coding: Claude Code, Codex, Cursor, OpenCode, dan lainnya. Instal sekali, pakai di mesin Anda dan di cloud."
@@ -16582,6 +16702,12 @@ msgstr "Jeda"
 msgid "Pause automation"
 msgstr "Jeda otomatisasi"
 
+msgid "Pause new starts"
+msgstr "Jeda mulai baru"
+
+msgid "Pause plan"
+msgstr "Jeda rencana"
+
 msgid "Pause the animation"
 msgstr "Jeda animasi"
 
@@ -16747,6 +16873,12 @@ msgstr "fase {phase}"
 msgid "phase {phase} · {time}"
 msgstr "fase {phase} · {time}"
 
+msgid "Phase {phase} changes no file that running work changes"
+msgstr "Fase {phase} tidak mengubah file yang juga diubah oleh pekerjaan yang berjalan"
+
+msgid "Phase {phaseId} of plan {plan}"
+msgstr "Fase {phaseId} dari rencana {plan}"
+
 msgid "Phases"
 msgstr "Fase"
 
@@ -16837,6 +16969,9 @@ msgstr "Pilih agen Anda untuk pemasangan satu baris, atau salin konfigurasinya s
 msgid "Pick your agents"
 msgstr "Pilih agen Anda"
 
+msgid "picks nothing ({legacyReason})"
+msgstr "tidak memilih apa pun ({legacyReason})"
+
 msgid "PID"
 msgstr "PID"
 
@@ -16910,6 +17045,9 @@ msgstr "Rencana: ekstrak <0>SettingsPage</0> menjadi <1>SettingsDialog</1>, arah
 msgctxt "project state"
 msgid "Planned"
 msgstr "Direncanakan"
+
+msgid "Planner"
+msgstr "Perencana"
 
 msgid "Planning the tooltip refactor"
 msgstr "Merencanakan refactor tooltip"
@@ -17506,6 +17644,9 @@ msgstr "Pull request #{0}"
 msgid "Pull request #{0}, {1}"
 msgstr "Pull request #{0}, {1}"
 
+msgid "Pull request #{pr} is open"
+msgstr "Pull request #{pr} masih terbuka"
+
 msgid "Pull request actions"
 msgstr "Aksi pull request"
 
@@ -17910,6 +18051,9 @@ msgstr "Baca kode sumber dan setiap pull request."
 msgid "Read your browsing history"
 msgstr "Membaca histori penjelajahan Anda"
 
+msgid "Read-only"
+msgstr "Hanya-baca"
+
 msgctxt "shell intent"
 msgid "Reading"
 msgstr "Membaca"
@@ -17996,6 +18140,9 @@ msgstr "Siap Di-merge"
 msgid "Ready to send"
 msgstr "Siap dikirim"
 
+msgid "Ready to start: nothing blocks it"
+msgstr "Siap dimulai: tidak ada yang menghalangi"
+
 msgid "Ready to try Paradev?"
 msgstr "Siap mencoba Paradev?"
 
@@ -18007,6 +18154,9 @@ msgstr "Penalaran"
 
 msgid "Reassess"
 msgstr "Nilai ulang"
+
+msgid "Reassess now"
+msgstr "Nilai ulang sekarang"
 
 msgid "Reassign"
 msgstr "Tetapkan ulang"
@@ -18188,6 +18338,12 @@ msgstr "Rilis"
 
 msgid "Release control"
 msgstr "Lepaskan kendali"
+
+msgid "Release it"
+msgstr "Lepaskan"
+
+msgid "Release reservation"
+msgstr "Lepaskan reservasi"
 
 msgid "Release…"
 msgstr "Rilis…"
@@ -18918,6 +19074,9 @@ msgstr "Hasil"
 msgid "Results"
 msgstr "Hasil"
 
+msgid "resume"
+msgstr "lanjutkan"
+
 msgid "Resume"
 msgstr "Lanjutkan"
 
@@ -18932,6 +19091,15 @@ msgstr "Lanjutkan saat direset"
 
 msgid "Resume automation"
 msgstr "Lanjutkan otomatisasi"
+
+msgid "Resume new starts"
+msgstr "Lanjutkan mulai baru"
+
+msgid "Resume plan"
+msgstr "Lanjutkan rencana"
+
+msgid "Resume the plan"
+msgstr "Lanjutkan rencana ini"
 
 msgctxt "Paradev tool"
 msgid "Resumed automation"
@@ -19330,6 +19498,9 @@ msgstr "berjalan di {0}"
 
 msgid "Running now"
 msgstr "Berjalan sekarang"
+
+msgid "Running, started by hand"
+msgstr "Berjalan, dimulai secara manual"
 
 msgid "Running…"
 msgstr "Berjalan…"
@@ -20367,6 +20538,9 @@ msgstr "Penyiapan berhenti. Alasannya ada di output di bawah."
 msgid "Several GitHub accounts are connected. Choose the one to disconnect in the web app, or update the CLI."
 msgstr "Beberapa akun GitHub terhubung. Pilih akun yang ingin diputuskan di aplikasi web, atau perbarui CLI."
 
+msgid "Several pull requests fail on the same step"
+msgstr "Beberapa pull request gagal di langkah yang sama"
+
 msgid "Several sessions work on this plan. Write to one of them below."
 msgstr "Beberapa sesi mengerjakan rencana ini. Tulis ke salah satunya di bawah."
 
@@ -20899,6 +21073,9 @@ msgstr "Simulasikan pembaruan: kesalahan"
 msgid "Simulate update: ready"
 msgstr "Simulasikan pembaruan: siap"
 
+msgid "Simulation"
+msgstr "Simulasi"
+
 msgid "Simulator"
 msgstr "Simulator"
 
@@ -21361,6 +21538,9 @@ msgstr "Star yang didapat per hari"
 msgid "Stars gained per week"
 msgstr "Star yang didapat per minggu"
 
+msgid "start"
+msgstr "mulai"
+
 msgctxt "project date"
 msgid "Start"
 msgstr "Mulai"
@@ -21574,6 +21754,9 @@ msgstr "Arahkan giliran yang berjalan; ⌘↩ untuk mengantrekan"
 msgid "Step"
 msgstr "Langkah"
 
+msgid "Step {step} fails in {numbers} since {since}; cause unknown"
+msgstr "Langkah {step} gagal di {numbers} sejak {since}; penyebab tidak diketahui"
+
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Langkah 3 dan 4 diulang sampai halamannya pas."
 
@@ -21676,6 +21859,15 @@ msgstr "Struktur, penggulungan, dan penanganan overflow"
 
 msgid "Structured progress: chain of thought, tasks, plans"
 msgstr "Progres terstruktur: rantai pemikiran, tugas, rencana"
+
+msgid "stuck in the server queue"
+msgstr "macet di antrean server"
+
+msgid "stuck: no progress"
+msgstr "macet: tidak ada kemajuan"
+
+msgid "stuck: no runner"
+msgstr "macet: tidak ada runner"
 
 msgid "Subagent"
 msgstr "Subagen"
@@ -22461,6 +22653,12 @@ msgstr "Koneksinya ditutup"
 msgid "The connection was lost."
 msgstr "Koneksi terputus."
 
+msgid "The coordinator has not run yet"
+msgstr "Koordinator belum pernah berjalan"
+
+msgid "The coordinator is not running; last heartbeat {at}"
+msgstr "Koordinator tidak berjalan; detak terakhir {at}"
+
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "Prompt saat ini akan diganti dengan versi yang dipilih. Entri \"Dipulihkan\" yang baru akan ditambahkan ke riwayat sehingga Anda bisa membatalkannya."
 
@@ -22747,6 +22945,12 @@ msgstr "rencana sudah punya dua sesinya"
 
 msgid "The plan's workspace is in dev, not in main yet."
 msgstr "Workspace rencana ini ada di dev, belum di main."
+
+msgid "The planner board could not be read from this host."
+msgstr "Papan perencana tidak dapat dibaca dari host ini."
+
+msgid "The planner database has version {found}; this build needs {expected}"
+msgstr "Database perencana memiliki versi {found}; build ini membutuhkan {expected}"
 
 msgid "The plugin change did not finish in {seconds} seconds."
 msgstr "Perubahan plugin tidak selesai dalam {seconds} detik."
@@ -23207,6 +23411,9 @@ msgstr "Instalasi GitHub ini sudah terhubung ke organisasi Paradev lain. Putuska
 
 msgid "This host"
 msgstr "Host ini"
+
+msgid "This host has no planner yet. It comes with a newer host service."
+msgstr "Host ini belum punya perencana. Itu baru ada mulai host service yang lebih baru."
 
 msgid "This host has not reported a version yet."
 msgstr "Host ini belum melaporkan versi."
@@ -23919,6 +24126,9 @@ msgstr "Tunnel tersambung"
 msgid "Turn around"
 msgstr "Balikkan"
 
+msgid "Turn emergency stop off"
+msgstr "Matikan penghentian darurat"
+
 msgid "Turn Fast mode on or off"
 msgstr "Aktifkan atau nonaktifkan mode cepat"
 
@@ -23948,6 +24158,9 @@ msgstr "Aktifkan masuk dengan kode perangkat untuk Codex."
 
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Ubah percakapan Slack menjadi tugas, jalankan agen dari workspace Anda, dan libatkan rekan tim di tempat pekerjaan dimulai."
+
+msgid "Turn the emergency stop off"
+msgstr "Matikan penghentian darurat ini"
 
 msgid "turn the onboarding findings into a page"
 msgstr "ubah temuan onboarding menjadi halaman"
@@ -24852,8 +25065,29 @@ msgstr "Pilihan voorman"
 msgid "VS Code"
 msgstr "VS Code"
 
+msgid "wait"
+msgstr "tunggu"
+
+msgid "Wait for a free place"
+msgstr "Tunggu tempat kosong"
+
+msgid "Wait for a fresh measurement"
+msgstr "Tunggu pengukuran baru"
+
+msgid "Wait for the earlier phase"
+msgstr "Tunggu fase sebelumnya"
+
+msgid "Wait for the pull request"
+msgstr "Tunggu pull request"
+
+msgid "Wait for the review"
+msgstr "Tunggu tinjauan"
+
 msgid "Wait for workspace setup before starting agents"
 msgstr "Tunggu setup workspace sebelum menjalankan agen"
+
+msgid "Wait until the Mac is quieter"
+msgstr "Tunggu sampai Mac lebih tenang"
 
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
@@ -24940,6 +25174,9 @@ msgstr "menunggu merge"
 msgid "waits for another phase"
 msgstr "menunggu fase lain"
 
+msgid "waits for GitHub"
+msgstr "menunggu GitHub"
+
 msgid "Waits for merge"
 msgstr "Menunggu merge"
 
@@ -24949,6 +25186,9 @@ msgstr "Menunggu merge · belum: {0}"
 
 msgid "Waits for phase {phase}"
 msgstr "Menunggu fase {phase}"
+
+msgid "Waits for phase {phase} to finish"
+msgstr "Menunggu fase {phase} selesai"
 
 msgid "Waits for the check of PR #{pr}"
 msgstr "Menunggu pemeriksaan PR #{pr}"
@@ -24962,6 +25202,51 @@ msgstr "Menunggu: {0}"
 
 msgid "Waits for: {waitsFor}"
 msgstr "Menunggu: {waitsFor}"
+
+msgid "waits in the server queue"
+msgstr "menunggu di antrean server"
+
+msgid "Waits: {file} is also changed by phase {phase}"
+msgstr "Menunggu: {file} juga diubah oleh fase {phase}"
+
+msgid "Waits: {source} could not be read ({problem})"
+msgstr "Menunggu: {source} tidak dapat dibaca ({problem})"
+
+msgid "Waits: {source} was last measured at {at}"
+msgstr "Menunggu: {source} terakhir diukur pada {at}"
+
+msgid "Waits: all places are taken ({used} of {most})"
+msgstr "Menunggu: semua tempat terisi ({used} dari {most})"
+
+msgid "Waits: at {percent}% weekly use only repairs and small work start"
+msgstr "Menunggu: pada {percent}% penggunaan mingguan hanya perbaikan dan pekerjaan kecil yang dimulai"
+
+msgid "Waits: at {percent}% weekly use only repairs start"
+msgstr "Menunggu: pada {percent}% penggunaan mingguan hanya perbaikan yang dimulai"
+
+msgid "Waits: its dependencies are not known"
+msgstr "Menunggu: dependensinya tidak diketahui"
+
+msgid "Waits: nobody is known to own the running work"
+msgstr "Menunggu: tidak diketahui siapa pemilik pekerjaan yang berjalan"
+
+msgid "Waits: the last place is kept for finishing a plan"
+msgstr "Menunggu: tempat terakhir disisakan untuk menyelesaikan sebuah rencana"
+
+msgid "Waits: the plan is not approved ({status})"
+msgstr "Menunggu: rencana belum disetujui ({status})"
+
+msgid "Waits: this Mac is busy ({memory}% memory free, load {load})"
+msgstr "Menunggu: Mac ini sedang sibuk ({memory}% memori kosong, beban {load})"
+
+msgid "Waits: this plan already has {most} live sessions"
+msgstr "Menunggu: rencana ini sudah punya {most} sesi aktif"
+
+msgid "Waits: which files this phase changes is not known"
+msgstr "Menunggu: tidak diketahui file apa yang diubah fase ini"
+
+msgid "Waits: you paused this plan"
+msgstr "Menunggu: Anda menjeda rencana ini"
 
 msgid "Waking up workspace"
 msgstr "Membangunkan workspace"
@@ -24981,11 +25266,17 @@ msgstr "Warning"
 msgid "Warning occurred."
 msgstr "Terjadi peringatan."
 
+msgid "Warnings"
+msgstr "Peringatan"
+
 msgid "Watch a design review go from comment to new version."
 msgstr "Lihat bagaimana tinjauan desain berubah dari komentar menjadi versi baru."
 
 msgid "Watch the Paradev Automations video on YouTube"
 msgstr "Tonton video Otomatisasi Paradev di YouTube"
+
+msgid "Watchdog alarm since {since}: {missed} rounds without a heartbeat"
+msgstr "Alarm watchdog sejak {since}: {missed} putaran tanpa detak"
 
 msgid "Wayfinding and disclosure"
 msgstr "Penunjuk arah dan pengungkapan"
@@ -25340,6 +25631,9 @@ msgstr "Siapa yang menerima pesan"
 msgid "Whole Task"
 msgstr "Tugas utuh"
 
+msgid "Why"
+msgstr "Mengapa"
+
 msgid "Why other phases wait"
 msgstr "Mengapa fase lain menunggu"
 
@@ -25380,11 +25674,20 @@ msgstr "Dengan aplikasi seluler Paradev, saya bisa menangani masalah produksi da
 msgid "Withdraw"
 msgstr "Tarik"
 
+msgid "Withdraw priority"
+msgstr "Tarik prioritas"
+
 msgid "Withdraw questions"
 msgstr "Tarik pertanyaan"
 
+msgid "Without a building session"
+msgstr "Tanpa sesi yang mengerjakan"
+
 msgid "Without a plan"
 msgstr "Tanpa rencana"
+
+msgid "Without the hold"
+msgstr "Tanpa penahanan"
 
 msgid "Wordmark, black"
 msgstr "Wordmark, hitam"
@@ -25569,6 +25872,9 @@ msgstr "Worktree"
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Worktree dihapus dari disk; workspace di checkout proyek hanya ditutup. File di checkout tetap seperti semula."
 
+msgid "would pick {legacy} ({legacyReason})"
+msgstr "akan memilih {legacy} ({legacyReason})"
+
 msgid "Would you like to reassign it?"
 msgstr "Ingin menetapkannya ulang?"
 
@@ -25654,6 +25960,9 @@ msgstr "Ya"
 msgid "Yes, demote me"
 msgstr "Ya, turunkan peran saya"
 
+msgid "Yes, hand out work again"
+msgstr "Ya, bagikan pekerjaan lagi"
+
 msgid "Yes, on paid plans."
 msgstr "Ya, di paket berbayar."
 
@@ -25662,6 +25971,9 @@ msgstr "Ya, atau checkout saat ini"
 
 msgid "Yes, resumes Claude Code sessions"
 msgstr "Ya, melanjutkan sesi Claude Code"
+
+msgid "Yes, stop handing out work"
+msgstr "Ya, hentikan pembagian pekerjaan"
 
 msgid "Yes, under the MIT License. You can fork the code and build it yourself, so you're never locked in."
 msgstr "Ya, dengan Lisensi MIT. Anda bisa melakukan fork pada kode dan membangunnya sendiri, jadi Anda tidak pernah terkunci."

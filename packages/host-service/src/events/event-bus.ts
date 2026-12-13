@@ -362,6 +362,17 @@ export class EventBus {
 		this.broadcast({ type: "plan-progress:changed", ...message });
 	}
 
+	broadcastPlannerChanged(
+		message: Omit<Extract<ServerMessage, { type: "planner:changed" }>, "type">,
+	): void {
+		this.broadcast({ type: "planner:changed", ...message });
+	}
+
+	/** True while at least one app listens; idle hosts then skip work only listeners need. */
+	hasClients(): boolean {
+		return this.clients.size > 0;
+	}
+
 	broadcastPageWatchChanged(
 		message: Omit<
 			Extract<ServerMessage, { type: "page-watch:changed" }>,
