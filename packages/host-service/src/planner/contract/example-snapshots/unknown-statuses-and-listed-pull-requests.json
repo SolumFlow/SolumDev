@@ -1,0 +1,251 @@
+{
+	"version": 1,
+	"projectId": "shop",
+	"snapshotId": "2222222222-20261213T120000Z",
+	"measuredAt": "2026-12-13T12:00:00Z",
+	"baseSha": "2222222222222222222222222222222222222222",
+	"dispatcher": "voorman",
+	"sources": {
+		"plan": {
+			"status": "ok",
+			"measuredAt": "2026-12-13T11:59:00Z",
+			"error": null
+		},
+		"linear": {
+			"status": "ok",
+			"measuredAt": "2026-12-13T12:00:00Z",
+			"error": null
+		},
+		"git": {
+			"status": "ok",
+			"measuredAt": "2026-12-13T11:59:00Z",
+			"error": null
+		},
+		"sessions": {
+			"status": "ok",
+			"measuredAt": "2026-12-13T12:00:00Z",
+			"error": null
+		},
+		"prs": {
+			"status": "ok",
+			"measuredAt": "2026-12-13T12:00:00Z",
+			"error": null
+		},
+		"budget": {
+			"status": "ok",
+			"measuredAt": "2026-12-13T12:00:00Z",
+			"error": null
+		},
+		"marks": {
+			"status": "ok",
+			"measuredAt": "2026-12-13T12:00:00Z",
+			"error": null
+		}
+	},
+	"budget": {
+		"percent": 40,
+		"measuredAt": "2026-12-13T12:00:00Z",
+		"limits": [60, 98, 99, 100],
+		"most": 5,
+		"reason": "below 60%: up to five"
+	},
+	"pullRequests": [
+		{
+			"number": 31,
+			"branch": "shop-10-checkout",
+			"plan": "SHOP-10",
+			"headSha": "3333333333333333333333333333333333333333",
+			"baseSha": "2222222222222222222222222222222222222222",
+			"draft": false,
+			"checks": [
+				{
+					"name": "unit",
+					"state": "SUCCESS",
+					"startedAt": "2026-12-13T11:40:00Z",
+					"completedAt": "2026-12-13T11:44:00Z"
+				},
+				{
+					"name": "e2e",
+					"state": "PENDING",
+					"startedAt": null,
+					"completedAt": null
+				}
+			]
+		}
+	],
+	"plans": [
+		{
+			"id": "SHOP-10",
+			"path": "plans/261201-checkout/plan.md",
+			"status": "In Progress",
+			"branch": "shop-10-checkout",
+			"inDev": false,
+			"aheadOfDev": true,
+			"mark": null,
+			"openChecks": 1,
+			"sessions": 1,
+			"workspaces": [
+				{ "id": "workspace-1", "branch": "shop-10-checkout", "state": "idle" }
+			],
+			"phases": [
+				{
+					"id": "SHOP-11",
+					"number": 1,
+					"path": "plans/261201-checkout/phase-01-cart.md",
+					"fileStatus": "completed",
+					"status": null,
+					"dependsOn": [],
+					"files": ["apps/shop/cart.ts"],
+					"pr": null,
+					"work": "none"
+				},
+				{
+					"id": "SHOP-12",
+					"number": 2,
+					"path": "plans/261201-checkout/phase-02-payment.md",
+					"fileStatus": "pending",
+					"status": "In Progress",
+					"dependsOn": ["SHOP-11"],
+					"files": ["apps/shop/payment.ts"],
+					"pr": null,
+					"work": "session"
+				},
+				{
+					"id": "SHOP-13",
+					"number": 3,
+					"path": "plans/261201-checkout/phase-03-receipt.md",
+					"fileStatus": "pending",
+					"status": "Todo",
+					"dependsOn": ["SHOP-11"],
+					"files": ["apps/shop/receipt.ts"],
+					"pr": null,
+					"work": "none"
+				},
+				{
+					"id": "SHOP-14",
+					"number": 4,
+					"path": "plans/261201-checkout/phase-04-mail.md",
+					"fileStatus": "pending",
+					"status": null,
+					"dependsOn": [],
+					"files": ["apps/shop/mail.ts"],
+					"pr": null,
+					"work": "none"
+				},
+				{
+					"id": "SHOP-15",
+					"number": 5,
+					"path": "plans/261201-checkout/phase-05-refund.md",
+					"fileStatus": "pending",
+					"status": "In Progress",
+					"dependsOn": [],
+					"files": ["apps/shop/refund.ts"],
+					"pr": null,
+					"work": "branch"
+				},
+				{
+					"id": "plans/261201-checkout/phase-06-export.md",
+					"number": 6,
+					"path": "plans/261201-checkout/phase-06-export.md",
+					"fileStatus": "pending",
+					"status": null,
+					"dependsOn": [],
+					"files": null,
+					"pr": null,
+					"work": "none"
+				},
+				{
+					"id": "SHOP-17",
+					"number": 7,
+					"path": "plans/261201-checkout/phase-07-totals.md",
+					"fileStatus": "pending",
+					"status": "Todo",
+					"dependsOn": ["plans/261201-checkout/phase-06-export.md"],
+					"files": ["apps/shop/totals.ts", "/api/orders"],
+					"pr": null,
+					"work": "none"
+				},
+				{
+					"id": "SHOP-18",
+					"number": 8,
+					"path": "plans/261201-checkout/phase-08-labels.md",
+					"fileStatus": "pending",
+					"status": "Todo",
+					"dependsOn": ["SHOP-14"],
+					"files": ["apps/shop/labels.ts"],
+					"pr": null,
+					"work": "none"
+				}
+			]
+		},
+		{
+			"id": "SHOP-20",
+			"path": "plans/261205-returns/plan.md",
+			"status": null,
+			"branch": null,
+			"inDev": null,
+			"aheadOfDev": null,
+			"mark": null,
+			"openChecks": 0,
+			"sessions": 0,
+			"workspaces": [],
+			"phases": [
+				{
+					"id": "SHOP-21",
+					"number": 1,
+					"path": "plans/261205-returns/phase-01-form.md",
+					"fileStatus": "pending",
+					"status": "Todo",
+					"dependsOn": [],
+					"files": ["apps/shop/returns.ts"],
+					"pr": null,
+					"work": "none"
+				}
+			]
+		},
+		{
+			"id": "SHOP-30",
+			"path": "plans/261120-search/plan.md",
+			"status": "Gebouwd",
+			"branch": "shop-30-search",
+			"inDev": true,
+			"aheadOfDev": false,
+			"mark": "done",
+			"openChecks": 0,
+			"sessions": 0,
+			"workspaces": [],
+			"phases": [
+				{
+					"id": "SHOP-31",
+					"number": 1,
+					"path": "plans/261120-search/phase-01-index.md",
+					"fileStatus": "in-progress",
+					"status": null,
+					"dependsOn": [],
+					"files": null,
+					"pr": null,
+					"work": "none"
+				}
+			]
+		}
+	],
+	"legacy": {
+		"candidate": "SHOP-13",
+		"reason": null,
+		"plans": [
+			{
+				"plan": "SHOP-10",
+				"kind": "volgende-fase",
+				"candidate": "SHOP-13",
+				"reason": null
+			},
+			{
+				"plan": "SHOP-20",
+				"kind": "geblokkeerd",
+				"candidate": null,
+				"reason": "parent_not_open"
+			}
+		]
+	},
+	"trial": { "candidate": "SHOP-13", "reason": null }
+}

@@ -34,6 +34,15 @@ export function usePlannerReasonText() {
 		"source-failed": t({ message: "a source that could not be read" }),
 		stale: t({ message: "a measurement that is too old" }),
 		"measured-in-future": t({ message: "a measurement time in the future" }),
+		"plan-unreadable": t({
+			message: "a plan that does not follow the contract",
+		}),
+		"pull-request-unreadable": t({
+			message: "a pull request that does not follow the contract",
+		}),
+		"pull-requests-unwatched": t({
+			message: "pull requests whose checks the planner cannot watch",
+		}),
 		"untrusted-version": t({
 			message: "a producer version you have not trusted",
 		}),
@@ -65,6 +74,16 @@ export function usePlannerReasonText() {
 		},
 		"depends-unknown": () =>
 			t({ message: "Waits: its dependencies are not known" }),
+		"status-unknown": (p) =>
+			p.of === "plan"
+				? t({
+						message:
+							"Needs your decision: the project knows no status of its plan",
+					})
+				: t({
+						message:
+							"Needs your decision: the project knows no status of this phase",
+					}),
 		"plan-not-approved": (p) => {
 			const status = text(p, "status");
 			return t({ message: `Waits: the plan is not approved (${status})` });

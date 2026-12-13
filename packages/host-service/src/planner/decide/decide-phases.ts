@@ -78,6 +78,17 @@ export interface DecideInput {
 	controls: PlannerControls;
 }
 
+/** Where the plan and the phase of a decision live, so a screen can find them in its own lists. */
+export interface DecisionSubject {
+	planTitle: string | null;
+	planPath: string | null;
+	/** As the project counts it; else the phase's place in its plan, from 1. */
+	phaseNumber: number;
+	phasePath: string | null;
+	pullRequest: number | null;
+	workspace: string | null;
+}
+
 export interface PhaseDecision {
 	key: string;
 	projectId: string;
@@ -96,6 +107,8 @@ export interface PhaseDecision {
 	order: number | null;
 	files: string[] | null;
 	category: WorkCategory;
+	/** Absent on a decision that an older build stored. */
+	about?: DecisionSubject;
 }
 
 export interface SlotSummary {
@@ -125,8 +138,25 @@ const UNAPPROVED_STATUSES = new Set(["backlog", "triage", "actie tim", "idea"]);
 const IN_REVIEW = new Set(["in review"]);
 const IN_PROGRESS = new Set(["in progress", "fixing"]);
 
-const norm = (status: string) => status.trim().toLowerCase();
-const isDone = (status: string) => DONE_STATUSES.has(norm(status));
+const norm = (status: string | null) => (status ?? "").trim().toLowerCase();
+const isDone = (status: string | null) => DONE_STATUSES.has(norm(status));
+
+const FILE_FINISHED = /^(completed|done|gebouwd)(\s+\d{4}-\d{2}-\d{2})?\s*$/i;
+const FILE_DROPPED = /^(canceled|cancelled|vervallen)(\s|$)/i;
+
+/**
+ * Done by its status, or, when the project knows no status of the phase, by what the
+ * phase's own file says. Null: neither says it, so nobody knows.
+ */
+export function phaseIsDone(
+	plan: Pick<SnapshotPlan, "status">,
+	phase: Pick<SnapshotPhase, "status" | "fileStatus">,
+): boolean | null {
+	if (isDone(plan.status) || isDone(phase.status)) return true;
+	if (phase.status !== null) return false;
+	const file = phase.fileStatus ?? "";
+	return FILE_FINISHED.test(file) || FILE_DROPPED.test(file) ? true : null;
+}
 
 function planApproved(plan: SnapshotPlan): boolean {
 	if (plan.approved != null) return plan.approved;
@@ -242,10 +272,13 @@ export function decidePhases(input: DecideInput): DecideOutput {
 			continue;
 		}
 		const source = `${projectId}:snapshot:${snapshot.snapshotId}`;
-		const statusOf = new Map<string, string>();
+		const stateOf = new Map<string, PhaseState>();
 		for (const plan of snapshot.plans) {
 			for (const phase of plan.phases) {
-				statusOf.set(`${plan.id}/${phase.id}`, phase.status);
+				stateOf.set(`${plan.id}/${phase.id}`, {
+					done: phaseIsDone(plan, phase),
+					status: phase.status,
+				});
 			}
 		}
 		for (const pr of snapshot.pullRequests) {
@@ -261,7 +294,7 @@ export function decidePhases(input: DecideInput): DecideOutput {
 		}
 		let index = 0;
 		for (const plan of snapshot.plans) {
-			for (const phase of plan.phases) {
+			for (const [place, phase] of plan.phases.entries()) {
 				index += 1;
 				const key = phaseKeyOf(projectId, plan.id, phase.id);
 				const reservation = reservationByKey.get(key);
@@ -279,6 +312,14 @@ export function decidePhases(input: DecideInput): DecideOutput {
 					order: null,
 					files: phase.files ?? null,
 					category: phase.category ?? "finish",
+					about: {
+						planTitle: plan.title ?? null,
+						planPath: plan.path ?? null,
+						phaseNumber: phase.number ?? place + 1,
+						phasePath: phase.path ?? null,
+						pullRequest: phase.pr,
+						workspace: phase.workspace ?? null,
+					},
 				};
 				const occupant = () =>
 					occupancy.add(projectId, {
@@ -288,7 +329,7 @@ export function decidePhases(input: DecideInput): DecideOutput {
 						pr: phase.pr,
 						files: reservation?.files ?? phase.files ?? null,
 					});
-				if (isDone(plan.status) || isDone(phase.status)) {
+				if (phaseIsDone(plan, phase)) {
 					pushDecision(base, "done", reason("done"), "none", "done");
 					continue;
 				}
@@ -326,6 +367,18 @@ export function decidePhases(input: DecideInput): DecideOutput {
 					);
 					continue;
 				}
+				if (phase.work === "session") {
+					occupant();
+					addPlanLoad(projectId, plan.id, phase.id);
+					pushDecision(
+						base,
+						"wait",
+						reason("running", { owner: null }),
+						"none",
+						"running",
+					);
+					continue;
+				}
 				const status = norm(phase.status);
 				if (IN_REVIEW.has(status) || phase.work === "review") {
 					occupant();
@@ -352,14 +405,15 @@ export function decidePhases(input: DecideInput): DecideOutput {
 				const unlinked =
 					IN_PROGRESS.has(status) ||
 					phase.work === "build" ||
-					phase.work === "repair";
+					phase.work === "repair" ||
+					phase.work === "branch";
 				if (unlinked) occupant();
 				const blocked = staticBlock({
 					plan,
 					phase,
 					projectId,
 					snapshot,
-					statusOf,
+					stateOf,
 					controls,
 					kind: unlinked ? "resume" : "start",
 				});
@@ -551,6 +605,11 @@ function categoryAllowed(
 	}
 }
 
+interface PhaseState {
+	done: boolean | null;
+	status: string | null;
+}
+
 interface StaticBlock {
 	decision: Decision;
 	reason: Reason;
@@ -563,11 +622,27 @@ function staticBlock(args: {
 	phase: SnapshotPhase;
 	projectId: string;
 	snapshot: PlanningSnapshot;
-	statusOf: Map<string, string>;
+	stateOf: Map<string, PhaseState>;
 	controls: PlannerControls;
 	kind: "start" | "resume";
 }): StaticBlock | null {
-	const { plan, phase, projectId, snapshot, statusOf, controls, kind } = args;
+	const { plan, phase, projectId, snapshot, stateOf, controls, kind } = args;
+	const unknown =
+		phase.status === null
+			? "phase"
+			: plan.status === null && plan.approved == null
+				? "plan"
+				: null;
+	if (unknown) {
+		return {
+			decision: "needs-review",
+			reason: reason("status-unknown", {
+				of: unknown,
+				fileStatus: phase.fileStatus ?? null,
+			}),
+			nextAction: "decide",
+		};
+	}
 	if (!planApproved(plan) || phase.approved === false) {
 		return {
 			decision: "wait",
@@ -593,18 +668,21 @@ function staticBlock(args: {
 		}
 		for (const dep of phase.dependsOn) {
 			const depKey = dep.includes("/") ? dep : `${plan.id}/${dep}`;
-			const status = statusOf.get(depKey);
-			if (status === undefined) {
+			const state = stateOf.get(depKey);
+			if (state === undefined || state.done === null) {
 				return {
 					decision: "needs-review",
 					reason: reason("depends-unknown", { phase: dep }),
 					nextAction: "decide",
 				};
 			}
-			if (!isDone(status)) {
+			if (!state.done) {
 				return {
 					decision: "wait",
-					reason: reason("depends-on-open-phase", { phase: dep, status }),
+					reason: reason("depends-on-open-phase", {
+						phase: dep,
+						status: state.status,
+					}),
 					nextAction: "wait-for-phase",
 				};
 			}

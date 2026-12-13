@@ -46,14 +46,14 @@
 				"anyOf": [
 					{
 						"type": "string",
-						"enum": ["ok", "failed", "unknown"]
+						"enum": ["ok", "failed", "unknown", "stale", "error", "missing"]
 					},
 					{
 						"type": "object",
 						"properties": {
 							"status": {
 								"type": "string",
-								"enum": ["ok", "failed", "unknown"]
+								"enum": ["ok", "failed", "unknown", "stale", "error", "missing"]
 							},
 							"measuredAt": {
 								"anyOf": [
@@ -74,7 +74,7 @@
 			}
 		},
 		"plans": {
-			"maxItems": 200,
+			"maxItems": 1000,
 			"type": "array",
 			"items": {
 				"type": "object",
@@ -97,13 +97,54 @@
 							}
 						]
 					},
+					"path": {
+						"anyOf": [
+							{
+								"type": "string",
+								"minLength": 1,
+								"maxLength": 400
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
 					"status": {
-						"type": "string",
-						"minLength": 1,
-						"maxLength": 200
+						"anyOf": [
+							{
+								"type": "string",
+								"minLength": 1,
+								"maxLength": 200
+							},
+							{
+								"type": "null"
+							}
+						]
 					},
 					"approved": {
 						"type": ["boolean", "null"]
+					},
+					"workspaces": {
+						"anyOf": [
+							{
+								"maxItems": 50,
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 200
+										}
+									},
+									"required": ["id"]
+								}
+							},
+							{
+								"type": "null"
+							}
+						]
 					},
 					"phases": {
 						"maxItems": 200,
@@ -129,10 +170,41 @@
 										}
 									]
 								},
+								"path": {
+									"anyOf": [
+										{
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 400
+										},
+										{
+											"type": "null"
+										}
+									]
+								},
 								"status": {
-									"type": "string",
-									"minLength": 1,
-									"maxLength": 200
+									"anyOf": [
+										{
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 200
+										},
+										{
+											"type": "null"
+										}
+									]
+								},
+								"fileStatus": {
+									"anyOf": [
+										{
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 200
+										},
+										{
+											"type": "null"
+										}
+									]
 								},
 								"dependsOn": {
 									"anyOf": [
@@ -158,8 +230,7 @@
 											"type": "array",
 											"items": {
 												"type": "string",
-												"minLength": 1,
-												"maxLength": 400
+												"maxLength": 1600
 											}
 										},
 										{
@@ -183,7 +254,15 @@
 									"anyOf": [
 										{
 											"type": "string",
-											"enum": ["none", "build", "review", "repair", "parked"]
+											"enum": [
+												"none",
+												"build",
+												"review",
+												"repair",
+												"parked",
+												"session",
+												"branch"
+											]
 										},
 										{
 											"type": "null"
@@ -352,177 +431,221 @@
 			}
 		},
 		"pullRequests": {
-			"maxItems": 200,
+			"maxItems": 500,
 			"type": "array",
 			"items": {
-				"type": "object",
-				"properties": {
-					"number": {
-						"type": "integer",
-						"minimum": 1,
-						"maximum": 9007199254740991
-					},
-					"planId": {
-						"anyOf": [
-							{
-								"type": "string",
-								"minLength": 1,
-								"maxLength": 200,
-								"pattern": "^[^/\\s][^/]*$"
-							},
-							{
-								"type": "null"
-							}
-						]
-					},
-					"phaseId": {
-						"anyOf": [
-							{
-								"type": "string",
-								"minLength": 1,
-								"maxLength": 200,
-								"pattern": "^[^/\\s][^/]*$"
-							},
-							{
-								"type": "null"
-							}
-						]
-					},
-					"headSha": {
-						"anyOf": [
-							{
-								"type": "string",
-								"pattern": "^[0-9a-f]{7,64}$"
-							},
-							{
-								"type": "null"
-							}
-						]
-					},
-					"testedBaseSha": {
-						"anyOf": [
-							{
-								"type": "string",
-								"pattern": "^[0-9a-f]{7,64}$"
-							},
-							{
-								"type": "null"
-							}
-						]
-					},
-					"runId": {
-						"anyOf": [
-							{
-								"type": "string",
-								"minLength": 1,
-								"maxLength": 200
-							},
-							{
-								"type": "null"
-							}
-						]
-					},
-					"attempt": {
-						"anyOf": [
-							{
+				"anyOf": [
+					{
+						"type": "object",
+						"properties": {
+							"number": {
 								"type": "integer",
-								"minimum": 0,
-								"maximum": 1000
+								"minimum": 1,
+								"maximum": 9007199254740991
 							},
-							{
-								"type": "null"
-							}
-						]
-					},
-					"state": {
-						"type": "string",
-						"enum": [
-							"waiting-github",
-							"waiting-server-queue",
-							"running",
-							"failed",
-							"passed",
-							"cancelled"
-						]
-					},
-					"stateSince": {
-						"anyOf": [
-							{
+							"planId": {
+								"anyOf": [
+									{
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 200,
+										"pattern": "^[^/\\s][^/]*$"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"phaseId": {
+								"anyOf": [
+									{
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 200,
+										"pattern": "^[^/\\s][^/]*$"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"headSha": {
+								"anyOf": [
+									{
+										"type": "string",
+										"pattern": "^[0-9a-f]{7,64}$"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"testedBaseSha": {
+								"anyOf": [
+									{
+										"type": "string",
+										"pattern": "^[0-9a-f]{7,64}$"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"runId": {
+								"anyOf": [
+									{
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 200
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"attempt": {
+								"anyOf": [
+									{
+										"type": "integer",
+										"minimum": 0,
+										"maximum": 1000
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"state": {
 								"type": "string",
-								"format": "date-time",
-								"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+								"enum": [
+									"waiting-github",
+									"waiting-server-queue",
+									"running",
+									"failed",
+									"passed",
+									"cancelled"
+								]
 							},
-							{
-								"type": "null"
+							"stateSince": {
+								"anyOf": [
+									{
+										"type": "string",
+										"format": "date-time",
+										"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"failingStep": {
+								"anyOf": [
+									{
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 200
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"errorSignature": {
+								"anyOf": [
+									{
+										"type": "string",
+										"maxLength": 500
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"lastProgressAt": {
+								"anyOf": [
+									{
+										"type": "string",
+										"format": "date-time",
+										"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+									},
+									{
+										"type": "null"
+									}
+								]
+							},
+							"processActive": {
+								"type": ["boolean", "null"]
+							},
+							"sharedInfra": {
+								"type": ["boolean", "null"]
+							},
+							"files": {
+								"anyOf": [
+									{
+										"maxItems": 500,
+										"type": "array",
+										"items": {
+											"type": "string",
+											"minLength": 1,
+											"maxLength": 400
+										}
+									},
+									{
+										"type": "null"
+									}
+								]
 							}
+						},
+						"required": [
+							"number",
+							"headSha",
+							"testedBaseSha",
+							"runId",
+							"attempt",
+							"state",
+							"stateSince"
 						]
 					},
-					"failingStep": {
-						"anyOf": [
-							{
-								"type": "string",
-								"minLength": 1,
-								"maxLength": 200
+					{
+						"type": "object",
+						"properties": {
+							"number": {
+								"type": "integer",
+								"minimum": 1,
+								"maximum": 9007199254740991
 							},
-							{
-								"type": "null"
-							}
-						]
-					},
-					"errorSignature": {
-						"anyOf": [
-							{
-								"type": "string",
-								"maxLength": 500
+							"headSha": {
+								"anyOf": [
+									{
+										"type": "string",
+										"pattern": "^[0-9a-f]{7,64}$"
+									},
+									{
+										"type": "null"
+									}
+								]
 							},
-							{
-								"type": "null"
-							}
-						]
-					},
-					"lastProgressAt": {
-						"anyOf": [
-							{
-								"type": "string",
-								"format": "date-time",
-								"pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
-							},
-							{
-								"type": "null"
-							}
-						]
-					},
-					"processActive": {
-						"type": ["boolean", "null"]
-					},
-					"sharedInfra": {
-						"type": ["boolean", "null"]
-					},
-					"files": {
-						"anyOf": [
-							{
+							"checks": {
 								"maxItems": 500,
 								"type": "array",
 								"items": {
-									"type": "string",
-									"minLength": 1,
-									"maxLength": 400
+									"type": "object",
+									"properties": {
+										"name": {
+											"type": "string",
+											"maxLength": 500
+										},
+										"state": {
+											"type": "string",
+											"maxLength": 200
+										}
+									},
+									"required": ["name", "state"]
 								}
-							},
-							{
-								"type": "null"
 							}
-						]
+						},
+						"required": ["number", "headSha", "checks"]
 					}
-				},
-				"required": [
-					"number",
-					"headSha",
-					"testedBaseSha",
-					"runId",
-					"attempt",
-					"state",
-					"stateSince"
 				]
 			}
 		},
