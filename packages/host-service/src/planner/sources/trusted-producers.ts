@@ -9,8 +9,14 @@ import { z } from "zod";
  */
 export interface ProducerCommand {
 	projectId: string;
+	/** The script, relative to the repository. Its folder is what gets trusted and runs. */
 	path: string;
 	args: string[];
+	/** The script reads the checkout of this branch. Without one it reads the main clone. */
+	checkoutBranch?: string;
+	/** What the script needs, beside git, to find the project from outside its checkout. */
+	env?: (checkout: string) => Record<string, string>;
+	timeoutMs?: number;
 }
 
 export const PRODUCER_COMMANDS: Record<string, ProducerCommand> = {
@@ -18,17 +24,21 @@ export const PRODUCER_COMMANDS: Record<string, ProducerCommand> = {
 		projectId: "crm-test",
 		path: ".claude/skills/voorman/scripts/planning-snapshot.mjs",
 		args: ["--json"],
+		checkoutBranch: "dev",
+		env: (checkout) => ({ VOORMAN_REPO_DIR: checkout }),
+		timeoutMs: 180_000,
 	},
 };
 
 const trustSchema = z.object({
-	version: z.literal(1),
+	version: z.literal(2),
 	producers: z.record(
 		z.string().min(1).max(200),
 		z.object({
-			commit: z.string().regex(/^[0-9a-f]{40}$/),
+			commit: z.string().regex(/^[0-9a-f]{40,64}$/),
 			path: z.string().min(1).max(400),
-			blob: z.string().regex(/^[0-9a-f]{40,64}$/),
+			/** The git tree of the script's folder at that commit: every file in it, by content. */
+			tree: z.string().regex(/^[0-9a-f]{40,64}$/),
 			trustedAt: z.string().min(1),
 		}),
 	),
@@ -62,7 +72,7 @@ export async function writeTrustedProducer(
 ): Promise<void> {
 	const path = trustFilePath(plannerDir);
 	await mkdir(dirname(path), { recursive: true, mode: 0o700 });
-	let current: z.infer<typeof trustSchema> = { version: 1, producers: {} };
+	let current: z.infer<typeof trustSchema> = { version: 2, producers: {} };
 	try {
 		const parsed = trustSchema.safeParse(
 			JSON.parse(await readFile(path, "utf8")),
@@ -76,23 +86,4 @@ export async function writeTrustedProducer(
 	});
 	await rename(temp, path);
 	await chmod(path, 0o600);
-}
-
-const IMPORT_PATTERNS = [
-	/\bimport\s+(?:[\s\S]*?\s+from\s+)?["']([^"']+)["']/g,
-	/\bexport\s+[\s\S]*?\s+from\s+["']([^"']+)["']/g,
-	/\bimport\s*\(\s*([^)]*)\)/g,
-	/\brequire\s*\(\s*([^)]*)\)/g,
-];
-
-/** A producer may import `node:` modules only, so the blob that was checked is all that runs. */
-export function onlyNodeImports(source: string): boolean {
-	for (const pattern of IMPORT_PATTERNS) {
-		for (const match of source.matchAll(pattern)) {
-			const specifier = (match[1] ?? "").trim();
-			const literal = /^["']([^"']+)["']$/.exec(specifier)?.[1] ?? specifier;
-			if (!literal.startsWith("node:")) return false;
-		}
-	}
-	return true;
 }
