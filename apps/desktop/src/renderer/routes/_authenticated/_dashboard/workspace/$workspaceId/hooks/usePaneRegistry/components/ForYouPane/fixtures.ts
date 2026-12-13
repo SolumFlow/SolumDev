@@ -82,7 +82,10 @@ export const SEARCH_PLAN: PlanInput = {
 	status: "pending",
 	created: "2026-12-01",
 	updated: "2026-12-02",
-	phases: phases(["pending", "pending", "pending"]),
+	phases: phases(
+		["pending", "pending", "pending"],
+		["Index schema", "Ranking", "Wrap-up"],
+	),
 	sessions: [],
 };
 
