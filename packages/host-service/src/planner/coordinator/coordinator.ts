@@ -362,6 +362,7 @@ export class PlannerCoordinator {
 				checkIntervalMs: config.checkIntervalMs,
 			},
 			controls: readControls(db),
+			unknownFilesWait: this.deps.mode !== "read-only",
 		};
 		const decided = decidePhases(input);
 		const comparisons = snapshots

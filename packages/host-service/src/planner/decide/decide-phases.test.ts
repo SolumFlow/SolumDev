@@ -154,6 +154,30 @@ describe("decide phases", () => {
 		]);
 	});
 
+	test("a planner that only watches offers a phase with unknown files and marks it unchecked", () => {
+		const raw = demoWith((r) => {
+			const f3 = r.plans[0]?.phases[2];
+			if (f3) f3.files = [];
+		});
+		const out = decidePhases(
+			input({
+				projects: [
+					{ projectId: "crm-test", snapshot: snapshotOf(raw), problem: null },
+				],
+				unknownFilesWait: false,
+			}),
+		);
+		const f3 = byPhase(out.decisions, "F3");
+		expect([f3.decision, f3.reason.code, f3.filesUnchecked]).toEqual([
+			"start",
+			"ready",
+			true,
+		]);
+		expect(
+			out.decisions.filter((d) => d.filesUnchecked).map((d) => d.phaseId),
+		).toEqual(["F3"]);
+	});
+
 	test("a third phase in a plan with two live sessions waits", () => {
 		const raw = demoWith((r) => {
 			const plan = r.plans[0];

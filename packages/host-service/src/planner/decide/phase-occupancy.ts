@@ -33,23 +33,28 @@ export class ProjectOccupancy {
 
 	/**
 	 * Null when the phase may run beside everything else in the project. A missing or empty
-	 * file list proves nothing, so it never runs beside other work.
+	 * file list proves nothing, so it never runs beside other work, unless `unknownOverlaps`
+	 * is false: then only two known lists that share a file collide.
 	 */
 	conflict(
 		projectId: string,
 		key: string,
 		files: string[] | null | undefined,
+		{ unknownOverlaps = true }: { unknownOverlaps?: boolean } = {},
 	): Reason | null {
 		const others = (this.byProject.get(projectId) ?? []).filter(
 			(item) => item.key !== key,
 		);
 		if (others.length === 0) return null;
 		if (!files || files.length === 0) {
-			return reason("files-unknown", { file: null, ...whoParams(others[0]) });
+			return unknownOverlaps
+				? reason("files-unknown", { file: null, ...whoParams(others[0]) })
+				: null;
 		}
 		const mine = new Set(files);
 		for (const other of others) {
 			if (!other.files || other.files.length === 0) {
+				if (!unknownOverlaps) continue;
 				return reason("files-unknown", { file: null, ...whoParams(other) });
 			}
 			const shared = other.files.find((file) => mine.has(file));
