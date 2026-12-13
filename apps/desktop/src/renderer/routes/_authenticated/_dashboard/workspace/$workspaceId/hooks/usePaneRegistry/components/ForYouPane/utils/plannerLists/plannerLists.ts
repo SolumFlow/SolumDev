@@ -204,6 +204,12 @@ export function plannerConditionOf(
 	return null;
 }
 
+/** The coordinator runs and its own first round is still to come. */
+export function awaitsOwnRound(board: PlannerBoardData): boolean {
+	const condition = plannerConditionOf(board, new Set());
+	return condition?.kind === "behind" && condition.problem === null;
+}
+
 /** With one of these the order may be wrong, so a row offers no start. */
 export const holdsStarts = (condition: PlannerCondition | null) =>
 	condition !== null &&
