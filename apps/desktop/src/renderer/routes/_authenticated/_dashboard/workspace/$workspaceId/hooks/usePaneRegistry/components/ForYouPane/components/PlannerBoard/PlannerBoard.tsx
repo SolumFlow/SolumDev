@@ -101,7 +101,7 @@ export function PlannerBoard({
 			}
 		>
 			<PlannerStrip data={data} />
-			<div className="grid border-t border-border @[760px]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+			<div className="grid grid-cols-1 border-t border-border @[760px]:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
 				<PlannerPhaseGroups
 					phases={open}
 					selected={current?.key ?? null}

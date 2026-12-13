@@ -35,7 +35,10 @@ export function PlannerPhaseGroups({
 	const list = useRef<HTMLDivElement>(null);
 	const titles: Record<(typeof GROUP_ORDER)[number], string> = {
 		running: t({ message: "Running" }),
-		queue: t({ message: "Queue" }),
+		queue: t({
+			message: "Queue",
+			context: "planner group of phases waiting their turn",
+		}),
 		unattended: t({ message: "Without a building session" }),
 	};
 	const ordered = GROUP_ORDER.map((group) => ({

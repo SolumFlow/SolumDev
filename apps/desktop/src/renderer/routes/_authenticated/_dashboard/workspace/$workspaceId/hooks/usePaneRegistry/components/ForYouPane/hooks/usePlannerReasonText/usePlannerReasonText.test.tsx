@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import {
 	NEXT_ACTIONS,
+	READER_PROBLEMS,
 	REASON_CODES,
+	SNAPSHOT_PROBLEMS,
 } from "@superset/host-service/planner-reasons";
 import { cleanup, renderHook } from "@testing-library/react";
 import { usePlannerReasonText } from "./usePlannerReasonText";
@@ -32,5 +34,13 @@ describe("planner reason text", () => {
 				action === "none",
 			);
 		}
+	});
+
+	test("every source problem the host can report has a text", () => {
+		const { result } = renderHook(() => usePlannerReasonText());
+		expect([...result.current.problemCodes].sort()).toEqual(
+			[...SNAPSHOT_PROBLEMS, ...READER_PROBLEMS].sort(),
+		);
+		expect(result.current.problem("stale")).not.toBe("stale");
 	});
 });

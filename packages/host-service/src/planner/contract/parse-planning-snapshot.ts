@@ -12,26 +12,13 @@ import { redactSecrets } from "./redact-secrets";
 export const FUTURE_TOLERANCE_MS = 2 * 60_000;
 export const DEFAULT_SNAPSHOT_MAX_AGE_MS = 10 * 60_000;
 
-export const SNAPSHOT_PROBLEMS = [
-	"unsupported-version",
-	"invalid-schema",
-	"source-unknown",
-	"source-failed",
-	"stale",
-	"measured-in-future",
-] as const;
-/** Why a project reader returned nothing to parse. Each blocks only its own project. */
-export const READER_PROBLEMS = [
-	"untrusted-version",
-	"producer-missing",
-	"producer-failed",
-	"timeout",
-	"output-too-large",
-	"not-json",
-] as const;
-export type SnapshotProblemCode =
-	| (typeof SNAPSHOT_PROBLEMS)[number]
-	| (typeof READER_PROBLEMS)[number];
+import type { SnapshotProblemCode } from "../decide/decision-reasons";
+
+export {
+	READER_PROBLEMS,
+	SNAPSHOT_PROBLEMS,
+	type SnapshotProblemCode,
+} from "../decide/decision-reasons";
 
 /** What a problem stops. Monitoring stops only when nothing of the project can be read. */
 export type BlockedAction = "start" | "resume" | "reserve" | "monitor";
