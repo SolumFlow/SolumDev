@@ -12,6 +12,8 @@ interface RepairControlsProps {
 	state: RepairState;
 	actions: PullRequestActions;
 	now: number;
+	/** A phase row shows the buttons and keeps the words for its details. */
+	show?: "all" | "buttons" | "words";
 }
 
 /** ‘Let it be repaired’ and ‘Test again’ for a red PR, and how far each one got. */
@@ -20,6 +22,7 @@ export function RepairControls({
 	state,
 	actions,
 	now,
+	show = "all",
 }: RepairControlsProps) {
 	const { t } = useLingui();
 	const [busy, setBusy] = useState<"repair" | "retest" | null>(null);
@@ -125,8 +128,20 @@ export function RepairControls({
 			? repair.session
 			: null;
 
+	if (show === "buttons") {
+		return repairButton || retestButton ? (
+			<span className="flex flex-wrap gap-1.5">
+				{state.primary === "retest"
+					? [retestButton, repairButton]
+					: [repairButton, retestButton]}
+			</span>
+		) : null;
+	}
+	const words = show === "words";
 	return (
-		<span className="mt-1 flex flex-col gap-1">
+		<span
+			className={words ? "flex flex-col gap-1" : "mt-1 flex flex-col gap-1"}
+		>
 			{(repairText || session) && (
 				<span className="flex flex-wrap items-center gap-1.5">
 					{repairText && <span className="font-medium">{repairText}</span>}
@@ -142,7 +157,7 @@ export function RepairControls({
 					)}
 				</span>
 			)}
-			{(repairButton || retestButton) && (
+			{!words && (repairButton || retestButton) && (
 				<span className="flex flex-wrap gap-1.5">
 					{state.primary === "retest"
 						? [retestButton, repairButton]

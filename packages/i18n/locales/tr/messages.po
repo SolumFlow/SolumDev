@@ -205,17 +205,12 @@ msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# oturum bilgisi} other {# oturum bilgisi}}"
 
 #. placeholder {0}: action.minutes
-#. placeholder {0}: step.action.minutes
 msgid "{0, plural, one {# minute} other {# minutes}}"
 msgstr "{0, plural, one {# dakika} other {# dakika}}"
 
 #. placeholder {0}: counts.input
 msgid "{0, plural, one {# needs input} other {# need input}}"
 msgstr "{0, plural, one {# giriş bekliyor} other {# giriş bekliyor}}"
-
-#. placeholder {0}: model.quickCount
-msgid "{0, plural, one {# of them takes ten minutes or less.} other {# of them take ten minutes or less.}}"
-msgstr "{0, plural, one {Bunlardan # tanesi en fazla on dakika sürer.} other {Bunlardan # tanesi en fazla on dakika sürer.}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -231,9 +226,9 @@ msgstr "{0, plural, one {# beklemede} other {# beklemede}}"
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# kişi} other {# kişi}}"
 
-#. placeholder {0}: donePhases.length
-msgid "{0, plural, one {# phase done} other {# phases done}}"
-msgstr "{0, plural, one {# aşama tamamlandı} other {# aşama tamamlandı}}"
+#. placeholder {0}: greenNumbers.length
+msgid "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
+msgstr "{0, plural, one {# PR yeşil ve merge için hazır:} other {# PR yeşil ve merge için hazır:}}"
 
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# project selected.} other {# projects selected.}}"
@@ -296,6 +291,10 @@ msgstr "{0, plural, one {# oturum çalışıyor} other {# oturum çalışıyor}}
 msgid "{0, plural, one {# session working} other {# sessions working}}"
 msgstr "{0, plural, one {# oturum çalışıyor} other {# oturum çalışıyor}}"
 
+#. placeholder {0}: group.rows.length
+msgid "{0, plural, one {# session} other {# sessions}}"
+msgstr "{0, plural, one {# oturum} other {# oturum}}"
+
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {# atlandı} other {# atlandı}}"
@@ -319,10 +318,6 @@ msgstr "{0, plural, one {# terminal çalışıyor} other {# terminal çalışıy
 #. placeholder {0}: next.count
 msgid "{0, plural, one {# thing for you} other {# things for you}}"
 msgstr "{0, plural, one {Sizin için # şey} other {Sizin için # şey}}"
-
-#. placeholder {0}: model.waitingCount
-msgid "{0, plural, one {# thing waits on you} other {# things wait on you}}"
-msgstr "{0, plural, one {# şey sizi bekliyor} other {# şey sizi bekliyor}}"
 
 #. placeholder {0}: row.worktree.uncommitted
 msgid "{0, plural, one {# uncommitted file} other {# uncommitted files}}"
@@ -403,10 +398,6 @@ msgstr "{0, plural, one {Fark kısaltıldı — host'ta # satır daha var} other
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {# port kapatılamadı} other {# port kapatılamadı}}"
 
-#. placeholder {0}: model.waitingPlanCount
-msgid "{0, plural, one {in # plan} other {in # plans}}"
-msgstr "{0, plural, one {# plan içinde} other {# plan içinde}}"
-
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {İçindeki # otomasyon \"Grup yok\" bölümüne taşınır. Otomasyonun kendisi korunur.} other {İçindeki # otomasyon \"Grup yok\" bölümüne taşınır. Otomasyonların kendisi korunur.}}"
@@ -430,6 +421,12 @@ msgstr "{0, plural, one {# otomasyon duraklatıldı.} other {# otomasyon durakla
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Pauses # automation} other {Pauses # automations}}"
 msgstr "{0, plural, one {# otomasyonu duraklatır} other {# otomasyonu duraklatır}}"
+
+#. placeholder {0}: pr.phases.length
+#. placeholder {1}: formatList(pr.phases.map(String))
+#. placeholder {2}: formatList(pr.phases.map(String))
+msgid "{0, plural, one {phase {1}} other {phases {2}}}"
+msgstr "{0, plural, one {aşama {1}} other {aşama {2}}}"
 
 #. placeholder {0}: pr.phases.length
 msgid "{0, plural, one {phase {list}} other {phases {list}}}"
@@ -509,10 +506,6 @@ msgstr "{0} dalı"
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0} henüz bu şekilde oturum açamıyor."
 
-#. placeholder {0}: worktree.uncommitted
-msgid "{0} changed"
-msgstr "{0} değişti"
-
 #. placeholder {0}: formatNumber(participants)
 msgid "{0} developers are ranked by agent usage. Your last 30 days are already counted, just hidden. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "{0} geliştirici ajan kullanımına göre sıralanıyor. Son 30 gününüz zaten sayılıyor, yalnızca gizli. Yalnızca token sayıları ve model adları; repo adları, dosya yolları veya prompt'lar yok."
@@ -539,6 +532,10 @@ msgstr "{1} ile biten {0}"
 #. placeholder {0}: collisions.length
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where} konumunda {0} dosya zaten var. Bunları değiştirmek istiyor musunuz?"
+
+#. placeholder {0}: gigabytes(metrics.diskFreeBytes)
+msgid "{0} free"
+msgstr "{0} boş"
 
 #. placeholder {0}: target.name
 msgid "{0} has no running agent any more"
@@ -618,10 +615,6 @@ msgstr "{0} boş bellek, {2} çekirdekte yük {1}"
 msgid "{0} more. Refine your search"
 msgstr "{0} tane daha. Aramanızı daraltın"
 
-#. placeholder {0}: worktree.unpushed
-msgid "{0} not pushed"
-msgstr "{0} gönderilmedi"
-
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -637,6 +630,11 @@ msgstr "{1} kontrolden {0} tanesi başarısız oldu"
 #. placeholder {1}: summary.relevantChecks.length
 msgid "{0} of {1} checks running"
 msgstr "{1} kontrolden {0} tanesi çalışıyor"
+
+#. placeholder {0}: model.doneCount
+#. placeholder {1}: model.phases.length
+msgid "{0} of {1} done"
+msgstr "{0}/{1} tamamlandı"
 
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
@@ -659,6 +657,10 @@ msgstr "{0} seçenekleri"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} proje"
+
+#. placeholder {0}: failure.task ?? failure.name
+msgid "{0} red"
+msgstr "{0} kırmızı"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -721,10 +723,6 @@ msgstr "{0}, {1} turda kazanıyor"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1} turun ardından {0} hasar üstünlüğüyle kazanıyor"
-
-#. placeholder {0}: step.phase.sessionName
-msgid "{0} works on it"
-msgstr "{0} bunun üzerinde çalışıyor"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -983,14 +981,14 @@ msgstr "{count, plural, one {# dosya} other {# dosya}}"
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {# öğe daha} other {# öğe daha}}"
 
+msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
+msgstr "{count, plural, one {# PR dev'e geldi:} other {# PR dev'e geldi:}}"
+
 msgid "{count, plural, one {# question} other {# questions}}"
 msgstr "{count, plural, one {# soru} other {# soru}}"
 
 msgid "{count, plural, one {# search} other {# searches}}"
 msgstr "{count, plural, one {# arama} other {# arama}}"
-
-msgid "{count, plural, one {# session} other {# sessions}}"
-msgstr "{count, plural, one {# oturum} other {# oturum}}"
 
 msgid "{count, plural, one {# step} other {# steps}}"
 msgstr "{count, plural, other {# adım}}"
@@ -1144,6 +1142,16 @@ msgstr "{devName} o zaman başlar"
 
 msgid "{distance} ago"
 msgstr "{distance} önce"
+
+msgid "{done} done · {notStarted} not started"
+msgstr "{done} tamamlandı · {notStarted} başlanmadı"
+
+#. placeholder {0}: phases.length
+msgid "{done} of {0} phases done"
+msgstr "{0} aşamadan {done} tamamlandı"
+
+msgid "{done} of {total} done"
+msgstr "{total} içinden {done} tamamlandı"
 
 msgid "{done} of {total} phases done"
 msgstr "{total} aşamadan {done} tanesi tamamlandı"
@@ -1300,6 +1308,9 @@ msgstr "{0} hedeften {met} tanesi {nextLabel} için üzerine düşeni yapıyor �
 msgid "{minimumContrast}:1 contrast"
 msgstr "{minimumContrast}:1 kontrast"
 
+msgid "{minutes, plural, one {# minute} other {# minutes}}"
+msgstr "{minutes, plural, one {# dakika} other {# dakika}}"
+
 msgid "{minutes}m"
 msgstr "{minutes}dk"
 
@@ -1450,6 +1461,9 @@ msgstr "{noun, select, repository {En az bir depo belirtin.} channel {En az bir 
 msgid "{openCount} open"
 msgstr "{openCount} açık"
 
+msgid "{openPrs, plural, one {# open PR} other {# open PRs}}"
+msgstr "{openPrs, plural, one {# açık PR} other {# açık PR}}"
+
 msgid "{openTaskCount, plural, one {# task} other {# tasks}}"
 msgstr "{openTaskCount, plural, one {# görev} other {# görev}}"
 
@@ -1495,6 +1509,15 @@ msgstr "{total} kontrolden {pending} tanesi çalışıyor"
 
 msgid "{percent} used"
 msgstr "{percent} kullanıldı"
+
+#. placeholder {0}: phase.current
+msgid "{plan} · phase {0}"
+msgstr "{plan} · aşama {0}"
+
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "{plan} · phase {0} · {1}"
+msgstr "{plan} · aşama {0} · {1}"
 
 msgid "{planLabel} · Joined {joined}"
 msgstr "{planLabel} · Katılım {joined}"
@@ -1560,6 +1583,9 @@ msgstr "{pullRequests} · hedef {base}"
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {Kuyrukta bekleyen # mesaj} other {Kuyrukta bekleyen # mesaj}}"
 
+msgid "{queued} in the queue"
+msgstr "{queued} sırada"
+
 msgid "{readPercent}% read"
 msgstr "%{readPercent} okundu"
 
@@ -1574,11 +1600,20 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{total} içinden {received}"
 
+msgid "{red} red"
+msgstr "{red} kırmızı"
+
+msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
+msgstr "{redCount, plural, one {# PR kırmızı.} other {# PR kırmızı.}}"
+
 msgid "{remaining} tokens left"
 msgstr "{remaining} token kaldı"
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {# dosyadaki değişiklikler geri alındı.} other {# dosyadaki değişiklikler geri alındı.}}"
+
+msgid "{running, plural, one {# check running} other {# checks running}}"
+msgstr "{running, plural, one {# kontrol çalışıyor} other {# kontrol çalışıyor}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
 msgstr "{seatLimit, plural, one {# üyeden {seatsUsed} tanesi} other {# üyeden {seatsUsed} tanesi}}"
@@ -1717,8 +1752,17 @@ msgstr "{vendor} şu anda indirmeleri sınırlıyor. Bir dakika bekleyip yeniden
 msgid "{waiting} Waiting"
 msgstr "{waiting} bekliyor"
 
+msgid "{waiting} waiting on you"
+msgstr "{waiting} sizi bekliyor"
+
+msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waitingCount, plural, one {# şey seni bekliyor.} other {# şey seni bekliyor.}}"
+
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} sınırı: {percent} kullanıldı"
+
+msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgstr "{working, plural, one {# oturum çalışıyor} other {# oturum çalışıyor}}"
 
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: host kullanılamıyor"
@@ -1845,6 +1889,9 @@ msgstr "<0>~/.claude/.credentials.json</0> veya bir <1>apiKeyHelper</1>"
 
 msgid "<0>F3</0> · you are here"
 msgstr "<0>F3</0> · buradasınız"
+
+msgid "<0>Needs from you:</0> {needs}"
+msgstr "<0>Sizden gereken:</0> {needs}"
 
 msgid "<0>Nerd Fonts</0> are recommended."
 msgstr "<0>Nerd Fonts</0> önerilir."
@@ -2071,9 +2118,6 @@ msgstr "Üretim değişikliklerinin çoğu, hiçbir insan farkı okumadan birle�
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "Bir manifest ve birkaç beceri dosyası. Paradev onu her ajanın baktığı yere koyar."
 
-msgid "A message about this plan…"
-msgstr "Bu plan hakkında bir mesaj…"
-
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev'in yeni bir sürümü çıktı. Devam etmek için yeniden yükleyin."
 
@@ -2103,9 +2147,6 @@ msgstr "Bir istem, birkaç tetikleyici ve her çalıştırma için bir çalışm
 
 msgid "A pull request always gets its own worktree"
 msgstr "Bir pull request her zaman kendi worktree'sini alır"
-
-msgid "a question from the session"
-msgstr "oturumdan gelen bir soru"
 
 msgid "A quote can be up to {limit} characters"
 msgstr "Bir alıntı en fazla {limit} karakter olabilir"
@@ -2141,6 +2182,9 @@ msgstr "Token başına faturalandırılan ayrı bir profil. Anahtar {0} CLI içi
 msgid "A separate profile that shares your skills, plugins, MCP servers, and settings."
 msgstr "Becerilerinizi, eklentilerinizi, MCP sunucularınızı ve ayarlarınızı paylaşan ayrı bir profil."
 
+msgid "a session"
+msgstr "bir oturum"
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "Bir oturum size bir şey soruyor ya da bu planın bir eylemi sizi bekliyor."
 
@@ -2165,6 +2209,10 @@ msgstr "Aa"
 
 msgid "About"
 msgstr "Hakkımızda"
+
+#. placeholder {0}: formatElapsed(now, endsAt)
+msgid "about {0} left"
+msgstr "yaklaşık {0} kaldı"
 
 msgid "About {displayName}"
 msgstr "{displayName} Hakkında"
@@ -2342,6 +2390,9 @@ msgstr "Filtre ekle"
 
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Proje Ayarları'nda bir yaşam döngüsü çalıştırma betiği ekleyin veya bir terminal betiğini çalışma alanı çalıştırması olarak işaretleyin."
+
+msgid "Add a note"
+msgstr "Not ekle"
 
 msgid "Add a project to see GitHub issues."
 msgstr "GitHub issue'larını görmek için bir proje ekleyin."
@@ -2627,8 +2678,8 @@ msgstr "Sonra"
 msgid "After delay (3s)"
 msgstr "Gecikmeden sonra (3 sn)"
 
-msgid "after the wait above"
-msgstr "yukarıdaki beklemeden sonra"
+msgid "After that"
+msgstr "Ondan sonra"
 
 msgid "Against base"
 msgstr "Temele göre"
@@ -2791,9 +2842,6 @@ msgstr "takma ad:"
 msgid "aliases: {0}"
 msgstr "takma adlar: {0}"
 
-msgid "alive"
-msgstr "etkin"
-
 msgid "Alive"
 msgstr "Çalışıyor"
 
@@ -2853,8 +2901,12 @@ msgstr "Tüm özellikler, yan yana"
 msgid "All files exceed the maximum size."
 msgstr "Tüm dosyalar en büyük boyutu aşıyor."
 
-msgid "All good"
-msgstr "Her şey yolunda"
+msgid "all green"
+msgstr "hepsi yeşil"
+
+#. placeholder {0}: formatClockTime(nextAt)
+msgid "all green · the voorman merges it in his round of ± {0}"
+msgstr "hepsi yeşil · voorman bunu ± {0} turunda birleştirir"
 
 msgid "All hosts"
 msgstr "Tüm host'lar"
@@ -2897,6 +2949,18 @@ msgstr "Açık tüm terminal oturumları sonlandırılacak ve çalışan host hi
 
 msgid "All pages"
 msgstr "Tüm sayfalar"
+
+msgid "All phases"
+msgstr "Tüm aşamalar"
+
+msgid "All phases · {count}"
+msgstr "Tüm aşamalar · {count}"
+
+msgid "all plans"
+msgstr "tüm planlar"
+
+msgid "All plans"
+msgstr "Tüm planlar"
 
 msgid "All plugins"
 msgstr "Tüm eklentiler"
@@ -3264,9 +3328,6 @@ msgstr "Bağlantıya sahip herkes, oturum açmış olsun ya da olmasın görünt
 msgid "anything"
 msgstr "herhangi bir şey"
 
-msgid "Anything else?"
-msgstr "Başka bir şey?"
-
 msgid "Anything else? (optional)"
 msgstr "Başka bir şey var mı? (isteğe bağlı)"
 
@@ -3501,9 +3562,6 @@ msgstr "{0} itibarıyla"
 #. placeholder {1}: formatClockTime(asOf.fetchedAt)
 msgid "as on {0} at {1}"
 msgstr "{0}, saat {1} itibarıyla"
-
-msgid "as soon as you are done"
-msgstr "işiniz bitince hemen"
 
 msgid "ascending"
 msgstr "artan"
@@ -3945,6 +4003,9 @@ msgstr "Son 30 gündeki {0} token temel alınmıştır; {1} sayılıyor."
 msgid "Before"
 msgstr "Önce"
 
+msgid "Before the voorman merges"
+msgstr "Voorman birleştirmeden önce"
+
 msgid "Behind base"
 msgstr "Tabanın gerisinde"
 
@@ -3959,6 +4020,9 @@ msgstr "Birleştiriliyor"
 
 msgid "Being repaired"
 msgstr "Onarılıyor"
+
+msgid "Below is what each one needs."
+msgstr "Aşağıda her birinin neye ihtiyacı olduğu var."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Ötesi: F5 yakın vadeli bir iddia değil"
@@ -4264,6 +4328,9 @@ msgstr "Bu cihazdaki Paradev uygulamasıyla birlikte gelir. Uygulamayla birlikte
 msgid "Business plan"
 msgstr "Business planı"
 
+msgid "busy"
+msgstr "meşgul"
+
 msgid "Button — sizes"
 msgstr "Düğme — boyutlar"
 
@@ -4567,6 +4634,9 @@ msgstr "Düşünce zinciri"
 msgid "Change"
 msgstr "Değiştir"
 
+msgid "Change answers"
+msgstr "Yanıtları değiştir"
+
 msgid "Change avatar"
 msgstr "Avatarı değiştir"
 
@@ -4732,6 +4802,9 @@ msgstr "Sohbetler"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "Sohbetler ve görevler {agents} gerektirir. Bunu daha sonra Ayarlar → Ajanlar'dan veya ilk sohbetinizi başlattığınızda kurabilirsiniz."
 
+msgid "check"
+msgstr "kontrol"
+
 msgid "Check"
 msgstr "Kontrol"
 
@@ -4744,8 +4817,8 @@ msgstr "{checkName} kontrolü {name} içinde geçti"
 msgid "Check again"
 msgstr "Yeniden denetle"
 
-msgid "check failed"
-msgstr "kontrol başarısız"
+msgid "Check failed"
+msgstr "Kontrol başarısız"
 
 msgid "Check for Update"
 msgstr "Güncelleme denetle"
@@ -4783,8 +4856,8 @@ msgstr "Kaynakları denetle"
 msgid "check running"
 msgstr "kontrol çalışıyor"
 
-msgid "check runs or waits"
-msgstr "kontrol çalışıyor veya bekliyor"
+msgid "Check running"
+msgstr "Kontrol çalışıyor"
 
 msgid "check waits in the queue"
 msgstr "kontrol kuyrukta bekliyor"
@@ -4868,10 +4941,6 @@ msgstr "Kontrol noktası {name} ortamına kaydedildi"
 msgid "Checks"
 msgstr "Kontroller"
 
-msgctxt "report section"
-msgid "Checks"
-msgstr "Kontroller"
-
 msgctxt "the tab with the check queue"
 msgid "Checks"
 msgstr "Kontroller"
@@ -4899,9 +4968,6 @@ msgstr "Kontroller atlandı"
 
 msgid "Checks unavailable"
 msgstr "Kontroller kullanılamıyor"
-
-msgid "Choices I made"
-msgstr "Verdiğim kararlar"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "Bir {pluginLabel} hesabı seçin"
@@ -4975,8 +5041,8 @@ msgstr "Paradev'in sizi ne zaman uyaracağını seçin."
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "Yorumlardan, tasarım modundan ve Pages üzerinden başlatılan ajanların nerede açılacağını seçin."
 
-msgid "Choose who gets the message."
-msgstr "Mesajı kimin alacağını seçin."
+msgid "Choose who gets it"
+msgstr "Kime gideceğini seç"
 
 msgid "Choose your default skin tone"
 msgstr "Varsayılan ten rengini seç"
@@ -5014,9 +5080,6 @@ msgstr "Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi,
 msgid "Claude is now running in workspace component-showcase."
 msgstr "Claude artık component-showcase çalışma alanında çalışıyor."
 
-msgid "clean"
-msgstr "temiz"
-
 msgid "Clean up"
 msgstr "Temizle"
 
@@ -5025,9 +5088,6 @@ msgstr "Eskimiş TODO'ları temizle…"
 
 msgid "Clean up the workspace"
 msgstr "Çalışma alanını temizle"
-
-msgid "Cleaned up"
-msgstr "Temizlendi"
 
 msgid "Clear"
 msgstr "Şeffaf"
@@ -5125,6 +5185,9 @@ msgstr "tık"
 
 msgid "Click <0>Import Theme</0> and select the downloaded file."
 msgstr "<0>Temayı İçe Aktar</0> seçeneğine tıklayın ve indirdiğiniz dosyayı seçin."
+
+msgid "click a number"
+msgstr "bir numaraya tıkla"
 
 msgid "Click an element."
 msgstr "Bir öğeye tıklayın."
@@ -5313,6 +5376,9 @@ msgstr "Çalışma alanını kapat"
 
 msgid "Close your laptop"
 msgstr "Dizüstünüzü kapatın"
+
+msgid "closed"
+msgstr "kapalı"
 
 msgid "Closed"
 msgstr "Kapalı"
@@ -5551,6 +5617,9 @@ msgstr "=> ve !== gibi dizileri birleştirir."
 
 msgid "Come build it with us."
 msgstr "Gelin birlikte geliştirelim."
+
+msgid "Comes in his next round"
+msgstr "Sonraki turunda gelir"
 
 msgid "Comes with Apple's Command Line Tools."
 msgstr "Apple'ın Command Line Tools paketiyle gelir."
@@ -8004,6 +8073,10 @@ msgstr "Ayrıntılar burada görüntülenemiyor, ancak bağlantı yine de açıl
 msgid "Details of {0}"
 msgstr "{0} ayrıntıları"
 
+#. placeholder {0}: phase.n
+msgid "Details of phase {0}"
+msgstr "Aşama {0} ayrıntıları"
+
 msgid "Details, or @ an issue or pull request"
 msgstr "Ayrıntılar veya bir issue ya da pull request için @"
 
@@ -8237,6 +8310,9 @@ msgstr "Ağınızdaki geliştirme sunucularını bulun ve bağlanın."
 msgid "Discovery index"
 msgstr "Keşif dizini"
 
+msgid "Disk"
+msgstr "Disk"
+
 msgid "Disk version"
 msgstr "Diskteki sürüm"
 
@@ -8320,6 +8396,9 @@ msgstr "Belgeler"
 msgid "Does it run on Windows?"
 msgstr "Windows'ta çalışıyor mu?"
 
+msgid "doing his round"
+msgstr "turunu yapıyor"
+
 msgid "Don't allow"
 msgstr "İzin verme"
 
@@ -8354,6 +8433,10 @@ msgstr "Tamam — hazır ayarlar çubuğunun kullandığı çerçeveli çip stil
 
 msgid "Done (isShimmering=false)"
 msgstr "Bitti (isShimmering=false)"
+
+#. placeholder {0}: formatClockTime(endsAt)
+msgid "done ~{0}"
+msgstr "bitiş ~{0}"
 
 msgid "Done, not cleaned up"
 msgstr "Bitti, temizlenmedi"
@@ -8939,6 +9022,9 @@ msgstr "Her yayın bir sürümdür"
 msgid "Every run so far found a host online."
 msgstr "Şimdiye kadar her çalıştırma çevrimiçi bir ana makine buldu."
 
+msgid "Every session can go on without you."
+msgstr "Her oturum sensiz devam edebilir."
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "<0>{repoSlug}</0> üzerindeki her yıldız, lansmandan bu yana grafikte."
 
@@ -9090,6 +9176,9 @@ msgstr "Bu deponun nasıl çalıştığını açıkla…"
 
 msgid "Explain to me how this repository works"
 msgstr "Bu deponun nasıl çalıştığını anlat"
+
+msgid "Explanation: {text}"
+msgstr "Açıklama: {text}"
 
 msgid "Explore"
 msgstr "Keşfet"
@@ -9844,9 +9933,6 @@ msgstr "Tamamlandı"
 msgid "Finished · unread"
 msgstr "Tamamlandı · okunmadı"
 
-msgid "Finished or further along"
-msgstr "Bitti veya ilerledi"
-
 msgid "Finished without an error"
 msgstr "Hata olmadan tamamlandı"
 
@@ -9855,9 +9941,6 @@ msgstr "Taşıma tamamlanıyor…"
 
 msgid "First page"
 msgstr "İlk sayfa"
-
-msgid "First this"
-msgstr "Önce bunlar"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "İlk kez mi? <0>ChatGPT ayarlarında</0> cihaz koduyla oturum açmayı etkinleştirin."
@@ -10093,6 +10176,10 @@ msgstr "Yabancı anahtar"
 msgid "Foreman doubts:"
 msgstr "Ustabaşı emin değil:"
 
+#. placeholder {0}: question.why
+msgid "Foreman doubts: {0}"
+msgstr "Ustabaşı emin değil: {0}"
+
 msgid "Forget {domain}"
 msgstr "{domain} sitesini unut"
 
@@ -10135,9 +10222,6 @@ msgstr "Ücretsiz"
 
 msgid "Free credits"
 msgstr "Ücretsiz krediler"
-
-msgid "Free disk"
-msgstr "Boş disk"
 
 msgid "Free for everyone"
 msgstr "Herkes için ücretsiz"
@@ -10542,6 +10626,9 @@ msgctxt "tab color"
 msgid "Green"
 msgstr "Yeşil"
 
+msgid "green, ready to merge"
+msgstr "yeşil, merge için hazır"
+
 msgid "Green/Red (Deuteranopia)"
 msgstr "Yeşil/Kırmızı (Döteranopi)"
 
@@ -10628,6 +10715,13 @@ msgstr "Commit'lenmemiş değişiklikler ve push edilmemiş commit'ler var"
 
 msgid "Has unpushed commits"
 msgstr "Push edilmemiş commit'ler var"
+
+msgid "Have it fixed"
+msgstr "Onarılmasını sağla"
+
+#. placeholder {0}: repair.count
+msgid "Have the red PRs fixed ({0})"
+msgstr "Kırmızı PR'ları onart ({0})"
 
 msgid "Head-to-Head Comparisons"
 msgstr "Birebir karşılaştırmalar"
@@ -11003,6 +11097,9 @@ msgstr "IDE"
 msgid "Identity"
 msgstr "Kimlik"
 
+msgid "idle"
+msgstr "boşta"
+
 msgid "Idle"
 msgstr "Boşta"
 
@@ -11175,8 +11272,14 @@ msgstr "komutunu çalıştırın."
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "Apple'ın penceresinde Yükle'ye tıklayın. Birkaç dakika sürer ve bittiğinde bu sayfa güncellenir."
 
+msgid "in dev"
+msgstr "dev'de"
+
 msgid "In dev · acceptance open"
 msgstr "dev’de · kabul bekliyor"
+
+msgid "In dev, acceptance open"
+msgstr "Dev'de, kabul açık"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "Yalnızca birkaç ayda <0>on binlerce mühendis</0> Paradev'i birincil IDE'si olarak kullanmaya başladı; Wix, DoorDash ve Netflix gibi şirketlerde."
@@ -11210,9 +11313,6 @@ msgstr "incelemede"
 msgid "In review"
 msgstr "İncelemede"
 
-msgid "In short"
-msgstr "Kısaca"
-
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "{appName} masaüstü uygulamasında Ayarlar → Uzaktan erişim bölümünü açın ve “Bu cihaza röle üzerinden uzaktan erişime izin ver” seçeneğini açın."
 
@@ -11233,6 +11333,10 @@ msgstr "Paradev masaüstü uygulamasında <0>Ayarlar → Görünüm → Tema</0>
 
 msgid "in the queue"
 msgstr "sırada"
+
+msgctxt "phase"
+msgid "In the queue"
+msgstr "Sırada"
 
 msgctxt "plan status"
 msgid "In the queue"
@@ -11968,15 +12072,14 @@ msgstr "Son ajan etkinliği {0}"
 msgid "Last agent message"
 msgstr "Son ajan mesajı"
 
-#. placeholder {0}: formatElapsed(live.lastChangeAt, now)
-msgid "Last change {0} ago"
-msgstr "Son değişiklik {0} önce"
-
 msgid "Last day of each month"
 msgstr "Her ayın son günü"
 
 msgid "Last day of each month at {time}"
 msgstr "Her ayın son günü saat {time}"
+
+msgid "Last finished"
+msgstr "Son tamamlanan"
 
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
@@ -11986,6 +12089,9 @@ msgstr "Son tur {0}"
 #. placeholder {1}: formatRelativeTime(nextAt, now)
 msgid "Last round {0} · next {1}"
 msgstr "Son tur {0} · sonraki {1}"
+
+msgid "Last round {last}"
+msgstr "Son tur {last}"
 
 msgid "Last run"
 msgstr "Son çalıştırma"
@@ -12006,7 +12112,7 @@ msgstr "son görülme {0}"
 msgid "Last seen {lastSeen}"
 msgstr "Son görülme: {lastSeen}"
 
-#. placeholder {0}: formatCompactRelativeTime(lastAgentEventAt, now)
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last step {0}"
 msgstr "son adım {0}"
 
@@ -12024,6 +12130,10 @@ msgstr "Son güncelleme: {lastUpdated}"
 
 msgid "Last used"
 msgstr "Son kullanılan"
+
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
+msgid "last word {0}"
+msgstr "son söz {0}"
 
 msgid "Late 2026"
 msgstr "2026 sonu"
@@ -12173,10 +12283,6 @@ msgstr "Onarılsın"
 
 msgid "Let the agent drive."
 msgstr "Ajan kullansın."
-
-#. placeholder {0}: toRepair.count
-msgid "Let the red PRs be repaired ({0})"
-msgstr "Kırmızı PR'lar onarılsın ({0})"
 
 msgid "Let your cloud workspaces reach this host?"
 msgstr "Bulut çalışma alanlarınızın bu host'a erişmesine izin verilsin mi?"
@@ -12474,12 +12580,12 @@ msgstr "Çalışma alanları listeleniyor"
 msgid "live"
 msgstr "canlı"
 
-msgctxt "updates as they happen"
-msgid "live"
-msgstr "canlı"
-
 msgid "Live"
 msgstr "Canlı"
+
+#. placeholder {0}: formatRelativeTime(Math.min(live.lastChangeAt, now), now)
+msgid "live · last report {0}"
+msgstr "canlı · son rapor {0}"
 
 msgid "Live · local machine · every 2 s"
 msgstr "Canlı · yerel makine · her 2 sn"
@@ -13047,7 +13153,7 @@ msgstr "Menüler"
 msgid "Merge"
 msgstr "Birleştir"
 
-#. placeholder {0}: formatList(toMerge.numbers.map((n) => `#${n}`))
+#. placeholder {0}: formatList(merge.numbers.map((n) => `#${n}`))
 msgid "Merge {0} now, in this order?"
 msgstr "{0} şimdi, bu sırayla birleştirilsin mi?"
 
@@ -13093,7 +13199,7 @@ msgstr "Birleştirme durumu bekleniyor"
 msgid "Merge status unknown"
 msgstr "Birleştirme durumu bilinmiyor"
 
-#. placeholder {0}: toMerge.numbers.length
+#. placeholder {0}: merge.numbers.length
 msgid "Merge the green PRs ({0})"
 msgstr "Yeşil PR'ları birleştir ({0})"
 
@@ -13114,8 +13220,9 @@ msgstr "Birleştirildi"
 msgid "Merged by {0}"
 msgstr "{0} birleştirdi"
 
-msgid "Merged to dev"
-msgstr "dev'e birleştirildi"
+#. placeholder {0}: report.sections.merged.length
+msgid "Merged to dev · {0}"
+msgstr "Dev'e birleştirildi · {0}"
 
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "Birleştirildi, ancak PR durumu yenilenemedi. Birazdan yeniden deneyin"
@@ -13383,6 +13490,9 @@ msgstr "Birden fazla {connector} bağlantısı eşleşiyor; istemediğinizi kald
 
 msgid "More than one Linear account is connected. Disconnect Linear, then connect the account you want."
 msgstr "Birden fazla Linear hesabı bağlı. Linear bağlantısını kesin, ardından istediğiniz hesabı bağlayın."
+
+msgid "Morning report from"
+msgstr "Sabah raporu:"
 
 msgid "most developers"
 msgstr "çoğu geliştirici"
@@ -13830,6 +13940,10 @@ msgstr "Sonraki soru"
 
 msgid "Next Right Sidebar Tab"
 msgstr "Sağ kenar çubuğunda sonraki sekme"
+
+#. placeholder {0}: formatClockTime(round.nextAt)
+msgid "next round ± {0}"
+msgstr "sonraki tur ± {0}"
 
 #. placeholder {0}: formatClockTime(nextRoundAt)
 msgid "Next round of the voorman: ± {0}"
@@ -14350,9 +14464,6 @@ msgstr "Kayıtlı kişi yok"
 msgid "No phase of this plan has started yet."
 msgstr "Bu planın henüz hiçbir aşaması başlamadı."
 
-msgid "No plan reported"
-msgstr "Bildirilen plan yok"
-
 msgid "No plugins available yet."
 msgstr "Henüz kullanılabilir eklenti yok."
 
@@ -14483,11 +14594,20 @@ msgstr "Kayıtlı çalışma alanı yok"
 msgid "No screenshots yet"
 msgstr "Henüz ekran görüntüsü yok"
 
+msgid "No session any more."
+msgstr "Artık oturum yok."
+
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "Bu planın çalışan bir oturumu yok ve voorman burada değil."
 
+msgid "No session repairs it yet."
+msgstr "Henüz hiçbir oturum bunu onarmıyor."
+
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "Bu plan üzerinde çalışan oturum yok ve voorman burada değil. Önce bir oturum başlatın."
+
+msgid "No session yet."
+msgstr "Henüz oturum yok."
 
 msgid "No sessions"
 msgstr "Oturum yok"
@@ -14578,9 +14698,6 @@ msgstr "Güncelleme yok"
 
 msgid "No updates yet."
 msgstr "Henüz güncelleme yok."
-
-msgid "no upstream"
-msgstr "upstream yok"
 
 msgid "No usage in this range."
 msgstr "Bu aralıkta kullanım yok."
@@ -14687,9 +14804,6 @@ msgstr "Kimse bu yüzden farklı inceleme yapmaz."
 msgid "Nobody works on it right now, but the plan or its sessions had word in the last two days."
 msgstr "Şu anda kimse üzerinde çalışmıyor, ama plandan veya oturumlarından son iki günde ses geldi."
 
-msgid "none"
-msgstr "yok"
-
 msgid "None"
 msgstr "Yok"
 
@@ -14698,9 +14812,6 @@ msgstr "Bu turun dosyalarının hiçbirinde burada değişiklik yok"
 
 msgid "None selected"
 msgstr "Hiçbiri seçilmedi"
-
-msgid "none yet"
-msgstr "henüz yok"
 
 msgid "None yet. Give it GitHub, Linear, Gmail or others to work with your accounts."
 msgstr "Henüz yok. Hesaplarınızla çalışması için ona GitHub, Linear, Gmail veya başkalarını verin."
@@ -14811,9 +14922,6 @@ msgstr "erişilemiyor"
 msgid "not read yet"
 msgstr "henüz okunmadı"
 
-msgid "not readable"
-msgstr "okunamıyor"
-
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Henüz olay alınmıyor: Microsoft Graph bildirim aboneliklerini reddetti. Uygulamanın yönetici onayını ve korumalı API onayını kontrol edip yeniden bağlanın."
 
@@ -14864,6 +14972,9 @@ msgctxt "agent status"
 msgid "Not updating"
 msgstr "Güncellenmiyor"
 
+msgid "not yet: {reason}"
+msgstr "henüz değil: {reason}"
+
 msgid "Not yet. It runs on macOS and Linux. Windows users can join the waitlist from the download button."
 msgstr "Henüz değil. macOS ve Linux'ta çalışır. Windows kullanıcıları indirme düğmesinden bekleme listesine katılabilir."
 
@@ -14878,9 +14989,6 @@ msgstr "Oturum için not (isteğe bağlı)"
 
 msgid "Notes"
 msgstr "Notlar"
-
-msgid "Nothing"
-msgstr "Hiçbir şey"
 
 msgid "Nothing finished yet."
 msgstr "Henüz biten bir şey yok."
@@ -14897,6 +15005,9 @@ msgstr "Hiçbir şey çalışmıyor. Bunu arşivleyip yeni bir tane oluşturun."
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname} yolunda bir şey yok."
 
+msgid "Nothing moves now."
+msgstr "Şu anda hiçbir şey hareket etmiyor."
+
 msgid "Nothing needs a retry"
 msgstr "Yeniden denenecek bir şey yok"
 
@@ -14912,6 +15023,9 @@ msgstr "Burada çalışan ya da bekleyen bir şey yok."
 msgid "Nothing to connect: it works on its own."
 msgstr "Bağlanacak bir şey yok: kendi başına çalışır."
 
+msgid "Nothing to do for this plan now."
+msgstr "Şu anda bu plan için yapılacak bir şey yok."
+
 msgid "Nothing to do in this chat yet."
 msgstr "Bu sohbette henüz yapılacak bir şey yok."
 
@@ -14921,11 +15035,14 @@ msgstr "Yapılacak bir şey yok. Herhangi bir sohbetin artı menüsünden görev
 msgid "Nothing to open yet. Send a message first."
 msgstr "Henüz açılacak bir şey yok. Önce bir mesaj gönderin."
 
+msgid "Nothing to report."
+msgstr "Bildirilecek bir şey yok."
+
+msgid "Nothing waits on you"
+msgstr "Seni bekleyen bir şey yok"
+
 msgid "Nothing waits on you in this plan."
 msgstr "Bu planda sizi bekleyen bir şey yok."
-
-msgid "Nothing waits on you."
-msgstr "Sizi bekleyen bir şey yok."
 
 msgid "Nothing was missed"
 msgstr "Hiçbir şey kaçırılmadı"
@@ -15034,10 +15151,6 @@ msgstr "Tamam"
 msgid "On"
 msgstr "Açık"
 
-msgctxt "where the work of a plan is"
-msgid "On"
-msgstr "Nerede"
-
 msgid "on {offScopeHostName}, won't run here"
 msgstr "{offScopeHostName} üzerinde, burada çalışmaz"
 
@@ -15064,9 +15177,6 @@ msgstr "inceleme isteğinde"
 
 msgid "on the board"
 msgstr "tabloda"
-
-msgid "on the test server"
-msgstr "test sunucusunda"
 
 msgid "On the test server"
 msgstr "Test sunucusunda"
@@ -15284,6 +15394,9 @@ msgstr "Konuyu yalnızca yazarı veya sayfanın sahibi silebilir"
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Sadece kenar çubuğundan mı kaldırmak istiyorsun? Bunun yerine gizle. Başka kimse etkilenmez."
 
+msgid "Only what moves"
+msgstr "Sadece hareket edenler"
+
 msgid "Only you"
 msgstr "Yalnızca siz"
 
@@ -15301,6 +15414,10 @@ msgstr "Yalnızca siz. Ekip arkadaşları kendilerininkini yönlendirir."
 
 msgid "open"
 msgstr "aç"
+
+msgctxt "phase not started"
+msgid "open"
+msgstr "açık"
 
 msgid "Open"
 msgstr "Aç"
@@ -15634,6 +15751,9 @@ msgstr "Sayfayı varsayılan tarayıcıda aç"
 msgid "Open pages and reply to comments from the Paradev app on iPhone, iPad, and Android."
 msgstr "iPhone, iPad ve Android'deki Paradev uygulamasından sayfaları açın ve yorumlara yanıt verin."
 
+msgid "Open plan"
+msgstr "Planı aç"
+
 msgid "Open PR"
 msgstr "PR aç"
 
@@ -15649,6 +15769,10 @@ msgstr "Projeyi aç"
 
 msgid "Open Projects"
 msgstr "Projeleri aç"
+
+#. placeholder {0}: openPullRequests.length
+msgid "Open PRs · {0}"
+msgstr "Açık PR'lar · {0}"
 
 msgid "Open pull request"
 msgstr "Pull request'i aç"
@@ -16581,27 +16705,47 @@ msgstr "Aşama"
 msgid "phase {0}"
 msgstr "aşama {0}"
 
-#. placeholder {0}: phase.n
-msgid "Phase {0}"
-msgstr "Aşama {0}"
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "phase {0} · {1}"
+msgstr "aşama {0} · {1}"
 
 #. placeholder {0}: phase.n
-#. placeholder {0}: step.phase.n
 #. placeholder {1}: phase.title
-#. placeholder {1}: step.phase.title
 msgid "Phase {0} · {1}"
 msgstr "Aşama {0} · {1}"
 
-#. placeholder {0}: phase.current
-#. placeholder {1}: phase.total
-msgid "phase {0}/{1}"
-msgstr "aşama {0}/{1}"
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check failed"
+msgstr "Aşama {0}: kontrol başarısız"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check running"
+msgstr "Aşama {0}: kontrol çalışıyor"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting for merge"
+msgstr "Aşama {0}: birleştirmeyi bekliyor"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting on you"
+msgstr "Aşama {0}: sizi bekliyor"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: working now"
+msgstr "Aşama {0}: şu anda çalışıyor"
 
 msgid "Phase {n}: {reason}"
 msgstr "Aşama {n}: {reason}"
 
+msgid "Phase {n}: {title}, {label}"
+msgstr "Aşama {n}: {title}, {label}"
+
 msgid "phase {phase}"
 msgstr "aşama {phase}"
+
+msgid "phase {phase} · {time}"
+msgstr "aşama {phase} · {time}"
 
 msgid "Phases"
 msgstr "Aşamalar"
@@ -16750,12 +16894,6 @@ msgstr "{title} ({key}) planı bitti. {workspace} çalışma alanının dev'de v
 
 msgid "Plan {title}: phase {n} done"
 msgstr "{title} planı: {n}. aşama tamamlandı"
-
-msgid "Plan and step come from the status file the agent keeps, checks from the test server scripts, the worktree from git."
-msgstr "Plan ve adım ajanın tuttuğu durum dosyasından, kontroller test sunucusu betiklerinden, worktree ise git'ten gelir."
-
-msgid "Plan done"
-msgstr "Plan tamamlandı"
 
 msgid "Plan it with the voorman"
 msgstr "Voorman ile planla"
@@ -16918,6 +17056,10 @@ msgstr "PR"
 msgid "PR {position} of {size} · targets {base}"
 msgstr "PR {position} / {size} · hedef {base}"
 
+#. placeholder {0}: pr.number
+msgid "PR #{0}"
+msgstr "PR #{0}"
+
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -16956,6 +17098,9 @@ msgstr "PR URL'si"
 
 msgid "PR URL must match {repoMismatch}."
 msgstr "PR URL'si {repoMismatch} ile eşleşmeli."
+
+msgid "PR without check"
+msgstr "Kontrolsüz PR"
 
 msgid "Prediction progress"
 msgstr "Tahmin ilerlemesi"
@@ -17388,6 +17533,9 @@ msgstr "Pull request'ler"
 msgid "Pull requests above it will remain open and GitHub will retarget them."
 msgstr "Üstteki pull request'ler açık kalır ve GitHub hedeflerini değiştirir."
 
+msgid "Pull requests without a phase"
+msgstr "Aşaması olmayan pull request'ler"
+
 msgid "Pull requests, comments and pushes from Paradev are made as you."
 msgstr "Paradev'den yapılan pull request'ler, yorumlar ve push'lar sizin adınıza yapılır."
 
@@ -17538,8 +17686,20 @@ msgstr "sessiz"
 msgid "Quiet"
 msgstr "Sessiz"
 
+msgctxt "phase"
+msgid "Quiet"
+msgstr "Sessiz"
+
 #. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
 msgid "quiet for {0}"
+msgstr "{0} süredir sessiz"
+
+#. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
+msgid "Quiet for {0}"
+msgstr "{0} süredir sessiz"
+
+#. placeholder {0}: formatClockTime(at)
+msgid "quiet since {0}"
 msgstr "{0} süredir sessiz"
 
 msgid "Quit"
@@ -17609,9 +17769,6 @@ msgstr "Kullanım sınırları"
 
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Paradev rölesi üzerinden bu Mac'e her yerden erişin veya bulut çalışma alanları başlatın. Herhangi bir istemciden bağlanın."
-
-msgid "reachable"
-msgstr "erişilebilir"
 
 msgid "Reached"
 msgstr "Ulaşıldı"
@@ -17807,9 +17964,6 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Hazır"
 
-msgid "Ready for a release"
-msgstr "Sürüme hazır"
-
 msgid "Ready for review"
 msgstr "İncelemeye hazır"
 
@@ -17890,9 +18044,6 @@ msgstr "Son istemler"
 msgid "Recently deleted"
 msgstr "Son silinenler"
 
-msgid "Recently finished"
-msgstr "Son bitenler"
-
 msgid "Recently Shipped"
 msgstr "Yeni yayımlananlar"
 
@@ -17937,6 +18088,9 @@ msgstr "Yeniden bağlanılıyor… konuşman korunuyor."
 
 msgid "Recording"
 msgstr "Kaydediliyor"
+
+msgid "red"
+msgstr "kırmızı"
 
 msgid "Red"
 msgstr "Kırmızı"
@@ -18427,10 +18581,6 @@ msgstr "Bu sayfayı bildir"
 
 msgid "Reported"
 msgstr "Bildirildi"
-
-#. placeholder {0}: formatRelativeTime(Date.parse(updatedAt), now)
-msgid "reported {0}"
-msgstr "bildirildi {0}"
 
 msgid "Reporting is briefly unavailable. Try again shortly."
 msgstr "Bildirim geçici olarak kullanılamıyor. Birazdan tekrar deneyin."
@@ -19183,6 +19333,10 @@ msgstr "Şimdi çalıştırılıyor"
 
 msgid "Running…"
 msgstr "Çalışıyor…"
+
+#. placeholder {0}: formatList(computer.can)
+msgid "runs {0}"
+msgstr "{0} çalıştırıyor"
 
 msgid "Runs a local command on your machine"
 msgstr "Makinenizde yerel bir komut çalıştırır"
@@ -20090,18 +20244,12 @@ msgstr "Oturum anlık görüntüleri ve geri alma"
 msgid "Session status"
 msgstr "Oturum durumu"
 
-msgid "sessions"
-msgstr "oturumlar"
-
 msgid "Sessions"
 msgstr "Oturumlar"
 
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "Oturumlar · maliyete göre ilk {0}"
-
-msgid "Sessions without a plan"
-msgstr "Plansız oturumlar"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -20507,11 +20655,17 @@ msgstr "Odağı taşımadan sağ kenar çubuğunda sonraki sekmeyi göster"
 msgid "Show the previous tab in the right sidebar without moving focus"
 msgstr "Odağı taşımadan sağ kenar çubuğunda önceki sekmeyi göster"
 
+msgid "Show the queue"
+msgstr "Sırayı göster"
+
 msgid "Show the sidebar button that links to Mobile, Cloud, the CLI and Self-hosted."
 msgstr "Mobil, Bulut, CLI ve Kendi sunucunuzda bağlantılarını içeren kenar çubuğu düğmesini gösterir."
 
 msgid "Show the triggering payload"
 msgstr "Tetikleyen yükü göster"
+
+msgid "Show them"
+msgstr "Göster"
 
 msgid "Show translation"
 msgstr "Çeviriyi göster"
@@ -20959,6 +21113,9 @@ msgstr "Başka bir şey mi? Buraya ekleyin"
 msgid "Something else? Type your own answer"
 msgstr "Başka bir şey mi? Kendi yanıtınızı yazın"
 
+msgid "Something for the voorman?"
+msgstr "Voorman için bir şey mi?"
+
 msgid "Something went wrong"
 msgstr "Bir şeyler ters gitti"
 
@@ -21212,8 +21369,9 @@ msgstr "Başlangıç"
 msgid "Start {0} now"
 msgstr "{0} şimdi başlasın"
 
-msgid "start ~{startClock} · done ~{endClock}"
-msgstr "başlangıç ~{startClock} · bitiş ~{endClock}"
+#. placeholder {0}: formatClockTime(startsAt)
+msgid "start ~{0}"
+msgstr "başlangıç ~{0}"
 
 msgid "Start a conversation to see messages here"
 msgstr "Mesajları burada görmek için bir konuşma başlatın"
@@ -21391,9 +21549,6 @@ msgstr "Durum"
 msgid "Status changed"
 msgstr "Durum değişti"
 
-msgid "Status file not readable"
-msgstr "Durum dosyası okunamıyor"
-
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "Durum: {0}"
@@ -21493,9 +21648,6 @@ msgstr "Kullanım sınırı nedeniyle durduruldu"
 
 msgid "Stopped moving {name}"
 msgstr "{name} taşınması durduruldu"
-
-msgid "stopped with an error"
-msgstr "bir hatayla durdu"
 
 #. placeholder {0}: runResult.exitCode
 msgid "Stopped with error {0}"
@@ -22023,9 +22175,6 @@ msgstr "Terminal"
 msgid "terminal {n}"
 msgstr "terminal {n}"
 
-msgid "terminal {terminalNumber}"
-msgstr "terminal {terminalNumber}"
-
 msgid "Terminal agent launch configuration"
 msgstr "Terminal ajanı başlatma yapılandırması"
 
@@ -22102,9 +22251,6 @@ msgstr "Test voorman'dan istendi {0}."
 
 msgid "Test current version ({short})"
 msgstr "Güncel sürümü test et ({short})"
-
-msgid "Test server"
-msgstr "Test sunucusu"
 
 msgid "test the signup flow on my dev server"
 msgstr "geliştirme sunucumda kayıt akışını test et"
@@ -22264,7 +22410,6 @@ msgid "The chat stays as it is. Files edited since this turn, by anyone, are lef
 msgstr "Sohbet olduğu gibi kalır. Bu turdan sonra herhangi biri tarafından düzenlenen dosyalara dokunulmaz ve listelenir."
 
 #. placeholder {0}: check.name
-#. placeholder {0}: stale.name
 msgid "The check {0} has said running for {quietFor} without word. Fetch its result and write the new state."
 msgstr "{0} denetimi {quietFor} süredir haber vermeden çalışıyor görünüyor. Sonucunu al ve yeni durumu yaz."
 
@@ -22542,12 +22687,6 @@ msgstr "Ad kenar çubuğunda görünür."
 msgid "The network connection changed"
 msgstr "Ağ bağlantısı değişti"
 
-msgid "The next release"
-msgstr "Sonraki sürüm"
-
-msgid "The night"
-msgstr "Gece"
-
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Claude Code, Codex ve her ajan için açık kaynak çalışma alanı. Yerelde veya bulutta."
 
@@ -22686,6 +22825,9 @@ msgstr "Kendi kendini süren yazılım fabrikası"
 msgid "The server could not be found"
 msgstr "Sunucu bulunamadı"
 
+msgid "The session asks you something"
+msgstr "Oturum sana bir şey soruyor"
+
 msgid "The session is quiet"
 msgstr "Oturum sessiz"
 
@@ -22777,6 +22919,9 @@ msgstr "Voorman yeniden test etmedi: {0}"
 
 msgid "The voorman did not test again."
 msgstr "Voorman yeniden test etmedi."
+
+msgid "The voorman divides phases over sessions and merges green PRs. Why he starts nothing for a plan, you see in that plan."
+msgstr "Voorman aşamaları oturumlara böler ve yeşil PR'ları birleştirir. Bir plan için neden hiçbir şey başlatmadığını o planda görürsün."
 
 msgid "The voorman has not written a round yet"
 msgstr "Voorman henüz bir tur yazmadı"
@@ -23439,6 +23584,10 @@ msgstr "Başlık"
 msgid "To"
 msgstr "Hedef"
 
+msgctxt "message recipient"
+msgid "To"
+msgstr "Kime"
+
 msgid "to {name}"
 msgstr "{name} adlı ajana"
 
@@ -23454,9 +23603,6 @@ msgstr "Başka bir ajan konuşmasını sürdürmek için klasöründe şunu çal
 
 msgid "To show its queue, the project runs these commands from its main checkout, with your own keys. They run every few seconds while this tab is open. When a command changes, you are asked again."
 msgstr "Kuyruğunu göstermek için proje bu komutları ana checkout'undan, senin anahtarlarınla çalıştırır. Bu sekme açıkken birkaç saniyede bir çalışırlar. Bir komut değişirse yeniden sorulur."
-
-msgid "To:"
-msgstr "Kime:"
 
 msgid "Toast (Sonner)"
 msgstr "Bildirim (Sonner)"
@@ -24238,9 +24384,6 @@ msgstr "Güncelleme: {date}"
 msgid "Updated {key}"
 msgstr "{key} güncellendi"
 
-msgid "updated {updated}"
-msgstr "{updated} güncellendi"
-
 msgid "Updated {updatedRelative}"
 msgstr "Güncelleme {updatedRelative}"
 
@@ -24262,9 +24405,6 @@ msgstr "Çalışma alanı güncellendi"
 
 msgid "Updates"
 msgstr "Güncellemeler"
-
-msgid "Updates as soon as a session writes"
-msgstr "Bir oturum yazar yazmaz güncellenir"
 
 msgctxt "Paradev tool"
 msgid "Updating automation"
@@ -24700,8 +24840,14 @@ msgstr "VoiceOver"
 msgid "Volume"
 msgstr "Ses düzeyi"
 
+msgid "voorman"
+msgstr "voorman"
+
 msgid "Voorman"
 msgstr "Voorman"
+
+msgid "Voorman's choices"
+msgstr "Voorman'ın seçimleri"
 
 msgid "VS Code"
 msgstr "VS Code"
@@ -24724,6 +24870,9 @@ msgstr "{0} ve {1} bekleniyor…"
 msgid "Waiting for {name}…"
 msgstr "{name} bekleniyor…"
 
+msgid "Waiting for a check"
+msgstr "Bir kontrolü bekliyor"
+
 msgid "Waiting for a free slot…"
 msgstr "Boş yer bekleniyor…"
 
@@ -24745,6 +24894,9 @@ msgstr "GitHub bekleniyor…"
 msgid "Waiting for it to connect…"
 msgstr "Bağlanması bekleniyor…"
 
+msgid "waiting for merge"
+msgstr "birleştirmeyi bekliyor"
+
 msgid "Waiting for Review"
 msgstr "İnceleme bekleniyor"
 
@@ -24760,9 +24912,6 @@ msgstr "Yanıtınız bekleniyor"
 msgid "Waiting for your input"
 msgstr "Girdinizi bekliyor"
 
-msgid "Waiting on"
-msgstr "Bekleniyor:"
-
 msgid "Waiting on background work"
 msgstr "Arka plan işi bekleniyor"
 
@@ -24771,6 +24920,13 @@ msgstr "sizi bekliyor"
 
 msgid "Waiting on you"
 msgstr "Sizi bekliyor"
+
+#. placeholder {0}: waiting.length
+msgid "Waiting on you · {0}"
+msgstr "Sizi bekliyor · {0}"
+
+msgid "Waiting on you · {waiting}"
+msgstr "Sizi bekliyor · {waiting}"
 
 msgid "Waits for “{title}”"
 msgstr "“{title}” bekleniyor"
@@ -24800,11 +24956,7 @@ msgstr "PR #{pr} kontrolü bekleniyor"
 msgid "Waits for the review of PR #{pr}"
 msgstr "PR #{pr} incelemesi bekleniyor"
 
-msgid "waits for you"
-msgstr "seni bekliyor"
-
 #. placeholder {0}: action.waitsFor
-#. placeholder {0}: step.label
 msgid "Waits for: {0}"
 msgstr "Bekliyor: {0}"
 
@@ -24998,6 +25150,9 @@ msgstr "İlk kullanıcılar ne diyor"
 msgid "What general access allows"
 msgstr "Genel erişimin izin verdikleri"
 
+msgid "What happened"
+msgstr "Ne oldu"
+
 msgid "What happens to my Conductor Cloud data?"
 msgstr "Conductor Cloud verilerime ne olacak?"
 
@@ -25012,6 +25167,9 @@ msgstr "Bir tetikleyici çalıştığında Mac'im çevrimdışıysa ne olur?"
 
 msgid "What is a workspace?"
 msgstr "Çalışma alanı nedir?"
+
+msgid "What is needed"
+msgstr "Ne gerekiyor"
 
 msgid "What is Paradev Enterprise?"
 msgstr "Paradev Enterprise nedir?"
@@ -25037,11 +25195,11 @@ msgstr "Hatırlamak için yazdıkları."
 msgid "What it is for and how to work. It follows these in every chat."
 msgstr "Ne için olduğu ve nasıl çalışacağı. Her sohbette bunlara uyar."
 
+msgid "What moves · {count}"
+msgstr "Hareket edenler · {count}"
+
 msgid "What needs doing"
 msgstr "Ne yapılması gerekiyor"
-
-msgid "What now"
-msgstr "Şimdi ne"
 
 msgid "What platforms does Paradev run on?"
 msgstr "Paradev hangi platformlarda çalışıyor?"
@@ -25061,9 +25219,6 @@ msgstr "Sayfa ne göstermeli?"
 msgid "What should we build next?"
 msgstr "Sırada ne geliştirelim?"
 
-msgid "What still has to happen"
-msgstr "Henüz olması gereken şeyler"
-
 msgid "What teams automate"
 msgstr "Ekipler neleri otomatikleştiriyor"
 
@@ -25075,6 +25230,13 @@ msgstr "Yazıldıkları öğe artık sayfada olmadığı için işaretleri yok."
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Bu ortamın derlemelerinde ve bulut çalışma alanlarında çalışanlar. Yoksa bulut, ana deponun .paradev/config.toml dosyasını okur."
+
+msgid "What was red · {redLabel}"
+msgstr "Kırmızı olan · {redLabel}"
+
+#. placeholder {0}: formatClockTime(redAt)
+msgid "What was red · {redLabel}, {0}"
+msgstr "Kırmızı olan · {redLabel}, {0}"
 
 msgid "What we believe"
 msgstr "Neye inanıyoruz"
@@ -25090,9 +25252,6 @@ msgstr "Neler yayınladık"
 
 msgid "What would you like to know?"
 msgstr "Ne öğrenmek istersiniz?"
-
-msgid "What you do"
-msgstr "Sizin yaptığınız"
 
 msgid "What you get"
 msgstr "Neler elde edersiniz"
@@ -25144,9 +25303,6 @@ msgstr "Ciddi takımların bulunduğu yer"
 
 msgid "Where the industry is, honestly"
 msgstr "Sektör dürüstçe nerede"
-
-msgid "Where the plans stand"
-msgstr "Planların durumu"
 
 msgid "Where the repository and new worktrees live on this host."
 msgstr "Deponun ve yeni worktree'lerin bu host'ta nerede bulunacağı."
@@ -25277,8 +25433,8 @@ msgstr "{0} dk {1} sn'dir çalışıyor"
 msgid "Working for {seconds}s"
 msgstr "{seconds} sn'dir çalışıyor"
 
-msgid "Working on"
-msgstr "Üzerinde çalışılan"
+msgid "Working now"
+msgstr "Şu anda çalışıyor"
 
 msgid "Working…"
 msgstr "Çalışıyor…"
@@ -25288,9 +25444,6 @@ msgstr "Çalıştığı yerler"
 
 msgid "Works in every agent"
 msgstr "Her ajanda çalışır"
-
-msgid "works on it now"
-msgstr "şu anda üzerinde çalışıyor"
 
 msgid "Works when environments are clean. Environments are rarely clean."
 msgstr "Ortamlar temizken çalışıyor. Ortamlar nadiren temiz."

@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import { Textarea } from "@superset/ui/textarea";
 import { useId, useRef, useState } from "react";
+import { LuMessageSquare } from "react-icons/lu";
 import type { TabLook } from "../../../../../SessionsPane/components/SessionTabChip";
 import type { PlanRecipient } from "../../../../utils/planRecipients";
 import { RecipientChoice } from "./components/RecipientChoice";
@@ -81,28 +82,25 @@ export function PlanMessageBox({
 	};
 	return (
 		<section
-			aria-labelledby={id}
-			className="flex flex-col gap-2 rounded-[10px] border border-border bg-card px-3.5 py-3"
+			aria-label={t({ message: "Message about this plan" })}
+			className="overflow-hidden rounded-xl border border-border bg-card shadow-sm"
 		>
-			<h2
-				id={id}
-				className="m-0 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
-			>
-				{t({ message: "Message about this plan" })}
-			</h2>
-			<div className="flex flex-wrap gap-1.5">
-				{suggestions.map((words) => (
-					<button
-						key={words}
-						type="button"
-						onClick={() => write(words)}
-						className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-					>
-						{words}
-					</button>
-				))}
-			</div>
+			{suggestions.length > 0 && (
+				<div className="flex flex-wrap gap-1.5 px-4 pt-3">
+					{suggestions.map((words) => (
+						<button
+							key={words}
+							type="button"
+							onClick={() => write(words)}
+							className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+						>
+							{words}
+						</button>
+					))}
+				</div>
+			)}
 			<Textarea
+				id={id}
 				value={text}
 				onChange={(event) => write(event.target.value)}
 				onKeyDown={(event) => {
@@ -112,35 +110,38 @@ export function PlanMessageBox({
 					}
 				}}
 				aria-label={t({ message: "Message about this plan" })}
-				placeholder={t({ message: "A message about this plan…" })}
-				className="min-h-14 text-[13px]"
+				placeholder={t({ message: "Message about this plan" })}
+				className="min-h-[60px] resize-y rounded-none border-0 bg-transparent px-4 py-3 text-[13px] shadow-none focus-visible:ring-0 dark:bg-transparent"
 			/>
-			<RecipientChoice
-				voorman={voorman}
-				sessions={sessions}
-				chosen={chosen ? chosenKey : null}
-				onChoose={choose}
-				lookOf={lookOf}
-			/>
-			<div className="flex flex-wrap items-center justify-between gap-2">
-				<p className="m-0 text-[11px] text-muted-foreground" aria-live="polite">
-					{lost
-						? t({
-								message:
-									"The session you chose stopped. Your text stays; choose who gets it.",
-							})
-						: chosen
-							? null
-							: t({ message: "Choose who gets the message." })}
-				</p>
-				<Button
-					size="sm"
-					disabled={!text.trim() || sending || !chosen}
-					onClick={() => void send()}
-				>
-					{t({ message: "Send" })}
-					<kbd className="ml-1.5 text-[10px] opacity-70">⌘↵</kbd>
-				</Button>
+			<div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-border bg-muted/40 px-3 py-2">
+				<RecipientChoice
+					voorman={voorman}
+					sessions={sessions}
+					chosen={chosen ? chosenKey : null}
+					onChoose={choose}
+					lookOf={lookOf}
+				/>
+				<div className="ml-auto flex items-center gap-2">
+					<p className="m-0 text-xs text-muted-foreground" aria-live="polite">
+						{lost
+							? t({
+									message:
+										"The session you chose stopped. Your text stays; choose who gets it.",
+								})
+							: chosen
+								? null
+								: t({ message: "Choose who gets it" })}
+					</p>
+					<Button
+						size="sm"
+						disabled={!text.trim() || sending || !chosen}
+						onClick={() => void send()}
+					>
+						<LuMessageSquare />
+						{t({ message: "Send" })}
+						<kbd className="ml-0.5 text-[10px] opacity-70">⌘↵</kbd>
+					</Button>
+				</div>
 			</div>
 		</section>
 	);

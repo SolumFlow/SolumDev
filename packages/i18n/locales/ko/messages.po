@@ -205,17 +205,12 @@ msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {로그인 #개} other {로그인 #개}}"
 
 #. placeholder {0}: action.minutes
-#. placeholder {0}: step.action.minutes
 msgid "{0, plural, one {# minute} other {# minutes}}"
 msgstr "{0, plural, one {#분} other {#분}}"
 
 #. placeholder {0}: counts.input
 msgid "{0, plural, one {# needs input} other {# need input}}"
 msgstr "{0, plural, one {입력 필요 #개} other {입력 필요 #개}}"
-
-#. placeholder {0}: model.quickCount
-msgid "{0, plural, one {# of them takes ten minutes or less.} other {# of them take ten minutes or less.}}"
-msgstr "{0, plural, one {그중 #개는 10분 이내입니다.} other {그중 #개는 10분 이내입니다.}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -231,9 +226,9 @@ msgstr "{0, plural, one {#개 대기 중} other {#개 대기 중}}"
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, other {# 명}}"
 
-#. placeholder {0}: donePhases.length
-msgid "{0, plural, one {# phase done} other {# phases done}}"
-msgstr "{0, plural, one {#단계 완료} other {#단계 완료}}"
+#. placeholder {0}: greenNumbers.length
+msgid "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
+msgstr "{0, plural, one {# PR가 초록색이고 병합 준비됨:} other {# PR가 초록색이고 병합 준비됨:}}"
 
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# project selected.} other {# projects selected.}}"
@@ -296,6 +291,10 @@ msgstr "{0, plural, one {세션 #개 실행 중} other {세션 #개 실행 중}}
 msgid "{0, plural, one {# session working} other {# sessions working}}"
 msgstr "{0, plural, other {세션 #개 작업 중}}"
 
+#. placeholder {0}: group.rows.length
+msgid "{0, plural, one {# session} other {# sessions}}"
+msgstr "{0, plural, one {# 세션} other {# 세션}}"
+
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {#개 건너뜀} other {#개 건너뜀}}"
@@ -319,10 +318,6 @@ msgstr "{0, plural, other {터미널 #개 실행 중}}"
 #. placeholder {0}: next.count
 msgid "{0, plural, one {# thing for you} other {# things for you}}"
 msgstr "{0, plural, one {확인할 항목 #개} other {확인할 항목 #개}}"
-
-#. placeholder {0}: model.waitingCount
-msgid "{0, plural, one {# thing waits on you} other {# things wait on you}}"
-msgstr "{0, plural, one {#개가 나를 기다리고 있습니다} other {#개가 나를 기다리고 있습니다}}"
 
 #. placeholder {0}: row.worktree.uncommitted
 msgid "{0, plural, one {# uncommitted file} other {# uncommitted files}}"
@@ -403,10 +398,6 @@ msgstr "{0, plural, one {차이가 잘렸습니다 — 호스트에 #줄 더 있
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {포트 #개를 닫지 못했습니다} other {포트 #개를 닫지 못했습니다}}"
 
-#. placeholder {0}: model.waitingPlanCount
-msgid "{0, plural, one {in # plan} other {in # plans}}"
-msgstr "{0, plural, one {#개 계획에서} other {#개 계획에서}}"
-
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {자동화 #개가 \"그룹 없음\"으로 이동합니다. 자동화 자체는 유지됩니다.} other {자동화 #개가 \"그룹 없음\"으로 이동합니다. 자동화 자체는 유지됩니다.}}"
@@ -430,6 +421,12 @@ msgstr "{0, plural, other {자동화 #개를 일시중지했습니다.}}"
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Pauses # automation} other {Pauses # automations}}"
 msgstr "{0, plural, other {자동화 #개를 일시중지합니다}}"
+
+#. placeholder {0}: pr.phases.length
+#. placeholder {1}: formatList(pr.phases.map(String))
+#. placeholder {2}: formatList(pr.phases.map(String))
+msgid "{0, plural, one {phase {1}} other {phases {2}}}"
+msgstr "{0, plural, one {단계 {1}} other {단계 {2}}}"
 
 #. placeholder {0}: pr.phases.length
 msgid "{0, plural, one {phase {list}} other {phases {list}}}"
@@ -509,10 +506,6 @@ msgstr "{0} 분기"
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0}은(는) 아직 이 방식으로 로그인할 수 없습니다."
 
-#. placeholder {0}: worktree.uncommitted
-msgid "{0} changed"
-msgstr "{0}개 변경됨"
-
 #. placeholder {0}: formatNumber(participants)
 msgid "{0} developers are ranked by agent usage. Your last 30 days are already counted, just hidden. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "{0}명의 개발자가 에이전트 사용량으로 순위에 올라 있습니다. 최근 30일 사용량은 이미 집계되어 있고 숨겨져 있을 뿐입니다. 토큰 수와 모델 이름만 공개되며 저장소 이름, 파일 경로, 프롬프트는 포함되지 않습니다."
@@ -539,6 +532,10 @@ msgstr "{0} 끝자리 {1}"
 #. placeholder {0}: collisions.length
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}에 파일 {0}개가 이미 있습니다. 바꿀까요?"
+
+#. placeholder {0}: gigabytes(metrics.diskFreeBytes)
+msgid "{0} free"
+msgstr "{0} 여유"
 
 #. placeholder {0}: target.name
 msgid "{0} has no running agent any more"
@@ -618,10 +615,6 @@ msgstr "여유 메모리 {0}, 코어 {2}개에 부하 {1}"
 msgid "{0} more. Refine your search"
 msgstr "{0}개 더 있습니다. 검색어를 좁혀 보세요"
 
-#. placeholder {0}: worktree.unpushed
-msgid "{0} not pushed"
-msgstr "푸시 안 됨 {0}개"
-
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -637,6 +630,11 @@ msgstr "검사 {1}개 중 {0}개 실패"
 #. placeholder {1}: summary.relevantChecks.length
 msgid "{0} of {1} checks running"
 msgstr "검사 {1}개 중 {0}개 실행 중"
+
+#. placeholder {0}: model.doneCount
+#. placeholder {1}: model.phases.length
+msgid "{0} of {1} done"
+msgstr "{1}개 중 {0}개 완료"
 
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
@@ -659,6 +657,10 @@ msgstr "{0} 옵션"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "프로젝트 {0}개"
+
+#. placeholder {0}: failure.task ?? failure.name
+msgid "{0} red"
+msgstr "빨간색 {0}개"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -721,10 +723,6 @@ msgstr "{0} 승리, {1}턴 만에"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1}턴 종료, {0}이(가) 누적 데미지로 승리"
-
-#. placeholder {0}: step.phase.sessionName
-msgid "{0} works on it"
-msgstr "{0}이(가) 작업 중입니다"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -983,14 +981,14 @@ msgstr "{count, plural, one {파일 #개} other {파일 #개}}"
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {외 #개}}"
 
+msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
+msgstr "{count, plural, one {# PR가 dev에 들어왔습니다:} other {# PR가 dev에 들어왔습니다:}}"
+
 msgid "{count, plural, one {# question} other {# questions}}"
 msgstr "{count, plural, one {질문 #개} other {질문 #개}}"
 
 msgid "{count, plural, one {# search} other {# searches}}"
 msgstr "{count, plural, one {검색 #회} other {검색 #회}}"
-
-msgid "{count, plural, one {# session} other {# sessions}}"
-msgstr "{count, plural, one {세션 #개} other {세션 #개}}"
 
 msgid "{count, plural, one {# step} other {# steps}}"
 msgstr "{count, plural, other {#단계}}"
@@ -1144,6 +1142,16 @@ msgstr "{devName}이(가) 그때 시작합니다"
 
 msgid "{distance} ago"
 msgstr "{distance} 전"
+
+msgid "{done} done · {notStarted} not started"
+msgstr "{done} 완료 · {notStarted} 시작 전"
+
+#. placeholder {0}: phases.length
+msgid "{done} of {0} phases done"
+msgstr "{0}단계 중 {done}개 완료"
+
+msgid "{done} of {total} done"
+msgstr "{total}개 중 {done}개 완료"
 
 msgid "{done} of {total} phases done"
 msgstr "{total}단계 중 {done}단계 완료"
@@ -1300,6 +1308,9 @@ msgstr "{0}개 목표 중 {met}개가 {nextLabel}을(를) 향해 제 몫을 하�
 msgid "{minimumContrast}:1 contrast"
 msgstr "대비 {minimumContrast}:1"
 
+msgid "{minutes, plural, one {# minute} other {# minutes}}"
+msgstr "{minutes, plural, one {#분} other {#분}}"
+
 msgid "{minutes}m"
 msgstr "{minutes}분"
 
@@ -1450,6 +1461,9 @@ msgstr "{noun, select, repository {리포지토리를 하나 이상 지정하세
 msgid "{openCount} open"
 msgstr "{openCount}개 열림"
 
+msgid "{openPrs, plural, one {# open PR} other {# open PRs}}"
+msgstr "{openPrs, plural, one {# 개의 열린 PR} other {# 개의 열린 PR}}"
+
 msgid "{openTaskCount, plural, one {# task} other {# tasks}}"
 msgstr "{openTaskCount, plural, other {작업 #개}}"
 
@@ -1495,6 +1509,15 @@ msgstr "검사 {total}개 중 {pending}개 실행 중"
 
 msgid "{percent} used"
 msgstr "{percent} 사용됨"
+
+#. placeholder {0}: phase.current
+msgid "{plan} · phase {0}"
+msgstr "{plan} · 단계 {0}"
+
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "{plan} · phase {0} · {1}"
+msgstr "{plan} · 단계 {0} · {1}"
 
 msgid "{planLabel} · Joined {joined}"
 msgstr "{planLabel} · {joined} 가입"
@@ -1560,6 +1583,9 @@ msgstr "{pullRequests} · 대상 {base}"
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {대기열에서 대기 중인 메시지 #개} other {대기열에서 대기 중인 메시지 #개}}"
 
+msgid "{queued} in the queue"
+msgstr "{queued}개 대기 중"
+
 msgid "{readPercent}% read"
 msgstr "{readPercent}% 읽음"
 
@@ -1574,11 +1600,20 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{total} 중 {received}"
 
+msgid "{red} red"
+msgstr "빨간색 {red}개"
+
+msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
+msgstr "{redCount, plural, one {# PR가 빨간색입니다.} other {# PR가 빨간색입니다.}}"
+
 msgid "{remaining} tokens left"
 msgstr "{remaining} 토큰 남음"
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {파일 #개의 변경을 취소했습니다.} other {파일 #개의 변경을 취소했습니다.}}"
+
+msgid "{running, plural, one {# check running} other {# checks running}}"
+msgstr "{running, plural, one {# 검사 실행 중} other {# 검사 실행 중}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
 msgstr "{seatLimit, plural, other {멤버 #명 중 {seatsUsed}명}}"
@@ -1717,8 +1752,17 @@ msgstr "{vendor}에서 지금 다운로드를 제한하고 있습니다. 잠시 
 msgid "{waiting} Waiting"
 msgstr "{waiting}명 대기 중"
 
+msgid "{waiting} waiting on you"
+msgstr "{waiting}개가 당신을 기다리는 중"
+
+msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waitingCount, plural, one {# 가지가 당신을 기다리고 있습니다.} other {# 가지가 당신을 기다리고 있습니다.}}"
+
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} 한도: {percent} 사용됨"
+
+msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgstr "{working, plural, one {# 세션 작업 중} other {# 세션 작업 중}}"
 
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: 호스트를 사용할 수 없습니다"
@@ -1845,6 +1889,9 @@ msgstr "<0>~/.claude/.credentials.json</0> 또는 <1>apiKeyHelper</1>"
 
 msgid "<0>F3</0> · you are here"
 msgstr "<0>F3</0> · 현재 위치"
+
+msgid "<0>Needs from you:</0> {needs}"
+msgstr "<0>필요한 것:</0> {needs}"
 
 msgid "<0>Nerd Fonts</0> are recommended."
 msgstr "<0>Nerd Fonts</0>를 권장합니다."
@@ -2071,9 +2118,6 @@ msgstr "프로덕션 변경의 과반이 사람이 차이를 읽지 않은 채 �
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "매니페스트와 스킬 파일 몇 개면 됩니다. Paradev가 각 에이전트가 찾는 위치에 배치합니다."
 
-msgid "A message about this plan…"
-msgstr "이 플랜에 대한 메시지…"
-
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev 새 버전이 나왔습니다. 계속하려면 새로고침하세요."
 
@@ -2103,9 +2147,6 @@ msgstr "프롬프트, 몇 가지 트리거, 그리고 실행마다 워크스페�
 
 msgid "A pull request always gets its own worktree"
 msgstr "풀 리퀘스트는 항상 자체 worktree를 갖습니다"
-
-msgid "a question from the session"
-msgstr "세션에서 온 질문"
 
 msgid "A quote can be up to {limit} characters"
 msgstr "인용은 최대 {limit}자까지 가능합니다"
@@ -2141,6 +2182,9 @@ msgstr "토큰 단위로 과금되는 별도 프로필입니다. 키는 {0} CLI 
 msgid "A separate profile that shares your skills, plugins, MCP servers, and settings."
 msgstr "스킬, 플러그인, MCP 서버, 설정을 공유하는 별도 프로필입니다."
 
+msgid "a session"
+msgstr "세션"
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "세션이 무언가를 묻고 있거나 이 계획의 작업이 나를 기다리고 있습니다."
 
@@ -2165,6 +2209,10 @@ msgstr "Aa"
 
 msgid "About"
 msgstr "회사 소개"
+
+#. placeholder {0}: formatElapsed(now, endsAt)
+msgid "about {0} left"
+msgstr "약 {0} 남음"
 
 msgid "About {displayName}"
 msgstr "{displayName}에 관하여"
@@ -2342,6 +2390,9 @@ msgstr "필터 추가"
 
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "프로젝트 설정에서 라이프사이클 실행 스크립트를 추가하거나, 터미널 스크립트를 워크스페이스 실행으로 지정하세요."
+
+msgid "Add a note"
+msgstr "메모 추가"
 
 msgid "Add a project to see GitHub issues."
 msgstr "GitHub 이슈를 보려면 프로젝트를 추가하세요."
@@ -2627,8 +2678,8 @@ msgstr "변경 후"
 msgid "After delay (3s)"
 msgstr "지연 후(3초)"
 
-msgid "after the wait above"
-msgstr "위 대기 이후"
+msgid "After that"
+msgstr "그 다음"
 
 msgid "Against base"
 msgstr "기준 대비"
@@ -2791,9 +2842,6 @@ msgstr "별칭:"
 msgid "aliases: {0}"
 msgstr "별칭: {0}"
 
-msgid "alive"
-msgstr "활동 중"
-
 msgid "Alive"
 msgstr "실행 중"
 
@@ -2853,8 +2901,12 @@ msgstr "모든 기능 한눈에 비교"
 msgid "All files exceed the maximum size."
 msgstr "모든 파일이 최대 크기를 초과합니다."
 
-msgid "All good"
-msgstr "좋아요"
+msgid "all green"
+msgstr "모두 초록"
+
+#. placeholder {0}: formatClockTime(nextAt)
+msgid "all green · the voorman merges it in his round of ± {0}"
+msgstr "모두 초록 · voorman이 ± {0} 라운드에서 병합합니다"
 
 msgid "All hosts"
 msgstr "모든 호스트"
@@ -2897,6 +2949,18 @@ msgstr "열려 있는 모든 터미널 세션이 종료되고 실행 중인 호�
 
 msgid "All pages"
 msgstr "모든 페이지"
+
+msgid "All phases"
+msgstr "모든 단계"
+
+msgid "All phases · {count}"
+msgstr "모든 단계 · {count}"
+
+msgid "all plans"
+msgstr "모든 플랜"
+
+msgid "All plans"
+msgstr "모든 플랜"
 
 msgid "All plugins"
 msgstr "모든 플러그인"
@@ -3264,9 +3328,6 @@ msgstr "링크가 있는 누구나 로그인 여부와 관계없이 볼 수 있�
 msgid "anything"
 msgstr "모든 내용"
 
-msgid "Anything else?"
-msgstr "더 있나요?"
-
 msgid "Anything else? (optional)"
 msgstr "그 밖에 알려줄 내용이 있나요? (선택)"
 
@@ -3501,9 +3562,6 @@ msgstr "{0} 기준"
 #. placeholder {1}: formatClockTime(asOf.fetchedAt)
 msgid "as on {0} at {1}"
 msgstr "{0}, {1} 기준"
-
-msgid "as soon as you are done"
-msgstr "완료 후 바로"
 
 msgid "ascending"
 msgstr "오름차순"
@@ -3945,6 +4003,9 @@ msgstr "최근 30일간 토큰 {0}개 기준이며, {1}을(를) 집계했습니�
 msgid "Before"
 msgstr "변경 전"
 
+msgid "Before the voorman merges"
+msgstr "voorman이 병합하기 전에"
+
 msgid "Behind base"
 msgstr "베이스보다 뒤처짐"
 
@@ -3959,6 +4020,9 @@ msgstr "병합 중"
 
 msgid "Being repaired"
 msgstr "수정 중"
+
+msgid "Below is what each one needs."
+msgstr "각각에게 필요한 것은 아래에 있습니다."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "그 너머: F5는 단기 전망이 아닙니다"
@@ -4264,6 +4328,9 @@ msgstr "이 기기의 Paradev 앱에 포함되어 있으며 앱과 함께 업데
 msgid "Business plan"
 msgstr "Business 플랜"
 
+msgid "busy"
+msgstr "사용 중"
+
 msgid "Button — sizes"
 msgstr "버튼 — 크기"
 
@@ -4567,6 +4634,9 @@ msgstr "생각의 흐름"
 msgid "Change"
 msgstr "변경"
 
+msgid "Change answers"
+msgstr "답변 변경"
+
 msgid "Change avatar"
 msgstr "아바타 변경"
 
@@ -4732,6 +4802,9 @@ msgstr "채팅"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "채팅과 작업에는 {agents}이(가) 필요합니다. 나중에 설정 → 에이전트에서 설치하거나 첫 채팅을 시작할 때 설치할 수 있습니다."
 
+msgid "check"
+msgstr "검사"
+
 msgid "Check"
 msgstr "검사"
 
@@ -4744,7 +4817,7 @@ msgstr "{name}에서 검사 {checkName} 통과"
 msgid "Check again"
 msgstr "다시 확인"
 
-msgid "check failed"
+msgid "Check failed"
 msgstr "검사 실패"
 
 msgid "Check for Update"
@@ -4783,8 +4856,8 @@ msgstr "리소스 확인"
 msgid "check running"
 msgstr "검사 실행 중"
 
-msgid "check runs or waits"
-msgstr "검사 실행 중 또는 대기 중"
+msgid "Check running"
+msgstr "검사 실행 중"
 
 msgid "check waits in the queue"
 msgstr "검사가 대기열에서 기다리는 중"
@@ -4868,10 +4941,6 @@ msgstr "{name}에 체크포인트를 저장했습니다"
 msgid "Checks"
 msgstr "검사"
 
-msgctxt "report section"
-msgid "Checks"
-msgstr "검사"
-
 msgctxt "the tab with the check queue"
 msgid "Checks"
 msgstr "검사"
@@ -4899,9 +4968,6 @@ msgstr "검사 건너뜀"
 
 msgid "Checks unavailable"
 msgstr "검사를 사용할 수 없음"
-
-msgid "Choices I made"
-msgstr "내가 내린 결정"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "{pluginLabel} 계정 선택"
@@ -4975,8 +5041,8 @@ msgstr "Paradev가 언제 알릴지 선택하세요."
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "댓글, 디자인 모드 및 Pages에서 시작한 에이전트를 열 위치를 선택하세요."
 
-msgid "Choose who gets the message."
-msgstr "메시지를 받을 대상을 선택하세요."
+msgid "Choose who gets it"
+msgstr "받을 사람을 선택하세요"
 
 msgid "Choose your default skin tone"
 msgstr "기본 피부색 선택"
@@ -5014,9 +5080,6 @@ msgstr "Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi,
 msgid "Claude is now running in workspace component-showcase."
 msgstr "이제 워크스페이스 component-showcase에서 Claude가 실행 중입니다."
 
-msgid "clean"
-msgstr "깨끗함"
-
 msgid "Clean up"
 msgstr "정리"
 
@@ -5025,9 +5088,6 @@ msgstr "오래된 TODO 정리…"
 
 msgid "Clean up the workspace"
 msgstr "워크스페이스 정리"
-
-msgid "Cleaned up"
-msgstr "정리함"
 
 msgid "Clear"
 msgstr "투명"
@@ -5125,6 +5185,9 @@ msgstr "클릭"
 
 msgid "Click <0>Import Theme</0> and select the downloaded file."
 msgstr "<0>테마 가져오기</0>를 클릭하고 다운로드한 파일을 선택하세요."
+
+msgid "click a number"
+msgstr "번호를 클릭"
 
 msgid "Click an element."
 msgstr "요소를 클릭하세요."
@@ -5313,6 +5376,9 @@ msgstr "워크스페이스 닫기"
 
 msgid "Close your laptop"
 msgstr "노트북을 덮으세요"
+
+msgid "closed"
+msgstr "종료됨"
 
 msgid "Closed"
 msgstr "닫힘"
@@ -5551,6 +5617,9 @@ msgstr "=> 나 !== 같은 문자열을 하나로 합칩니다."
 
 msgid "Come build it with us."
 msgstr "우리와 함께 만들어요."
+
+msgid "Comes in his next round"
+msgstr "다음 라운드에"
 
 msgid "Comes with Apple's Command Line Tools."
 msgstr "Apple의 Command Line Tools에 포함되어 있습니다."
@@ -8004,6 +8073,10 @@ msgstr "여기서는 세부 정보를 볼 수 없지만 링크는 열립니다."
 msgid "Details of {0}"
 msgstr "{0} 세부 정보"
 
+#. placeholder {0}: phase.n
+msgid "Details of phase {0}"
+msgstr "단계 {0} 세부정보"
+
 msgid "Details, or @ an issue or pull request"
 msgstr "세부 정보, 또는 @로 이슈나 풀 리퀘스트 지정"
 
@@ -8237,6 +8310,9 @@ msgstr "네트워크에 있는 개발 서버를 찾아 연결합니다."
 msgid "Discovery index"
 msgstr "디스커버리 인덱스"
 
+msgid "Disk"
+msgstr "디스크"
+
 msgid "Disk version"
 msgstr "디스크 버전"
 
@@ -8320,6 +8396,9 @@ msgstr "문서"
 msgid "Does it run on Windows?"
 msgstr "Windows에서 실행되나요?"
 
+msgid "doing his round"
+msgstr "라운드 진행 중"
+
 msgid "Don't allow"
 msgstr "허용 안 함"
 
@@ -8354,6 +8433,10 @@ msgstr "완료 — 프리셋 바에서 쓰던 테두리 칩 스타일이 이제 
 
 msgid "Done (isShimmering=false)"
 msgstr "완료 (isShimmering=false)"
+
+#. placeholder {0}: formatClockTime(endsAt)
+msgid "done ~{0}"
+msgstr "종료 ~{0}"
 
 msgid "Done, not cleaned up"
 msgstr "완료, 정리 안 됨"
@@ -8939,6 +9022,9 @@ msgstr "게시할 때마다 버전이 됩니다"
 msgid "Every run so far found a host online."
 msgstr "지금까지 모든 실행이 온라인 호스트를 찾았습니다."
 
+msgid "Every session can go on without you."
+msgstr "모든 세션은 당신 없이도 진행할 수 있습니다."
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "출시 이후 <0>{repoSlug}</0>의 모든 스타를 그래프로 나타냈습니다."
 
@@ -9090,6 +9176,9 @@ msgstr "이 리포지토리가 어떻게 동작하는지 설명…"
 
 msgid "Explain to me how this repository works"
 msgstr "이 리포지토리가 어떻게 동작하는지 설명해 줘"
+
+msgid "Explanation: {text}"
+msgstr "설명: {text}"
 
 msgid "Explore"
 msgstr "살펴보기"
@@ -9844,9 +9933,6 @@ msgstr "완료"
 msgid "Finished · unread"
 msgstr "완료 · 읽지 않음"
 
-msgid "Finished or further along"
-msgstr "완료 또는 진행됨"
-
 msgid "Finished without an error"
 msgstr "오류 없이 완료됨"
 
@@ -9855,9 +9941,6 @@ msgstr "이동을 마무리하는 중…"
 
 msgid "First page"
 msgstr "첫 페이지"
-
-msgid "First this"
-msgstr "먼저 이것부터"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "처음이신가요? <0>ChatGPT 설정</0>에서 기기 코드 로그인을 켜세요."
@@ -10093,6 +10176,10 @@ msgstr "외래 키"
 msgid "Foreman doubts:"
 msgstr "감독의 우려:"
 
+#. placeholder {0}: question.why
+msgid "Foreman doubts: {0}"
+msgstr "감독의 우려: {0}"
+
 msgid "Forget {domain}"
 msgstr "{domain} 잊기"
 
@@ -10135,9 +10222,6 @@ msgstr "무료"
 
 msgid "Free credits"
 msgstr "무료 크레딧"
-
-msgid "Free disk"
-msgstr "여유 디스크"
 
 msgid "Free for everyone"
 msgstr "누구나 무료"
@@ -10542,6 +10626,9 @@ msgctxt "tab color"
 msgid "Green"
 msgstr "초록"
 
+msgid "green, ready to merge"
+msgstr "초록, 병합 준비됨"
+
 msgid "Green/Red (Deuteranopia)"
 msgstr "녹색/적색(제2색맹)"
 
@@ -10628,6 +10715,13 @@ msgstr "커밋되지 않은 변경 사항과 푸시되지 않은 커밋 있음"
 
 msgid "Has unpushed commits"
 msgstr "푸시되지 않은 커밋 있음"
+
+msgid "Have it fixed"
+msgstr "수정 요청"
+
+#. placeholder {0}: repair.count
+msgid "Have the red PRs fixed ({0})"
+msgstr "빨간색 PR 수정 요청 ({0})"
 
 msgid "Head-to-Head Comparisons"
 msgstr "1:1 비교"
@@ -11003,6 +11097,9 @@ msgstr "IDE"
 msgid "Identity"
 msgstr "신원"
 
+msgid "idle"
+msgstr "유휴"
+
 msgid "Idle"
 msgstr "대기 중"
 
@@ -11175,8 +11272,14 @@ msgstr "(이 호스트의 터미널에서)"
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "Apple 창에서 설치를 클릭하세요. 몇 분 정도 걸리며, 완료되면 이 페이지가 업데이트됩니다."
 
+msgid "in dev"
+msgstr "dev에 있음"
+
 msgid "In dev · acceptance open"
 msgstr "dev에 반영 · 승인 대기"
+
+msgid "In dev, acceptance open"
+msgstr "dev에 있음, 승인 대기"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "몇 달 만에 <0>수만 명의 엔지니어</0>가 Wix, DoorDash, Netflix 같은 회사에서 Paradev를 주력 IDE로 사용하고 있습니다."
@@ -11210,9 +11313,6 @@ msgstr "리뷰 중"
 msgid "In review"
 msgstr "리뷰 중"
 
-msgid "In short"
-msgstr "요약"
-
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "{appName} 데스크톱 앱에서 설정 → 원격 액세스을 열고 “릴레이를 통해 이 기기에 원격 액세스 허용”을 켜세요."
 
@@ -11232,6 +11332,10 @@ msgid "In the Paradev desktop app, open <0>Settings → Appearance → Theme</0>
 msgstr "Paradev 데스크톱 앱에서 <0>설정 → 모양 → 테마</0>를 여세요."
 
 msgid "in the queue"
+msgstr "대기열에 있음"
+
+msgctxt "phase"
+msgid "In the queue"
 msgstr "대기열에 있음"
 
 msgctxt "plan status"
@@ -11968,15 +12072,14 @@ msgstr "마지막 에이전트 활동 {0}"
 msgid "Last agent message"
 msgstr "마지막 에이전트 메시지"
 
-#. placeholder {0}: formatElapsed(live.lastChangeAt, now)
-msgid "Last change {0} ago"
-msgstr "마지막 변경 {0} 전"
-
 msgid "Last day of each month"
 msgstr "매월 마지막 날"
 
 msgid "Last day of each month at {time}"
 msgstr "매월 마지막 날 {time}"
+
+msgid "Last finished"
+msgstr "마지막 완료"
 
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
@@ -11986,6 +12089,9 @@ msgstr "마지막 라운드 {0}"
 #. placeholder {1}: formatRelativeTime(nextAt, now)
 msgid "Last round {0} · next {1}"
 msgstr "마지막 라운드 {0} · 다음 {1}"
+
+msgid "Last round {last}"
+msgstr "마지막 라운드 {last}"
 
 msgid "Last run"
 msgstr "마지막 실행"
@@ -12006,7 +12112,7 @@ msgstr "마지막 확인 {0}"
 msgid "Last seen {lastSeen}"
 msgstr "마지막 확인: {lastSeen}"
 
-#. placeholder {0}: formatCompactRelativeTime(lastAgentEventAt, now)
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last step {0}"
 msgstr "마지막 단계 {0}"
 
@@ -12024,6 +12130,10 @@ msgstr "마지막 업데이트: {lastUpdated}"
 
 msgid "Last used"
 msgstr "최근 사용"
+
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
+msgid "last word {0}"
+msgstr "마지막 말 {0}"
 
 msgid "Late 2026"
 msgstr "2026년 말"
@@ -12173,10 +12283,6 @@ msgstr "수정 요청"
 
 msgid "Let the agent drive."
 msgstr "에이전트가 조작하게 하세요."
-
-#. placeholder {0}: toRepair.count
-msgid "Let the red PRs be repaired ({0})"
-msgstr "빨간 PR 수정 요청 ({0})"
 
 msgid "Let your cloud workspaces reach this host?"
 msgstr "클라우드 워크스페이스가 이 호스트에 접근하도록 허용할까요?"
@@ -12474,12 +12580,12 @@ msgstr "워크스페이스 목록 조회 중"
 msgid "live"
 msgstr "라이브"
 
-msgctxt "updates as they happen"
-msgid "live"
-msgstr "실시간"
-
 msgid "Live"
 msgstr "실시간"
+
+#. placeholder {0}: formatRelativeTime(Math.min(live.lastChangeAt, now), now)
+msgid "live · last report {0}"
+msgstr "실시간 · 마지막 보고 {0}"
 
 msgid "Live · local machine · every 2 s"
 msgstr "실시간 · 로컬 머신 · 2초마다"
@@ -13047,7 +13153,7 @@ msgstr "메뉴"
 msgid "Merge"
 msgstr "머지"
 
-#. placeholder {0}: formatList(toMerge.numbers.map((n) => `#${n}`))
+#. placeholder {0}: formatList(merge.numbers.map((n) => `#${n}`))
 msgid "Merge {0} now, in this order?"
 msgstr "{0}를 지금 이 순서로 병합할까요?"
 
@@ -13093,7 +13199,7 @@ msgstr "머지 상태 확인 중"
 msgid "Merge status unknown"
 msgstr "머지 상태 알 수 없음"
 
-#. placeholder {0}: toMerge.numbers.length
+#. placeholder {0}: merge.numbers.length
 msgid "Merge the green PRs ({0})"
 msgstr "초록 PR 병합 ({0})"
 
@@ -13114,8 +13220,9 @@ msgstr "머지됨"
 msgid "Merged by {0}"
 msgstr "{0}이(가) 머지함"
 
-msgid "Merged to dev"
-msgstr "dev에 병합됨"
+#. placeholder {0}: report.sections.merged.length
+msgid "Merged to dev · {0}"
+msgstr "dev에 병합됨 · {0}"
 
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "머지했지만 PR 상태를 새로 고치지 못했습니다. 잠시 후 다시 시도하세요"
@@ -13383,6 +13490,9 @@ msgstr "{connector} 연결이 두 개 이상 일치합니다. 원하지 않는 �
 
 msgid "More than one Linear account is connected. Disconnect Linear, then connect the account you want."
 msgstr "Linear 계정이 두 개 이상 연결되어 있습니다. Linear 연결을 해제한 다음 원하는 계정을 연결하세요."
+
+msgid "Morning report from"
+msgstr "아침 보고:"
 
 msgid "most developers"
 msgstr "대부분의 개발자"
@@ -13830,6 +13940,10 @@ msgstr "다음 질문"
 
 msgid "Next Right Sidebar Tab"
 msgstr "오른쪽 사이드바 다음 탭"
+
+#. placeholder {0}: formatClockTime(round.nextAt)
+msgid "next round ± {0}"
+msgstr "다음 라운드 ± {0}"
 
 #. placeholder {0}: formatClockTime(nextRoundAt)
 msgid "Next round of the voorman: ± {0}"
@@ -14350,9 +14464,6 @@ msgstr "기록된 사용자 없음"
 msgid "No phase of this plan has started yet."
 msgstr "이 계획의 단계가 아직 시작되지 않았습니다."
 
-msgid "No plan reported"
-msgstr "보고된 계획 없음"
-
 msgid "No plugins available yet."
 msgstr "아직 사용할 수 있는 플러그인이 없습니다."
 
@@ -14483,11 +14594,20 @@ msgstr "저장된 워크스페이스가 없습니다"
 msgid "No screenshots yet"
 msgstr "아직 스크린샷이 없습니다"
 
+msgid "No session any more."
+msgstr "더 이상 세션이 없습니다."
+
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "이 플랜의 세션이 실행 중이지 않고 voorman도 없습니다."
 
+msgid "No session repairs it yet."
+msgstr "아직 어떤 세션도 수정하지 않았습니다."
+
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "이 플랜에서 작업하는 세션이 없고 voorman도 없습니다. 먼저 세션을 시작하세요."
+
+msgid "No session yet."
+msgstr "아직 세션이 없습니다."
 
 msgid "No sessions"
 msgstr "세션 없음"
@@ -14578,9 +14698,6 @@ msgstr "업데이트 없음"
 
 msgid "No updates yet."
 msgstr "아직 업데이트가 없습니다."
-
-msgid "no upstream"
-msgstr "업스트림 없음"
 
 msgid "No usage in this range."
 msgstr "이 기간에는 사용량이 없습니다."
@@ -14687,9 +14804,6 @@ msgstr "그 때문에 리뷰 방식을 바꾸는 사람은 없습니다."
 msgid "Nobody works on it right now, but the plan or its sessions had word in the last two days."
 msgstr "지금은 아무도 작업하지 않지만, 계획이나 그 세션에서 지난 이틀 사이에 소식이 있었습니다."
 
-msgid "none"
-msgstr "없음"
-
 msgid "None"
 msgstr "없음"
 
@@ -14698,9 +14812,6 @@ msgstr "이 턴의 파일 중 여기에서 변경된 파일이 없습니다"
 
 msgid "None selected"
 msgstr "선택 안 됨"
-
-msgid "none yet"
-msgstr "아직 없음"
 
 msgid "None yet. Give it GitHub, Linear, Gmail or others to work with your accounts."
 msgstr "아직 없습니다. GitHub, Linear, Gmail 등을 주면 내 계정으로 작업할 수 있습니다."
@@ -14811,9 +14922,6 @@ msgstr "연결 불가"
 msgid "not read yet"
 msgstr "아직 읽지 않음"
 
-msgid "not readable"
-msgstr "읽을 수 없음"
-
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "아직 이벤트를 받지 못하고 있습니다. Microsoft Graph가 알림 구독을 거부했습니다. 앱의 관리자 동의와 보호된 API 승인을 확인한 뒤 다시 연결하세요."
 
@@ -14864,6 +14972,9 @@ msgctxt "agent status"
 msgid "Not updating"
 msgstr "업데이트 없음"
 
+msgid "not yet: {reason}"
+msgstr "아직: {reason}"
+
 msgid "Not yet. It runs on macOS and Linux. Windows users can join the waitlist from the download button."
 msgstr "아직은 아닙니다. macOS와 Linux에서 실행됩니다. Windows 사용자는 다운로드 버튼에서 대기자 명단에 등록할 수 있습니다."
 
@@ -14878,9 +14989,6 @@ msgstr "세션에 남길 메모(선택)"
 
 msgid "Notes"
 msgstr "노트"
-
-msgid "Nothing"
-msgstr "없음"
 
 msgid "Nothing finished yet."
 msgstr "아직 완료된 작업이 없습니다."
@@ -14897,6 +15005,9 @@ msgstr "실행 중인 것이 없습니다. 보관하고 새로 만드세요."
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}에는 아무것도 없습니다."
 
+msgid "Nothing moves now."
+msgstr "지금은 움직이는 것이 없습니다."
+
 msgid "Nothing needs a retry"
 msgstr "재시도가 필요한 항목이 없습니다"
 
@@ -14912,6 +15023,9 @@ msgstr "여기서 실행 중이거나 대기 중인 것이 없습니다."
 msgid "Nothing to connect: it works on its own."
 msgstr "연결할 것이 없습니다. 단독으로 작동합니다."
 
+msgid "Nothing to do for this plan now."
+msgstr "지금 이 계획에서 할 일이 없습니다."
+
 msgid "Nothing to do in this chat yet."
 msgstr "이 채팅에는 아직 할 일이 없습니다."
 
@@ -14921,11 +15035,14 @@ msgstr "할 일이 없습니다. 아무 채팅의 더하기 메뉴에서 작업�
 msgid "Nothing to open yet. Send a message first."
 msgstr "아직 열 내용이 없습니다. 먼저 메시지를 보내세요."
 
+msgid "Nothing to report."
+msgstr "보고할 내용이 없습니다."
+
+msgid "Nothing waits on you"
+msgstr "당신을 기다리는 것이 없습니다"
+
 msgid "Nothing waits on you in this plan."
 msgstr "이 계획에서 나를 기다리는 것이 없습니다."
-
-msgid "Nothing waits on you."
-msgstr "나를 기다리는 것이 없습니다."
 
 msgid "Nothing was missed"
 msgstr "놓친 실행이 없습니다"
@@ -15034,10 +15151,6 @@ msgstr "확인"
 msgid "On"
 msgstr "켬"
 
-msgctxt "where the work of a plan is"
-msgid "On"
-msgstr "위치"
-
 msgid "on {offScopeHostName}, won't run here"
 msgstr "{offScopeHostName}에 있음, 여기서는 실행되지 않습니다"
 
@@ -15064,9 +15177,6 @@ msgstr "리뷰 요청 시"
 
 msgid "on the board"
 msgstr "순위표 등록"
-
-msgid "on the test server"
-msgstr "테스트 서버에서"
 
 msgid "On the test server"
 msgstr "테스트 서버에서"
@@ -15284,6 +15394,9 @@ msgstr "스레드 작성자 또는 페이지 소유자만 삭제할 수 있습�
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "사이드바에서만 빼고 싶으신가요? 대신 숨기세요. 다른 사람에게는 영향이 없습니다."
 
+msgid "Only what moves"
+msgstr "움직이는 것만"
+
 msgid "Only you"
 msgstr "나만"
 
@@ -15301,6 +15414,10 @@ msgstr "나만 사용합니다. 팀원은 각자 전달합니다."
 
 msgid "open"
 msgstr "열기"
+
+msgctxt "phase not started"
+msgid "open"
+msgstr "열림"
 
 msgid "Open"
 msgstr "열기"
@@ -15634,6 +15751,9 @@ msgstr "기본 브라우저에서 페이지 열기"
 msgid "Open pages and reply to comments from the Paradev app on iPhone, iPad, and Android."
 msgstr "iPhone, iPad 및 Android용 Paradev 앱에서 페이지를 열고 댓글에 답글을 남기세요."
 
+msgid "Open plan"
+msgstr "계획 열기"
+
 msgid "Open PR"
 msgstr "PR 열기"
 
@@ -15649,6 +15769,10 @@ msgstr "프로젝트 열기"
 
 msgid "Open Projects"
 msgstr "프로젝트 열기"
+
+#. placeholder {0}: openPullRequests.length
+msgid "Open PRs · {0}"
+msgstr "열린 PR · {0}"
 
 msgid "Open pull request"
 msgstr "풀 리퀘스트 열기"
@@ -16581,27 +16705,47 @@ msgstr "단계"
 msgid "phase {0}"
 msgstr "단계 {0}"
 
-#. placeholder {0}: phase.n
-msgid "Phase {0}"
-msgstr "{0}단계"
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "phase {0} · {1}"
+msgstr "단계 {0} · {1}"
 
 #. placeholder {0}: phase.n
-#. placeholder {0}: step.phase.n
 #. placeholder {1}: phase.title
-#. placeholder {1}: step.phase.title
 msgid "Phase {0} · {1}"
 msgstr "단계 {0} · {1}"
 
-#. placeholder {0}: phase.current
-#. placeholder {1}: phase.total
-msgid "phase {0}/{1}"
-msgstr "단계 {0}/{1}"
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check failed"
+msgstr "단계 {0}: 검사 실패"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check running"
+msgstr "단계 {0}: 검사 실행 중"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting for merge"
+msgstr "단계 {0}: 병합 대기 중"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting on you"
+msgstr "단계 {0}: 나를 기다리는 중"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: working now"
+msgstr "단계 {0}: 작업 중"
 
 msgid "Phase {n}: {reason}"
 msgstr "단계 {n}: {reason}"
 
+msgid "Phase {n}: {title}, {label}"
+msgstr "단계 {n}: {title}, {label}"
+
 msgid "phase {phase}"
 msgstr "단계 {phase}"
+
+msgid "phase {phase} · {time}"
+msgstr "단계 {phase} · {time}"
 
 msgid "Phases"
 msgstr "단계"
@@ -16750,12 +16894,6 @@ msgstr "계획 {title}({key})이(가) 끝났습니다. 워크스페이스 {works
 
 msgid "Plan {title}: phase {n} done"
 msgstr "계획 {title}: {n}단계 완료"
-
-msgid "Plan and step come from the status file the agent keeps, checks from the test server scripts, the worktree from git."
-msgstr "계획과 스텝은 에이전트가 관리하는 상태 파일에서, 검사는 테스트 서버 스크립트에서, worktree는 git에서 가져옵니다."
-
-msgid "Plan done"
-msgstr "계획 완료"
 
 msgid "Plan it with the voorman"
 msgstr "voorman과 계획하기"
@@ -16918,6 +17056,10 @@ msgstr "PR"
 msgid "PR {position} of {size} · targets {base}"
 msgstr "PR {position}/{size} · 대상 {base}"
 
+#. placeholder {0}: pr.number
+msgid "PR #{0}"
+msgstr "PR #{0}"
+
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -16956,6 +17098,9 @@ msgstr "PR URL"
 
 msgid "PR URL must match {repoMismatch}."
 msgstr "PR URL이 {repoMismatch}과(와) 일치해야 합니다."
+
+msgid "PR without check"
+msgstr "검사 없는 PR"
 
 msgid "Prediction progress"
 msgstr "예측 진행 상황"
@@ -17388,6 +17533,9 @@ msgstr "풀 리퀘스트"
 msgid "Pull requests above it will remain open and GitHub will retarget them."
 msgstr "위에 있는 풀 리퀘스트는 열린 상태로 유지되고 GitHub가 대상 브랜치를 변경합니다."
 
+msgid "Pull requests without a phase"
+msgstr "단계가 없는 Pull Request"
+
 msgid "Pull requests, comments and pushes from Paradev are made as you."
 msgstr "Paradev에서의 풀 리퀘스트, 댓글, 푸시는 본인 계정으로 처리됩니다."
 
@@ -17538,8 +17686,20 @@ msgstr "조용함"
 msgid "Quiet"
 msgstr "조용함"
 
+msgctxt "phase"
+msgid "Quiet"
+msgstr "조용함"
+
 #. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
 msgid "quiet for {0}"
+msgstr "{0} 동안 조용함"
+
+#. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
+msgid "Quiet for {0}"
+msgstr "{0} 동안 조용함"
+
+#. placeholder {0}: formatClockTime(at)
+msgid "quiet since {0}"
 msgstr "{0} 동안 조용함"
 
 msgid "Quit"
@@ -17609,9 +17769,6 @@ msgstr "사용량 한도"
 
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Paradev 릴레이를 통해 어디서든 이 Mac에 접속하거나 클라우드 워크스페이스를 띄우세요. 어떤 클라이언트에서도 연결할 수 있습니다."
-
-msgid "reachable"
-msgstr "연결됨"
 
 msgid "Reached"
 msgstr "도달"
@@ -17807,9 +17964,6 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "준비됨"
 
-msgid "Ready for a release"
-msgstr "릴리스 준비 완료"
-
 msgid "Ready for review"
 msgstr "리뷰 준비됨"
 
@@ -17890,9 +18044,6 @@ msgstr "최근 프롬프트"
 msgid "Recently deleted"
 msgstr "최근 삭제됨"
 
-msgid "Recently finished"
-msgstr "최근 완료"
-
 msgid "Recently Shipped"
 msgstr "최근 출시"
 
@@ -17937,6 +18088,9 @@ msgstr "다시 연결하는 중… 대화는 유지됩니다."
 
 msgid "Recording"
 msgstr "녹음 중"
+
+msgid "red"
+msgstr "빨간색"
 
 msgid "Red"
 msgstr "빨강"
@@ -18427,10 +18581,6 @@ msgstr "이 페이지 신고"
 
 msgid "Reported"
 msgstr "보고됨"
-
-#. placeholder {0}: formatRelativeTime(Date.parse(updatedAt), now)
-msgid "reported {0}"
-msgstr "{0} 보고됨"
 
 msgid "Reporting is briefly unavailable. Try again shortly."
 msgstr "신고 기능을 잠시 사용할 수 없습니다. 잠시 후 다시 시도해 주세요."
@@ -19183,6 +19333,10 @@ msgstr "지금 실행 중"
 
 msgid "Running…"
 msgstr "실행 중…"
+
+#. placeholder {0}: formatList(computer.can)
+msgid "runs {0}"
+msgstr "{0} 실행"
 
 msgid "Runs a local command on your machine"
 msgstr "내 컴퓨터에서 로컬 명령을 실행합니다"
@@ -20090,18 +20244,12 @@ msgstr "세션 스냅샷 및 되돌리기"
 msgid "Session status"
 msgstr "세션 상태"
 
-msgid "sessions"
-msgstr "세션"
-
 msgid "Sessions"
 msgstr "세션"
 
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "세션 · 비용 상위 {0}개"
-
-msgid "Sessions without a plan"
-msgstr "계획 없는 세션"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -20507,11 +20655,17 @@ msgstr "포커스를 옮기지 않고 오른쪽 사이드바의 다음 탭 표�
 msgid "Show the previous tab in the right sidebar without moving focus"
 msgstr "포커스를 옮기지 않고 오른쪽 사이드바의 이전 탭 표시"
 
+msgid "Show the queue"
+msgstr "대기열 표시"
+
 msgid "Show the sidebar button that links to Mobile, Cloud, the CLI and Self-hosted."
 msgstr "모바일, 클라우드, CLI, 셀프 호스팅으로 연결되는 사이드바 버튼을 표시합니다."
 
 msgid "Show the triggering payload"
 msgstr "트리거 페이로드 표시"
+
+msgid "Show them"
+msgstr "표시"
 
 msgid "Show translation"
 msgstr "번역 보기"
@@ -20959,6 +21113,9 @@ msgstr "다른 답이 있나요? 여기에 추가하세요"
 msgid "Something else? Type your own answer"
 msgstr "다른 답이 있나요? 직접 입력하세요"
 
+msgid "Something for the voorman?"
+msgstr "voorman에게 전할 말이 있나요?"
+
 msgid "Something went wrong"
 msgstr "문제가 발생했습니다"
 
@@ -21212,8 +21369,9 @@ msgstr "시작일"
 msgid "Start {0} now"
 msgstr "지금 {0} 시작"
 
-msgid "start ~{startClock} · done ~{endClock}"
-msgstr "시작 ~{startClock} · 완료 ~{endClock}"
+#. placeholder {0}: formatClockTime(startsAt)
+msgid "start ~{0}"
+msgstr "시작 ~{0}"
 
 msgid "Start a conversation to see messages here"
 msgstr "대화를 시작하면 메시지가 여기에 표시됩니다"
@@ -21391,9 +21549,6 @@ msgstr "상태"
 msgid "Status changed"
 msgstr "상태 변경됨"
 
-msgid "Status file not readable"
-msgstr "상태 파일을 읽을 수 없음"
-
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "상태: {0}"
@@ -21493,9 +21648,6 @@ msgstr "사용량 한도로 중단됨"
 
 msgid "Stopped moving {name}"
 msgstr "{name} 옮기기를 중지했습니다"
-
-msgid "stopped with an error"
-msgstr "오류로 중지됨"
 
 #. placeholder {0}: runResult.exitCode
 msgid "Stopped with error {0}"
@@ -22023,9 +22175,6 @@ msgstr "터미널"
 msgid "terminal {n}"
 msgstr "터미널 {n}"
 
-msgid "terminal {terminalNumber}"
-msgstr "터미널 {terminalNumber}"
-
 msgid "Terminal agent launch configuration"
 msgstr "터미널 에이전트 실행 구성"
 
@@ -22102,9 +22251,6 @@ msgstr "Voorman에게 테스트 요청됨 {0}."
 
 msgid "Test current version ({short})"
 msgstr "현재 버전 테스트 ({short})"
-
-msgid "Test server"
-msgstr "테스트 서버"
 
 msgid "test the signup flow on my dev server"
 msgstr "내 개발 서버에서 가입 흐름을 테스트해 줘"
@@ -22264,7 +22410,6 @@ msgid "The chat stays as it is. Files edited since this turn, by anyone, are lef
 msgstr "채팅은 그대로 유지됩니다. 이 턴 이후 누군가 편집한 파일은 그대로 두고 목록에 표시합니다."
 
 #. placeholder {0}: check.name
-#. placeholder {0}: stale.name
 msgid "The check {0} has said running for {quietFor} without word. Fetch its result and write the new state."
 msgstr "검사 {0}이(가) {quietFor} 동안 소식 없이 실행 중으로 표시되어 있습니다. 결과를 가져와 새 상태를 기록하세요."
 
@@ -22542,12 +22687,6 @@ msgstr "이 이름은 사이드바에 표시됩니다."
 msgid "The network connection changed"
 msgstr "네트워크 연결이 바뀌었습니다"
 
-msgid "The next release"
-msgstr "다음 릴리스"
-
-msgid "The night"
-msgstr "밤사이"
-
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Claude Code, Codex, 그리고 모든 에이전트를 위한 오픈 소스 워크스페이스. 로컬에서도 클라우드에서도."
 
@@ -22686,6 +22825,9 @@ msgstr "자율 주행 소프트웨어 공장"
 msgid "The server could not be found"
 msgstr "서버를 찾을 수 없습니다"
 
+msgid "The session asks you something"
+msgstr "세션이 뭔가 묻고 있습니다"
+
 msgid "The session is quiet"
 msgstr "세션이 조용합니다"
 
@@ -22777,6 +22919,9 @@ msgstr "Voorman이 다시 테스트하지 않았습니다: {0}"
 
 msgid "The voorman did not test again."
 msgstr "Voorman이 다시 테스트하지 않았습니다."
+
+msgid "The voorman divides phases over sessions and merges green PRs. Why he starts nothing for a plan, you see in that plan."
+msgstr "voorman은 단계를 세션에 나누고 초록 PR을 병합합니다. 어떤 계획에서 아무것도 시작하지 않는 이유는 그 계획에서 확인할 수 있습니다."
 
 msgid "The voorman has not written a round yet"
 msgstr "Voorman이 아직 라운드를 기록하지 않았습니다"
@@ -23439,6 +23584,10 @@ msgstr "제목"
 msgid "To"
 msgstr "새 위치"
 
+msgctxt "message recipient"
+msgid "To"
+msgstr "받는사람"
+
 msgid "to {name}"
 msgstr "{name}에게"
 
@@ -23454,9 +23603,6 @@ msgstr "다른 에이전트 대화를 재개하려면 해당 폴더에서 다음
 
 msgid "To show its queue, the project runs these commands from its main checkout, with your own keys. They run every few seconds while this tab is open. When a command changes, you are asked again."
 msgstr "대기열을 보여 주기 위해 프로젝트는 기본 체크아웃에서 내 키로 이 명령을 실행합니다. 이 탭이 열려 있는 동안 몇 초마다 실행됩니다. 명령이 바뀌면 다시 묻습니다."
-
-msgid "To:"
-msgstr "받는 대상:"
 
 msgid "Toast (Sonner)"
 msgstr "토스트 (Sonner)"
@@ -24238,9 +24384,6 @@ msgstr "{date} 업데이트"
 msgid "Updated {key}"
 msgstr "{key} 업데이트됨"
 
-msgid "updated {updated}"
-msgstr "{updated} 업데이트"
-
 msgid "Updated {updatedRelative}"
 msgstr "{updatedRelative} 업데이트됨"
 
@@ -24262,9 +24405,6 @@ msgstr "워크스페이스 업데이트 완료"
 
 msgid "Updates"
 msgstr "업데이트"
-
-msgid "Updates as soon as a session writes"
-msgstr "세션이 기록하는 즉시 업데이트됩니다"
 
 msgctxt "Paradev tool"
 msgid "Updating automation"
@@ -24700,8 +24840,14 @@ msgstr "VoiceOver"
 msgid "Volume"
 msgstr "볼륨"
 
+msgid "voorman"
+msgstr "Voorman"
+
 msgid "Voorman"
 msgstr "Voorman"
+
+msgid "Voorman's choices"
+msgstr "voorman의 선택"
 
 msgid "VS Code"
 msgstr "VS Code"
@@ -24724,6 +24870,9 @@ msgstr "{0}와 {1}을(를) 기다리는 중…"
 msgid "Waiting for {name}…"
 msgstr "{name} 기다리는 중…"
 
+msgid "Waiting for a check"
+msgstr "검사를 기다리는 중"
+
 msgid "Waiting for a free slot…"
 msgstr "빈 자리를 기다리는 중…"
 
@@ -24745,6 +24894,9 @@ msgstr "GitHub를 기다리는 중…"
 msgid "Waiting for it to connect…"
 msgstr "연결을 기다리는 중…"
 
+msgid "waiting for merge"
+msgstr "병합 대기 중"
+
 msgid "Waiting for Review"
 msgstr "리뷰 대기 중"
 
@@ -24760,9 +24912,6 @@ msgstr "회원님의 답변을 기다리는 중"
 msgid "Waiting for your input"
 msgstr "입력을 기다리는 중"
 
-msgid "Waiting on"
-msgstr "대기 대상"
-
 msgid "Waiting on background work"
 msgstr "백그라운드 작업을 기다리는 중"
 
@@ -24771,6 +24920,13 @@ msgstr "나를 기다리는 중"
 
 msgid "Waiting on you"
 msgstr "나를 기다리는 중"
+
+#. placeholder {0}: waiting.length
+msgid "Waiting on you · {0}"
+msgstr "나를 기다리는 중 · {0}"
+
+msgid "Waiting on you · {waiting}"
+msgstr "나를 기다리는 중 · {waiting}"
 
 msgid "Waits for “{title}”"
 msgstr "“{title}” 대기 중"
@@ -24800,11 +24956,7 @@ msgstr "PR #{pr} 검사 대기 중"
 msgid "Waits for the review of PR #{pr}"
 msgstr "PR #{pr} 리뷰 대기 중"
 
-msgid "waits for you"
-msgstr "당신을 기다리는 중"
-
 #. placeholder {0}: action.waitsFor
-#. placeholder {0}: step.label
 msgid "Waits for: {0}"
 msgstr "대기 중: {0}"
 
@@ -24998,6 +25150,9 @@ msgstr "초기 사용자들의 이야기"
 msgid "What general access allows"
 msgstr "일반 접근 권한으로 허용되는 작업"
 
+msgid "What happened"
+msgstr "무슨 일이 있었는지"
+
 msgid "What happens to my Conductor Cloud data?"
 msgstr "Conductor Cloud 데이터는 어떻게 되나요?"
 
@@ -25012,6 +25167,9 @@ msgstr "트리거가 실행될 때 Mac이 오프라인이면 어떻게 되나요
 
 msgid "What is a workspace?"
 msgstr "워크스페이스란 무엇인가요?"
+
+msgid "What is needed"
+msgstr "필요한 것"
 
 msgid "What is Paradev Enterprise?"
 msgstr "Paradev Enterprise란 무엇인가요?"
@@ -25037,11 +25195,11 @@ msgstr "기억하려고 적어 둔 내용."
 msgid "What it is for and how to work. It follows these in every chat."
 msgstr "무엇을 위한 것이며 어떻게 일하는지. 모든 채팅에서 이를 따릅니다."
 
+msgid "What moves · {count}"
+msgstr "움직이는 것 · {count}"
+
 msgid "What needs doing"
 msgstr "해야 할 일"
-
-msgid "What now"
-msgstr "지금 할 일"
 
 msgid "What platforms does Paradev run on?"
 msgstr "Paradev는 어떤 플랫폼에서 실행되나요?"
@@ -25061,9 +25219,6 @@ msgstr "페이지에 무엇을 표시할까요?"
 msgid "What should we build next?"
 msgstr "다음으로 무엇을 만들까요?"
 
-msgid "What still has to happen"
-msgstr "아직 해야 할 일"
-
 msgid "What teams automate"
 msgstr "팀이 자동화하는 일"
 
@@ -25075,6 +25230,13 @@ msgstr "작성 기준이 된 대상이 페이지에 더 이상 없어 핀이 없
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "이 환경의 빌드와 클라우드 워크스페이스에서 실행되는 내용입니다. 설정이 없으면 클라우드는 기본 리포지토리의 .paradev/config.toml을 읽습니다."
+
+msgid "What was red · {redLabel}"
+msgstr "빨간색이었던 것 · {redLabel}"
+
+#. placeholder {0}: formatClockTime(redAt)
+msgid "What was red · {redLabel}, {0}"
+msgstr "빨간색이었던 것 · {redLabel}, {0}"
 
 msgid "What we believe"
 msgstr "우리가 믿는 것"
@@ -25090,9 +25252,6 @@ msgstr "지금까지 출시한 것"
 
 msgid "What would you like to know?"
 msgstr "무엇을 알고 싶으신가요?"
-
-msgid "What you do"
-msgstr "직접 해야 할 일"
 
 msgid "What you get"
 msgstr "제공되는 기능"
@@ -25144,9 +25303,6 @@ msgstr "진지한 팀들이 있는 곳"
 
 msgid "Where the industry is, honestly"
 msgstr "업계의 현재 위치, 솔직하게"
-
-msgid "Where the plans stand"
-msgstr "계획 현황"
 
 msgid "Where the repository and new worktrees live on this host."
 msgstr "이 호스트에서 리포지토리와 새 worktree가 자리 잡는 위치입니다."
@@ -25277,8 +25433,8 @@ msgstr "{0}분 {1}초 동안 작업 중"
 msgid "Working for {seconds}s"
 msgstr "{seconds}초 동안 작업 중"
 
-msgid "Working on"
-msgstr "작업 내용"
+msgid "Working now"
+msgstr "작업 중"
 
 msgid "Working…"
 msgstr "작업 중…"
@@ -25288,9 +25444,6 @@ msgstr "지원"
 
 msgid "Works in every agent"
 msgstr "모든 에이전트에서 동작"
-
-msgid "works on it now"
-msgstr "지금 작업 중"
 
 msgid "Works when environments are clean. Environments are rarely clean."
 msgstr "환경이 깨끗할 때는 됩니다. 환경이 깨끗한 경우는 드뭅니다."

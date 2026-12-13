@@ -11,6 +11,8 @@ interface SecretFieldProps {
 	secretRef: string | null;
 	/** Resolves with an error message, or null when saved. */
 	onSave: (value: string, vault: string) => Promise<string | null>;
+	/** One line under an action row instead of a boxed form. */
+	compact?: boolean;
 }
 
 /** Sends a key to 1Password; the session only ever gets the reference. */
@@ -19,6 +21,7 @@ export function SecretField({
 	defaultVault,
 	secretRef,
 	onSave,
+	compact = false,
 }: SecretFieldProps) {
 	const { t } = useLingui();
 	const valueId = useId();
@@ -47,6 +50,42 @@ export function SecretField({
 		setSaving(false);
 		setError(failure);
 	};
+
+	if (compact) {
+		return (
+			<form onSubmit={submit} className="flex flex-col gap-1.5">
+				<div className="flex flex-wrap items-center gap-2">
+					<Input
+						id={valueId}
+						type="password"
+						autoComplete="off"
+						spellCheck={false}
+						value={value}
+						onChange={(event) => setValue(event.target.value)}
+						placeholder={t({ message: "Paste the key" })}
+						aria-label={label}
+						className="h-7 w-72 max-w-full font-mono text-xs"
+					/>
+					<Input
+						id={vaultId}
+						value={vault}
+						onChange={(event) => setVault(event.target.value)}
+						aria-label={t({ message: "Vault" })}
+						className="h-7 w-28 text-xs"
+					/>
+					<Button type="submit" size="xs" disabled={!value || saving}>
+						<LuKeyRound />
+						<Trans>Save in 1Password</Trans>
+					</Button>
+				</div>
+				{error && (
+					<p role="alert" className="m-0 text-xs text-destructive">
+						{error}
+					</p>
+				)}
+			</form>
+		);
+	}
 
 	return (
 		<form

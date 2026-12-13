@@ -6,6 +6,7 @@ import {
 	EMPTY_REPORT,
 	FULL_REPORT,
 	REPORT_PLANS,
+	REPORT_PULL_REQUESTS,
 	REPORT_WAITING,
 	SENT_REPORT,
 	UNDELIVERED_REPORT,
@@ -16,7 +17,7 @@ const meta = {
 	component: MorningReport,
 	decorators: [
 		(Story) => (
-			<div className="@container w-[900px] bg-background p-5 text-[13px]">
+			<div className="@container w-[1100px] bg-background p-5 text-[13px]">
 				<Story />
 			</div>
 		),
@@ -34,31 +35,24 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const HEADINGS = [
-	"In short",
-	"Waiting on you",
-	"Ready for a release",
-	"Finished or further along",
-	"Where the plans stand",
-	"Merged to dev",
-	"Checks",
-	"The night",
-	"Choices I made",
-	"Cleaned up",
-];
-
 export const Full: Story = {
 	play: async ({ canvasElement, args }) => {
 		const canvas = within(canvasElement);
-		const headings = canvas
-			.getAllByRole("heading", { level: 3 })
-			.map((heading) => heading.textContent);
-		await expect(headings).toEqual(HEADINGS);
+		for (const name of [
+			/Morning report from/,
+			/Waiting on you · 2/,
+			/Merged to dev · 1/,
+			"Voorman's choices",
+			"Plans",
+		]) {
+			await expect(canvas.getByRole("heading", { name })).toBeVisible();
+		}
+		await expect(canvas.getByText("What is needed")).toBeVisible();
 		await expect(args.onMarkRead).toHaveBeenCalledWith("r-today");
 		await expect(canvas.getByText("Search filters")).toBeVisible();
 		await expect(canvas.queryByText("Notes archive")).toBeNull();
 		await userEvent.click(
-			canvas.getAllByRole("button", { name: "React" })[2] as HTMLElement,
+			canvas.getAllByRole("button", { name: "React" })[4] as HTMLElement,
 		);
 		const box = canvas.getByRole("textbox", { name: "Your answer" });
 		await expect(box).toHaveValue("About PR #42: ");
@@ -84,7 +78,7 @@ export const Full: Story = {
 export const AllGood: Story = {
 	play: async ({ canvasElement, args }) => {
 		await userEvent.click(
-			within(canvasElement).getByRole("button", { name: "All good" }),
+			within(canvasElement).getByRole("button", { name: "Looks good" }),
 		);
 		await waitFor(() =>
 			expect(args.onReply).toHaveBeenCalledWith("r-today", [], ""),
@@ -96,8 +90,9 @@ export const Empty: Story = {
 	args: { reports: [EMPTY_REPORT], waiting: [], plans: [] },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await expect(canvas.getAllByText("Nothing")).toHaveLength(HEADINGS.length);
+		await expect(canvas.getByText("Nothing to report.")).toBeVisible();
 		await expect(canvas.queryByRole("combobox")).toBeNull();
+		await expect(canvas.queryByText("Voorman's choices")).toBeNull();
 	},
 };
 
@@ -177,7 +172,7 @@ export const NewerReportWhileAnswering: Story = {
 			canvas.getByRole("textbox", { name: "Your answer" }),
 		).toHaveValue("half an answer");
 		await expect(
-			canvas.getByRole("heading", { name: "Morning report 10 March" }),
+			canvas.getByRole("article", { name: "Morning report 10 March" }),
 		).toBeVisible();
 	},
 };
@@ -189,7 +184,7 @@ export const RedPullRequestsToRepair: Story = {
 	play: async ({ canvasElement }) => {
 		await userEvent.click(
 			within(canvasElement).getByRole("button", {
-				name: "Let the red PRs be repaired (2)",
+				name: "Have the red PRs fixed (2)",
 			}),
 		);
 		await expect(repairAll).toHaveBeenCalledTimes(1);
@@ -210,5 +205,28 @@ export const GreenPullRequestsToMerge: Story = {
 		).toBeInTheDocument();
 		await userEvent.click(canvas.getByRole("button", { name: "Merge" }));
 		await expect(mergeAll).toHaveBeenCalledTimes(1);
+	},
+};
+
+const repairOne = fn();
+
+export const OpenPullRequests: Story = {
+	args: {
+		pullRequests: REPORT_PULL_REQUESTS.map((item) =>
+			item.onRepair ? { ...item, onRepair: repairOne } : item,
+		),
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByRole("heading", { name: "Open PRs · 4" }),
+		).toBeVisible();
+		await expect(canvas.queryByText("Already in dev")).toBeNull();
+		await expect(canvas.getByText("green, ready to merge")).toBeVisible();
+		await expect(canvas.getByText(/phases 4/)).toBeVisible();
+		const [fix] = canvas.getAllByRole("button", { name: "Have it fixed" });
+		if (!fix) throw new Error("a repair button on the red PR");
+		await userEvent.click(fix);
+		await expect(repairOne).toHaveBeenCalledTimes(1);
 	},
 };

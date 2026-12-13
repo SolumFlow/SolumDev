@@ -5,6 +5,7 @@ import { Button } from "@superset/ui/button";
 import { Textarea } from "@superset/ui/textarea";
 import { type RefObject, useState } from "react";
 import type { SessionReport } from "../../../../hooks/useSessionReports";
+import { ForYouCard } from "../../../ForYouCard";
 
 interface ReportReplyBoxProps {
 	reply: SessionReport["reply"];
@@ -32,7 +33,7 @@ export function ReportReplyBox({
 	if (reply) {
 		const at = formatClockTime(reply.at);
 		return (
-			<section className="flex flex-col gap-1 rounded-lg border px-3 py-2 text-xs">
+			<ForYouCard className="flex flex-col gap-1 px-4 py-3 text-xs">
 				<p className="m-0 font-medium">
 					<Trans>Sent {at}</Trans>
 				</p>
@@ -49,7 +50,7 @@ export function ReportReplyBox({
 						</Trans>
 					</p>
 				)}
-			</section>
+			</ForYouCard>
 		);
 	}
 	const send = () => {
@@ -58,21 +59,19 @@ export function ReportReplyBox({
 	};
 	const nothing = !draft.trim() && undoCount === 0;
 	return (
-		<section className="flex flex-col gap-2">
+		<ForYouCard className="overflow-hidden">
 			<Textarea
 				ref={textareaRef}
 				value={draft}
 				onChange={(event) => onDraftChange(event.target.value)}
-				placeholder={t({ message: "Anything else?" })}
+				placeholder={t({ message: "Something for the voorman?" })}
 				aria-label={t({ message: "Your answer" })}
 				rows={3}
+				className="resize-y rounded-none border-0 bg-transparent px-4 py-3 shadow-none focus-visible:ring-0"
 			/>
-			<div className="flex flex-wrap items-center gap-2">
-				<Button size="sm" disabled={sending} onClick={send}>
-					{nothing ? <Trans>All good</Trans> : <Trans>Send</Trans>}
-				</Button>
+			<div className="flex flex-wrap items-center justify-end gap-2 border-t border-border bg-muted/40 px-3 py-2">
 				{undoCount > 0 && (
-					<span className="text-xs text-muted-foreground">
+					<span className="mr-auto text-xs text-muted-foreground">
 						{plural(undoCount, {
 							one: "# choice turned around",
 							other: "# choices turned around",
@@ -80,14 +79,25 @@ export function ReportReplyBox({
 					</span>
 				)}
 				{!sessionActive && (
-					<span className="text-xs text-muted-foreground">
+					<span className="mr-auto text-xs text-muted-foreground">
 						<Trans>
 							The reporting session no longer runs; the answer waits for the
 							next one.
 						</Trans>
 					</span>
 				)}
+				<Button size="sm" disabled={sending || nothing} onClick={send}>
+					<Trans>Send</Trans>
+				</Button>
+				<Button
+					variant="outline"
+					size="sm"
+					disabled={sending || !nothing}
+					onClick={send}
+				>
+					<Trans>Looks good</Trans>
+				</Button>
 			</div>
-		</section>
+		</ForYouCard>
 	);
 }

@@ -205,17 +205,12 @@ msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {#件のログイン情報} other {#件のログイン情報}}"
 
 #. placeholder {0}: action.minutes
-#. placeholder {0}: step.action.minutes
 msgid "{0, plural, one {# minute} other {# minutes}}"
 msgstr "{0, plural, one {#分} other {#分}}"
 
 #. placeholder {0}: counts.input
 msgid "{0, plural, one {# needs input} other {# need input}}"
 msgstr "{0, plural, one {入力待ち#件} other {入力待ち#件}}"
-
-#. placeholder {0}: model.quickCount
-msgid "{0, plural, one {# of them takes ten minutes or less.} other {# of them take ten minutes or less.}}"
-msgstr "{0, plural, one {そのうち#件は10分以内で終わります。} other {そのうち#件は10分以内で終わります。}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -231,9 +226,9 @@ msgstr "{0, plural, one {#件保留中} other {#件保留中}}"
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, other {# 人}}"
 
-#. placeholder {0}: donePhases.length
-msgid "{0, plural, one {# phase done} other {# phases done}}"
-msgstr "{0, plural, one {#フェーズ完了} other {#フェーズ完了}}"
+#. placeholder {0}: greenNumbers.length
+msgid "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
+msgstr "{0, plural, one {# PR が緑でマージ可能です：} other {# PR が緑でマージ可能です：}}"
 
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# project selected.} other {# projects selected.}}"
@@ -296,6 +291,10 @@ msgstr "{0, plural, one {#件のセッションが実行中} other {#件のセ�
 msgid "{0, plural, one {# session working} other {# sessions working}}"
 msgstr "{0, plural, other {# 個のセッションが作業中}}"
 
+#. placeholder {0}: group.rows.length
+msgid "{0, plural, one {# session} other {# sessions}}"
+msgstr "{0, plural, one {# セッション} other {# セッション}}"
+
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {#件スキップ} other {#件スキップ}}"
@@ -319,10 +318,6 @@ msgstr "{0, plural, other {ターミナル # 個が実行中}}"
 #. placeholder {0}: next.count
 msgid "{0, plural, one {# thing for you} other {# things for you}}"
 msgstr "{0, plural, one {あなた向けの項目が#件} other {あなた向けの項目が#件}}"
-
-#. placeholder {0}: model.waitingCount
-msgid "{0, plural, one {# thing waits on you} other {# things wait on you}}"
-msgstr "{0, plural, one {#件があなたを待っています} other {#件があなたを待っています}}"
 
 #. placeholder {0}: row.worktree.uncommitted
 msgid "{0, plural, one {# uncommitted file} other {# uncommitted files}}"
@@ -403,10 +398,6 @@ msgstr "{0, plural, one {差分は省略されています — ホストには�
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {#個のポートを閉じられませんでした} other {#個のポートを閉じられませんでした}}"
 
-#. placeholder {0}: model.waitingPlanCount
-msgid "{0, plural, one {in # plan} other {in # plans}}"
-msgstr "{0, plural, one {#件の計画で} other {#件の計画で}}"
-
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {#件のオートメーションは「グループなし」に移動します。オートメーション自体は残ります。} other {#件のオートメーションは「グループなし」に移動します。オートメーション自体は残ります。}}"
@@ -430,6 +421,12 @@ msgstr "{0, plural, other {オートメーション # 件を一時停止しま�
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Pauses # automation} other {Pauses # automations}}"
 msgstr "{0, plural, other {オートメーション # 件を一時停止します}}"
+
+#. placeholder {0}: pr.phases.length
+#. placeholder {1}: formatList(pr.phases.map(String))
+#. placeholder {2}: formatList(pr.phases.map(String))
+msgid "{0, plural, one {phase {1}} other {phases {2}}}"
+msgstr "{0, plural, one {フェーズ{1}} other {フェーズ{2}}}"
 
 #. placeholder {0}: pr.phases.length
 msgid "{0, plural, one {phase {list}} other {phases {list}}}"
@@ -509,10 +506,6 @@ msgstr "{0} の分岐"
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0}はまだこの方法ではサインインできません。"
 
-#. placeholder {0}: worktree.uncommitted
-msgid "{0} changed"
-msgstr "{0}件変更"
-
 #. placeholder {0}: formatNumber(participants)
 msgid "{0} developers are ranked by agent usage. Your last 30 days are already counted, just hidden. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "{0}人の開発者がエージェント利用量でランク付けされています。あなたの直近30日はすでに集計済みで、非表示になっているだけです。公開されるのはトークン数とモデル名のみで、リポジトリ名・ファイルパス・プロンプトは含まれません。"
@@ -539,6 +532,10 @@ msgstr "{0}(末尾{1})"
 #. placeholder {0}: collisions.length
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}には{0}件のファイルがすでに存在します。置き換えますか?"
+
+#. placeholder {0}: gigabytes(metrics.diskFreeBytes)
+msgid "{0} free"
+msgstr "空き {0}"
 
 #. placeholder {0}: target.name
 msgid "{0} has no running agent any more"
@@ -618,10 +615,6 @@ msgstr "空きメモリ {0}、{2} コアで負荷 {1}"
 msgid "{0} more. Refine your search"
 msgstr "他{0}件。検索条件を絞ってください"
 
-#. placeholder {0}: worktree.unpushed
-msgid "{0} not pushed"
-msgstr "未プッシュ{0}件"
-
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -637,6 +630,11 @@ msgstr "{1}件中{0}件のチェックが失敗しました"
 #. placeholder {1}: summary.relevantChecks.length
 msgid "{0} of {1} checks running"
 msgstr "{1}件中{0}件のチェックが実行中です"
+
+#. placeholder {0}: model.doneCount
+#. placeholder {1}: model.phases.length
+msgid "{0} of {1} done"
+msgstr "{1} 件中 {0} 件完了"
 
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
@@ -659,6 +657,10 @@ msgstr "{0}のオプション"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0}件のプロジェクト"
+
+#. placeholder {0}: failure.task ?? failure.name
+msgid "{0} red"
+msgstr "赤 {0} 件"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -721,10 +723,6 @@ msgstr "{0}が{1}ターンで勝利"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1}ターン終了、{0}がダメージ判定で勝利"
-
-#. placeholder {0}: step.phase.sessionName
-msgid "{0} works on it"
-msgstr "{0} が作業中です"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -983,14 +981,14 @@ msgstr "{count, plural, one {#件のファイル} other {#件のファイル}}"
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {ほか#件}}"
 
+msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
+msgstr "{count, plural, one {# PR が dev に入りました：} other {# PR が dev に入りました：}}"
+
 msgid "{count, plural, one {# question} other {# questions}}"
 msgstr "{count, plural, one {#件の質問} other {#件の質問}}"
 
 msgid "{count, plural, one {# search} other {# searches}}"
 msgstr "{count, plural, one {#件の検索} other {#件の検索}}"
-
-msgid "{count, plural, one {# session} other {# sessions}}"
-msgstr "{count, plural, one {#件のセッション} other {#件のセッション}}"
 
 msgid "{count, plural, one {# step} other {# steps}}"
 msgstr "{count, plural, other {#ステップ}}"
@@ -1144,6 +1142,16 @@ msgstr "{devName} はその時刻に開始します"
 
 msgid "{distance} ago"
 msgstr "{distance}前"
+
+msgid "{done} done · {notStarted} not started"
+msgstr "{done} 完了 · {notStarted} 未着手"
+
+#. placeholder {0}: phases.length
+msgid "{done} of {0} phases done"
+msgstr "{0} フェーズ中 {done} 完了"
+
+msgid "{done} of {total} done"
+msgstr "{total} 件中 {done} 件完了"
 
 msgid "{done} of {total} phases done"
 msgstr "{total}件中{done}件のフェーズが完了"
@@ -1300,6 +1308,9 @@ msgstr "{nextLabel} に向けて {0} 個中 {met} 個の目標が働いていま
 msgid "{minimumContrast}:1 contrast"
 msgstr "コントラスト {minimumContrast}:1"
 
+msgid "{minutes, plural, one {# minute} other {# minutes}}"
+msgstr "{minutes, plural, one {#分} other {#分}}"
+
 msgid "{minutes}m"
 msgstr "{minutes}分"
 
@@ -1450,6 +1461,9 @@ msgstr "{noun, select, repository {リポジトリを1つ以上指定してく�
 msgid "{openCount} open"
 msgstr "{openCount}件通過"
 
+msgid "{openPrs, plural, one {# open PR} other {# open PRs}}"
+msgstr "{openPrs, plural, one {# 件のオープンな PR} other {# 件のオープンな PR}}"
+
 msgid "{openTaskCount, plural, one {# task} other {# tasks}}"
 msgstr "{openTaskCount, plural, other {# 件のタスク}}"
 
@@ -1495,6 +1509,15 @@ msgstr "{total}件中{pending}件のチェックが実行中"
 
 msgid "{percent} used"
 msgstr "{percent} 使用済み"
+
+#. placeholder {0}: phase.current
+msgid "{plan} · phase {0}"
+msgstr "{plan} · フェーズ{0}"
+
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "{plan} · phase {0} · {1}"
+msgstr "{plan} · フェーズ{0} · {1}"
 
 msgid "{planLabel} · Joined {joined}"
 msgstr "{planLabel} · {joined}に参加"
@@ -1560,6 +1583,9 @@ msgstr "{pullRequests} · {base} 向け"
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {キューで待機中のメッセージ #件} other {キューで待機中のメッセージ #件}}"
 
+msgid "{queued} in the queue"
+msgstr "{queued} 件待機中"
+
 msgid "{readPercent}% read"
 msgstr "{readPercent}%読了"
 
@@ -1574,11 +1600,20 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received}/{total}"
 
+msgid "{red} red"
+msgstr "赤 {red} 件"
+
+msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
+msgstr "{redCount, plural, one {# PR が赤です。} other {# PR が赤です。}}"
+
 msgid "{remaining} tokens left"
 msgstr "残り {remaining} トークン"
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {#件のファイルの変更を取り消しました。} other {#件のファイルの変更を取り消しました。}}"
+
+msgid "{running, plural, one {# check running} other {# checks running}}"
+msgstr "{running, plural, one {# チェック実行中} other {# チェック実行中}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
 msgstr "{seatLimit, plural, other {# 人中 {seatsUsed} 人のメンバー}}"
@@ -1717,8 +1752,17 @@ msgstr "{vendor} が現在ダウンロードを制限しています。少し待
 msgid "{waiting} Waiting"
 msgstr "{waiting}件待機中"
 
+msgid "{waiting} waiting on you"
+msgstr "{waiting} 件があなたを待っています"
+
+msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waitingCount, plural, one {# 件があなたを待っています。} other {# 件があなたを待っています。}}"
+
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} の上限: {percent} 使用済み"
+
+msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgstr "{working, plural, one {# セッションが作業中} other {# セッションが作業中}}"
 
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: ホストが利用できません"
@@ -1845,6 +1889,9 @@ msgstr "<0>~/.claude/.credentials.json</0> または <1>apiKeyHelper</1>"
 
 msgid "<0>F3</0> · you are here"
 msgstr "<0>F3</0> · 現在地"
+
+msgid "<0>Needs from you:</0> {needs}"
+msgstr "<0>あなたに必要なこと：</0>{needs}"
 
 msgid "<0>Nerd Fonts</0> are recommended."
 msgstr "<0>Nerd Fonts</0>を推奨します。"
@@ -2071,9 +2118,6 @@ msgstr "本番への変更の過半数が、人間が差分を読まないまま
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "マニフェストと数個のスキルファイルだけ。Paradevが各エージェントの参照する場所に置きます。"
 
-msgid "A message about this plan…"
-msgstr "このプランについてのメッセージ…"
-
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev の新しいバージョンがあります。続けるには再読み込みしてください。"
 
@@ -2103,9 +2147,6 @@ msgstr "プロンプトとトリガー、そして実行ごとのワークスペ
 
 msgid "A pull request always gets its own worktree"
 msgstr "プルリクエストには常に専用のワークツリーが作られます"
-
-msgid "a question from the session"
-msgstr "セッションからの質問"
 
 msgid "A quote can be up to {limit} characters"
 msgstr "引用は {limit} 文字までです"
@@ -2141,6 +2182,9 @@ msgstr "トークン単位で課金される別プロファイルです。キー
 msgid "A separate profile that shares your skills, plugins, MCP servers, and settings."
 msgstr "スキル、プラグイン、MCPサーバー、設定を共有する別プロファイルです。"
 
+msgid "a session"
+msgstr "あるセッション"
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "セッションがあなたに質問しているか、この計画のアクションがあなたを待っています。"
 
@@ -2165,6 +2209,10 @@ msgstr "Aa"
 
 msgid "About"
 msgstr "会社概要"
+
+#. placeholder {0}: formatElapsed(now, endsAt)
+msgid "about {0} left"
+msgstr "残り約{0}"
 
 msgid "About {displayName}"
 msgstr "{displayName}について"
@@ -2342,6 +2390,9 @@ msgstr "フィルターを追加"
 
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "プロジェクト設定でライフサイクルの実行スクリプトを追加するか、ターミナルスクリプトをワークスペース実行に指定してください。"
+
+msgid "Add a note"
+msgstr "メモを追加"
 
 msgid "Add a project to see GitHub issues."
 msgstr "プロジェクトを追加するとGitHub issueが表示されます。"
@@ -2627,8 +2678,8 @@ msgstr "変更後"
 msgid "After delay (3s)"
 msgstr "遅延後（3秒）"
 
-msgid "after the wait above"
-msgstr "上の待ち時間の後"
+msgid "After that"
+msgstr "その後"
 
 msgid "Against base"
 msgstr "ベースとの差分"
@@ -2791,9 +2842,6 @@ msgstr "エイリアス:"
 msgid "aliases: {0}"
 msgstr "エイリアス: {0}"
 
-msgid "alive"
-msgstr "稼働中"
-
 msgid "Alive"
 msgstr "稼働中"
 
@@ -2853,8 +2901,12 @@ msgstr "全機能を並べて比較"
 msgid "All files exceed the maximum size."
 msgstr "すべてのファイルが最大サイズを超えています。"
 
-msgid "All good"
-msgstr "問題なし"
+msgid "all green"
+msgstr "すべて緑"
+
+#. placeholder {0}: formatClockTime(nextAt)
+msgid "all green · the voorman merges it in his round of ± {0}"
+msgstr "すべて緑 · voorman が ± {0} のラウンドでマージします"
 
 msgid "All hosts"
 msgstr "すべてのホスト"
@@ -2897,6 +2949,18 @@ msgstr "開いているターミナルセッションはすべて終了し、実
 
 msgid "All pages"
 msgstr "すべてのページ"
+
+msgid "All phases"
+msgstr "すべてのフェーズ"
+
+msgid "All phases · {count}"
+msgstr "すべてのフェーズ · {count}"
+
+msgid "all plans"
+msgstr "すべてのプラン"
+
+msgid "All plans"
+msgstr "すべてのプラン"
 
 msgid "All plugins"
 msgstr "すべてのプラグイン"
@@ -3264,9 +3328,6 @@ msgstr "リンクを知っている人は誰でも、サインインしていな
 msgid "anything"
 msgstr "何でも"
 
-msgid "Anything else?"
-msgstr "ほかに何かありますか？"
-
 msgid "Anything else? (optional)"
 msgstr "他にありますか？（任意）"
 
@@ -3501,9 +3562,6 @@ msgstr "{0}時点"
 #. placeholder {1}: formatClockTime(asOf.fetchedAt)
 msgid "as on {0} at {1}"
 msgstr "{0}時点 {1}"
-
-msgid "as soon as you are done"
-msgstr "あなたが終わったらすぐ"
 
 msgid "ascending"
 msgstr "昇順"
@@ -3945,6 +4003,9 @@ msgstr "過去30日間の{0}トークンに基づく({1}を集計)。"
 msgid "Before"
 msgstr "変更前"
 
+msgid "Before the voorman merges"
+msgstr "voorman がマージする前に"
+
 msgid "Behind base"
 msgstr "ベースより遅れています"
 
@@ -3959,6 +4020,9 @@ msgstr "マージ中"
 
 msgid "Being repaired"
 msgstr "修正中"
+
+msgid "Below is what each one needs."
+msgstr "それぞれに必要なことは以下の通りです。"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "その先:F5は近い将来の主張ではない"
@@ -4264,6 +4328,9 @@ msgstr "このデバイスのParadevアプリに同梱されています。ア�
 msgid "Business plan"
 msgstr "Business プラン"
 
+msgid "busy"
+msgstr "稼働中"
+
 msgid "Button — sizes"
 msgstr "Button — サイズ"
 
@@ -4567,6 +4634,9 @@ msgstr "思考プロセス"
 msgid "Change"
 msgstr "変更"
 
+msgid "Change answers"
+msgstr "回答を変更"
+
 msgid "Change avatar"
 msgstr "アバターを変更"
 
@@ -4732,6 +4802,9 @@ msgstr "チャット"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "チャットとタスクには {agents} が必要です。あとで 設定 → エージェント から、または最初のチャットを始めるときにインストールできます。"
 
+msgid "check"
+msgstr "チェック"
+
 msgid "Check"
 msgstr "チェック"
 
@@ -4744,7 +4817,7 @@ msgstr "{name} でチェック {checkName} が通りました"
 msgid "Check again"
 msgstr "再確認"
 
-msgid "check failed"
+msgid "Check failed"
 msgstr "チェック失敗"
 
 msgid "Check for Update"
@@ -4783,8 +4856,8 @@ msgstr "リソースを確認"
 msgid "check running"
 msgstr "チェック実行中"
 
-msgid "check runs or waits"
-msgstr "チェック実行中または待機中"
+msgid "Check running"
+msgstr "チェック実行中"
 
 msgid "check waits in the queue"
 msgstr "チェックがキューで待機中"
@@ -4868,10 +4941,6 @@ msgstr "{name} にチェックポイントを保存しました"
 msgid "Checks"
 msgstr "チェック"
 
-msgctxt "report section"
-msgid "Checks"
-msgstr "チェック"
-
 msgctxt "the tab with the check queue"
 msgid "Checks"
 msgstr "チェック"
@@ -4899,9 +4968,6 @@ msgstr "チェックをスキップ"
 
 msgid "Checks unavailable"
 msgstr "チェックを取得できません"
-
-msgid "Choices I made"
-msgstr "自分で決めたこと"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "{pluginLabel} アカウントを選択"
@@ -4975,8 +5041,8 @@ msgstr "Paradevから通知するタイミングを選びます。"
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "コメント、デザインモード、Pages から起動したエージェントを開く場所を選択します。"
 
-msgid "Choose who gets the message."
-msgstr "メッセージの送り先を選んでください。"
+msgid "Choose who gets it"
+msgstr "受け取る相手を選んでください"
 
 msgid "Choose your default skin tone"
 msgstr "デフォルトの肌の色を選択"
@@ -5014,9 +5080,6 @@ msgstr "Claude Code、Codex、Cursor、OpenCode、Grok Build、Antigravity、Kir
 msgid "Claude is now running in workspace component-showcase."
 msgstr "ワークスペースcomponent-showcaseでClaudeが実行中です。"
 
-msgid "clean"
-msgstr "クリーン"
-
 msgid "Clean up"
 msgstr "片付ける"
 
@@ -5025,9 +5088,6 @@ msgstr "古いTODOを整理…"
 
 msgid "Clean up the workspace"
 msgstr "ワークスペースを片付ける"
-
-msgid "Cleaned up"
-msgstr "片付けたもの"
 
 msgid "Clear"
 msgstr "クリア"
@@ -5125,6 +5185,9 @@ msgstr "クリック"
 
 msgid "Click <0>Import Theme</0> and select the downloaded file."
 msgstr "<0>テーマをインポート</0>をクリックし、ダウンロードしたファイルを選びます。"
+
+msgid "click a number"
+msgstr "番号をクリック"
 
 msgid "Click an element."
 msgstr "要素をクリックします。"
@@ -5313,6 +5376,9 @@ msgstr "ワークスペースを閉じる"
 
 msgid "Close your laptop"
 msgstr "ノートパソコンを閉じる"
+
+msgid "closed"
+msgstr "終了"
 
 msgid "Closed"
 msgstr "クローズ済み"
@@ -5551,6 +5617,9 @@ msgstr "=> や !== などの並びを合字にします。"
 
 msgid "Come build it with us."
 msgstr "一緒に作りましょう。"
+
+msgid "Comes in his next round"
+msgstr "次のラウンドで"
 
 msgid "Comes with Apple's Command Line Tools."
 msgstr "AppleのCommand Line Toolsに含まれています。"
@@ -8004,6 +8073,10 @@ msgstr "ここでは詳細を表示できませんが、リンクは開けます
 msgid "Details of {0}"
 msgstr "{0}の詳細"
 
+#. placeholder {0}: phase.n
+msgid "Details of phase {0}"
+msgstr "フェーズ{0}の詳細"
+
 msgid "Details, or @ an issue or pull request"
 msgstr "詳細、または @ で Issue やプルリクエストを指定"
 
@@ -8237,6 +8310,9 @@ msgstr "ネットワーク上の開発サーバーを検出して接続します
 msgid "Discovery index"
 msgstr "ディスカバリーインデックス"
 
+msgid "Disk"
+msgstr "ディスク"
+
 msgid "Disk version"
 msgstr "ディスク上のバージョン"
 
@@ -8320,6 +8396,9 @@ msgstr "ドキュメント"
 msgid "Does it run on Windows?"
 msgstr "Windows で動きますか？"
 
+msgid "doing his round"
+msgstr "ラウンド中"
+
 msgid "Don't allow"
 msgstr "許可しない"
 
@@ -8354,6 +8433,10 @@ msgstr "完了 — プリセットバーで使っていた枠線付きチップ�
 
 msgid "Done (isShimmering=false)"
 msgstr "完了(isShimmering=false)"
+
+#. placeholder {0}: formatClockTime(endsAt)
+msgid "done ~{0}"
+msgstr "終了 ~{0}"
 
 msgid "Done, not cleaned up"
 msgstr "完了・未片付け"
@@ -8939,6 +9022,9 @@ msgstr "公開するたびにバージョンが残る"
 msgid "Every run so far found a host online."
 msgstr "これまでの実行はすべてオンラインのホストで行われました。"
 
+msgid "Every session can go on without you."
+msgstr "どのセッションもあなたなしで続けられます。"
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "<0>{repoSlug}</0>のすべてのスターを、公開時からプロットしています。"
 
@@ -9090,6 +9176,9 @@ msgstr "このリポジトリの仕組みを説明…"
 
 msgid "Explain to me how this repository works"
 msgstr "このリポジトリの仕組みを教えて"
+
+msgid "Explanation: {text}"
+msgstr "説明：{text}"
 
 msgid "Explore"
 msgstr "探す"
@@ -9844,9 +9933,6 @@ msgstr "完了"
 msgid "Finished · unread"
 msgstr "完了 · 未読"
 
-msgid "Finished or further along"
-msgstr "完了または進んだもの"
-
 msgid "Finished without an error"
 msgstr "エラーなく完了しました"
 
@@ -9855,9 +9941,6 @@ msgstr "移動を完了しています…"
 
 msgid "First page"
 msgstr "最初のページ"
-
-msgid "First this"
-msgstr "まずこれ"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "初めてですか？<0>ChatGPTの設定</0>でデバイスコードによるサインインを有効にしてください。"
@@ -10093,6 +10176,10 @@ msgstr "外部キー"
 msgid "Foreman doubts:"
 msgstr "現場監督の懸念:"
 
+#. placeholder {0}: question.why
+msgid "Foreman doubts: {0}"
+msgstr "現場監督の懸念: {0}"
+
 msgid "Forget {domain}"
 msgstr "{domain}を削除"
 
@@ -10135,9 +10222,6 @@ msgstr "Free"
 
 msgid "Free credits"
 msgstr "無料クレジット"
-
-msgid "Free disk"
-msgstr "空きディスク"
 
 msgid "Free for everyone"
 msgstr "誰でも無料"
@@ -10542,6 +10626,9 @@ msgctxt "tab color"
 msgid "Green"
 msgstr "緑"
 
+msgid "green, ready to merge"
+msgstr "緑、マージ可能"
+
 msgid "Green/Red (Deuteranopia)"
 msgstr "緑/赤（2型2色覚）"
 
@@ -10628,6 +10715,13 @@ msgstr "未コミットの変更と未プッシュのコミットがあります
 
 msgid "Has unpushed commits"
 msgstr "未プッシュのコミットがあります"
+
+msgid "Have it fixed"
+msgstr "修正させる"
+
+#. placeholder {0}: repair.count
+msgid "Have the red PRs fixed ({0})"
+msgstr "赤の PR を修正させる ({0})"
 
 msgid "Head-to-Head Comparisons"
 msgstr "1対1の比較"
@@ -11003,6 +11097,9 @@ msgstr "IDE"
 msgid "Identity"
 msgstr "識別情報"
 
+msgid "idle"
+msgstr "待機中"
+
 msgid "Idle"
 msgstr "アイドル"
 
@@ -11175,8 +11272,14 @@ msgstr "このホストのターミナルで実行してください。"
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "Apple のウインドウで「インストール」をクリックしてください。数分かかります。完了するとこのページが更新されます。"
 
+msgid "in dev"
+msgstr "dev 済み"
+
 msgid "In dev · acceptance open"
 msgstr "dev に反映済み · 受け入れ待ち"
+
+msgid "In dev, acceptance open"
+msgstr "dev 内、承認待ち"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "わずか数か月で、Wix、DoorDash、Netflixといった企業を含め<0>数万人のエンジニア</0>がParadevを主要なIDEとして使っています。"
@@ -11210,9 +11313,6 @@ msgstr "レビュー中"
 msgid "In review"
 msgstr "レビュー中"
 
-msgid "In short"
-msgstr "要約"
-
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "{appName}デスクトップアプリで設定 → リモートアクセスを開き、「リレー経由でこのデバイスへのリモートアクセスを許可」をオンにしてください。"
 
@@ -11232,6 +11332,10 @@ msgid "In the Paradev desktop app, open <0>Settings → Appearance → Theme</0>
 msgstr "Paradevデスクトップアプリで<0>設定 → 外観 → テーマ</0>を開きます。"
 
 msgid "in the queue"
+msgstr "キュー内"
+
+msgctxt "phase"
+msgid "In the queue"
 msgstr "キュー内"
 
 msgctxt "plan status"
@@ -11968,15 +12072,14 @@ msgstr "エージェントの最終アクティビティ {0}"
 msgid "Last agent message"
 msgstr "最後のエージェントメッセージ"
 
-#. placeholder {0}: formatElapsed(live.lastChangeAt, now)
-msgid "Last change {0} ago"
-msgstr "最終変更は {0} 前"
-
 msgid "Last day of each month"
 msgstr "毎月末日"
 
 msgid "Last day of each month at {time}"
 msgstr "毎月末日 {time}"
+
+msgid "Last finished"
+msgstr "最後に完了"
 
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
@@ -11986,6 +12089,9 @@ msgstr "前回のラウンド {0}"
 #. placeholder {1}: formatRelativeTime(nextAt, now)
 msgid "Last round {0} · next {1}"
 msgstr "前回のラウンド {0} · 次回 {1}"
+
+msgid "Last round {last}"
+msgstr "前回のラウンド {last}"
 
 msgid "Last run"
 msgstr "最終実行"
@@ -12006,7 +12112,7 @@ msgstr "最終確認 {0}"
 msgid "Last seen {lastSeen}"
 msgstr "最終確認: {lastSeen}"
 
-#. placeholder {0}: formatCompactRelativeTime(lastAgentEventAt, now)
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last step {0}"
 msgstr "最後のステップ {0}"
 
@@ -12024,6 +12130,10 @@ msgstr "最終更新: {lastUpdated}"
 
 msgid "Last used"
 msgstr "前回使用"
+
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
+msgid "last word {0}"
+msgstr "最後の発言 {0}"
 
 msgid "Late 2026"
 msgstr "2026年後半"
@@ -12173,10 +12283,6 @@ msgstr "修正を依頼"
 
 msgid "Let the agent drive."
 msgstr "エージェントに操作させる。"
-
-#. placeholder {0}: toRepair.count
-msgid "Let the red PRs be repaired ({0})"
-msgstr "赤い PR の修正を依頼 ({0})"
 
 msgid "Let your cloud workspaces reach this host?"
 msgstr "クラウドワークスペースからこのホストへのアクセスを許可しますか？"
@@ -12474,12 +12580,12 @@ msgstr "ワークスペースを一覧表示中"
 msgid "live"
 msgstr "ライブ"
 
-msgctxt "updates as they happen"
-msgid "live"
-msgstr "ライブ"
-
 msgid "Live"
 msgstr "ライブ"
+
+#. placeholder {0}: formatRelativeTime(Math.min(live.lastChangeAt, now), now)
+msgid "live · last report {0}"
+msgstr "ライブ · 前回のレポート {0}"
 
 msgid "Live · local machine · every 2 s"
 msgstr "ライブ · ローカルマシン · 2秒ごと"
@@ -13047,7 +13153,7 @@ msgstr "メニュー"
 msgid "Merge"
 msgstr "マージ"
 
-#. placeholder {0}: formatList(toMerge.numbers.map((n) => `#${n}`))
+#. placeholder {0}: formatList(merge.numbers.map((n) => `#${n}`))
 msgid "Merge {0} now, in this order?"
 msgstr "{0} を今この順番でマージしますか?"
 
@@ -13093,7 +13199,7 @@ msgstr "マージ状態を確認中"
 msgid "Merge status unknown"
 msgstr "マージ状態は不明です"
 
-#. placeholder {0}: toMerge.numbers.length
+#. placeholder {0}: merge.numbers.length
 msgid "Merge the green PRs ({0})"
 msgstr "緑の PR をマージ ({0})"
 
@@ -13114,8 +13220,9 @@ msgstr "マージ済み"
 msgid "Merged by {0}"
 msgstr "{0}がマージ"
 
-msgid "Merged to dev"
-msgstr "dev にマージ"
+#. placeholder {0}: report.sections.merged.length
+msgid "Merged to dev · {0}"
+msgstr "dev にマージ済み · {0}"
 
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "マージしましたが、PRの状態を更新できませんでした。少し待って再試行してください"
@@ -13383,6 +13490,9 @@ msgstr "{connector} の接続が複数一致します。不要なほうの接続
 
 msgid "More than one Linear account is connected. Disconnect Linear, then connect the account you want."
 msgstr "複数のLinearアカウントが接続されています。Linearの接続を解除してから、使いたいアカウントを接続してください。"
+
+msgid "Morning report from"
+msgstr "朝のレポート："
 
 msgid "most developers"
 msgstr "大半の開発者"
@@ -13830,6 +13940,10 @@ msgstr "次の質問"
 
 msgid "Next Right Sidebar Tab"
 msgstr "右サイドバーの次のタブ"
+
+#. placeholder {0}: formatClockTime(round.nextAt)
+msgid "next round ± {0}"
+msgstr "次のラウンド ± {0}"
 
 #. placeholder {0}: formatClockTime(nextRoundAt)
 msgid "Next round of the voorman: ± {0}"
@@ -14350,9 +14464,6 @@ msgstr "記録された人物なし"
 msgid "No phase of this plan has started yet."
 msgstr "この計画のフェーズはまだ始まっていません。"
 
-msgid "No plan reported"
-msgstr "計画の報告なし"
-
 msgid "No plugins available yet."
 msgstr "利用できるプラグインはまだありません。"
 
@@ -14483,11 +14594,20 @@ msgstr "保存されたワークスペースはありません"
 msgid "No screenshots yet"
 msgstr "スクリーンショットはまだありません"
 
+msgid "No session any more."
+msgstr "セッションはもうありません。"
+
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "このプランのセッションは動いておらず、voorman もいません。"
 
+msgid "No session repairs it yet."
+msgstr "まだどのセッションも修正していません。"
+
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "このプランで作業中のセッションがなく、voorman もいません。先にセッションを開始してください。"
+
+msgid "No session yet."
+msgstr "まだセッションはありません。"
 
 msgid "No sessions"
 msgstr "セッションなし"
@@ -14578,9 +14698,6 @@ msgstr "アップデートはありません"
 
 msgid "No updates yet."
 msgstr "アップデートはまだありません。"
-
-msgid "no upstream"
-msgstr "アップストリームなし"
 
 msgid "No usage in this range."
 msgstr "この期間の使用量はありません。"
@@ -14687,9 +14804,6 @@ msgstr "それによってレビューのやり方が変わることはない。
 msgid "Nobody works on it right now, but the plan or its sessions had word in the last two days."
 msgstr "今は誰も作業していませんが、計画またはそのセッションから過去 2 日以内に動きがありました。"
 
-msgid "none"
-msgstr "なし"
-
 msgid "None"
 msgstr "なし"
 
@@ -14698,9 +14812,6 @@ msgstr "このターンのファイルにはここで変更がありません"
 
 msgid "None selected"
 msgstr "未選択"
-
-msgid "none yet"
-msgstr "まだなし"
 
 msgid "None yet. Give it GitHub, Linear, Gmail or others to work with your accounts."
 msgstr "まだありません。GitHub、Linear、Gmail などを渡すと、あなたのアカウントで作業できます。"
@@ -14811,9 +14922,6 @@ msgstr "接続不可"
 msgid "not read yet"
 msgstr "まだ読み込まれていません"
 
-msgid "not readable"
-msgstr "読み取れません"
-
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "まだイベントを受信していません: Microsoft Graphが通知サブスクリプションを拒否しました。アプリの管理者同意と保護されたAPIの承認を確認してから、再接続してください。"
 
@@ -14864,6 +14972,9 @@ msgctxt "agent status"
 msgid "Not updating"
 msgstr "更新なし"
 
+msgid "not yet: {reason}"
+msgstr "まだ：{reason}"
+
 msgid "Not yet. It runs on macOS and Linux. Windows users can join the waitlist from the download button."
 msgstr "まだです。macOS と Linux で動作します。Windows をお使いの方は、ダウンロードボタンからウェイトリストに登録できます。"
 
@@ -14878,9 +14989,6 @@ msgstr "セッションへのメモ（任意）"
 
 msgid "Notes"
 msgstr "ノート"
-
-msgid "Nothing"
-msgstr "なし"
 
 msgid "Nothing finished yet."
 msgstr "完了したものはまだありません。"
@@ -14897,6 +15005,9 @@ msgstr "何も実行されていません。アーカイブして新しく作成
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}には何もありません。"
 
+msgid "Nothing moves now."
+msgstr "今は何も動いていません。"
+
 msgid "Nothing needs a retry"
 msgstr "再実行が必要なものはありません"
 
@@ -14912,6 +15023,9 @@ msgstr "ここでは何も実行・待機していません。"
 msgid "Nothing to connect: it works on its own."
 msgstr "接続するものはありません。単独で動作します。"
 
+msgid "Nothing to do for this plan now."
+msgstr "このプランで今やることはありません。"
+
 msgid "Nothing to do in this chat yet."
 msgstr "このチャットにはまだやることがありません。"
 
@@ -14921,11 +15035,14 @@ msgstr "やることはありません。任意のチャットのプラスメニ
 msgid "Nothing to open yet. Send a message first."
 msgstr "まだ開く内容がありません。先にメッセージを送信してください。"
 
+msgid "Nothing to report."
+msgstr "報告することはありません。"
+
+msgid "Nothing waits on you"
+msgstr "あなたを待っているものはありません"
+
 msgid "Nothing waits on you in this plan."
 msgstr "この計画であなたを待っているものはありません。"
-
-msgid "Nothing waits on you."
-msgstr "あなたを待っているものはありません。"
 
 msgid "Nothing was missed"
 msgstr "未実行はありません"
@@ -15034,10 +15151,6 @@ msgstr "OK"
 msgid "On"
 msgstr "オン"
 
-msgctxt "where the work of a plan is"
-msgid "On"
-msgstr "場所"
-
 msgid "on {offScopeHostName}, won't run here"
 msgstr "{offScopeHostName}上、ここでは実行されません"
 
@@ -15064,9 +15177,6 @@ msgstr "レビューリクエスト時"
 
 msgid "on the board"
 msgstr "ボード上"
-
-msgid "on the test server"
-msgstr "テストサーバー上"
 
 msgid "On the test server"
 msgstr "テストサーバー上"
@@ -15284,6 +15394,9 @@ msgstr "スレッドを削除できるのはスレッドの投稿者かページ
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "サイドバーから外したいだけですか？代わりに非表示にしてください。他のユーザーには影響しません。"
 
+msgid "Only what moves"
+msgstr "動いているものだけ"
+
 msgid "Only you"
 msgstr "自分のみ"
 
@@ -15301,6 +15414,10 @@ msgstr "あなただけです。チームメイトはそれぞれ自分で転送
 
 msgid "open"
 msgstr "開く"
+
+msgctxt "phase not started"
+msgid "open"
+msgstr "未着手"
 
 msgid "Open"
 msgstr "開く"
@@ -15634,6 +15751,9 @@ msgstr "ページを既定のブラウザで開く"
 msgid "Open pages and reply to comments from the Paradev app on iPhone, iPad, and Android."
 msgstr "Paradev の iPhone・iPad・Android アプリからページを開き、コメントに返信できます。"
 
+msgid "Open plan"
+msgstr "計画を開く"
+
 msgid "Open PR"
 msgstr "PR を作成"
 
@@ -15649,6 +15769,10 @@ msgstr "プロジェクトを開く"
 
 msgid "Open Projects"
 msgstr "プロジェクトを開く"
+
+#. placeholder {0}: openPullRequests.length
+msgid "Open PRs · {0}"
+msgstr "オープンな PR · {0}"
 
 msgid "Open pull request"
 msgstr "プルリクエストを開く"
@@ -16581,27 +16705,47 @@ msgstr "フェーズ"
 msgid "phase {0}"
 msgstr "フェーズ {0}"
 
-#. placeholder {0}: phase.n
-msgid "Phase {0}"
-msgstr "フェーズ {0}"
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "phase {0} · {1}"
+msgstr "フェーズ{0} · {1}"
 
 #. placeholder {0}: phase.n
-#. placeholder {0}: step.phase.n
 #. placeholder {1}: phase.title
-#. placeholder {1}: step.phase.title
 msgid "Phase {0} · {1}"
 msgstr "フェーズ{0}・{1}"
 
-#. placeholder {0}: phase.current
-#. placeholder {1}: phase.total
-msgid "phase {0}/{1}"
-msgstr "フェーズ {0}/{1}"
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check failed"
+msgstr "フェーズ{0}：チェック失敗"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check running"
+msgstr "フェーズ{0}：チェック実行中"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting for merge"
+msgstr "フェーズ{0}：マージ待ち"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting on you"
+msgstr "フェーズ{0}：あなたを待っています"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: working now"
+msgstr "フェーズ{0}：作業中"
 
 msgid "Phase {n}: {reason}"
 msgstr "フェーズ {n}: {reason}"
 
+msgid "Phase {n}: {title}, {label}"
+msgstr "フェーズ{n}：{title}、{label}"
+
 msgid "phase {phase}"
 msgstr "フェーズ {phase}"
+
+msgid "phase {phase} · {time}"
+msgstr "フェーズ{phase} · {time}"
 
 msgid "Phases"
 msgstr "フェーズ"
@@ -16750,12 +16894,6 @@ msgstr "計画 {title}（{key}）は完了しました。ワークスペース {
 
 msgid "Plan {title}: phase {n} done"
 msgstr "計画 {title}: フェーズ {n} 完了"
-
-msgid "Plan and step come from the status file the agent keeps, checks from the test server scripts, the worktree from git."
-msgstr "計画とステップはエージェントが保持するステータスファイルから、チェックはテストサーバーのスクリプトから、ワークツリーはgitから取得します。"
-
-msgid "Plan done"
-msgstr "計画完了"
 
 msgid "Plan it with the voorman"
 msgstr "voorman と計画する"
@@ -16918,6 +17056,10 @@ msgstr "PR"
 msgid "PR {position} of {size} · targets {base}"
 msgstr "PR {position}/{size} · {base} 向け"
 
+#. placeholder {0}: pr.number
+msgid "PR #{0}"
+msgstr "PR #{0}"
+
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -16956,6 +17098,9 @@ msgstr "PRのURL"
 
 msgid "PR URL must match {repoMismatch}."
 msgstr "PRのURLは{repoMismatch}と一致する必要があります。"
+
+msgid "PR without check"
+msgstr "チェックなしの PR"
 
 msgid "Prediction progress"
 msgstr "予測の進捗"
@@ -17388,6 +17533,9 @@ msgstr "プルリクエスト"
 msgid "Pull requests above it will remain open and GitHub will retarget them."
 msgstr "上にあるプルリクエストは開いたままになり、GitHub がマージ先を変更します。"
 
+msgid "Pull requests without a phase"
+msgstr "フェーズのない Pull Request"
+
 msgid "Pull requests, comments and pushes from Paradev are made as you."
 msgstr "Paradev からのプルリクエスト、コメント、プッシュはあなたとして行われます。"
 
@@ -17538,8 +17686,20 @@ msgstr "停止中"
 msgid "Quiet"
 msgstr "静か"
 
+msgctxt "phase"
+msgid "Quiet"
+msgstr "停止中"
+
 #. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
 msgid "quiet for {0}"
+msgstr "{0} 停止中"
+
+#. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
+msgid "Quiet for {0}"
+msgstr "{0} 停止中"
+
+#. placeholder {0}: formatClockTime(at)
+msgid "quiet since {0}"
 msgstr "{0} 停止中"
 
 msgid "Quit"
@@ -17609,9 +17769,6 @@ msgstr "使用量の上限"
 
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Paradevリレー経由でどこからでもこのMacに接続でき、クラウドワークスペースも起動できます。どのクライアントからでも接続できます。"
-
-msgid "reachable"
-msgstr "接続可"
 
 msgid "Reached"
 msgstr "到達"
@@ -17807,9 +17964,6 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "準備完了"
 
-msgid "Ready for a release"
-msgstr "リリース準備完了"
-
 msgid "Ready for review"
 msgstr "レビュー可能"
 
@@ -17890,9 +18044,6 @@ msgstr "最近のプロンプト"
 msgid "Recently deleted"
 msgstr "最近削除した項目"
 
-msgid "Recently finished"
-msgstr "最近完了"
-
 msgid "Recently Shipped"
 msgstr "最近リリース"
 
@@ -17937,6 +18088,9 @@ msgstr "再接続中… 会話は保持されます。"
 
 msgid "Recording"
 msgstr "録音中"
+
+msgid "red"
+msgstr "赤"
 
 msgid "Red"
 msgstr "赤"
@@ -18427,10 +18581,6 @@ msgstr "このページを報告"
 
 msgid "Reported"
 msgstr "報告"
-
-#. placeholder {0}: formatRelativeTime(Date.parse(updatedAt), now)
-msgid "reported {0}"
-msgstr "報告 {0}"
 
 msgid "Reporting is briefly unavailable. Try again shortly."
 msgstr "報告機能が一時的に利用できません。しばらくしてからお試しください。"
@@ -19183,6 +19333,10 @@ msgstr "実行中"
 
 msgid "Running…"
 msgstr "実行中…"
+
+#. placeholder {0}: formatList(computer.can)
+msgid "runs {0}"
+msgstr "{0} を実行"
 
 msgid "Runs a local command on your machine"
 msgstr "マシン上でローカルコマンドを実行します"
@@ -20090,18 +20244,12 @@ msgstr "セッションのスナップショットと巻き戻し"
 msgid "Session status"
 msgstr "セッションの状態"
 
-msgid "sessions"
-msgstr "セッション"
-
 msgid "Sessions"
 msgstr "セッション"
 
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "セッション · コスト上位{0}件"
-
-msgid "Sessions without a plan"
-msgstr "計画のないセッション"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -20507,11 +20655,17 @@ msgstr "フォーカスを移動せずに右サイドバーの次のタブを表
 msgid "Show the previous tab in the right sidebar without moving focus"
 msgstr "フォーカスを移動せずに右サイドバーの前のタブを表示"
 
+msgid "Show the queue"
+msgstr "キューを表示"
+
 msgid "Show the sidebar button that links to Mobile, Cloud, the CLI and Self-hosted."
 msgstr "モバイル、クラウド、CLI、セルフホストへのリンクがあるサイドバーのボタンを表示します。"
 
 msgid "Show the triggering payload"
 msgstr "トリガーのペイロードを表示"
+
+msgid "Show them"
+msgstr "表示"
 
 msgid "Show translation"
 msgstr "翻訳を表示"
@@ -20959,6 +21113,9 @@ msgstr "ほかにありますか？ここに追加"
 msgid "Something else? Type your own answer"
 msgstr "ほかの回答がありますか？自由に入力"
 
+msgid "Something for the voorman?"
+msgstr "voorman に何か伝えますか？"
+
 msgid "Something went wrong"
 msgstr "問題が発生しました"
 
@@ -21212,8 +21369,9 @@ msgstr "開始日"
 msgid "Start {0} now"
 msgstr "{0} を今すぐ開始"
 
-msgid "start ~{startClock} · done ~{endClock}"
-msgstr "開始 ~{startClock} · 完了 ~{endClock}"
+#. placeholder {0}: formatClockTime(startsAt)
+msgid "start ~{0}"
+msgstr "開始 ~{0}"
 
 msgid "Start a conversation to see messages here"
 msgstr "会話を始めるとここにメッセージが表示されます"
@@ -21391,9 +21549,6 @@ msgstr "ステータス"
 msgid "Status changed"
 msgstr "ステータス変更"
 
-msgid "Status file not readable"
-msgstr "ステータスファイルを読み取れません"
-
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "ステータス: {0}"
@@ -21493,9 +21648,6 @@ msgstr "使用量の上限により停止"
 
 msgid "Stopped moving {name}"
 msgstr "{name} の移動を停止しました"
-
-msgid "stopped with an error"
-msgstr "エラーで停止"
 
 #. placeholder {0}: runResult.exitCode
 msgid "Stopped with error {0}"
@@ -22023,9 +22175,6 @@ msgstr "ターミナル"
 msgid "terminal {n}"
 msgstr "ターミナル {n}"
 
-msgid "terminal {terminalNumber}"
-msgstr "ターミナル {terminalNumber}"
-
 msgid "Terminal agent launch configuration"
 msgstr "ターミナルエージェントの起動設定"
 
@@ -22102,9 +22251,6 @@ msgstr "Voorman にテストを依頼済み {0}。"
 
 msgid "Test current version ({short})"
 msgstr "現在のバージョンをテスト ({short})"
-
-msgid "Test server"
-msgstr "テストサーバー"
 
 msgid "test the signup flow on my dev server"
 msgstr "開発サーバーで登録フローをテストして"
@@ -22264,7 +22410,6 @@ msgid "The chat stays as it is. Files edited since this turn, by anyone, are lef
 msgstr "チャットはそのまま残ります。このターンの後に誰かが編集したファイルはそのままにし、一覧に表示します。"
 
 #. placeholder {0}: check.name
-#. placeholder {0}: stale.name
 msgid "The check {0} has said running for {quietFor} without word. Fetch its result and write the new state."
 msgstr "チェック {0} は {quietFor} 前から実行中のまま応答がありません。結果を取得して新しい状態を書き込んでください。"
 
@@ -22542,12 +22687,6 @@ msgstr "この名前はサイドバーに表示されます。"
 msgid "The network connection changed"
 msgstr "ネットワーク接続が変更されました"
 
-msgid "The next release"
-msgstr "次のリリース"
-
-msgid "The night"
-msgstr "夜間"
-
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Claude Code、Codex、そしてあらゆるエージェントのための、オープンソースのワークスペース。ローカルでもクラウドでも。"
 
@@ -22686,6 +22825,9 @@ msgstr "自動運転するソフトウェア工場"
 msgid "The server could not be found"
 msgstr "サーバーが見つかりませんでした"
 
+msgid "The session asks you something"
+msgstr "セッションが何か質問しています"
+
 msgid "The session is quiet"
 msgstr "セッションは静かです"
 
@@ -22777,6 +22919,9 @@ msgstr "Voorman は再テストしませんでした: {0}"
 
 msgid "The voorman did not test again."
 msgstr "Voorman は再テストしませんでした。"
+
+msgid "The voorman divides phases over sessions and merges green PRs. Why he starts nothing for a plan, you see in that plan."
+msgstr "voorman はフェーズをセッションに割り振り、緑の PR をマージします。あるプランで何も始めない理由は、そのプランで確認できます。"
 
 msgid "The voorman has not written a round yet"
 msgstr "Voorman はまだラウンドを記録していません"
@@ -23439,6 +23584,10 @@ msgstr "タイトル"
 msgid "To"
 msgstr "移動先"
 
+msgctxt "message recipient"
+msgid "To"
+msgstr "宛先"
+
 msgid "to {name}"
 msgstr "{name} へ"
 
@@ -23454,9 +23603,6 @@ msgstr "別のエージェントとの会話を再開するには、そのフォ
 
 msgid "To show its queue, the project runs these commands from its main checkout, with your own keys. They run every few seconds while this tab is open. When a command changes, you are asked again."
 msgstr "キューを表示するため、プロジェクトはメインのチェックアウトからあなた自身の鍵でこれらのコマンドを実行します。このタブが開いている間、数秒ごとに実行されます。コマンドが変わると、もう一度確認します。"
-
-msgid "To:"
-msgstr "宛先:"
 
 msgid "Toast (Sonner)"
 msgstr "Toast (Sonner)"
@@ -24238,9 +24384,6 @@ msgstr "{date}に更新"
 msgid "Updated {key}"
 msgstr "{key} を更新しました"
 
-msgid "updated {updated}"
-msgstr "{updated}に更新"
-
 msgid "Updated {updatedRelative}"
 msgstr "{updatedRelative}に更新"
 
@@ -24262,9 +24405,6 @@ msgstr "ワークスペースを更新しました"
 
 msgid "Updates"
 msgstr "アップデート"
-
-msgid "Updates as soon as a session writes"
-msgstr "セッションが書き込むとすぐに更新されます"
 
 msgctxt "Paradev tool"
 msgid "Updating automation"
@@ -24700,8 +24840,14 @@ msgstr "VoiceOver"
 msgid "Volume"
 msgstr "音量"
 
+msgid "voorman"
+msgstr "Voorman"
+
 msgid "Voorman"
 msgstr "Voorman"
+
+msgid "Voorman's choices"
+msgstr "voorman の選択"
 
 msgid "VS Code"
 msgstr "VS Code"
@@ -24724,6 +24870,9 @@ msgstr "{0}と{1}を待っています…"
 msgid "Waiting for {name}…"
 msgstr "{name} を待っています…"
 
+msgid "Waiting for a check"
+msgstr "チェックを待っています"
+
 msgid "Waiting for a free slot…"
 msgstr "空きを待っています…"
 
@@ -24745,6 +24894,9 @@ msgstr "GitHub を待っています…"
 msgid "Waiting for it to connect…"
 msgstr "接続を待っています…"
 
+msgid "waiting for merge"
+msgstr "マージ待ち"
+
 msgid "Waiting for Review"
 msgstr "レビューを待機中"
 
@@ -24760,9 +24912,6 @@ msgstr "あなたの回答待ち"
 msgid "Waiting for your input"
 msgstr "入力を待っています"
 
-msgid "Waiting on"
-msgstr "待機先"
-
 msgid "Waiting on background work"
 msgstr "バックグラウンド処理を待っています"
 
@@ -24771,6 +24920,13 @@ msgstr "あなたを待っています"
 
 msgid "Waiting on you"
 msgstr "あなたを待っています"
+
+#. placeholder {0}: waiting.length
+msgid "Waiting on you · {0}"
+msgstr "あなたを待っています · {0}"
+
+msgid "Waiting on you · {waiting}"
+msgstr "あなたを待っています · {waiting}"
 
 msgid "Waits for “{title}”"
 msgstr "「{title}」待ち"
@@ -24800,11 +24956,7 @@ msgstr "PR #{pr} のチェック待ち"
 msgid "Waits for the review of PR #{pr}"
 msgstr "PR #{pr} のレビュー待ち"
 
-msgid "waits for you"
-msgstr "あなたの対応待ち"
-
 #. placeholder {0}: action.waitsFor
-#. placeholder {0}: step.label
 msgid "Waits for: {0}"
 msgstr "待機中: {0}"
 
@@ -24998,6 +25150,9 @@ msgstr "初期ユーザーの声"
 msgid "What general access allows"
 msgstr "一般的なアクセスで許可される操作"
 
+msgid "What happened"
+msgstr "何が起きたか"
+
 msgid "What happens to my Conductor Cloud data?"
 msgstr "Conductor Cloud のデータはどうなりますか？"
 
@@ -25012,6 +25167,9 @@ msgstr "トリガーが発火したときにMacがオフラインだったら？
 
 msgid "What is a workspace?"
 msgstr "ワークスペースとは?"
+
+msgid "What is needed"
+msgstr "必要なこと"
 
 msgid "What is Paradev Enterprise?"
 msgstr "Paradev Enterpriseとは何ですか?"
@@ -25037,11 +25195,11 @@ msgstr "覚えておくために書き留めた内容。"
 msgid "What it is for and how to work. It follows these in every chat."
 msgstr "役割と作業の進め方。すべてのチャットでこれに従います。"
 
+msgid "What moves · {count}"
+msgstr "動いているもの · {count}"
+
 msgid "What needs doing"
 msgstr "やること"
-
-msgid "What now"
-msgstr "次にやること"
 
 msgid "What platforms does Paradev run on?"
 msgstr "Paradevはどのプラットフォームで動きますか?"
@@ -25061,9 +25219,6 @@ msgstr "ページに何を表示しますか?"
 msgid "What should we build next?"
 msgstr "次は何を作りますか?"
 
-msgid "What still has to happen"
-msgstr "まだ必要な対応"
-
 msgid "What teams automate"
 msgstr "チームが自動化していること"
 
@@ -25075,6 +25230,13 @@ msgstr "これらが書かれた対象はページ上に存在しないため、
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "この環境のビルドとクラウドワークスペースで実行される内容です。設定がない場合、クラウドはメインのリポジトリの .paradev/config.toml を読み込みます。"
+
+msgid "What was red · {redLabel}"
+msgstr "赤かったもの · {redLabel}"
+
+#. placeholder {0}: formatClockTime(redAt)
+msgid "What was red · {redLabel}, {0}"
+msgstr "赤かったもの · {redLabel}、{0}"
 
 msgid "What we believe"
 msgstr "私たちが大切にしていること"
@@ -25090,9 +25252,6 @@ msgstr "これまでのリリース"
 
 msgid "What would you like to know?"
 msgstr "何を知りたいですか?"
-
-msgid "What you do"
-msgstr "あなたが行うこと"
 
 msgid "What you get"
 msgstr "得られるもの"
@@ -25144,9 +25303,6 @@ msgstr "本気のチームの現在地"
 
 msgid "Where the industry is, honestly"
 msgstr "業界の現在地、正直なところ"
-
-msgid "Where the plans stand"
-msgstr "プランの状況"
 
 msgid "Where the repository and new worktrees live on this host."
 msgstr "このホスト上でリポジトリと新規ワークツリーを置く場所。"
@@ -25277,8 +25433,8 @@ msgstr "作業時間 {0}分{1}秒"
 msgid "Working for {seconds}s"
 msgstr "作業時間 {seconds}秒"
 
-msgid "Working on"
-msgstr "作業内容"
+msgid "Working now"
+msgstr "作業中"
 
 msgid "Working…"
 msgstr "処理中…"
@@ -25288,9 +25444,6 @@ msgstr "対応"
 
 msgid "Works in every agent"
 msgstr "すべてのエージェントで動作"
-
-msgid "works on it now"
-msgstr "現在作業中"
 
 msgid "Works when environments are clean. Environments are rarely clean."
 msgstr "環境がきれいなら動きます。環境がきれいなことは滅多にありません。"

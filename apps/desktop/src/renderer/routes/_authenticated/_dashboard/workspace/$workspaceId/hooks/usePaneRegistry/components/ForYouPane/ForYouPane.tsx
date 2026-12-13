@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { type ReactNode, useCallback, useMemo } from "react";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import type { OverviewPaneState, OverviewView } from "../../../../types";
@@ -16,6 +16,7 @@ import { ForYouView } from "./components/ForYouView";
 import { MorningReport } from "./components/MorningReport";
 import { PlanDetail } from "./components/PlanDetail";
 import type { PlanTableEntry } from "./components/PlanTable";
+import { QuestionRow } from "./components/QuestionRow";
 import { useCheckQueue } from "./hooks/useCheckQueue";
 import { useOverviewData } from "./hooks/useOverviewData";
 import { usePlanCommands } from "./hooks/usePlanCommands";
@@ -198,6 +199,51 @@ export function ForYouPane({
 		},
 		[now, questions, rowById, forYou.workspaceNames],
 	);
+	const renderActionRow = useCallback(
+		(action: ForYouAction, meta: ReactNode) =>
+			mutations ? (
+				<ForYouActionCard
+					action={action}
+					now={now}
+					runWorkspace={chooseRunWorkspace(action, forYou.workspaces)}
+					mutations={mutations}
+					meta={meta}
+				/>
+			) : null,
+		[now, mutations, forYou.workspaces],
+	);
+	const renderQuestionRow = useCallback(
+		(set: SessionQuestionSet, meta: ReactNode) => {
+			const row = rowById.get(set.workspaceId);
+			return (
+				<QuestionRow
+					set={set}
+					sessionName={
+						row?.name ??
+						forYou.workspaceNames.get(set.workspaceId) ??
+						set.workspaceId
+					}
+					failed={row?.waitingOn.kind === "failed"}
+					meta={meta}
+					onSend={(answers) => questions.answer(set, answers)}
+					onDismiss={() => questions.withdraw(set.id)}
+				/>
+			);
+		},
+		[questions, rowById, forYou.workspaceNames],
+	);
+	const assessment = voorman.data?.assessment ?? null;
+	const voormanRound = useMemo(() => {
+		if (!assessment) return null;
+		const at = Date.parse(assessment.roundAt);
+		const nextAt = assessment.nextRoundAt
+			? Date.parse(assessment.nextRoundAt)
+			: Number.NaN;
+		return {
+			at: Number.isNaN(at) ? null : at,
+			nextAt: Number.isNaN(nextAt) ? null : nextAt,
+		};
+	}, [assessment]);
 	const selected = findSelected(planEntries);
 	const view = isOverviewView(state.view) ? state.view : defaultView;
 	const showingChecks = !selected && view === "checks";
@@ -217,6 +263,48 @@ export function ForYouPane({
 			),
 		0,
 	);
+	const sessionOf = useCallback(
+		(workspaceId: string) => {
+			const row = rowById.get(workspaceId);
+			if (!row) return null;
+			const activity =
+				row.activity && !row.activity.unreadable ? row.activity : null;
+			return {
+				terminalId: row.agentSessions[0]?.terminalId ?? row.agentTerminalId,
+				plan: activity?.plan ?? null,
+				phase: activity?.phase ?? null,
+			};
+		},
+		[rowById],
+	);
+	const pullRequestKey = (pr: { repo: string | null; number: number }) =>
+		`${pr.repo ?? ""}#${pr.number}`;
+	const reportPullRequests = (() => {
+		const green = new Set(greenToMerge.map(pullRequestKey));
+		const red = new Map(redToRepair.map((pr) => [pullRequestKey(pr), pr]));
+		const seen = new Set<string>();
+		return model.plans.flatMap((entry) =>
+			entry.pullRequests.flatMap((pr) => {
+				const key = pullRequestKey(pr);
+				if (seen.has(key)) return [];
+				seen.add(key);
+				const toRepair = red.get(key);
+				return {
+					pr,
+					planTitle: entry.plan.title,
+					canMerge: green.has(key),
+					onRepair: toRepair
+						? () =>
+								void voorman.request("repair", {
+									pr: toRepair.number,
+									...(toRepair.repo ? { repo: toRepair.repo } : {}),
+									...(toRepair.head ? { head: toRepair.head } : {}),
+								})
+						: undefined,
+				};
+			}),
+		);
+	})();
 	const sessionReports = useSessionReports(forYou.projectId);
 	const latestReport = sessionReports.reports[0];
 	const report = latestReport
@@ -231,6 +319,8 @@ export function ForYouPane({
 										id: thing.id,
 										text: thing.action.title,
 										context: thing.planTitle,
+										needed: thing.action.need ?? null,
+										after: thing.action.after ?? null,
 									}
 								: {
 										id: thing.id,
@@ -245,7 +335,9 @@ export function ForYouPane({
 							key: entry.model.plan.key,
 							title: entry.model.plan.title,
 							kind: entry.status.kind,
+							phases: entry.model.phases,
 						}))}
+						pullRequests={reportPullRequests}
 						toRepair={{
 							count: redToRepair.length,
 							onRepair: async () => {
@@ -274,6 +366,8 @@ export function ForYouPane({
 								await voorman.request("merge", target(first), rest.map(target));
 							},
 						}}
+						onShowChecks={() => onStateChange({ ...state, view: "checks" })}
+						onOpenPlan={(key) => openPlan(key)}
 						onShowWaiting={() =>
 							document
 								.getElementById("for-you-first")
@@ -301,6 +395,8 @@ export function ForYouPane({
 							onAllow={checkQueue.allow}
 							onChange={(change) => void checkQueue.change(change)}
 							onOpenLog={(logId) => void checkQueue.openLog(logId)}
+							sessionOf={sessionOf}
+							onOpenPlan={(key) => openPlan(key)}
 						/>
 					),
 				}
@@ -320,8 +416,11 @@ export function ForYouPane({
 						commands={commands}
 						actions={actions}
 						now={sessions.now}
-						projectName={forYou.projectName}
 						onBack={() => openPlan(undefined)}
+						onShowQueue={() => {
+							const { plan: _closed, ...rest } = state;
+							onStateChange({ ...rest, view: "checks" });
+						}}
 						renderAction={renderAction}
 						renderQuestions={renderQuestions}
 						voorman={voorman}
@@ -344,8 +443,9 @@ export function ForYouPane({
 						defaultView={defaultView}
 						onOpenPlan={openPlan}
 						actions={actions}
-						renderAction={renderAction}
-						renderQuestions={renderQuestions}
+						renderAction={renderActionRow}
+						renderQuestions={renderQuestionRow}
+						voormanRound={voormanRound}
 						onWithdraw={questions.withdraw}
 						live={live}
 						recent={recent}

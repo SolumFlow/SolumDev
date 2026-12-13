@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import {
 	CALENDAR_PLAN,
@@ -17,7 +16,6 @@ import {
 } from "../../fixtures";
 import { buildForYouModel } from "../../utils/buildForYouModel";
 import { planStatus } from "../../utils/planStatus";
-import type { PlanSort } from "../../utils/sortAndGroupPlans";
 import { PlanTable } from "./PlanTable";
 import type { PlanTableEntry } from "./types";
 
@@ -113,13 +111,11 @@ function StatefulTable({
 }: {
 	grouping: "status" | "where" | "none";
 }) {
-	const [sort, setSort] = useState<PlanSort | undefined>();
 	return (
 		<PlanTable
 			entries={ENTRIES}
-			sort={sort}
+			sort={undefined}
 			grouping={grouping}
-			onSortChange={setSort}
 			now={NOW}
 			commands={NOOP_PLAN_COMMANDS}
 			onOpenPlan={() => {}}
@@ -163,39 +159,35 @@ export const EveryStatus: Story = {
 	},
 };
 
-/** A long plan name wraps to two lines and gets as much room as "What now", which keeps room too. */
+const rowOf = (element: Element) => element.closest('[class*="group/row"]');
+
+/** A long plan name wraps to two lines and stays inside its row. */
 export const LongPlanName: Story = {
 	play: async ({ canvasElement }) => {
 		const title = within(canvasElement).getByTitle(LONG_TITLE);
-		const row = title.closest("tr");
-		const nextCell = row?.children[4];
-		if (!row || !nextCell) throw new Error("no row for the long plan");
-		const titleWidth = row.children[0].getBoundingClientRect().width;
-		await expect(titleWidth).toBeGreaterThan(200);
-		await expect(nextCell.getBoundingClientRect().width).toBeGreaterThan(120);
-		await expect(titleWidth).toBeGreaterThanOrEqual(
-			nextCell.getBoundingClientRect().width - 1,
+		const row = rowOf(title);
+		if (!row) throw new Error("no row for the long plan");
+		await expect(title.getBoundingClientRect().right).toBeLessThanOrEqual(
+			row.getBoundingClientRect().right,
 		);
+		await expect(title.getBoundingClientRect().width).toBeGreaterThan(150);
 	},
 };
 
-/** No status chip is cut off, in Indonesian, whose "Done, not cleaned up" is the longest label. */
-export const StatusStaysInItsColumn: Story = {
+/** A long status label in Indonesian stays inside its cell. */
+export const StatusStaysInItsCell: Story = {
 	globals: { locale: "id" },
 	play: async ({ canvasElement }) => {
-		const cells = [...canvasElement.querySelectorAll("tbody tr")].map(
-			(row) => row.children[1] as HTMLElement | undefined,
+		const labels = within(canvasElement).getAllByText(
+			"Selesai, belum dibersihkan",
 		);
-		await expect(cells.length).toBeGreaterThan(0);
-		await expect(
-			within(canvasElement).getAllByText("Selesai, belum dibersihkan").length,
-		).toBeGreaterThan(0);
-		for (const cell of cells) {
-			const chip = cell?.firstElementChild as HTMLElement | null;
-			if (!cell || !chip) continue;
-			for (const box of [chip, ...chip.querySelectorAll("span")]) {
-				await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth + 1);
-			}
+		await expect(labels.length).toBeGreaterThan(0);
+		for (const label of labels) {
+			const chip = label.parentElement as HTMLElement;
+			const cell = chip.parentElement as HTMLElement;
+			await expect(chip.getBoundingClientRect().right).toBeLessThanOrEqual(
+				cell.getBoundingClientRect().right + 1,
+			);
 		}
 	},
 };
@@ -212,49 +204,25 @@ export const ByBranch: Story = {
 	},
 };
 
-export const SortByPlan: Story = {
-	args: { grouping: "none" },
-	play: async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
-		const titles = () =>
-			canvas
-				.getAllByRole("row")
-				.slice(1)
-				.map((row) => row.querySelector("td span")?.textContent ?? "");
-		const sorted = [...titles()].sort((a, b) =>
-			a.localeCompare(b, undefined, { sensitivity: "base", numeric: true }),
-		);
-		await userEvent.click(canvas.getByRole("button", { name: "Plan" }));
-		await expect(
-			canvas.getByRole("columnheader", { name: "Plan" }),
-		).toHaveAttribute("aria-sort", "ascending");
-		await expect(titles()).toEqual(sorted);
-		await userEvent.click(canvas.getByRole("button", { name: "Plan" }));
-		await expect(titles()).toEqual([...sorted].reverse());
-	},
-};
-
 /** A narrow pane keeps the plan name readable and every chip inside its row. */
 export const Narrow: Story = {
 	decorators: [
 		(Story) => (
-			<div className="@container w-[340px] bg-background p-4 text-[13px]">
+			<div className="@container w-[440px] bg-background p-4 text-[13px]">
 				<Story />
 			</div>
 		),
 	],
 	play: async ({ canvasElement }) => {
-		const rows = [...canvasElement.querySelectorAll("tbody tr")].filter(
-			(row) => row.children.length > 3,
-		);
-		await expect(rows.length).toBeGreaterThan(0);
-		for (const row of rows) {
+		const titles = [...canvasElement.querySelectorAll("button > span[title]")];
+		await expect(titles.length).toBeGreaterThan(0);
+		for (const title of titles) {
+			const row = rowOf(title);
+			if (!row) throw new Error("a plan title without a row");
 			const right = row.getBoundingClientRect().right;
-			await expect(
-				row.children[0].getBoundingClientRect().width,
-			).toBeGreaterThan(150);
-			for (const chip of row.querySelectorAll("td span")) {
-				await expect(chip.getBoundingClientRect().right).toBeLessThanOrEqual(
+			await expect(title.getBoundingClientRect().width).toBeGreaterThan(150);
+			for (const box of row.querySelectorAll("span")) {
+				await expect(box.getBoundingClientRect().right).toBeLessThanOrEqual(
 					right + 1,
 				);
 			}

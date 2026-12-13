@@ -1,0 +1,1 @@
+export { VoormanStrip } from "./VoormanStrip";

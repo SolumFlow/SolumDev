@@ -1,1 +1,0 @@
-export { VoormanCard } from "./VoormanCard";

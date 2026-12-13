@@ -17,19 +17,21 @@ export function ReportDecisions({
 	onToggle,
 }: ReportDecisionsProps) {
 	return (
-		<ul className="m-0 flex list-none flex-col gap-1 p-0">
+		<ul className="m-0 flex list-none flex-col divide-y divide-border p-0">
 			{decisions.map((decision) => {
 				const turned = undo.has(decision.id);
 				return (
 					<li
 						key={decision.id}
 						className={cn(
-							"flex min-w-0 items-baseline gap-2 rounded-md px-2 py-1",
+							"flex min-w-0 items-center justify-between gap-3 px-4 py-2.5",
 							turned && "bg-amber-500/10",
 						)}
 					>
 						<span className="min-w-0 flex-1">
-							<span className={cn(turned && "line-through")}>
+							<span
+								className={cn(turned && "text-muted-foreground line-through")}
+							>
 								{decision.text}
 							</span>
 							{decision.issue && (
@@ -46,9 +48,9 @@ export function ReportDecisions({
 						{onToggle ? (
 							<Button
 								variant={turned ? "secondary" : "ghost"}
-								size="sm"
+								size="xs"
 								aria-pressed={turned}
-								className="h-6 shrink-0 px-2 text-xs"
+								className="shrink-0 text-muted-foreground"
 								onClick={() => onToggle(decision.id)}
 							>
 								{turned ? <Trans>Keep</Trans> : <Trans>Turn around</Trans>}

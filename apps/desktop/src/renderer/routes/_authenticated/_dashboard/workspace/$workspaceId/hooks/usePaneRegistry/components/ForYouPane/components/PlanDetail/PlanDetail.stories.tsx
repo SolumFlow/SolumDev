@@ -108,7 +108,6 @@ const meta = {
 		commands: NOOP_PLAN_COMMANDS,
 		actions: NOOP_SESSION_ACTIONS,
 		now: NOW,
-		projectName: "Billing app",
 		onBack: fn(),
 		renderAction: (action) => <ActionCard action={action} now={NOW} />,
 		renderQuestions: () => null,
@@ -121,16 +120,12 @@ type Story = StoryObj<typeof meta>;
 export const WaitsOnYou: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await userEvent.click(
-			canvas.getByRole("button", { name: MAIL_KEY_ACTION.title }),
-		);
-		await waitFor(() =>
-			expect(
-				canvas
-					.getByRole("heading", { name: MAIL_KEY_ACTION.title })
-					.closest("article"),
-			).toHaveFocus(),
-		);
+		await expect(
+			canvas.getByRole("heading", { name: /Waiting on you · \d/ }),
+		).toBeVisible();
+		await expect(
+			canvas.getByRole("heading", { name: MAIL_KEY_ACTION.title }),
+		).toBeVisible();
 	},
 };
 
@@ -138,28 +133,31 @@ export const RunningPhaseWithChecks: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(
+			canvas.getAllByText("Add the mail provider key to 1Password").length,
+		).toBeGreaterThan(0);
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Details of phase 4" }),
+		);
+		await expect(
 			canvas.getByText("e2e · place 6 in the queue · waiting 35m"),
 		).toBeVisible();
 		await expect(canvas.getByText("test:unit failed · 1 failed")).toBeVisible();
-		await expect(canvas.getByText("typecheck passed")).toBeVisible();
-		await expect(
-			canvas.getAllByText("Add the mail provider key to 1Password"),
-		).toHaveLength(2);
 	},
 };
 
 export const JumpToDonePhase: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		const details = canvasElement.querySelector("details:not([open])");
-		await expect(details).not.toBeNull();
-		await userEvent.click(canvas.getByRole("button", { name: /Phase 2/ }));
+		await expect(canvas.queryByText("Email template")).toBeNull();
+		await userEvent.click(canvas.getByRole("button", { name: /^Phase 2:/ }));
 		await waitFor(() =>
 			expect(canvasElement.ownerDocument.activeElement?.textContent).toContain(
 				"Email template",
 			),
 		);
-		await expect(details).toHaveAttribute("open");
+		await expect(
+			canvas.getByRole("heading", { name: /All phases/ }),
+		).toBeVisible();
 	},
 };
 

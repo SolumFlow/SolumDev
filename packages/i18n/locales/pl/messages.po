@@ -205,17 +205,12 @@ msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# logowanie} few {# logowania} many {# logowań} other {# logowania}}"
 
 #. placeholder {0}: action.minutes
-#. placeholder {0}: step.action.minutes
 msgid "{0, plural, one {# minute} other {# minutes}}"
 msgstr "{0, plural, one {# minuta} few {# minuty} many {# minut} other {# minuty}}"
 
 #. placeholder {0}: counts.input
 msgid "{0, plural, one {# needs input} other {# need input}}"
 msgstr "{0, plural, one {# wymaga danych} few {# wymagają danych} many {# wymaga danych} other {# wymaga danych}}"
-
-#. placeholder {0}: model.quickCount
-msgid "{0, plural, one {# of them takes ten minutes or less.} other {# of them take ten minutes or less.}}"
-msgstr "{0, plural, one {# z nich zajmuje nie więcej niż dziesięć minut.} few {# z nich zajmują nie więcej niż dziesięć minut.} many {# z nich zajmuje nie więcej niż dziesięć minut.} other {# z nich zajmuje nie więcej niż dziesięć minut.}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -231,9 +226,9 @@ msgstr "{0, plural, one {# oczekująca} few {# oczekujące} many {# oczekującyc
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# osoba} few {# osoby} many {# osób} other {# osoby}}"
 
-#. placeholder {0}: donePhases.length
-msgid "{0, plural, one {# phase done} other {# phases done}}"
-msgstr "{0, plural, one {# faza zakończona} few {# fazy zakończone} many {# faz zakończonych} other {# fazy zakończonej}}"
+#. placeholder {0}: greenNumbers.length
+msgid "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
+msgstr "{0, plural, one {# PR jest zielony i gotowy do scalenia:} few {# PR-y są zielone i gotowe do scalenia:} many {# PR-ów jest zielonych i gotowych do scalenia:} other {# PR-a jest zielone i gotowe do scalenia:}}"
 
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# project selected.} other {# projects selected.}}"
@@ -296,6 +291,10 @@ msgstr "{0, plural, one {# sesja działa} few {# sesje działają} many {# sesji
 msgid "{0, plural, one {# session working} other {# sessions working}}"
 msgstr "{0, plural, one {# sesja pracuje} few {# sesje pracują} many {# sesji pracuje} other {# sesji pracuje}}"
 
+#. placeholder {0}: group.rows.length
+msgid "{0, plural, one {# session} other {# sessions}}"
+msgstr "{0, plural, one {# sesja} few {# sesje} many {# sesji} other {# sesji}}"
+
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {# pominięty} few {# pominięte} many {# pominiętych} other {# pominiętego}}"
@@ -319,10 +318,6 @@ msgstr "{0, plural, one {# działający terminal} few {# działające terminale}
 #. placeholder {0}: next.count
 msgid "{0, plural, one {# thing for you} other {# things for you}}"
 msgstr "{0, plural, one {# rzecz dla Ciebie} few {# rzeczy dla Ciebie} many {# rzeczy dla Ciebie} other {# rzeczy dla Ciebie}}"
-
-#. placeholder {0}: model.waitingCount
-msgid "{0, plural, one {# thing waits on you} other {# things wait on you}}"
-msgstr "{0, plural, one {# rzecz czeka na Ciebie} few {# rzeczy czekają na Ciebie} many {# rzeczy czeka na Ciebie} other {# rzeczy czeka na Ciebie}}"
 
 #. placeholder {0}: row.worktree.uncommitted
 msgid "{0, plural, one {# uncommitted file} other {# uncommitted files}}"
@@ -403,10 +398,6 @@ msgstr "{0, plural, one {Różnice skrócone — # dodatkowy wiersz na hoście} 
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {Nie udało się zamknąć # portu} few {Nie udało się zamknąć # portów} many {Nie udało się zamknąć # portów} other {Nie udało się zamknąć # portu}}"
 
-#. placeholder {0}: model.waitingPlanCount
-msgid "{0, plural, one {in # plan} other {in # plans}}"
-msgstr "{0, plural, one {w # planie} few {w # planach} many {w # planach} other {w # planie}}"
-
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {Jej # automatyzacja trafi do grupy „Bez grupy”. Sama automatyzacja zostanie zachowana.} few {Jej # automatyzacje trafią do grupy „Bez grupy”. Same automatyzacje zostaną zachowane.} many {Jej # automatyzacji trafi do grupy „Bez grupy”. Same automatyzacje zostaną zachowane.} other {Jej # automatyzacji trafi do grupy „Bez grupy”. Same automatyzacje zostaną zachowane.}}"
@@ -430,6 +421,12 @@ msgstr "{0, plural, one {Wstrzymano # automatyzację.} few {Wstrzymano # automat
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Pauses # automation} other {Pauses # automations}}"
 msgstr "{0, plural, one {Wstrzymuje # automatyzację} few {Wstrzymuje # automatyzacje} many {Wstrzymuje # automatyzacji} other {Wstrzymuje # automatyzacji}}"
+
+#. placeholder {0}: pr.phases.length
+#. placeholder {1}: formatList(pr.phases.map(String))
+#. placeholder {2}: formatList(pr.phases.map(String))
+msgid "{0, plural, one {phase {1}} other {phases {2}}}"
+msgstr "{0, plural, one {faza {1}} few {fazy {2}} many {faz {2}} other {fazy {2}}}"
 
 #. placeholder {0}: pr.phases.length
 msgid "{0, plural, one {phase {list}} other {phases {list}}}"
@@ -509,10 +506,6 @@ msgstr "gałąź {0}"
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0} nie może się jeszcze zalogować w ten sposób."
 
-#. placeholder {0}: worktree.uncommitted
-msgid "{0} changed"
-msgstr "zmieniono {0}"
-
 #. placeholder {0}: formatNumber(participants)
 msgid "{0} developers are ranked by agent usage. Your last 30 days are already counted, just hidden. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "{0} deweloperów jest w rankingu według użycia agentów. Twoje ostatnie 30 dni już się liczy — tylko jest ukryte. Tylko liczby tokenów i nazwy modeli, żadnych nazw repozytoriów, ścieżek plików ani promptów."
@@ -539,6 +532,10 @@ msgstr "{0} kończąca się na {1}"
 #. placeholder {0}: collisions.length
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "W {where} istnieje już {0} plików. Czy chcesz je zastąpić?"
+
+#. placeholder {0}: gigabytes(metrics.diskFreeBytes)
+msgid "{0} free"
+msgstr "{0} wolne"
 
 #. placeholder {0}: target.name
 msgid "{0} has no running agent any more"
@@ -618,10 +615,6 @@ msgstr "{0} wolnej pamięci, obciążenie {1} na {2} rdzeniach"
 msgid "{0} more. Refine your search"
 msgstr "jeszcze {0}. Doprecyzuj wyszukiwanie"
 
-#. placeholder {0}: worktree.unpushed
-msgid "{0} not pushed"
-msgstr "{0} niewypchniętych"
-
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -637,6 +630,11 @@ msgstr "{0} z {1} kontroli nie przeszło"
 #. placeholder {1}: summary.relevantChecks.length
 msgid "{0} of {1} checks running"
 msgstr "{0} z {1} kontroli w toku"
+
+#. placeholder {0}: model.doneCount
+#. placeholder {1}: model.phases.length
+msgid "{0} of {1} done"
+msgstr "{0} z {1} gotowe"
 
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
@@ -659,6 +657,10 @@ msgstr "Opcje {0}"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "projekty: {0}"
+
+#. placeholder {0}: failure.task ?? failure.name
+msgid "{0} red"
+msgstr "{0} czerwonych"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -721,10 +723,6 @@ msgstr "{0} wygrywa w {1} turach"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} wygrywa na obrażenia po {1} turach"
-
-#. placeholder {0}: step.phase.sessionName
-msgid "{0} works on it"
-msgstr "{0} nad tym pracuje"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -983,14 +981,14 @@ msgstr "{count, plural, one {# plik} few {# pliki} many {# plików} other {# pli
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {# kolejny element} few {# kolejne elementy} many {# kolejnych elementów} other {# kolejnego elementu}}"
 
+msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
+msgstr "{count, plural, one {# PR trafił do dev:} few {# PR-y trafiły do dev:} many {# PR-ów trafiło do dev:} other {# PR-a trafiło do dev:}}"
+
 msgid "{count, plural, one {# question} other {# questions}}"
 msgstr "{count, plural, one {# pytanie} few {# pytania} many {# pytań} other {# pytania}}"
 
 msgid "{count, plural, one {# search} other {# searches}}"
 msgstr "{count, plural, one {# wyszukiwanie} few {# wyszukiwania} many {# wyszukiwań} other {# wyszukiwania}}"
-
-msgid "{count, plural, one {# session} other {# sessions}}"
-msgstr "{count, plural, one {# sesja} few {# sesje} many {# sesji} other {# sesji}}"
 
 msgid "{count, plural, one {# step} other {# steps}}"
 msgstr "{count, plural, one {# krok} few {# kroki} many {# kroków} other {# kroku}}"
@@ -1144,6 +1142,16 @@ msgstr "{devName} zaczyna wtedy"
 
 msgid "{distance} ago"
 msgstr "{distance} temu"
+
+msgid "{done} done · {notStarted} not started"
+msgstr "{done} gotowe · {notStarted} nierozpoczęte"
+
+#. placeholder {0}: phases.length
+msgid "{done} of {0} phases done"
+msgstr "{done} z {0} faz gotowe"
+
+msgid "{done} of {total} done"
+msgstr "{done} z {total} gotowe"
 
 msgid "{done} of {total} phases done"
 msgstr "Ukończono {done} z {total} faz"
@@ -1300,6 +1308,9 @@ msgstr "Na {nextLabel} pracuje {met} z {0} celów — najbardziej w tyle jest {l
 msgid "{minimumContrast}:1 contrast"
 msgstr "kontrast {minimumContrast}:1"
 
+msgid "{minutes, plural, one {# minute} other {# minutes}}"
+msgstr "{minutes, plural, one {# minuta} few {# minuty} many {# minut} other {# minuty}}"
+
 msgid "{minutes}m"
 msgstr "{minutes} min"
 
@@ -1450,6 +1461,9 @@ msgstr "{noun, select, repository {Podaj co najmniej jedno repozytorium.} channe
 msgid "{openCount} open"
 msgstr "{openCount} otwartych"
 
+msgid "{openPrs, plural, one {# open PR} other {# open PRs}}"
+msgstr "{openPrs, plural, one {# otwarty PR} few {# otwarte PR-y} many {# otwartych PR-ów} other {# otwartego PR-a}}"
+
 msgid "{openTaskCount, plural, one {# task} other {# tasks}}"
 msgstr "{openTaskCount, plural, one {# zadanie} few {# zadania} many {# zadań} other {# zadania}}"
 
@@ -1495,6 +1509,15 @@ msgstr "{pending} z {total} kontroli w toku"
 
 msgid "{percent} used"
 msgstr "Wykorzystano {percent}"
+
+#. placeholder {0}: phase.current
+msgid "{plan} · phase {0}"
+msgstr "{plan} · faza {0}"
+
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "{plan} · phase {0} · {1}"
+msgstr "{plan} · faza {0} · {1}"
 
 msgid "{planLabel} · Joined {joined}"
 msgstr "{planLabel} · dołączono {joined}"
@@ -1560,6 +1583,9 @@ msgstr "{pullRequests} · do {base}"
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# wiadomość czeka w kolejce} few {# wiadomości czekają w kolejce} many {# wiadomości czeka w kolejce} other {# wiadomości czeka w kolejce}}"
 
+msgid "{queued} in the queue"
+msgstr "{queued} w kolejce"
+
 msgid "{readPercent}% read"
 msgstr "{readPercent}% przeczytane"
 
@@ -1574,11 +1600,20 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received} z {total}"
 
+msgid "{red} red"
+msgstr "{red} czerwonych"
+
+msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
+msgstr "{redCount, plural, one {# PR jest czerwony.} few {# PR-y są czerwone.} many {# PR-ów jest czerwonych.} other {# PR-a jest czerwone.}}"
+
 msgid "{remaining} tokens left"
 msgstr "Pozostałe tokeny: {remaining}"
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Cofnięto zmiany w # pliku.} few {Cofnięto zmiany w # plikach.} many {Cofnięto zmiany w # plikach.} other {Cofnięto zmiany w # pliku.}}"
+
+msgid "{running, plural, one {# check running} other {# checks running}}"
+msgstr "{running, plural, one {# kontrola trwa} few {# kontrole trwają} many {# kontroli trwa} other {# kontroli trwa}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
 msgstr "{seatLimit, plural, one {{seatsUsed} z # członka} few {{seatsUsed} z # członków} many {{seatsUsed} z # członków} other {{seatsUsed} z # członka}}"
@@ -1717,8 +1752,17 @@ msgstr "{vendor} ogranicza teraz pobieranie. Odczekaj minutę i spróbuj ponowni
 msgid "{waiting} Waiting"
 msgstr "{waiting} oczekuje"
 
+msgid "{waiting} waiting on you"
+msgstr "{waiting} czeka na Ciebie"
+
+msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waitingCount, plural, one {# rzecz czeka na Ciebie.} few {# rzeczy czekają na Ciebie.} many {# rzeczy czeka na Ciebie.} other {# rzeczy czekają na Ciebie.}}"
+
 msgid "{windowLabel} limit {percent} used"
 msgstr "Limit {windowLabel}: wykorzystano {percent}"
+
+msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgstr "{working, plural, one {# sesja pracuje} few {# sesje pracują} many {# sesji pracuje} other {# sesji pracuje}}"
 
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: host jest niedostępny"
@@ -1845,6 +1889,9 @@ msgstr "<0>~/.claude/.credentials.json</0> lub <1>apiKeyHelper</1>"
 
 msgid "<0>F3</0> · you are here"
 msgstr "<0>F3</0> · tu jesteś"
+
+msgid "<0>Needs from you:</0> {needs}"
+msgstr "<0>Potrzebuje od ciebie:</0> {needs}"
 
 msgid "<0>Nerd Fonts</0> are recommended."
 msgstr "Zalecane są <0>Nerd Fonts</0>."
@@ -2071,9 +2118,6 @@ msgstr "Większość zmian produkcyjnych scala się bez czytania diffa przez cz�
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "Manifest i kilka plików umiejętności. Paradev umieszcza wtyczkę tam, gdzie szuka każdy agent."
 
-msgid "A message about this plan…"
-msgstr "Wiadomość o tym planie…"
-
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Dostępna jest nowa wersja Paradev. Odśwież, aby kontynuować."
 
@@ -2103,9 +2147,6 @@ msgstr "Prompt, kilka wyzwalaczy i obszar roboczy dla każdego uruchomienia"
 
 msgid "A pull request always gets its own worktree"
 msgstr "Pull request zawsze dostaje własny worktree"
-
-msgid "a question from the session"
-msgstr "pytanie od sesji"
 
 msgid "A quote can be up to {limit} characters"
 msgstr "Cytat może mieć najwyżej {limit} znaków"
@@ -2141,6 +2182,9 @@ msgstr "Osobny profil rozliczany za tokeny. Klucz pozostaje w CLI {0}."
 msgid "A separate profile that shares your skills, plugins, MCP servers, and settings."
 msgstr "Osobny profil dzielący Twoje umiejętności, wtyczki, serwery MCP i ustawienia."
 
+msgid "a session"
+msgstr "sesja"
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "Sesja o coś Cię pyta albo akcja tego planu czeka na Ciebie."
 
@@ -2165,6 +2209,10 @@ msgstr "Aa"
 
 msgid "About"
 msgstr "O nas"
+
+#. placeholder {0}: formatElapsed(now, endsAt)
+msgid "about {0} left"
+msgstr "pozostało około {0}"
 
 msgid "About {displayName}"
 msgstr "{displayName} – informacje"
@@ -2342,6 +2390,9 @@ msgstr "Dodaj filtr"
 
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Dodaj skrypt uruchamiania w Ustawieniach projektu albo oznacz skrypt terminala jako uruchomienie obszaru roboczego."
+
+msgid "Add a note"
+msgstr "Dodaj notatkę"
 
 msgid "Add a project to see GitHub issues."
 msgstr "Dodaj projekt, aby zobaczyć zgłoszenia GitHub."
@@ -2627,8 +2678,8 @@ msgstr "Po"
 msgid "After delay (3s)"
 msgstr "Po opóźnieniu (3 s)"
 
-msgid "after the wait above"
-msgstr "po oczekiwaniu powyżej"
+msgid "After that"
+msgstr "Potem"
 
 msgid "Against base"
 msgstr "Względem bazy"
@@ -2791,9 +2842,6 @@ msgstr "alias:"
 msgid "aliases: {0}"
 msgstr "aliasy: {0}"
 
-msgid "alive"
-msgstr "aktywny"
-
 msgid "Alive"
 msgstr "Żywa"
 
@@ -2853,8 +2901,12 @@ msgstr "Wszystkie funkcje obok siebie"
 msgid "All files exceed the maximum size."
 msgstr "Wszystkie pliki przekraczają maksymalny rozmiar."
 
-msgid "All good"
-msgstr "Wszystko dobrze"
+msgid "all green"
+msgstr "wszystko zielone"
+
+#. placeholder {0}: formatClockTime(nextAt)
+msgid "all green · the voorman merges it in his round of ± {0}"
+msgstr "wszystko zielone · voorman scali to w swojej rundzie ± {0}"
 
 msgid "All hosts"
 msgstr "Wszystkie hosty"
@@ -2897,6 +2949,18 @@ msgstr "Wszystkie otwarte sesje terminala zostaną zabite, a działające usług
 
 msgid "All pages"
 msgstr "Wszystkie strony"
+
+msgid "All phases"
+msgstr "Wszystkie fazy"
+
+msgid "All phases · {count}"
+msgstr "Wszystkie fazy · {count}"
+
+msgid "all plans"
+msgstr "wszystkie plany"
+
+msgid "All plans"
+msgstr "Wszystkie plany"
 
 msgid "All plugins"
 msgstr "Wszystkie wtyczki"
@@ -3264,9 +3328,6 @@ msgstr "Każdy, kto ma link, może to zobaczyć, zalogowany lub nie"
 msgid "anything"
 msgstr "cokolwiek"
 
-msgid "Anything else?"
-msgstr "Coś jeszcze?"
-
 msgid "Anything else? (optional)"
 msgstr "Coś jeszcze? (opcjonalnie)"
 
@@ -3501,9 +3562,6 @@ msgstr "stan na {0}"
 #. placeholder {1}: formatClockTime(asOf.fetchedAt)
 msgid "as on {0} at {1}"
 msgstr "stan na {0}, {1}"
-
-msgid "as soon as you are done"
-msgstr "jak tylko skończysz"
 
 msgid "ascending"
 msgstr "rosnąco"
@@ -3945,6 +4003,9 @@ msgstr "Na podstawie {0} tokenów z ostatnich 30 dni, licząc {1}."
 msgid "Before"
 msgstr "Przed"
 
+msgid "Before the voorman merges"
+msgstr "Zanim voorman scali"
+
 msgid "Behind base"
 msgstr "W tyle za bazą"
 
@@ -3959,6 +4020,9 @@ msgstr "Trwa merge"
 
 msgid "Being repaired"
 msgstr "Trwa naprawa"
+
+msgid "Below is what each one needs."
+msgstr "Poniżej jest to, czego potrzebuje każdy."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Dalej: F5 to nie zapowiedź na najbliższy czas"
@@ -4264,6 +4328,9 @@ msgstr "Dołączony do aplikacji Paradev na tym urządzeniu. Aktualizuje się ra
 msgid "Business plan"
 msgstr "Plan Business"
 
+msgid "busy"
+msgstr "zajęty"
+
 msgid "Button — sizes"
 msgstr "Przycisk — rozmiary"
 
@@ -4567,6 +4634,9 @@ msgstr "Tok rozumowania"
 msgid "Change"
 msgstr "Zmień"
 
+msgid "Change answers"
+msgstr "Zmień odpowiedzi"
+
 msgid "Change avatar"
 msgstr "Zmień awatar"
 
@@ -4732,6 +4802,9 @@ msgstr "Czaty"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "Czaty i zadania potrzebują {agents}. Możesz go zainstalować później w Ustawienia → Agenci albo przy pierwszym czacie."
 
+msgid "check"
+msgstr "kontrola"
+
 msgid "Check"
 msgstr "Kontrola"
 
@@ -4744,8 +4817,8 @@ msgstr "Kontrola {checkName} przeszła w {name}"
 msgid "Check again"
 msgstr "Sprawdź ponownie"
 
-msgid "check failed"
-msgstr "kontrola nieudana"
+msgid "Check failed"
+msgstr "Kontrola nie powiodła się"
 
 msgid "Check for Update"
 msgstr "Sprawdź aktualizację"
@@ -4783,8 +4856,8 @@ msgstr "Sprawdź zasoby"
 msgid "check running"
 msgstr "kontrola trwa"
 
-msgid "check runs or waits"
-msgstr "kontrola trwa lub czeka"
+msgid "Check running"
+msgstr "Kontrola trwa"
 
 msgid "check waits in the queue"
 msgstr "kontrola czeka w kolejce"
@@ -4868,10 +4941,6 @@ msgstr "Punkt kontrolny zapisany w {name}"
 msgid "Checks"
 msgstr "Kontrole"
 
-msgctxt "report section"
-msgid "Checks"
-msgstr "Kontrole"
-
 msgctxt "the tab with the check queue"
 msgid "Checks"
 msgstr "Kontrole"
@@ -4899,9 +4968,6 @@ msgstr "Kontrole pominięte"
 
 msgid "Checks unavailable"
 msgstr "Kontrole niedostępne"
-
-msgid "Choices I made"
-msgstr "Moje decyzje"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "Wybierz konto {pluginLabel}"
@@ -4975,8 +5041,8 @@ msgstr "Wybierz, kiedy Paradev ma Cię powiadamiać."
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "Wybierz, gdzie otwierać agentów uruchamianych z komentarzy, trybu projektowania i Pages."
 
-msgid "Choose who gets the message."
-msgstr "Wybierz, kto dostanie wiadomość."
+msgid "Choose who gets it"
+msgstr "Wybierz, kto to dostanie"
 
 msgid "Choose your default skin tone"
 msgstr "Wybierz domyślny odcień skóry"
@@ -5014,9 +5080,6 @@ msgstr "Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi,
 msgid "Claude is now running in workspace component-showcase."
 msgstr "Claude działa teraz w obszarze roboczym component-showcase."
 
-msgid "clean"
-msgstr "czysto"
-
 msgid "Clean up"
 msgstr "Posprzątaj"
 
@@ -5025,9 +5088,6 @@ msgstr "Uporządkuj nieaktualne TODO…"
 
 msgid "Clean up the workspace"
 msgstr "Posprzątaj przestrzeń roboczą"
-
-msgid "Cleaned up"
-msgstr "Posprzątane"
 
 msgid "Clear"
 msgstr "Przezroczysty"
@@ -5125,6 +5185,9 @@ msgstr "klik"
 
 msgid "Click <0>Import Theme</0> and select the downloaded file."
 msgstr "Kliknij <0>Importuj motyw</0> i wskaż pobrany plik."
+
+msgid "click a number"
+msgstr "kliknij numer"
 
 msgid "Click an element."
 msgstr "Kliknij element."
@@ -5313,6 +5376,9 @@ msgstr "Zamknij obszar roboczy"
 
 msgid "Close your laptop"
 msgstr "Zamknij laptopa"
+
+msgid "closed"
+msgstr "zamknięty"
 
 msgid "Closed"
 msgstr "Zamknięty"
@@ -5551,6 +5617,9 @@ msgstr "Łącz sekwencje takie jak => i !==."
 
 msgid "Come build it with us."
 msgstr "Dołącz do nas."
+
+msgid "Comes in his next round"
+msgstr "Będzie w następnej rundzie"
 
 msgid "Comes with Apple's Command Line Tools."
 msgstr "Jest częścią Command Line Tools od Apple."
@@ -8004,6 +8073,10 @@ msgstr "Szczegóły nie są tu dostępne, ale link nadal się otwiera."
 msgid "Details of {0}"
 msgstr "Szczegóły: {0}"
 
+#. placeholder {0}: phase.n
+msgid "Details of phase {0}"
+msgstr "Szczegóły fazy {0}"
+
 msgid "Details, or @ an issue or pull request"
 msgstr "Szczegóły lub @, aby wskazać issue albo pull request"
 
@@ -8237,6 +8310,9 @@ msgstr "Wykrywanie serwerów deweloperskich w sieci i łączenie się z nimi."
 msgid "Discovery index"
 msgstr "Indeks wykrywania"
 
+msgid "Disk"
+msgstr "Dysk"
+
 msgid "Disk version"
 msgstr "Wersja na dysku"
 
@@ -8320,6 +8396,9 @@ msgstr "Dokumentacja"
 msgid "Does it run on Windows?"
 msgstr "Czy działa w systemie Windows?"
 
+msgid "doing his round"
+msgstr "trwa jego runda"
+
 msgid "Don't allow"
 msgstr "Nie zezwalaj"
 
@@ -8354,6 +8433,10 @@ msgstr "Gotowe — obramowany styl chipa używany przez pasek presetów jest ter
 
 msgid "Done (isShimmering=false)"
 msgstr "Gotowe (isShimmering=false)"
+
+#. placeholder {0}: formatClockTime(endsAt)
+msgid "done ~{0}"
+msgstr "koniec ~{0}"
 
 msgid "Done, not cleaned up"
 msgstr "Gotowe, nieposprzątane"
@@ -8939,6 +9022,9 @@ msgstr "Każda publikacja to wersja"
 msgid "Every run so far found a host online."
 msgstr "Jak dotąd każde uruchomienie znalazło hosta online."
 
+msgid "Every session can go on without you."
+msgstr "Każda sesja może kontynuować bez Ciebie."
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "Każda gwiazdka na <0>{repoSlug}</0>, naniesiona od premiery."
 
@@ -9090,6 +9176,9 @@ msgstr "Wyjaśnij, jak działa to repozytorium…"
 
 msgid "Explain to me how this repository works"
 msgstr "Wyjaśnij mi, jak działa to repozytorium"
+
+msgid "Explanation: {text}"
+msgstr "Wyjaśnienie: {text}"
 
 msgid "Explore"
 msgstr "Odkrywaj"
@@ -9844,9 +9933,6 @@ msgstr "Zakończono"
 msgid "Finished · unread"
 msgstr "Zakończone · nieprzeczytane"
 
-msgid "Finished or further along"
-msgstr "Ukończone lub dalej"
-
 msgid "Finished without an error"
 msgstr "Zakończono bez błędu"
 
@@ -9855,9 +9941,6 @@ msgstr "Kończenie przenoszenia…"
 
 msgid "First page"
 msgstr "Pierwsza strona"
-
-msgid "First this"
-msgstr "Najpierw to"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Pierwszy raz? Włącz logowanie kodem urządzenia w <0>ustawieniach ChatGPT</0>."
@@ -10093,6 +10176,10 @@ msgstr "Klucz obcy"
 msgid "Foreman doubts:"
 msgstr "Brygadzista ma wątpliwości:"
 
+#. placeholder {0}: question.why
+msgid "Foreman doubts: {0}"
+msgstr "Brygadzista ma wątpliwości: {0}"
+
 msgid "Forget {domain}"
 msgstr "Zapomnij {domain}"
 
@@ -10135,9 +10222,6 @@ msgstr "Darmowy"
 
 msgid "Free credits"
 msgstr "Darmowe kredyty"
-
-msgid "Free disk"
-msgstr "Wolny dysk"
 
 msgid "Free for everyone"
 msgstr "Za darmo dla wszystkich"
@@ -10542,6 +10626,9 @@ msgctxt "tab color"
 msgid "Green"
 msgstr "Zielony"
 
+msgid "green, ready to merge"
+msgstr "zielony, gotowy do scalenia"
+
 msgid "Green/Red (Deuteranopia)"
 msgstr "Zielony/czerwony (deuteranopia)"
 
@@ -10628,6 +10715,13 @@ msgstr "Ma niezacommitowane zmiany i niewypchnięte commity"
 
 msgid "Has unpushed commits"
 msgstr "Ma niewypchnięte commity"
+
+msgid "Have it fixed"
+msgstr "Zleć naprawę"
+
+#. placeholder {0}: repair.count
+msgid "Have the red PRs fixed ({0})"
+msgstr "Zleć naprawę czerwonych PR-ów ({0})"
 
 msgid "Head-to-Head Comparisons"
 msgstr "Porównania jeden na jeden"
@@ -11003,6 +11097,9 @@ msgstr "IDE"
 msgid "Identity"
 msgstr "Tożsamość"
 
+msgid "idle"
+msgstr "bezczynny"
+
 msgid "Idle"
 msgstr "Bezczynny"
 
@@ -11175,8 +11272,14 @@ msgstr "w terminalu na tym hoście."
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "W oknie Apple kliknij Instaluj. To potrwa kilka minut, a ta strona odświeży się po zakończeniu."
 
+msgid "in dev"
+msgstr "w dev"
+
 msgid "In dev · acceptance open"
 msgstr "W dev · akceptacja otwarta"
+
+msgid "In dev, acceptance open"
+msgstr "W dev, akceptacja otwarta"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "W zaledwie kilka miesięcy <0>dziesiątki tysięcy inżynierów</0> zaczęło używać Paradev jako głównego IDE, w firmach takich jak Wix, DoorDash czy Netflix."
@@ -11210,9 +11313,6 @@ msgstr "w przeglądzie"
 msgid "In review"
 msgstr "W recenzji"
 
-msgid "In short"
-msgstr "W skrócie"
-
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "W aplikacji {appName} na komputerze otwórz Ustawienia → Dostęp zdalny i włącz „Zezwól na zdalny dostęp do tego urządzenia przez przekaźnik”."
 
@@ -11233,6 +11333,10 @@ msgstr "W aplikacji Paradev otwórz <0>Ustawienia → Wygląd → Motyw</0>."
 
 msgid "in the queue"
 msgstr "w kolejce"
+
+msgctxt "phase"
+msgid "In the queue"
+msgstr "W kolejce"
 
 msgctxt "plan status"
 msgid "In the queue"
@@ -11968,15 +12072,14 @@ msgstr "Ostatnia aktywność agenta {0}"
 msgid "Last agent message"
 msgstr "Ostatnia wiadomość agenta"
 
-#. placeholder {0}: formatElapsed(live.lastChangeAt, now)
-msgid "Last change {0} ago"
-msgstr "Ostatnia zmiana {0} temu"
-
 msgid "Last day of each month"
 msgstr "Ostatni dzień każdego miesiąca"
 
 msgid "Last day of each month at {time}"
 msgstr "Ostatni dzień każdego miesiąca o {time}"
+
+msgid "Last finished"
+msgstr "Ostatnio zakończone"
 
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
@@ -11986,6 +12089,9 @@ msgstr "Ostatnia runda {0}"
 #. placeholder {1}: formatRelativeTime(nextAt, now)
 msgid "Last round {0} · next {1}"
 msgstr "Ostatnia runda {0} · następna {1}"
+
+msgid "Last round {last}"
+msgstr "Ostatnia runda {last}"
 
 msgid "Last run"
 msgstr "Ostatnie uruchomienie"
@@ -12006,7 +12112,7 @@ msgstr "ostatnio widziany {0}"
 msgid "Last seen {lastSeen}"
 msgstr "Ostatnio widziany: {lastSeen}"
 
-#. placeholder {0}: formatCompactRelativeTime(lastAgentEventAt, now)
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last step {0}"
 msgstr "ostatni krok {0}"
 
@@ -12024,6 +12130,10 @@ msgstr "Ostatnia aktualizacja: {lastUpdated}"
 
 msgid "Last used"
 msgstr "Ostatnio używane"
+
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
+msgid "last word {0}"
+msgstr "ostatnie słowo {0}"
 
 msgid "Late 2026"
 msgstr "Koniec 2026"
@@ -12173,10 +12283,6 @@ msgstr "Zleć naprawę"
 
 msgid "Let the agent drive."
 msgstr "Pozwól agentowi działać."
-
-#. placeholder {0}: toRepair.count
-msgid "Let the red PRs be repaired ({0})"
-msgstr "Zleć naprawę czerwonych PR-ów ({0})"
 
 msgid "Let your cloud workspaces reach this host?"
 msgstr "Zezwolić Twoim obszarom roboczym w chmurze na dostęp do tego hosta?"
@@ -12474,12 +12580,12 @@ msgstr "Wyświetlanie listy obszarów roboczych"
 msgid "live"
 msgstr "na żywo"
 
-msgctxt "updates as they happen"
-msgid "live"
-msgstr "na żywo"
-
 msgid "Live"
 msgstr "Na żywo"
+
+#. placeholder {0}: formatRelativeTime(Math.min(live.lastChangeAt, now), now)
+msgid "live · last report {0}"
+msgstr "na żywo · ostatni raport {0}"
 
 msgid "Live · local machine · every 2 s"
 msgstr "Na żywo · maszyna lokalna · co 2 s"
@@ -13047,7 +13153,7 @@ msgstr "Menu"
 msgid "Merge"
 msgstr "Scal"
 
-#. placeholder {0}: formatList(toMerge.numbers.map((n) => `#${n}`))
+#. placeholder {0}: formatList(merge.numbers.map((n) => `#${n}`))
 msgid "Merge {0} now, in this order?"
 msgstr "Zmergować {0} teraz, w tej kolejności?"
 
@@ -13093,7 +13199,7 @@ msgstr "Status scalania w toku"
 msgid "Merge status unknown"
 msgstr "Stan scalania nieznany"
 
-#. placeholder {0}: toMerge.numbers.length
+#. placeholder {0}: merge.numbers.length
 msgid "Merge the green PRs ({0})"
 msgstr "Zmerguj zielone PR-y ({0})"
 
@@ -13114,8 +13220,9 @@ msgstr "Scalone"
 msgid "Merged by {0}"
 msgstr "Scalone przez {0}"
 
-msgid "Merged to dev"
-msgstr "Scalone do dev"
+#. placeholder {0}: report.sections.merged.length
+msgid "Merged to dev · {0}"
+msgstr "Zmergowane do dev · {0}"
 
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "Scalono, ale nie udało się odświeżyć stanu PR. Spróbuj za chwilę"
@@ -13383,6 +13490,9 @@ msgstr "Pasuje więcej niż jedno połączenie {connector}; rozłącz to, które
 
 msgid "More than one Linear account is connected. Disconnect Linear, then connect the account you want."
 msgstr "Połączono więcej niż jedno konto Linear. Rozłącz Linear, a potem połącz konto, którego chcesz używać."
+
+msgid "Morning report from"
+msgstr "Poranny raport od"
 
 msgid "most developers"
 msgstr "większość programistów"
@@ -13830,6 +13940,10 @@ msgstr "Następne pytanie"
 
 msgid "Next Right Sidebar Tab"
 msgstr "Następna karta prawego paska bocznego"
+
+#. placeholder {0}: formatClockTime(round.nextAt)
+msgid "next round ± {0}"
+msgstr "następna runda ± {0}"
 
 #. placeholder {0}: formatClockTime(nextRoundAt)
 msgid "Next round of the voorman: ± {0}"
@@ -14350,9 +14464,6 @@ msgstr "Nie zapisano osoby"
 msgid "No phase of this plan has started yet."
 msgstr "Żadna faza tego planu jeszcze się nie zaczęła."
 
-msgid "No plan reported"
-msgstr "Brak zgłoszonego planu"
-
 msgid "No plugins available yet."
 msgstr "Brak dostępnych wtyczek."
 
@@ -14483,11 +14594,20 @@ msgstr "Brak zapisanych obszarów roboczych"
 msgid "No screenshots yet"
 msgstr "Brak zrzutów ekranu"
 
+msgid "No session any more."
+msgstr "Już brak sesji."
+
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "Żadna sesja tego planu nie działa, a voormana nie ma."
 
+msgid "No session repairs it yet."
+msgstr "Jeszcze żadna sesja tego nie naprawia."
+
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "Żadna sesja nie pracuje nad tym planem, a voormana nie ma. Najpierw uruchom sesję."
+
+msgid "No session yet."
+msgstr "Jeszcze brak sesji."
 
 msgid "No sessions"
 msgstr "Brak sesji"
@@ -14578,9 +14698,6 @@ msgstr "Brak aktualizacji"
 
 msgid "No updates yet."
 msgstr "Brak aktualizacji."
-
-msgid "no upstream"
-msgstr "brak upstreamu"
 
 msgid "No usage in this range."
 msgstr "Brak zużycia w tym zakresie."
@@ -14687,9 +14804,6 @@ msgstr "Nikt przez to nie przegląda inaczej."
 msgid "Nobody works on it right now, but the plan or its sessions had word in the last two days."
 msgstr "Nikt teraz nad nim nie pracuje, ale plan lub jego sesje dały znać w ciągu ostatnich dwóch dni."
 
-msgid "none"
-msgstr "brak"
-
 msgid "None"
 msgstr "Brak"
 
@@ -14698,9 +14812,6 @@ msgstr "Żaden z plików tej tury nie ma tu zmian"
 
 msgid "None selected"
 msgstr "Nic nie wybrano"
-
-msgid "none yet"
-msgstr "jeszcze brak"
 
 msgid "None yet. Give it GitHub, Linear, Gmail or others to work with your accounts."
 msgstr "Jeszcze żadnych. Daj mu GitHub, Linear, Gmail lub inne, aby pracował na Twoich kontach."
@@ -14811,9 +14922,6 @@ msgstr "niedostępny"
 msgid "not read yet"
 msgstr "jeszcze nie odczytany"
 
-msgid "not readable"
-msgstr "nie można odczytać"
-
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Brak zdarzeń: Microsoft Graph odrzucił subskrypcje powiadomień. Sprawdź zgodę administratora i zatwierdzenie chronionych API, a potem połącz ponownie."
 
@@ -14864,6 +14972,9 @@ msgctxt "agent status"
 msgid "Not updating"
 msgstr "Brak aktualizacji"
 
+msgid "not yet: {reason}"
+msgstr "jeszcze nie: {reason}"
+
 msgid "Not yet. It runs on macOS and Linux. Windows users can join the waitlist from the download button."
 msgstr "Jeszcze nie. Działa na macOS i Linuksie. Użytkownicy Windows mogą zapisać się na listę oczekujących przez przycisk pobierania."
 
@@ -14878,9 +14989,6 @@ msgstr "Notatka dla sesji (opcjonalnie)"
 
 msgid "Notes"
 msgstr "Notatki"
-
-msgid "Nothing"
-msgstr "Nic"
 
 msgid "Nothing finished yet."
 msgstr "Nic jeszcze nie ukończono."
@@ -14897,6 +15005,9 @@ msgstr "Nic nie działa. Zarchiwizuj go i utwórz nowy."
 msgid "Nothing lives at {pathname}."
 msgstr "Pod {pathname} nic nie ma."
 
+msgid "Nothing moves now."
+msgstr "Teraz nic się nie rusza."
+
 msgid "Nothing needs a retry"
 msgstr "Nic nie wymaga ponowienia"
 
@@ -14912,6 +15023,9 @@ msgstr "Nic tu nie działa ani nie czeka."
 msgid "Nothing to connect: it works on its own."
 msgstr "Nic do połączenia: działa samodzielnie."
 
+msgid "Nothing to do for this plan now."
+msgstr "Teraz nie trzeba nic robić dla tego planu."
+
 msgid "Nothing to do in this chat yet."
 msgstr "W tym czacie nie ma jeszcze nic do zrobienia."
 
@@ -14921,11 +15035,14 @@ msgstr "Nie ma nic do zrobienia. Dodaj zadanie z menu plus w dowolnym czacie."
 msgid "Nothing to open yet. Send a message first."
 msgstr "Nie ma jeszcze czego otworzyć. Najpierw wyślij wiadomość."
 
+msgid "Nothing to report."
+msgstr "Nic do zgłoszenia."
+
+msgid "Nothing waits on you"
+msgstr "Nic nie czeka na Ciebie"
+
 msgid "Nothing waits on you in this plan."
 msgstr "W tym planie nic na Ciebie nie czeka."
-
-msgid "Nothing waits on you."
-msgstr "Nic na Ciebie nie czeka."
 
 msgid "Nothing was missed"
 msgstr "Nic nie zostało pominięte"
@@ -15034,10 +15151,6 @@ msgstr "OK"
 msgid "On"
 msgstr "Wł."
 
-msgctxt "where the work of a plan is"
-msgid "On"
-msgstr "Na"
-
 msgid "on {offScopeHostName}, won't run here"
 msgstr "na {offScopeHostName}, nie uruchomi się tutaj"
 
@@ -15064,9 +15177,6 @@ msgstr "przy prośbie o przegląd"
 
 msgid "on the board"
 msgstr "na tablicy"
-
-msgid "on the test server"
-msgstr "na serwerze testowym"
 
 msgid "On the test server"
 msgstr "Na serwerze testowym"
@@ -15284,6 +15394,9 @@ msgstr "Tylko autor wątku lub właściciel strony może go usunąć"
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Chcesz tylko usunąć go z paska bocznego? Ukryj go. Nikogo innego to nie dotyczy."
 
+msgid "Only what moves"
+msgstr "Tylko to, co się rusza"
+
 msgid "Only you"
 msgstr "Tylko Ty"
 
@@ -15301,6 +15414,10 @@ msgstr "Tylko ty. Członkowie zespołu przekierowują własne."
 
 msgid "open"
 msgstr "otwórz"
+
+msgctxt "phase not started"
+msgid "open"
+msgstr "otwarta"
 
 msgid "Open"
 msgstr "Otwórz"
@@ -15634,6 +15751,9 @@ msgstr "Otwórz stronę w domyślnej przeglądarce"
 msgid "Open pages and reply to comments from the Paradev app on iPhone, iPad, and Android."
 msgstr "Otwieraj strony i odpowiadaj na komentarze w aplikacji Paradev na iPhonie, iPadzie i Androidzie."
 
+msgid "Open plan"
+msgstr "Otwórz plan"
+
 msgid "Open PR"
 msgstr "Otwórz PR"
 
@@ -15649,6 +15769,10 @@ msgstr "Otwórz projekt"
 
 msgid "Open Projects"
 msgstr "Otwórz projekty"
+
+#. placeholder {0}: openPullRequests.length
+msgid "Open PRs · {0}"
+msgstr "Otwarte PR-y · {0}"
 
 msgid "Open pull request"
 msgstr "Otwórz pull request"
@@ -16581,27 +16705,47 @@ msgstr "Faza"
 msgid "phase {0}"
 msgstr "faza {0}"
 
-#. placeholder {0}: phase.n
-msgid "Phase {0}"
-msgstr "Faza {0}"
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "phase {0} · {1}"
+msgstr "faza {0} · {1}"
 
 #. placeholder {0}: phase.n
-#. placeholder {0}: step.phase.n
 #. placeholder {1}: phase.title
-#. placeholder {1}: step.phase.title
 msgid "Phase {0} · {1}"
 msgstr "Faza {0} · {1}"
 
-#. placeholder {0}: phase.current
-#. placeholder {1}: phase.total
-msgid "phase {0}/{1}"
-msgstr "faza {0}/{1}"
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check failed"
+msgstr "Faza {0}: kontrola nie powiodła się"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check running"
+msgstr "Faza {0}: kontrola trwa"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting for merge"
+msgstr "Faza {0}: czeka na merge"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting on you"
+msgstr "Faza {0}: czeka na Ciebie"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: working now"
+msgstr "Faza {0}: teraz w pracy"
 
 msgid "Phase {n}: {reason}"
 msgstr "Faza {n}: {reason}"
 
+msgid "Phase {n}: {title}, {label}"
+msgstr "Faza {n}: {title}, {label}"
+
 msgid "phase {phase}"
 msgstr "etap {phase}"
+
+msgid "phase {phase} · {time}"
+msgstr "faza {phase} · {time}"
 
 msgid "Phases"
 msgstr "Fazy"
@@ -16750,12 +16894,6 @@ msgstr "Plan {title} ({key}) jest gotowy. Sprawdź, czy przestrzeń robocza {wor
 
 msgid "Plan {title}: phase {n} done"
 msgstr "Plan {title}: faza {n} ukończona"
-
-msgid "Plan and step come from the status file the agent keeps, checks from the test server scripts, the worktree from git."
-msgstr "Plan i krok pochodzą z pliku statusu prowadzonego przez agenta, kontrole ze skryptów serwera testowego, a worktree z gita."
-
-msgid "Plan done"
-msgstr "Plan zakończony"
 
 msgid "Plan it with the voorman"
 msgstr "Zaplanuj z voormanem"
@@ -16918,6 +17056,10 @@ msgstr "PR"
 msgid "PR {position} of {size} · targets {base}"
 msgstr "PR {position} z {size} · do {base}"
 
+#. placeholder {0}: pr.number
+msgid "PR #{0}"
+msgstr "PR #{0}"
+
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -16956,6 +17098,9 @@ msgstr "URL PR"
 
 msgid "PR URL must match {repoMismatch}."
 msgstr "URL PR musi pasować do {repoMismatch}."
+
+msgid "PR without check"
+msgstr "PR bez kontroli"
 
 msgid "Prediction progress"
 msgstr "Postęp prognozy"
@@ -17388,6 +17533,9 @@ msgstr "Pull requesty"
 msgid "Pull requests above it will remain open and GitHub will retarget them."
 msgstr "Pull requesty powyżej pozostaną otwarte, a GitHub zmieni ich gałąź docelową."
 
+msgid "Pull requests without a phase"
+msgstr "Pull requesty bez fazy"
+
 msgid "Pull requests, comments and pushes from Paradev are made as you."
 msgstr "Pull requesty, komentarze i pushe z Paradev są wykonywane w Twoim imieniu."
 
@@ -17538,8 +17686,20 @@ msgstr "bezczynny"
 msgid "Quiet"
 msgstr "Cicha"
 
+msgctxt "phase"
+msgid "Quiet"
+msgstr "Bezczynna"
+
 #. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
 msgid "quiet for {0}"
+msgstr "bezczynny od {0}"
+
+#. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
+msgid "Quiet for {0}"
+msgstr "Bezczynny od {0}"
+
+#. placeholder {0}: formatClockTime(at)
+msgid "quiet since {0}"
 msgstr "bezczynny od {0}"
 
 msgid "Quit"
@@ -17609,9 +17769,6 @@ msgstr "Limity użycia"
 
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "Sięgnij po tego Maca z dowolnego miejsca przez przekaźnik Paradev albo uruchom obszary robocze w chmurze. Połącz się z dowolnego klienta."
-
-msgid "reachable"
-msgstr "dostępny"
 
 msgid "Reached"
 msgstr "Osiągnięto"
@@ -17807,9 +17964,6 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Gotowy"
 
-msgid "Ready for a release"
-msgstr "Gotowe do wydania"
-
 msgid "Ready for review"
 msgstr "Gotowe do przeglądu"
 
@@ -17890,9 +18044,6 @@ msgstr "Ostatnie prompty"
 msgid "Recently deleted"
 msgstr "Ostatnio usunięte"
 
-msgid "Recently finished"
-msgstr "Ostatnio zakończone"
-
 msgid "Recently Shipped"
 msgstr "Ostatnio wydane"
 
@@ -17937,6 +18088,9 @@ msgstr "Ponowne łączenie… rozmowa zostaje zachowana."
 
 msgid "Recording"
 msgstr "Nagrywanie"
+
+msgid "red"
+msgstr "czerwony"
 
 msgid "Red"
 msgstr "Czerwony"
@@ -18427,10 +18581,6 @@ msgstr "Zgłoś tę stronę"
 
 msgid "Reported"
 msgstr "Zgłoszono"
-
-#. placeholder {0}: formatRelativeTime(Date.parse(updatedAt), now)
-msgid "reported {0}"
-msgstr "zgłoszono {0}"
 
 msgid "Reporting is briefly unavailable. Try again shortly."
 msgstr "Zgłaszanie jest chwilowo niedostępne. Spróbuj ponownie za chwilę."
@@ -19183,6 +19333,10 @@ msgstr "Uruchamianie teraz"
 
 msgid "Running…"
 msgstr "Trwa…"
+
+#. placeholder {0}: formatList(computer.can)
+msgid "runs {0}"
+msgstr "wykonuje {0}"
 
 msgid "Runs a local command on your machine"
 msgstr "Uruchamia lokalne polecenie na Twojej maszynie"
@@ -20090,18 +20244,12 @@ msgstr "Migawki sesji i cofanie"
 msgid "Session status"
 msgstr "Stan sesji"
 
-msgid "sessions"
-msgstr "sesje"
-
 msgid "Sessions"
 msgstr "Sesje"
 
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "Sesje · top {0} wg kosztu"
-
-msgid "Sessions without a plan"
-msgstr "Sesje bez planu"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -20507,11 +20655,17 @@ msgstr "Pokaż następną kartę w prawym pasku bocznym bez przenoszenia fokusu"
 msgid "Show the previous tab in the right sidebar without moving focus"
 msgstr "Pokaż poprzednią kartę w prawym pasku bocznym bez przenoszenia fokusu"
 
+msgid "Show the queue"
+msgstr "Pokaż kolejkę"
+
 msgid "Show the sidebar button that links to Mobile, Cloud, the CLI and Self-hosted."
 msgstr "Pokaż na pasku bocznym przycisk z linkami do sekcji Mobile, Chmura, CLI i Własny hosting."
 
 msgid "Show the triggering payload"
 msgstr "Pokaż ładunek wyzwalający"
+
+msgid "Show them"
+msgstr "Pokaż je"
 
 msgid "Show translation"
 msgstr "Pokaż tłumaczenie"
@@ -20959,6 +21113,9 @@ msgstr "Coś innego? Dodaj tutaj"
 msgid "Something else? Type your own answer"
 msgstr "Coś innego? Wpisz własną odpowiedź"
 
+msgid "Something for the voorman?"
+msgstr "Coś dla voormana?"
+
 msgid "Something went wrong"
 msgstr "Coś poszło nie tak"
 
@@ -21212,8 +21369,9 @@ msgstr "Start"
 msgid "Start {0} now"
 msgstr "Uruchom {0} teraz"
 
-msgid "start ~{startClock} · done ~{endClock}"
-msgstr "start ~{startClock} · koniec ~{endClock}"
+#. placeholder {0}: formatClockTime(startsAt)
+msgid "start ~{0}"
+msgstr "start ~{0}"
 
 msgid "Start a conversation to see messages here"
 msgstr "Rozpocznij rozmowę, aby zobaczyć tu wiadomości"
@@ -21391,9 +21549,6 @@ msgstr "Status"
 msgid "Status changed"
 msgstr "Zmiana statusu"
 
-msgid "Status file not readable"
-msgstr "Nie można odczytać pliku statusu"
-
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "Stan: {0}"
@@ -21493,9 +21648,6 @@ msgstr "Zatrzymano przez limit użycia"
 
 msgid "Stopped moving {name}"
 msgstr "Zatrzymano przenoszenie {name}"
-
-msgid "stopped with an error"
-msgstr "zatrzymana z błędem"
 
 #. placeholder {0}: runResult.exitCode
 msgid "Stopped with error {0}"
@@ -22023,9 +22175,6 @@ msgstr "Terminal"
 msgid "terminal {n}"
 msgstr "terminal {n}"
 
-msgid "terminal {terminalNumber}"
-msgstr "terminal {terminalNumber}"
-
 msgid "Terminal agent launch configuration"
 msgstr "Konfiguracja uruchamiania agenta terminalowego"
 
@@ -22102,9 +22251,6 @@ msgstr "Poproszono voormana o test {0}."
 
 msgid "Test current version ({short})"
 msgstr "Przetestuj bieżącą wersję ({short})"
-
-msgid "Test server"
-msgstr "Serwer testowy"
 
 msgid "test the signup flow on my dev server"
 msgstr "przetestuj proces rejestracji na moim serwerze deweloperskim"
@@ -22264,7 +22410,6 @@ msgid "The chat stays as it is. Files edited since this turn, by anyone, are lef
 msgstr "Czat zostaje bez zmian. Pliki edytowane od tej tury przez kogokolwiek pozostają nietknięte i są wymienione."
 
 #. placeholder {0}: check.name
-#. placeholder {0}: stale.name
 msgid "The check {0} has said running for {quietFor} without word. Fetch its result and write the new state."
 msgstr "Kontrola {0} od {quietFor} figuruje jako trwająca bez wieści. Pobierz jej wynik i zapisz nowy stan."
 
@@ -22542,12 +22687,6 @@ msgstr "Nazwa jest widoczna na pasku bocznym."
 msgid "The network connection changed"
 msgstr "Połączenie sieciowe się zmieniło"
 
-msgid "The next release"
-msgstr "Następne wydanie"
-
-msgid "The night"
-msgstr "Noc"
-
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Otwartoźródłowy obszar roboczy dla Claude Code, Codex i dowolnego agenta. Lokalnie lub w chmurze."
 
@@ -22686,6 +22825,9 @@ msgstr "Samojezdna fabryka oprogramowania"
 msgid "The server could not be found"
 msgstr "Nie znaleziono serwera"
 
+msgid "The session asks you something"
+msgstr "Sesja o coś Cię pyta"
+
 msgid "The session is quiet"
 msgstr "Sesja milczy"
 
@@ -22777,6 +22919,9 @@ msgstr "Voorman nie przetestował ponownie: {0}"
 
 msgid "The voorman did not test again."
 msgstr "Voorman nie przetestował ponownie."
+
+msgid "The voorman divides phases over sessions and merges green PRs. Why he starts nothing for a plan, you see in that plan."
+msgstr "Voorman rozdziela fazy między sesje i scala zielone PR-y. Dlaczego nie zaczyna niczego dla planu, zobaczysz w tym planie."
 
 msgid "The voorman has not written a round yet"
 msgstr "Voorman nie zapisał jeszcze rundy"
@@ -23439,6 +23584,10 @@ msgstr "Tytuł"
 msgid "To"
 msgstr "Do"
 
+msgctxt "message recipient"
+msgid "To"
+msgstr "Do"
+
 msgid "to {name}"
 msgstr "do {name}"
 
@@ -23454,9 +23603,6 @@ msgstr "Aby wznowić inną rozmowę z agentem, uruchom to w jej folderze:"
 
 msgid "To show its queue, the project runs these commands from its main checkout, with your own keys. They run every few seconds while this tab is open. When a command changes, you are asked again."
 msgstr "Aby pokazać kolejkę, projekt uruchamia te polecenia ze swojego głównego checkoutu, z twoimi kluczami. Działają co kilka sekund, gdy ta karta jest otwarta. Gdy polecenie się zmieni, zapytamy ponownie."
-
-msgid "To:"
-msgstr "Do:"
 
 msgid "Toast (Sonner)"
 msgstr "Toast (Sonner)"
@@ -24238,9 +24384,6 @@ msgstr "Zaktualizowano {date}"
 msgid "Updated {key}"
 msgstr "Zaktualizowano {key}"
 
-msgid "updated {updated}"
-msgstr "zaktualizowano {updated}"
-
 msgid "Updated {updatedRelative}"
 msgstr "Zaktualizowano {updatedRelative}"
 
@@ -24262,9 +24405,6 @@ msgstr "Zaktualizowano obszar roboczy"
 
 msgid "Updates"
 msgstr "Aktualizacje"
-
-msgid "Updates as soon as a session writes"
-msgstr "Odświeża się, gdy tylko sesja coś zapisze"
 
 msgctxt "Paradev tool"
 msgid "Updating automation"
@@ -24700,8 +24840,14 @@ msgstr "VoiceOver"
 msgid "Volume"
 msgstr "Głośność"
 
+msgid "voorman"
+msgstr "voorman"
+
 msgid "Voorman"
 msgstr "Voorman"
+
+msgid "Voorman's choices"
+msgstr "Wybory voormana"
 
 msgid "VS Code"
 msgstr "VS Code"
@@ -24724,6 +24870,9 @@ msgstr "czekamy na {0} i {1}…"
 msgid "Waiting for {name}…"
 msgstr "Oczekiwanie na {name}…"
 
+msgid "Waiting for a check"
+msgstr "Czeka na kontrolę"
+
 msgid "Waiting for a free slot…"
 msgstr "Oczekiwanie na wolne miejsce…"
 
@@ -24745,6 +24894,9 @@ msgstr "Czekam na GitHub…"
 msgid "Waiting for it to connect…"
 msgstr "Oczekiwanie na połączenie…"
 
+msgid "waiting for merge"
+msgstr "czeka na merge"
+
 msgid "Waiting for Review"
 msgstr "Oczekiwanie na przegląd"
 
@@ -24760,9 +24912,6 @@ msgstr "Czeka na Twoją odpowiedź"
 msgid "Waiting for your input"
 msgstr "Czeka na Twoją odpowiedź"
 
-msgid "Waiting on"
-msgstr "Czeka na"
-
 msgid "Waiting on background work"
 msgstr "Oczekiwanie na zadania w tle"
 
@@ -24771,6 +24920,13 @@ msgstr "czeka na Ciebie"
 
 msgid "Waiting on you"
 msgstr "Czeka na Ciebie"
+
+#. placeholder {0}: waiting.length
+msgid "Waiting on you · {0}"
+msgstr "Czeka na Ciebie · {0}"
+
+msgid "Waiting on you · {waiting}"
+msgstr "Czeka na Ciebie · {waiting}"
 
 msgid "Waits for “{title}”"
 msgstr "Czeka na „{title}”"
@@ -24800,11 +24956,7 @@ msgstr "Czeka na kontrolę PR #{pr}"
 msgid "Waits for the review of PR #{pr}"
 msgstr "Czeka na przegląd PR #{pr}"
 
-msgid "waits for you"
-msgstr "czeka na ciebie"
-
 #. placeholder {0}: action.waitsFor
-#. placeholder {0}: step.label
 msgid "Waits for: {0}"
 msgstr "Czeka na: {0}"
 
@@ -24998,6 +25150,9 @@ msgstr "Co mówią pierwsi użytkownicy"
 msgid "What general access allows"
 msgstr "Na co pozwala dostęp ogólny"
 
+msgid "What happened"
+msgstr "Co się stało"
+
 msgid "What happens to my Conductor Cloud data?"
 msgstr "Co stanie się z moimi danymi w Conductor Cloud?"
 
@@ -25012,6 +25167,9 @@ msgstr "Co jeśli mój Mac jest offline, gdy zadziała wyzwalacz?"
 
 msgid "What is a workspace?"
 msgstr "Czym jest obszar roboczy?"
+
+msgid "What is needed"
+msgstr "Co jest potrzebne"
 
 msgid "What is Paradev Enterprise?"
 msgstr "Czym jest Paradev Enterprise?"
@@ -25037,11 +25195,11 @@ msgstr "To, co zapisał, aby pamiętać."
 msgid "What it is for and how to work. It follows these in every chat."
 msgstr "Do czego służy i jak ma pracować. Stosuje się do tego na każdym czacie."
 
+msgid "What moves · {count}"
+msgstr "Co się rusza · {count}"
+
 msgid "What needs doing"
 msgstr "Co trzeba zrobić"
-
-msgid "What now"
-msgstr "Co teraz"
 
 msgid "What platforms does Paradev run on?"
 msgstr "Na jakich platformach działa Paradev?"
@@ -25061,9 +25219,6 @@ msgstr "Co ma pokazywać strona?"
 msgid "What should we build next?"
 msgstr "Co budujemy dalej?"
 
-msgid "What still has to happen"
-msgstr "Co jeszcze musi się wydarzyć"
-
 msgid "What teams automate"
 msgstr "Co automatyzują zespoły"
 
@@ -25075,6 +25230,13 @@ msgstr "To, czego dotyczyły, nie znajduje się już na stronie, więc nie mają
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Co uruchamiają kompilacje i obszary robocze w chmurze tego środowiska. Bez niej chmura czyta .paradev/config.toml głównego repozytorium."
+
+msgid "What was red · {redLabel}"
+msgstr "Co było czerwone · {redLabel}"
+
+#. placeholder {0}: formatClockTime(redAt)
+msgid "What was red · {redLabel}, {0}"
+msgstr "Co było czerwone · {redLabel}, {0}"
 
 msgid "What we believe"
 msgstr "W co wierzymy"
@@ -25090,9 +25252,6 @@ msgstr "Co wydaliśmy"
 
 msgid "What would you like to know?"
 msgstr "Czego chcesz się dowiedzieć?"
-
-msgid "What you do"
-msgstr "Co robisz Ty"
 
 msgid "What you get"
 msgstr "Co dostajesz"
@@ -25144,9 +25303,6 @@ msgstr "Tu są poważne zespoły"
 
 msgid "Where the industry is, honestly"
 msgstr "Gdzie naprawdę jest branża"
-
-msgid "Where the plans stand"
-msgstr "Stan planów"
 
 msgid "Where the repository and new worktrees live on this host."
 msgstr "Gdzie na tym hoście znajduje się repozytorium i nowe worktree."
@@ -25277,8 +25433,8 @@ msgstr "Pracuje od {0} min {1} s"
 msgid "Working for {seconds}s"
 msgstr "Pracuje od {seconds} s"
 
-msgid "Working on"
-msgstr "Pracuje nad"
+msgid "Working now"
+msgstr "Teraz w pracy"
 
 msgid "Working…"
 msgstr "Pracuje…"
@@ -25288,9 +25444,6 @@ msgstr "Działa w"
 
 msgid "Works in every agent"
 msgstr "Działa w każdym agencie"
-
-msgid "works on it now"
-msgstr "pracuje nad tym teraz"
 
 msgid "Works when environments are clean. Environments are rarely clean."
 msgstr "Działa, gdy środowiska są czyste. Środowiska rzadko są czyste."

@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@superset/ui/tabs";
 import type { ReactNode } from "react";
 import type { OverviewView } from "../../../../../../types";
+import { TabCount } from "./components/TabCount";
 
 interface ForYouTabsProps {
 	view: OverviewView;
@@ -15,6 +16,12 @@ interface ForYouTabsProps {
 	/** The reports sessions wrote; without one the tab stays away. */
 	report?: { unread: boolean; content: ReactNode };
 }
+
+const LIST_CLASS =
+	"h-auto w-fit max-w-full justify-start gap-1 overflow-x-auto rounded-[10px] bg-border/70 p-1";
+
+const TRIGGER_CLASS =
+	"h-[30px] flex-none gap-1.5 rounded-[7px] border-0 px-3 font-semibold text-muted-foreground hover:text-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm dark:data-[state=active]:bg-card";
 
 const VIEWS: readonly OverviewView[] = [
 	"plans",
@@ -51,31 +58,23 @@ export function ForYouTabs({
 			}}
 			className="gap-3"
 		>
-			<TabsList>
-				<TabsTrigger value="plans" className="px-3">
+			<TabsList className={LIST_CLASS}>
+				<TabsTrigger value="plans" className={TRIGGER_CLASS}>
 					<Trans>Plans</Trans>
-					<span className="text-xs tabular-nums text-muted-foreground">
-						{planCount}
-					</span>
+					<TabCount value={planCount} />
 				</TabsTrigger>
-				<TabsTrigger value="sessions" className="px-3">
+				<TabsTrigger value="sessions" className={TRIGGER_CLASS}>
 					<Trans>Sessions</Trans>
-					<span className="text-xs tabular-nums text-muted-foreground">
-						{sessionCount}
-					</span>
+					<TabCount value={sessionCount} />
 				</TabsTrigger>
 				{checks && (
-					<TabsTrigger value="checks" className="px-3">
+					<TabsTrigger value="checks" className={TRIGGER_CLASS}>
 						<Trans context="the tab with the check queue">Checks</Trans>
-						{checks.count !== null && (
-							<span className="text-xs tabular-nums text-muted-foreground">
-								{checks.count}
-							</span>
-						)}
+						{checks.count !== null && <TabCount value={checks.count} />}
 					</TabsTrigger>
 				)}
 				{report && (
-					<TabsTrigger value="report" className="px-3">
+					<TabsTrigger value="report" className={TRIGGER_CLASS}>
 						<Trans context="the tab with the morning report">Report</Trans>
 						{report.unread && (
 							<span

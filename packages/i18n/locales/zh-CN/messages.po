@@ -205,17 +205,12 @@ msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {#项登录信息} other {#项登录信息}}"
 
 #. placeholder {0}: action.minutes
-#. placeholder {0}: step.action.minutes
 msgid "{0, plural, one {# minute} other {# minutes}}"
 msgstr "{0, plural, one {#分钟} other {#分钟}}"
 
 #. placeholder {0}: counts.input
 msgid "{0, plural, one {# needs input} other {# need input}}"
 msgstr "{0, plural, one {#个需要输入} other {#个需要输入}}"
-
-#. placeholder {0}: model.quickCount
-msgid "{0, plural, one {# of them takes ten minutes or less.} other {# of them take ten minutes or less.}}"
-msgstr "{0, plural, one {其中 # 项用时不超过十分钟。} other {其中 # 项用时不超过十分钟。}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -231,9 +226,9 @@ msgstr "{0, plural, one {#项待处理} other {#项待处理}}"
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, other {# 人}}"
 
-#. placeholder {0}: donePhases.length
-msgid "{0, plural, one {# phase done} other {# phases done}}"
-msgstr "{0, plural, one {#个阶段已完成} other {#个阶段已完成}}"
+#. placeholder {0}: greenNumbers.length
+msgid "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
+msgstr "{0, plural, one {# 个 PR 为绿色且可以合并：} other {# 个 PR 为绿色且可以合并：}}"
 
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# project selected.} other {# projects selected.}}"
@@ -296,6 +291,10 @@ msgstr "{0, plural, one {#个会话运行中} other {#个会话运行中}}"
 msgid "{0, plural, one {# session working} other {# sessions working}}"
 msgstr "{0, plural, other {# 个会话正在工作}}"
 
+#. placeholder {0}: group.rows.length
+msgid "{0, plural, one {# session} other {# sessions}}"
+msgstr "{0, plural, one {# 个会话} other {# 个会话}}"
+
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {#项已跳过} other {#项已跳过}}"
@@ -319,10 +318,6 @@ msgstr "{0, plural, other {# 个终端正在运行}}"
 #. placeholder {0}: next.count
 msgid "{0, plural, one {# thing for you} other {# things for you}}"
 msgstr "{0, plural, one {#项适用于你} other {#项适用于你}}"
-
-#. placeholder {0}: model.waitingCount
-msgid "{0, plural, one {# thing waits on you} other {# things wait on you}}"
-msgstr "{0, plural, one {#项正在等你} other {#项正在等你}}"
 
 #. placeholder {0}: row.worktree.uncommitted
 msgid "{0, plural, one {# uncommitted file} other {# uncommitted files}}"
@@ -403,10 +398,6 @@ msgstr "{0, plural, one {差异已截断 — 主机上还有#行} other {差异�
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {关闭#个端口失败} other {关闭#个端口失败}}"
 
-#. placeholder {0}: model.waitingPlanCount
-msgid "{0, plural, one {in # plan} other {in # plans}}"
-msgstr "{0, plural, one {在#个计划中} other {在#个计划中}}"
-
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {其中 # 个自动化将移到“无分组”。自动化本身会保留。} other {其中 # 个自动化将移到“无分组”。自动化本身会保留。}}"
@@ -430,6 +421,12 @@ msgstr "{0, plural, other {已暂停 # 个自动化。}}"
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Pauses # automation} other {Pauses # automations}}"
 msgstr "{0, plural, other {暂停 # 个自动化}}"
+
+#. placeholder {0}: pr.phases.length
+#. placeholder {1}: formatList(pr.phases.map(String))
+#. placeholder {2}: formatList(pr.phases.map(String))
+msgid "{0, plural, one {phase {1}} other {phases {2}}}"
+msgstr "{0, plural, one {阶段 {1}} other {阶段 {2}}}"
 
 #. placeholder {0}: pr.phases.length
 msgid "{0, plural, one {phase {list}} other {phases {list}}}"
@@ -509,10 +506,6 @@ msgstr "{0} 分支"
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0}还不能用这种方式登录。"
 
-#. placeholder {0}: worktree.uncommitted
-msgid "{0} changed"
-msgstr "{0} 项更改"
-
 #. placeholder {0}: formatNumber(participants)
 msgid "{0} developers are ranked by agent usage. Your last 30 days are already counted, just hidden. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "已有{0}位开发者按agent用量排名。你最近30天的数据已计入，只是尚未公开。仅包含token数量和模型名称，不含仓库名、文件路径或提示词。"
@@ -539,6 +532,10 @@ msgstr "{0}，尾号{1}"
 #. placeholder {0}: collisions.length
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}中已存在{0}个文件。是否要替换它们？"
+
+#. placeholder {0}: gigabytes(metrics.diskFreeBytes)
+msgid "{0} free"
+msgstr "可用 {0}"
 
 #. placeholder {0}: target.name
 msgid "{0} has no running agent any more"
@@ -618,10 +615,6 @@ msgstr "可用内存 {0}，{2} 个核心上的负载为 {1}"
 msgid "{0} more. Refine your search"
 msgstr "还有{0}个。请细化搜索"
 
-#. placeholder {0}: worktree.unpushed
-msgid "{0} not pushed"
-msgstr "{0} 项未推送"
-
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -637,6 +630,11 @@ msgstr "{1}项检查中有{0}项失败"
 #. placeholder {1}: summary.relevantChecks.length
 msgid "{0} of {1} checks running"
 msgstr "{1}项检查中有{0}项在运行"
+
+#. placeholder {0}: model.doneCount
+#. placeholder {1}: model.phases.length
+msgid "{0} of {1} done"
+msgstr "{1} 个中已完成 {0} 个"
 
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
@@ -659,6 +657,10 @@ msgstr "{0}选项"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0}个项目"
+
+#. placeholder {0}: failure.task ?? failure.name
+msgid "{0} red"
+msgstr "{0} 个红色"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -721,10 +723,6 @@ msgstr "{0} 在第 {1} 回合获胜"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1} 回合结束，{0} 以伤害判定获胜"
-
-#. placeholder {0}: step.phase.sessionName
-msgid "{0} works on it"
-msgstr "{0} 正在处理"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -983,14 +981,14 @@ msgstr "{count, plural, one {#个文件} other {#个文件}}"
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {另外 # 项}}"
 
+msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
+msgstr "{count, plural, one {# 个 PR 进入了 dev：} other {# 个 PR 进入了 dev：}}"
+
 msgid "{count, plural, one {# question} other {# questions}}"
 msgstr "{count, plural, one {# 个问题} other {# 个问题}}"
 
 msgid "{count, plural, one {# search} other {# searches}}"
 msgstr "{count, plural, one {#次搜索} other {#次搜索}}"
-
-msgid "{count, plural, one {# session} other {# sessions}}"
-msgstr "{count, plural, one {# 个会话} other {# 个会话}}"
 
 msgid "{count, plural, one {# step} other {# steps}}"
 msgstr "{count, plural, other {# 个步骤}}"
@@ -1144,6 +1142,16 @@ msgstr "{devName} 在那时开始"
 
 msgid "{distance} ago"
 msgstr "{distance}前"
+
+msgid "{done} done · {notStarted} not started"
+msgstr "{done} 完成 · {notStarted} 未开始"
+
+#. placeholder {0}: phases.length
+msgid "{done} of {0} phases done"
+msgstr "{0} 个阶段中已完成 {done} 个"
+
+msgid "{done} of {total} done"
+msgstr "{total} 个中已完成 {done} 个"
 
 msgid "{done} of {total} phases done"
 msgstr "已完成 {done}/{total} 个阶段"
@@ -1300,6 +1308,9 @@ msgstr "{0} 项目标中有 {met} 项在为 {nextLabel} 出力 —— {laggingLa
 msgid "{minimumContrast}:1 contrast"
 msgstr "{minimumContrast}:1对比度"
 
+msgid "{minutes, plural, one {# minute} other {# minutes}}"
+msgstr "{minutes, plural, one {#分钟} other {#分钟}}"
+
 msgid "{minutes}m"
 msgstr "{minutes}分"
 
@@ -1450,6 +1461,9 @@ msgstr "{noun, select, repository {请至少指定一个仓库。} channel {请�
 msgid "{openCount} open"
 msgstr "{openCount}项已开启"
 
+msgid "{openPrs, plural, one {# open PR} other {# open PRs}}"
+msgstr "{openPrs, plural, one {# 个未关闭的 PR} other {# 个未关闭的 PR}}"
+
 msgid "{openTaskCount, plural, one {# task} other {# tasks}}"
 msgstr "{openTaskCount, plural, other {# 个任务}}"
 
@@ -1495,6 +1509,15 @@ msgstr "{total}项检查中有{pending}项运行中"
 
 msgid "{percent} used"
 msgstr "已使用 {percent}"
+
+#. placeholder {0}: phase.current
+msgid "{plan} · phase {0}"
+msgstr "{plan} · 阶段 {0}"
+
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "{plan} · phase {0} · {1}"
+msgstr "{plan} · 阶段 {0} · {1}"
 
 msgid "{planLabel} · Joined {joined}"
 msgstr "{planLabel} · 加入于{joined}"
@@ -1560,6 +1583,9 @@ msgstr "{pullRequests} · 目标 {base}"
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {队列中有 # 条消息等待} other {队列中有 # 条消息等待}}"
 
+msgid "{queued} in the queue"
+msgstr "{queued} 个排队中"
+
 msgid "{readPercent}% read"
 msgstr "已读{readPercent}%"
 
@@ -1574,11 +1600,20 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received}/{total}"
 
+msgid "{red} red"
+msgstr "{red} 个红色"
+
+msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
+msgstr "{redCount, plural, one {# 个 PR 为红色。} other {# 个 PR 为红色。}}"
+
 msgid "{remaining} tokens left"
 msgstr "剩余 {remaining} 个 token"
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {已撤销 # 个文件的更改。} other {已撤销 # 个文件的更改。}}"
+
+msgid "{running, plural, one {# check running} other {# checks running}}"
+msgstr "{running, plural, one {# 个检查运行中} other {# 个检查运行中}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
 msgstr "{seatLimit, plural, other {已有 {seatsUsed}/# 名成员}}"
@@ -1717,8 +1752,17 @@ msgstr "{vendor} 当前正在限制下载。请稍等片刻后重试。"
 msgid "{waiting} Waiting"
 msgstr "{waiting}人等待"
 
+msgid "{waiting} waiting on you"
+msgstr "{waiting} 项正在等你"
+
+msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waitingCount, plural, one {有 # 件事等着你。} other {有 # 件事等着你。}}"
+
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} 限额：已使用 {percent}"
+
+msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgstr "{working, plural, one {# 个会话正在工作} other {# 个会话正在工作}}"
 
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}：主机不可用"
@@ -1845,6 +1889,9 @@ msgstr "<0>~/.claude/.credentials.json</0> 或 <1>apiKeyHelper</1>"
 
 msgid "<0>F3</0> · you are here"
 msgstr "<0>F3</0> · 你在这里"
+
+msgid "<0>Needs from you:</0> {needs}"
+msgstr "<0>需要你提供：</0>{needs}"
 
 msgid "<0>Nerd Fonts</0> are recommended."
 msgstr "推荐使用<0>Nerd Fonts</0>。"
@@ -2071,9 +2118,6 @@ msgstr "多数生产变更在无人阅读差异的情况下合并。"
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "一个清单文件加几个技能文件。Paradev 会把它放到每个智能体查找的位置。"
 
-msgid "A message about this plan…"
-msgstr "关于此计划的消息…"
-
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev 已有新版本。请重新加载以继续。"
 
@@ -2103,9 +2147,6 @@ msgstr "一个提示词、几个触发器，每次运行一个工作区"
 
 msgid "A pull request always gets its own worktree"
 msgstr "拉取请求总是使用自己的 worktree"
-
-msgid "a question from the session"
-msgstr "来自会话的问题"
 
 msgid "A quote can be up to {limit} characters"
 msgstr "引用最多 {limit} 个字符"
@@ -2141,6 +2182,9 @@ msgstr "按 token 计费的独立配置文件。密钥保存在 {0} CLI 中。"
 msgid "A separate profile that shares your skills, plugins, MCP servers, and settings."
 msgstr "共享你的技能、插件、MCP服务器和设置的独立配置文件。"
 
+msgid "a session"
+msgstr "某个会话"
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "有会话在问你问题，或此计划的某项操作在等你。"
 
@@ -2165,6 +2209,10 @@ msgstr "Aa"
 
 msgid "About"
 msgstr "关于"
+
+#. placeholder {0}: formatElapsed(now, endsAt)
+msgid "about {0} left"
+msgstr "还剩约 {0}"
 
 msgid "About {displayName}"
 msgstr "关于 {displayName}"
@@ -2342,6 +2390,9 @@ msgstr "添加筛选条件"
 
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "在项目设置中添加生命周期运行脚本，或将某个终端脚本标记为工作区运行命令。"
+
+msgid "Add a note"
+msgstr "添加备注"
 
 msgid "Add a project to see GitHub issues."
 msgstr "添加项目以查看GitHub议题。"
@@ -2627,8 +2678,8 @@ msgstr "变更后"
 msgid "After delay (3s)"
 msgstr "延迟后（3 秒）"
 
-msgid "after the wait above"
-msgstr "在上面的等待之后"
+msgid "After that"
+msgstr "之后"
 
 msgid "Against base"
 msgstr "对比基准分支"
@@ -2791,9 +2842,6 @@ msgstr "别名："
 msgid "aliases: {0}"
 msgstr "别名：{0}"
 
-msgid "alive"
-msgstr "活跃"
-
 msgid "Alive"
 msgstr "运行中"
 
@@ -2853,8 +2901,12 @@ msgstr "所有功能逐项对比"
 msgid "All files exceed the maximum size."
 msgstr "所有文件都超过了大小上限。"
 
-msgid "All good"
-msgstr "都好"
+msgid "all green"
+msgstr "全部绿色"
+
+#. placeholder {0}: formatClockTime(nextAt)
+msgid "all green · the voorman merges it in his round of ± {0}"
+msgstr "全部绿色 · voorman 将在 ± {0} 的轮次中合并"
 
 msgid "All hosts"
 msgstr "所有主机"
@@ -2897,6 +2949,18 @@ msgstr "所有打开的终端会话都会被结束，正在运行的主机服务
 
 msgid "All pages"
 msgstr "所有页面"
+
+msgid "All phases"
+msgstr "所有阶段"
+
+msgid "All phases · {count}"
+msgstr "所有阶段 · {count}"
+
+msgid "all plans"
+msgstr "所有计划"
+
+msgid "All plans"
+msgstr "所有计划"
 
 msgid "All plugins"
 msgstr "所有插件"
@@ -3264,9 +3328,6 @@ msgstr "拥有链接的任何人都可以查看，无论是否登录"
 msgid "anything"
 msgstr "任意内容"
 
-msgid "Anything else?"
-msgstr "还有别的吗？"
-
 msgid "Anything else? (optional)"
 msgstr "还有别的吗？（选填）"
 
@@ -3501,9 +3562,6 @@ msgstr "截至 {0}"
 #. placeholder {1}: formatClockTime(asOf.fetchedAt)
 msgid "as on {0} at {1}"
 msgstr "截至 {0}，{1}"
-
-msgid "as soon as you are done"
-msgstr "你完成后立即"
 
 msgid "ascending"
 msgstr "升序"
@@ -3945,6 +4003,9 @@ msgstr "基于最近30天的{0}个token，统计{1}。"
 msgid "Before"
 msgstr "变更前"
 
+msgid "Before the voorman merges"
+msgstr "voorman 合并之前"
+
 msgid "Behind base"
 msgstr "落后于基础分支"
 
@@ -3959,6 +4020,9 @@ msgstr "正在合并"
 
 msgid "Being repaired"
 msgstr "正在修复"
+
+msgid "Below is what each one needs."
+msgstr "下面是每个人需要的内容。"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "再往后：F5不是近期的主张"
@@ -4264,6 +4328,9 @@ msgstr "随此设备上的 Paradev 应用一起提供，并随应用一起更新
 msgid "Business plan"
 msgstr "Business 方案"
 
+msgid "busy"
+msgstr "繁忙"
+
 msgid "Button — sizes"
 msgstr "Button — 尺寸"
 
@@ -4567,6 +4634,9 @@ msgstr "思维链"
 msgid "Change"
 msgstr "更改"
 
+msgid "Change answers"
+msgstr "更改回答"
+
 msgid "Change avatar"
 msgstr "更换头像"
 
@@ -4732,6 +4802,9 @@ msgstr "聊天"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "聊天和任务需要 {agents}。你可以稍后在 设置 → 智能体 中安装，或在开始第一个聊天时安装。"
 
+msgid "check"
+msgstr "检查"
+
 msgid "Check"
 msgstr "检查"
 
@@ -4744,7 +4817,7 @@ msgstr "检查 {checkName} 在 {name} 中通过"
 msgid "Check again"
 msgstr "重新检查"
 
-msgid "check failed"
+msgid "Check failed"
 msgstr "检查失败"
 
 msgid "Check for Update"
@@ -4783,8 +4856,8 @@ msgstr "查看资源"
 msgid "check running"
 msgstr "检查运行中"
 
-msgid "check runs or waits"
-msgstr "检查运行中或等待中"
+msgid "Check running"
+msgstr "检查运行中"
 
 msgid "check waits in the queue"
 msgstr "检查在队列中等待"
@@ -4868,10 +4941,6 @@ msgstr "已将检查点保存到 {name}"
 msgid "Checks"
 msgstr "检查"
 
-msgctxt "report section"
-msgid "Checks"
-msgstr "检查"
-
 msgctxt "the tab with the check queue"
 msgid "Checks"
 msgstr "检查"
@@ -4899,9 +4968,6 @@ msgstr "检查已跳过"
 
 msgid "Checks unavailable"
 msgstr "检查不可用"
-
-msgid "Choices I made"
-msgstr "我做的决定"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "选择 {pluginLabel} 账户"
@@ -4975,8 +5041,8 @@ msgstr "选择Paradev在什么时候通知你。"
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "选择从评论、设计模式和 Pages 启动的智能体的打开位置。"
 
-msgid "Choose who gets the message."
-msgstr "选择谁接收这条消息。"
+msgid "Choose who gets it"
+msgstr "选择接收人"
 
 msgid "Choose your default skin tone"
 msgstr "选择默认肤色"
@@ -5014,9 +5080,6 @@ msgstr "Claude Code、Codex、Cursor、OpenCode、Grok Build、Antigravity、Kir
 msgid "Claude is now running in workspace component-showcase."
 msgstr "Claude已在工作区component-showcase中运行。"
 
-msgid "clean"
-msgstr "干净"
-
 msgid "Clean up"
 msgstr "清理"
 
@@ -5025,9 +5088,6 @@ msgstr "清理过期的TODO…"
 
 msgid "Clean up the workspace"
 msgstr "清理工作区"
-
-msgid "Cleaned up"
-msgstr "已清理"
 
 msgid "Clear"
 msgstr "透明"
@@ -5125,6 +5185,9 @@ msgstr "点击"
 
 msgid "Click <0>Import Theme</0> and select the downloaded file."
 msgstr "点击<0>导入主题</0>，选择下载好的文件。"
+
+msgid "click a number"
+msgstr "点击编号"
 
 msgid "Click an element."
 msgstr "点击一个元素。"
@@ -5313,6 +5376,9 @@ msgstr "关闭工作区"
 
 msgid "Close your laptop"
 msgstr "合上笔记本"
+
+msgid "closed"
+msgstr "已关闭"
 
 msgid "Closed"
 msgstr "已关闭"
@@ -5551,6 +5617,9 @@ msgstr "合并显示=>和!==等序列。"
 
 msgid "Come build it with us."
 msgstr "来和我们一起构建吧。"
+
+msgid "Comes in his next round"
+msgstr "下一轮处理"
 
 msgid "Comes with Apple's Command Line Tools."
 msgstr "随 Apple 的 Command Line Tools 一起提供。"
@@ -8004,6 +8073,10 @@ msgstr "此处无法显示详情，但链接仍可打开。"
 msgid "Details of {0}"
 msgstr "{0} 的详情"
 
+#. placeholder {0}: phase.n
+msgid "Details of phase {0}"
+msgstr "阶段 {0} 的详情"
+
 msgid "Details, or @ an issue or pull request"
 msgstr "详情,或用 @ 引用 issue 或拉取请求"
 
@@ -8237,6 +8310,9 @@ msgstr "发现并连接你网络中的开发服务器。"
 msgid "Discovery index"
 msgstr "发现索引"
 
+msgid "Disk"
+msgstr "磁盘"
+
 msgid "Disk version"
 msgstr "磁盘版本"
 
@@ -8320,6 +8396,9 @@ msgstr "文档"
 msgid "Does it run on Windows?"
 msgstr "支持 Windows 吗？"
 
+msgid "doing his round"
+msgstr "轮次进行中"
+
 msgid "Don't allow"
 msgstr "不允许"
 
@@ -8354,6 +8433,10 @@ msgstr "完成——预设栏使用的带边框chip样式现在是所有tooltip�
 
 msgid "Done (isShimmering=false)"
 msgstr "完成（isShimmering=false）"
+
+#. placeholder {0}: formatClockTime(endsAt)
+msgid "done ~{0}"
+msgstr "完成 ~{0}"
 
 msgid "Done, not cleaned up"
 msgstr "已完成，未清理"
@@ -8939,6 +9022,9 @@ msgstr "每次发布都是一个版本"
 msgid "Every run so far found a host online."
 msgstr "到目前为止，每次运行都找到了在线主机。"
 
+msgid "Every session can go on without you."
+msgstr "每个会话都可以在没有你的情况下继续。"
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "<0>{repoSlug}</0>的每一个星标，自发布起绘制。"
 
@@ -9090,6 +9176,9 @@ msgstr "讲讲这个仓库是怎么运作的…"
 
 msgid "Explain to me how this repository works"
 msgstr "讲讲这个仓库是怎么运作的"
+
+msgid "Explanation: {text}"
+msgstr "说明：{text}"
 
 msgid "Explore"
 msgstr "探索"
@@ -9844,9 +9933,6 @@ msgstr "已完成"
 msgid "Finished · unread"
 msgstr "已完成 · 未读"
 
-msgid "Finished or further along"
-msgstr "已完成或有进展"
-
 msgid "Finished without an error"
 msgstr "已完成，没有出错"
 
@@ -9855,9 +9941,6 @@ msgstr "正在完成移动…"
 
 msgid "First page"
 msgstr "第一页"
-
-msgid "First this"
-msgstr "先做这些"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "首次使用？请在 <0>ChatGPT 设置</0>中开启设备代码登录。"
@@ -10093,6 +10176,10 @@ msgstr "外键"
 msgid "Foreman doubts:"
 msgstr "工头的疑虑："
 
+#. placeholder {0}: question.why
+msgid "Foreman doubts: {0}"
+msgstr "工头的疑虑：{0}"
+
 msgid "Forget {domain}"
 msgstr "忘记{domain}"
 
@@ -10135,9 +10222,6 @@ msgstr "免费版"
 
 msgid "Free credits"
 msgstr "免费额度"
-
-msgid "Free disk"
-msgstr "可用磁盘"
 
 msgid "Free for everyone"
 msgstr "对所有人免费"
@@ -10542,6 +10626,9 @@ msgctxt "tab color"
 msgid "Green"
 msgstr "绿色"
 
+msgid "green, ready to merge"
+msgstr "绿色，可以合并"
+
 msgid "Green/Red (Deuteranopia)"
 msgstr "绿/红（绿色盲）"
 
@@ -10628,6 +10715,13 @@ msgstr "有未提交的改动和未推送的提交"
 
 msgid "Has unpushed commits"
 msgstr "有未推送的提交"
+
+msgid "Have it fixed"
+msgstr "安排修复"
+
+#. placeholder {0}: repair.count
+msgid "Have the red PRs fixed ({0})"
+msgstr "安排修复红色 PR（{0}）"
 
 msgid "Head-to-Head Comparisons"
 msgstr "一对一对比"
@@ -11003,6 +11097,9 @@ msgstr "IDE"
 msgid "Identity"
 msgstr "身份"
 
+msgid "idle"
+msgstr "空闲"
+
 msgid "Idle"
 msgstr "空闲"
 
@@ -11175,8 +11272,14 @@ msgstr "（在此主机的终端中）。"
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "在 Apple 的窗口中点按“安装”。需要几分钟，完成后此页面会自动更新。"
 
+msgid "in dev"
+msgstr "已在 dev 中"
+
 msgid "In dev · acceptance open"
 msgstr "已在 dev · 待验收"
+
+msgid "In dev, acceptance open"
+msgstr "在 dev 中，验收未完成"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "短短几个月，<0>数万名工程师</0>把Paradev当作主力IDE，他们来自Wix、DoorDash、Netflix这样的公司。"
@@ -11210,9 +11313,6 @@ msgstr "审查中"
 msgid "In review"
 msgstr "审查中"
 
-msgid "In short"
-msgstr "简述"
-
 msgid "In the {appName} desktop app, open Settings → Remote Access and turn on “Allow remote access to this device via relay”."
 msgstr "在{appName}桌面应用中打开“设置 → 远程访问”，开启“允许通过中继远程访问本设备”。"
 
@@ -11232,6 +11332,10 @@ msgid "In the Paradev desktop app, open <0>Settings → Appearance → Theme</0>
 msgstr "在Paradev桌面应用中打开<0>设置 → 外观 → 主题</0>。"
 
 msgid "in the queue"
+msgstr "队列中"
+
+msgctxt "phase"
+msgid "In the queue"
 msgstr "队列中"
 
 msgctxt "plan status"
@@ -11968,15 +12072,14 @@ msgstr "最近智能体活动{0}"
 msgid "Last agent message"
 msgstr "最近一条智能体消息"
 
-#. placeholder {0}: formatElapsed(live.lastChangeAt, now)
-msgid "Last change {0} ago"
-msgstr "最后一次变更在 {0} 前"
-
 msgid "Last day of each month"
 msgstr "每月最后一天"
 
 msgid "Last day of each month at {time}"
 msgstr "每月最后一天{time}"
+
+msgid "Last finished"
+msgstr "最近完成"
 
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
@@ -11986,6 +12089,9 @@ msgstr "上一轮 {0}"
 #. placeholder {1}: formatRelativeTime(nextAt, now)
 msgid "Last round {0} · next {1}"
 msgstr "上一轮 {0} · 下一轮 {1}"
+
+msgid "Last round {last}"
+msgstr "上一轮 {last}"
 
 msgid "Last run"
 msgstr "上次运行"
@@ -12006,7 +12112,7 @@ msgstr "最后看到于 {0}"
 msgid "Last seen {lastSeen}"
 msgstr "上次在线：{lastSeen}"
 
-#. placeholder {0}: formatCompactRelativeTime(lastAgentEventAt, now)
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
 msgid "last step {0}"
 msgstr "上一步 {0}"
 
@@ -12024,6 +12130,10 @@ msgstr "最后更新：{lastUpdated}"
 
 msgid "Last used"
 msgstr "上次使用"
+
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
+msgid "last word {0}"
+msgstr "最后发言 {0}"
 
 msgid "Late 2026"
 msgstr "2026年末"
@@ -12173,10 +12283,6 @@ msgstr "请人修复"
 
 msgid "Let the agent drive."
 msgstr "让智能体来操作。"
-
-#. placeholder {0}: toRepair.count
-msgid "Let the red PRs be repaired ({0})"
-msgstr "请人修复红色 PR（{0}）"
 
 msgid "Let your cloud workspaces reach this host?"
 msgstr "允许你的云端工作区访问此主机？"
@@ -12474,12 +12580,12 @@ msgstr "正在列出工作区"
 msgid "live"
 msgstr "实时"
 
-msgctxt "updates as they happen"
-msgid "live"
-msgstr "实时"
-
 msgid "Live"
 msgstr "实时"
+
+#. placeholder {0}: formatRelativeTime(Math.min(live.lastChangeAt, now), now)
+msgid "live · last report {0}"
+msgstr "实时 · 上次报告 {0}"
 
 msgid "Live · local machine · every 2 s"
 msgstr "实时 · 本机 · 每2秒"
@@ -13047,7 +13153,7 @@ msgstr "菜单"
 msgid "Merge"
 msgstr "合并"
 
-#. placeholder {0}: formatList(toMerge.numbers.map((n) => `#${n}`))
+#. placeholder {0}: formatList(merge.numbers.map((n) => `#${n}`))
 msgid "Merge {0} now, in this order?"
 msgstr "现在按此顺序合并 {0}？"
 
@@ -13093,7 +13199,7 @@ msgstr "合并状态待定"
 msgid "Merge status unknown"
 msgstr "合并状态未知"
 
-#. placeholder {0}: toMerge.numbers.length
+#. placeholder {0}: merge.numbers.length
 msgid "Merge the green PRs ({0})"
 msgstr "合并绿色 PR（{0}）"
 
@@ -13114,8 +13220,9 @@ msgstr "已合并"
 msgid "Merged by {0}"
 msgstr "由{0}合并"
 
-msgid "Merged to dev"
-msgstr "已合并到 dev"
+#. placeholder {0}: report.sections.merged.length
+msgid "Merged to dev · {0}"
+msgstr "已合并到 dev · {0}"
 
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "已合并，但无法刷新PR状态。请稍后重试"
@@ -13383,6 +13490,9 @@ msgstr "匹配到多个 {connector} 连接；请断开你不需要的那个。"
 
 msgid "More than one Linear account is connected. Disconnect Linear, then connect the account you want."
 msgstr "已连接多个Linear账号。请断开Linear连接，然后连接你想要的账号。"
+
+msgid "Morning report from"
+msgstr "早报来自"
 
 msgid "most developers"
 msgstr "多数开发者"
@@ -13830,6 +13940,10 @@ msgstr "下一个问题"
 
 msgid "Next Right Sidebar Tab"
 msgstr "右侧边栏下一个标签页"
+
+#. placeholder {0}: formatClockTime(round.nextAt)
+msgid "next round ± {0}"
+msgstr "下一轮 ± {0}"
 
 #. placeholder {0}: formatClockTime(nextRoundAt)
 msgid "Next round of the voorman: ± {0}"
@@ -14350,9 +14464,6 @@ msgstr "未记录人员"
 msgid "No phase of this plan has started yet."
 msgstr "此计划尚无阶段开始。"
 
-msgid "No plan reported"
-msgstr "未报告计划"
-
 msgid "No plugins available yet."
 msgstr "暂无可用插件。"
 
@@ -14483,11 +14594,20 @@ msgstr "没有已保存的工作区"
 msgid "No screenshots yet"
 msgstr "暂无截图"
 
+msgid "No session any more."
+msgstr "已经没有会话。"
+
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "此计划没有正在运行的会话，voorman 也不在。"
 
+msgid "No session repairs it yet."
+msgstr "目前还没有会话在修复它。"
+
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "没有会话在处理此计划，voorman 也不在。请先启动一个会话。"
+
+msgid "No session yet."
+msgstr "还没有会话。"
 
 msgid "No sessions"
 msgstr "没有会话"
@@ -14578,9 +14698,6 @@ msgstr "无可用更新"
 
 msgid "No updates yet."
 msgstr "暂无更新。"
-
-msgid "no upstream"
-msgstr "无上游"
 
 msgid "No usage in this range."
 msgstr "此区间内没有用量。"
@@ -14687,9 +14804,6 @@ msgstr "没有人因此改变审查方式。"
 msgid "Nobody works on it right now, but the plan or its sessions had word in the last two days."
 msgstr "现在没有人在处理，但计划或其会话在最近两天内有动静。"
 
-msgid "none"
-msgstr "无"
-
 msgid "None"
 msgstr "无"
 
@@ -14698,9 +14812,6 @@ msgstr "本轮的文件在此处都没有更改"
 
 msgid "None selected"
 msgstr "未选择"
-
-msgid "none yet"
-msgstr "暂无"
 
 msgid "None yet. Give it GitHub, Linear, Gmail or others to work with your accounts."
 msgstr "还没有。给它 GitHub、Linear、Gmail 等，让它用你的账户工作。"
@@ -14811,9 +14922,6 @@ msgstr "无法连接"
 msgid "not read yet"
 msgstr "尚未读取"
 
-msgid "not readable"
-msgstr "无法读取"
-
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "尚未接收到事件：Microsoft Graph拒绝了通知订阅。请检查应用的管理员同意和受保护API的审批，然后重新连接。"
 
@@ -14864,6 +14972,9 @@ msgctxt "agent status"
 msgid "Not updating"
 msgstr "未更新"
 
+msgid "not yet: {reason}"
+msgstr "尚未：{reason}"
+
 msgid "Not yet. It runs on macOS and Linux. Windows users can join the waitlist from the download button."
 msgstr "暂不支持。目前支持 macOS 和 Linux。Windows 用户可以通过下载按钮加入候补名单。"
 
@@ -14878,9 +14989,6 @@ msgstr "给会话的备注（可选）"
 
 msgid "Notes"
 msgstr "笔记"
-
-msgid "Nothing"
-msgstr "无"
 
 msgid "Nothing finished yet."
 msgstr "暂无已完成的任务。"
@@ -14897,6 +15005,9 @@ msgstr "没有任何东西在运行。归档它，再建一个。"
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}下没有任何内容。"
 
+msgid "Nothing moves now."
+msgstr "现在没有正在变化的内容。"
+
 msgid "Nothing needs a retry"
 msgstr "没有需要重试的运行"
 
@@ -14912,6 +15023,9 @@ msgstr "这里没有正在运行或等待的项。"
 msgid "Nothing to connect: it works on its own."
 msgstr "无需连接任何内容：它可以独立工作。"
 
+msgid "Nothing to do for this plan now."
+msgstr "这个计划现在没有待办事项。"
+
 msgid "Nothing to do in this chat yet."
 msgstr "此聊天中暂时没有待办事项。"
 
@@ -14921,11 +15035,14 @@ msgstr "没有待办事项。可从任意聊天的加号菜单添加任务。"
 msgid "Nothing to open yet. Send a message first."
 msgstr "暂无可打开的内容。请先发送一条消息。"
 
+msgid "Nothing to report."
+msgstr "没有可报告的内容。"
+
+msgid "Nothing waits on you"
+msgstr "没有什么在等你"
+
 msgid "Nothing waits on you in this plan."
 msgstr "这个计划中没有在等你的事项。"
-
-msgid "Nothing waits on you."
-msgstr "没有在等你的事项。"
 
 msgid "Nothing was missed"
 msgstr "没有错过的运行"
@@ -15034,10 +15151,6 @@ msgstr "确定"
 msgid "On"
 msgstr "开启"
 
-msgctxt "where the work of a plan is"
-msgid "On"
-msgstr "位置"
-
 msgid "on {offScopeHostName}, won't run here"
 msgstr "在{offScopeHostName}上，不会在这里运行"
 
@@ -15064,9 +15177,6 @@ msgstr "收到审查请求时"
 
 msgid "on the board"
 msgstr "在榜上"
-
-msgid "on the test server"
-msgstr "在测试服务器上"
 
 msgid "On the test server"
 msgstr "在测试服务器上"
@@ -15284,6 +15394,9 @@ msgstr "只有讨论串的作者或页面所有者才能删除它"
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "只是想把它从侧边栏移走？请改为隐藏。不会影响其他人。"
 
+msgid "Only what moves"
+msgstr "只显示正在变化的"
+
 msgid "Only you"
 msgstr "仅你自己"
 
@@ -15301,6 +15414,10 @@ msgstr "仅你自己。队友各自转发。"
 
 msgid "open"
 msgstr "打开"
+
+msgctxt "phase not started"
+msgid "open"
+msgstr "开放"
 
 msgid "Open"
 msgstr "打开"
@@ -15634,6 +15751,9 @@ msgstr "在默认浏览器中打开页面"
 msgid "Open pages and reply to comments from the Paradev app on iPhone, iPad, and Android."
 msgstr "在 Paradev 的 iPhone、iPad 和 Android 应用中打开页面并回复评论。"
 
+msgid "Open plan"
+msgstr "打开计划"
+
 msgid "Open PR"
 msgstr "创建 PR"
 
@@ -15649,6 +15769,10 @@ msgstr "打开项目"
 
 msgid "Open Projects"
 msgstr "打开项目"
+
+#. placeholder {0}: openPullRequests.length
+msgid "Open PRs · {0}"
+msgstr "未关闭的 PR · {0}"
 
 msgid "Open pull request"
 msgstr "打开拉取请求"
@@ -16581,27 +16705,47 @@ msgstr "阶段"
 msgid "phase {0}"
 msgstr "阶段 {0}"
 
-#. placeholder {0}: phase.n
-msgid "Phase {0}"
-msgstr "阶段 {0}"
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "phase {0} · {1}"
+msgstr "阶段 {0} · {1}"
 
 #. placeholder {0}: phase.n
-#. placeholder {0}: step.phase.n
 #. placeholder {1}: phase.title
-#. placeholder {1}: step.phase.title
 msgid "Phase {0} · {1}"
 msgstr "阶段 {0} · {1}"
 
-#. placeholder {0}: phase.current
-#. placeholder {1}: phase.total
-msgid "phase {0}/{1}"
-msgstr "阶段 {0}/{1}"
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check failed"
+msgstr "阶段 {0}：检查失败"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check running"
+msgstr "阶段 {0}：检查运行中"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting for merge"
+msgstr "阶段 {0}：等待合并"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting on you"
+msgstr "阶段 {0}：正在等你"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: working now"
+msgstr "阶段 {0}：正在工作"
 
 msgid "Phase {n}: {reason}"
 msgstr "阶段 {n}：{reason}"
 
+msgid "Phase {n}: {title}, {label}"
+msgstr "阶段 {n}：{title}，{label}"
+
 msgid "phase {phase}"
 msgstr "阶段 {phase}"
+
+msgid "phase {phase} · {time}"
+msgstr "阶段 {phase} · {time}"
 
 msgid "Phases"
 msgstr "阶段"
@@ -16750,12 +16894,6 @@ msgstr "计划 {title}（{key}）已完成。请确认工作区 {workspace} 已�
 
 msgid "Plan {title}: phase {n} done"
 msgstr "计划 {title}：第 {n} 阶段完成"
-
-msgid "Plan and step come from the status file the agent keeps, checks from the test server scripts, the worktree from git."
-msgstr "计划和步骤来自智能体维护的状态文件，检查来自测试服务器脚本，worktree 来自 git。"
-
-msgid "Plan done"
-msgstr "计划已完成"
 
 msgid "Plan it with the voorman"
 msgstr "交给 voorman 安排"
@@ -16918,6 +17056,10 @@ msgstr "PR"
 msgid "PR {position} of {size} · targets {base}"
 msgstr "PR {position}/{size} · 目标 {base}"
 
+#. placeholder {0}: pr.number
+msgid "PR #{0}"
+msgstr "PR #{0}"
+
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -16956,6 +17098,9 @@ msgstr "PR链接"
 
 msgid "PR URL must match {repoMismatch}."
 msgstr "PR的URL必须匹配{repoMismatch}。"
+
+msgid "PR without check"
+msgstr "无检查的 PR"
 
 msgid "Prediction progress"
 msgstr "预测阅读进度"
@@ -17388,6 +17533,9 @@ msgstr "拉取请求"
 msgid "Pull requests above it will remain open and GitHub will retarget them."
 msgstr "其上的拉取请求将保持打开，GitHub 会更改它们的目标分支。"
 
+msgid "Pull requests without a phase"
+msgstr "没有阶段的 Pull Request"
+
 msgid "Pull requests, comments and pushes from Paradev are made as you."
 msgstr "来自 Paradev 的拉取请求、评论和推送以你的身份进行。"
 
@@ -17538,8 +17686,20 @@ msgstr "静默"
 msgid "Quiet"
 msgstr "轻"
 
+msgctxt "phase"
+msgid "Quiet"
+msgstr "静默"
+
 #. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
 msgid "quiet for {0}"
+msgstr "静默 {0}"
+
+#. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
+msgid "Quiet for {0}"
+msgstr "静默 {0}"
+
+#. placeholder {0}: formatClockTime(at)
+msgid "quiet since {0}"
 msgstr "静默 {0}"
 
 msgid "Quit"
@@ -17609,9 +17769,6 @@ msgstr "用量限制"
 
 msgid "Reach this Mac from anywhere via the Paradev relay, or spin up cloud workspaces. Connect from any client."
 msgstr "通过Paradev中继从任何地方连接这台Mac，或启动云工作区。可以从任何客户端连接。"
-
-msgid "reachable"
-msgstr "可连接"
 
 msgid "Reached"
 msgstr "已达到"
@@ -17807,9 +17964,6 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "就绪"
 
-msgid "Ready for a release"
-msgstr "可以发布"
-
 msgid "Ready for review"
 msgstr "待审查"
 
@@ -17890,9 +18044,6 @@ msgstr "最近的提示词"
 msgid "Recently deleted"
 msgstr "最近删除"
 
-msgid "Recently finished"
-msgstr "最近完成"
-
 msgid "Recently Shipped"
 msgstr "近期已发布"
 
@@ -17937,6 +18088,9 @@ msgstr "正在重新连接… 对话会保留。"
 
 msgid "Recording"
 msgstr "正在录音"
+
+msgid "red"
+msgstr "红色"
 
 msgid "Red"
 msgstr "红色"
@@ -18427,10 +18581,6 @@ msgstr "举报此页面"
 
 msgid "Reported"
 msgstr "已报告"
-
-#. placeholder {0}: formatRelativeTime(Date.parse(updatedAt), now)
-msgid "reported {0}"
-msgstr "{0}报告"
 
 msgid "Reporting is briefly unavailable. Try again shortly."
 msgstr "举报功能暂时不可用，请稍后再试。"
@@ -19183,6 +19333,10 @@ msgstr "正在运行"
 
 msgid "Running…"
 msgstr "运行中…"
+
+#. placeholder {0}: formatList(computer.can)
+msgid "runs {0}"
+msgstr "运行 {0}"
 
 msgid "Runs a local command on your machine"
 msgstr "在你的机器上运行本地命令"
@@ -20090,18 +20244,12 @@ msgstr "会话快照与回退"
 msgid "Session status"
 msgstr "会话状态"
 
-msgid "sessions"
-msgstr "会话"
-
 msgid "Sessions"
 msgstr "会话"
 
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "会话 · 按费用排名前{0}"
-
-msgid "Sessions without a plan"
-msgstr "没有计划的会话"
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -20507,11 +20655,17 @@ msgstr "显示右侧边栏中的下一个标签页，不移动焦点"
 msgid "Show the previous tab in the right sidebar without moving focus"
 msgstr "显示右侧边栏中的上一个标签页，不移动焦点"
 
+msgid "Show the queue"
+msgstr "显示队列"
+
 msgid "Show the sidebar button that links to Mobile, Cloud, the CLI and Self-hosted."
 msgstr "在侧边栏显示链接到移动端、云端、CLI 和自托管的按钮。"
 
 msgid "Show the triggering payload"
 msgstr "显示触发负载"
+
+msgid "Show them"
+msgstr "显示"
 
 msgid "Show translation"
 msgstr "显示译文"
@@ -20959,6 +21113,9 @@ msgstr "还有其他？在此添加"
 msgid "Something else? Type your own answer"
 msgstr "还有其他？输入你自己的回答"
 
+msgid "Something for the voorman?"
+msgstr "有什么要告诉 voorman 的吗？"
+
 msgid "Something went wrong"
 msgstr "出了点问题"
 
@@ -21212,8 +21369,9 @@ msgstr "开始日期"
 msgid "Start {0} now"
 msgstr "立即启动 {0}"
 
-msgid "start ~{startClock} · done ~{endClock}"
-msgstr "开始 ~{startClock} · 完成 ~{endClock}"
+#. placeholder {0}: formatClockTime(startsAt)
+msgid "start ~{0}"
+msgstr "开始 ~{0}"
 
 msgid "Start a conversation to see messages here"
 msgstr "开始一段对话，消息会显示在这里"
@@ -21391,9 +21549,6 @@ msgstr "状态"
 msgid "Status changed"
 msgstr "状态变更"
 
-msgid "Status file not readable"
-msgstr "无法读取状态文件"
-
 #. placeholder {0}: i18n._(BOARD_COLUMN_LABELS[column])
 msgid "Status is {0}"
 msgstr "状态：{0}"
@@ -21493,9 +21648,6 @@ msgstr "因使用上限而停止"
 
 msgid "Stopped moving {name}"
 msgstr "已停止移动 {name}"
-
-msgid "stopped with an error"
-msgstr "因错误而停止"
 
 #. placeholder {0}: runResult.exitCode
 msgid "Stopped with error {0}"
@@ -22023,9 +22175,6 @@ msgstr "终端"
 msgid "terminal {n}"
 msgstr "终端 {n}"
 
-msgid "terminal {terminalNumber}"
-msgstr "终端 {terminalNumber}"
-
 msgid "Terminal agent launch configuration"
 msgstr "终端智能体启动配置"
 
@@ -22102,9 +22251,6 @@ msgstr "已请 Voorman 测试 {0}。"
 
 msgid "Test current version ({short})"
 msgstr "测试当前版本（{short}）"
-
-msgid "Test server"
-msgstr "测试服务器"
 
 msgid "test the signup flow on my dev server"
 msgstr "在我的开发服务器上测试注册流程"
@@ -22264,7 +22410,6 @@ msgid "The chat stays as it is. Files edited since this turn, by anyone, are lef
 msgstr "聊天保持不变。自本轮以来被任何人编辑过的文件将保持不动并列出。"
 
 #. placeholder {0}: check.name
-#. placeholder {0}: stale.name
 msgid "The check {0} has said running for {quietFor} without word. Fetch its result and write the new state."
 msgstr "检查 {0} 已显示运行中 {quietFor} 且无消息。请获取结果并写入新状态。"
 
@@ -22542,12 +22687,6 @@ msgstr "此名称显示在侧边栏中。"
 msgid "The network connection changed"
 msgstr "网络连接已变更"
 
-msgid "The next release"
-msgstr "下一个发布版本"
-
-msgid "The night"
-msgstr "夜间"
-
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "开源工作区，容纳Claude Code、Codex和任何智能体。本地或云端皆可运行。"
 
@@ -22686,6 +22825,9 @@ msgstr "自动驾驶的软件工厂"
 msgid "The server could not be found"
 msgstr "找不到服务器"
 
+msgid "The session asks you something"
+msgstr "会话在问你一些问题"
+
 msgid "The session is quiet"
 msgstr "会话处于安静状态"
 
@@ -22777,6 +22919,9 @@ msgstr "Voorman 没有重新测试：{0}"
 
 msgid "The voorman did not test again."
 msgstr "Voorman 没有重新测试。"
+
+msgid "The voorman divides phases over sessions and merges green PRs. Why he starts nothing for a plan, you see in that plan."
+msgstr "voorman 把阶段分配给各个会话，并合并绿色的 PR。如果它没有为某个计划启动任何工作，原因可以在该计划中查看。"
 
 msgid "The voorman has not written a round yet"
 msgstr "Voorman 尚未写出任何一轮"
@@ -23439,6 +23584,10 @@ msgstr "标题"
 msgid "To"
 msgstr "到"
 
+msgctxt "message recipient"
+msgid "To"
+msgstr "收件人"
+
 msgid "to {name}"
 msgstr "发给 {name}"
 
@@ -23454,9 +23603,6 @@ msgstr "要恢复其他与智能体的对话，请在其文件夹中运行："
 
 msgid "To show its queue, the project runs these commands from its main checkout, with your own keys. They run every few seconds while this tab is open. When a command changes, you are asked again."
 msgstr "为显示队列，项目会用你自己的密钥从主检出运行这些命令。此标签页打开时，它们每隔几秒运行一次。命令变化时会再次询问你。"
-
-msgid "To:"
-msgstr "发送给："
 
 msgid "Toast (Sonner)"
 msgstr "Toast（Sonner）"
@@ -24238,9 +24384,6 @@ msgstr "更新于{date}"
 msgid "Updated {key}"
 msgstr "已更新 {key}"
 
-msgid "updated {updated}"
-msgstr "{updated}更新"
-
 msgid "Updated {updatedRelative}"
 msgstr "更新于{updatedRelative}"
 
@@ -24262,9 +24405,6 @@ msgstr "已更新工作区"
 
 msgid "Updates"
 msgstr "更新"
-
-msgid "Updates as soon as a session writes"
-msgstr "会话一写入就会更新"
 
 msgctxt "Paradev tool"
 msgid "Updating automation"
@@ -24700,8 +24840,14 @@ msgstr "VoiceOver"
 msgid "Volume"
 msgstr "音量"
 
+msgid "voorman"
+msgstr "Voorman"
+
 msgid "Voorman"
 msgstr "Voorman"
+
+msgid "Voorman's choices"
+msgstr "voorman 的选择"
 
 msgid "VS Code"
 msgstr "VS Code"
@@ -24724,6 +24870,9 @@ msgstr "正在等待 {0} 和 {1}…"
 msgid "Waiting for {name}…"
 msgstr "正在等待 {name}…"
 
+msgid "Waiting for a check"
+msgstr "等待检查"
+
 msgid "Waiting for a free slot…"
 msgstr "正在等待空位…"
 
@@ -24745,6 +24894,9 @@ msgstr "正在等待 GitHub…"
 msgid "Waiting for it to connect…"
 msgstr "正在等待连接…"
 
+msgid "waiting for merge"
+msgstr "等待合并"
+
 msgid "Waiting for Review"
 msgstr "等待审查"
 
@@ -24760,9 +24912,6 @@ msgstr "等待你的回答"
 msgid "Waiting for your input"
 msgstr "等待你的输入"
 
-msgid "Waiting on"
-msgstr "等待"
-
 msgid "Waiting on background work"
 msgstr "正在等待后台任务"
 
@@ -24771,6 +24920,13 @@ msgstr "正在等你"
 
 msgid "Waiting on you"
 msgstr "正在等你"
+
+#. placeholder {0}: waiting.length
+msgid "Waiting on you · {0}"
+msgstr "正在等你 · {0}"
+
+msgid "Waiting on you · {waiting}"
+msgstr "正在等你 · {waiting}"
 
 msgid "Waits for “{title}”"
 msgstr "等待“{title}”"
@@ -24800,11 +24956,7 @@ msgstr "等待 PR #{pr} 的检查"
 msgid "Waits for the review of PR #{pr}"
 msgstr "等待 PR #{pr} 的审查"
 
-msgid "waits for you"
-msgstr "等你处理"
-
 #. placeholder {0}: action.waitsFor
-#. placeholder {0}: step.label
 msgid "Waits for: {0}"
 msgstr "等待：{0}"
 
@@ -24998,6 +25150,9 @@ msgstr "早期用户怎么说"
 msgid "What general access allows"
 msgstr "通用访问权限允许的操作"
 
+msgid "What happened"
+msgstr "发生了什么"
+
 msgid "What happens to my Conductor Cloud data?"
 msgstr "我的 Conductor Cloud 数据会怎样？"
 
@@ -25012,6 +25167,9 @@ msgstr "如果触发器触发时我的 Mac 离线怎么办？"
 
 msgid "What is a workspace?"
 msgstr "什么是工作区？"
+
+msgid "What is needed"
+msgstr "需要什么"
 
 msgid "What is Paradev Enterprise?"
 msgstr "什么是Paradev Enterprise？"
@@ -25037,11 +25195,11 @@ msgstr "它为了记住而写下的内容。"
 msgid "What it is for and how to work. It follows these in every chat."
 msgstr "它的用途和工作方式。它在每个聊天中都遵循这些。"
 
+msgid "What moves · {count}"
+msgstr "正在变化的 · {count}"
+
 msgid "What needs doing"
 msgstr "需要做什么"
-
-msgid "What now"
-msgstr "现在做什么"
 
 msgid "What platforms does Paradev run on?"
 msgstr "Paradev支持哪些平台？"
@@ -25061,9 +25219,6 @@ msgstr "页面应展示什么?"
 msgid "What should we build next?"
 msgstr "接下来做点什么？"
 
-msgid "What still has to happen"
-msgstr "还需要发生的事"
-
 msgid "What teams automate"
 msgstr "团队都在自动化什么"
 
@@ -25075,6 +25230,13 @@ msgstr "这些评论所针对的内容已不在页面上，因此没有标记。
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "此环境的构建和云端工作区运行的内容。没有配置时，云端读取主仓库的 .paradev/config.toml。"
+
+msgid "What was red · {redLabel}"
+msgstr "曾经是红色的 · {redLabel}"
+
+#. placeholder {0}: formatClockTime(redAt)
+msgid "What was red · {redLabel}, {0}"
+msgstr "曾经是红色的 · {redLabel}，{0}"
 
 msgid "What we believe"
 msgstr "我们的信念"
@@ -25090,9 +25252,6 @@ msgstr "我们发布了什么"
 
 msgid "What would you like to know?"
 msgstr "你想了解什么？"
-
-msgid "What you do"
-msgstr "你要做的事"
 
 msgid "What you get"
 msgstr "你将获得"
@@ -25144,9 +25303,6 @@ msgstr "认真的团队都在这里"
 
 msgid "Where the industry is, honestly"
 msgstr "行业实际走到了哪里"
-
-msgid "Where the plans stand"
-msgstr "计划进展"
 
 msgid "Where the repository and new worktrees live on this host."
 msgstr "仓库和新建worktree在此主机上的位置。"
@@ -25277,8 +25433,8 @@ msgstr "已运行 {0} 分 {1} 秒"
 msgid "Working for {seconds}s"
 msgstr "已运行 {seconds} 秒"
 
-msgid "Working on"
-msgstr "正在处理"
+msgid "Working now"
+msgstr "正在工作"
 
 msgid "Working…"
 msgstr "处理中…"
@@ -25288,9 +25444,6 @@ msgstr "支持"
 
 msgid "Works in every agent"
 msgstr "适用于所有智能体"
-
-msgid "works on it now"
-msgstr "正在处理"
 
 msgid "Works when environments are clean. Environments are rarely clean."
 msgstr "环境干净时可行。而环境很少干净。"

@@ -43,7 +43,7 @@ export function RecipientChoice({
 					{
 						key: recipientKey(voorman),
 						label: t({ message: "Voorman" }),
-						look: null as TabLook | null,
+						look: lookOf?.(voorman) ?? null,
 					},
 				]
 			: []),
@@ -55,11 +55,11 @@ export function RecipientChoice({
 	];
 	return (
 		<div className="flex flex-wrap items-center gap-1.5">
-			<span className="text-[11px] text-muted-foreground">
-				{t({ message: "To:" })}
+			<span className="text-xs text-muted-foreground">
+				{t({ message: "To", context: "message recipient" })}
 			</span>
 			{options.length === 0 ? (
-				<span className="text-[11px] text-muted-foreground">
+				<span className="text-xs text-muted-foreground">
 					{t({
 						message:
 							"No session of this plan runs, and the voorman is not there.",
@@ -80,16 +80,10 @@ export function RecipientChoice({
 							key={option.key}
 							value={option.key}
 							className={
-								option.look
-									? "h-auto rounded-md p-0 hover:bg-transparent data-[state=on]:bg-transparent data-[state=on]:ring-2 data-[state=on]:ring-foreground"
-									: "h-auto rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground hover:bg-accent hover:text-foreground data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground"
+								"h-auto min-w-0 rounded-md p-0 hover:bg-transparent data-[state=on]:bg-transparent data-[state=on]:ring-[1.5px] data-[state=on]:ring-foreground/80"
 							}
 						>
-							{option.look ? (
-								<SessionTabChip name={option.label} look={option.look} />
-							) : (
-								option.label
-							)}
+							<SessionTabChip name={option.label} look={option.look} />
 						</ToggleGroupItem>
 					))}
 				</ToggleGroup>

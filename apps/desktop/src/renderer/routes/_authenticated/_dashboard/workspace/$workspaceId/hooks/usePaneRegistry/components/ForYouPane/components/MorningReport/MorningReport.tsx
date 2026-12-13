@@ -1,7 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
-import { formatDate, formatDateTime, formatList } from "@superset/i18n/format";
-import { Button } from "@superset/ui/button";
+import { formatDateTime } from "@superset/i18n/format";
 import {
 	Select,
 	SelectContent,
@@ -11,25 +10,43 @@ import {
 } from "@superset/ui/select";
 import { toast } from "@superset/ui/sonner";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { SessionTabChip } from "../../../SessionsPane/components/SessionTabChip";
+import { useTabAppearances } from "../../../SessionsPane/hooks/useTabAppearances";
 import type { SessionReport } from "../../hooks/useSessionReports";
+import type { ModelPhase } from "../../utils/buildForYouModel";
 import type { PlanStatusKind } from "../../utils/planStatus";
-import { PlanStatusChip } from "../PlanStatusChip";
+import { ForYouCard } from "../ForYouCard";
+import { ReportActionBar } from "./components/ReportActionBar";
 import { ReportDecisions } from "./components/ReportDecisions";
-import { ReportLine } from "./components/ReportLine";
+import { ReportFacts } from "./components/ReportFacts";
+import { ReportMerged } from "./components/ReportMerged";
+import { ReportPlans } from "./components/ReportPlans";
+import {
+	type ReportPullRequest,
+	ReportPullRequests,
+} from "./components/ReportPullRequests";
 import { ReportReplyBox } from "./components/ReportReplyBox";
-import { ReportSection } from "./components/ReportSection";
+import { ReportWaiting } from "./components/ReportWaiting";
 import { type ReportLineModel, reportLines } from "./utils/reportLines";
+
+export type { ReportPullRequest };
 
 export interface ReportWaitingItem {
 	id: string;
 	text: string;
 	context: string | null;
+	/** What the action says is needed; absent for a question. */
+	needed?: string | null;
+	/** What happens once it is done. */
+	after?: string | null;
 }
 
 export interface ReportPlan {
 	key: string;
 	title: string;
 	kind: PlanStatusKind;
+	/** One block per phase; absent shows the plan without them. */
+	phases?: Pick<ModelPhase, "n" | "state" | "title">[];
 }
 
 /** Plans that show their status now: the ones the report names, and the ones that move or wait. */
@@ -43,6 +60,8 @@ export interface MorningReportProps {
 	reports: SessionReport[];
 	waiting: ReportWaitingItem[];
 	plans: ReportPlan[];
+	/** Open PRs of the project's plans, each with where it stands. */
+	pullRequests?: ReportPullRequest[];
 	/** Red PRs that no session repairs yet; one click asks the voorman for each. */
 	toRepair?: { count: number; onRepair: () => Promise<void> };
 	/** Green PRs the voorman would merge; one click, after a confirmation, asks him to merge them in this order. */
@@ -52,6 +71,8 @@ export interface MorningReportProps {
 		onMerge: (numbers: number[]) => Promise<void>;
 	};
 	onShowWaiting: () => void;
+	onShowChecks?: () => void;
+	onOpenPlan?: (planKey: string) => void;
 	onMarkRead: (id: string) => Promise<void>;
 	onReply: (
 		id: string,
@@ -60,18 +81,22 @@ export interface MorningReportProps {
 	) => Promise<{ delivered: boolean }>;
 }
 
-/** The report a session wrote for the user, under fixed headings, with one answer back. */
+/** The report a session wrote for the user, with its open PRs and plans beside it and one answer back. */
 export function MorningReport({
 	reports,
 	waiting,
 	plans,
+	pullRequests = [],
 	toRepair,
 	toMerge,
 	onShowWaiting,
+	onShowChecks,
+	onOpenPlan,
 	onMarkRead,
 	onReply,
 }: MorningReportProps) {
 	const { t } = useLingui();
+	const tabLook = useTabAppearances();
 	const [chosenId, setChosenId] = useState<string | null>(null);
 	const report =
 		reports.find((candidate) => candidate.id === chosenId) ?? reports[0];
@@ -142,251 +167,181 @@ export function MorningReport({
 				changeDraft(draft.trim() ? `${draft.trimEnd()}\n${prefix}` : prefix);
 				textareaRef.current?.focus();
 			};
-	const renderLines = (items: ReportLineModel[]) => (
-		<ul className="m-0 flex list-none flex-col p-0">
-			{items.map((line) => (
-				<ReportLine key={line.key} line={line} onReact={react} />
-			))}
-		</ul>
+	const repair = toRepair && toRepair.count > 0 ? toRepair : null;
+	const runRepair = () => {
+		if (!toRepair) return;
+		setRepairing(true);
+		void toRepair.onRepair().finally(() => setRepairing(false));
+	};
+	const merge = toMerge && toMerge.numbers.length > 0 ? toMerge : null;
+	const openPullRequests = pullRequests.filter(
+		({ pr }) => pr.stage !== "merged" && pr.stage !== "closed",
 	);
-	const period = report.period
-		? `${formatDateTime(Date.parse(report.period.from))} – ${formatDateTime(Date.parse(report.period.until))}`
-		: null;
+	const written = report.createdBy === "voorman";
+	const reporterLook = tabLook(report.workspaceId, report.terminalId);
 
 	return (
 		<article
 			aria-label={report.title}
-			className="flex max-w-3xl flex-col gap-5"
+			className="grid items-start gap-4 @[920px]:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]"
 		>
-			<header className="flex flex-wrap items-center gap-x-3 gap-y-1">
-				<h2 className="m-0 text-base font-semibold">{report.title}</h2>
-				{reports.length > 1 && (
-					<Select value={report.id} onValueChange={setChosenId}>
-						<SelectTrigger
-							size="sm"
-							className="ml-auto h-7 w-auto text-xs"
-							aria-label={t({ message: "Earlier reports" })}
-						>
-							<SelectValue />
-						</SelectTrigger>
-						<SelectContent>
-							{reports.map((item) => (
-								<SelectItem key={item.id} value={item.id}>
-									{formatDate(item.createdAt, {
-										weekday: "short",
-										day: "numeric",
-										month: "short",
-									})}
-								</SelectItem>
-							))}
-						</SelectContent>
-					</Select>
-				)}
-			</header>
-
-			<ReportSection title={<Trans>In short</Trans>} empty={!report.summary}>
-				<p className="m-0">{report.summary}</p>
-				{period && (
-					<p className="m-0 text-xs text-muted-foreground">{period}</p>
-				)}
-			</ReportSection>
-
-			<ReportSection
-				title={<Trans>Waiting on you</Trans>}
-				empty={waiting.length === 0}
-			>
-				<ul className="m-0 flex list-none flex-col p-0">
-					{waiting.map((item) => (
-						<li key={item.id} className="flex items-baseline gap-2 py-0.5">
-							<span className="min-w-0 flex-1">
-								{item.text}
-								{item.context && (
-									<span className="ml-2 text-xs text-muted-foreground">
-										{item.context}
-									</span>
-								)}
-							</span>
-						</li>
-					))}
-				</ul>
-				<div className="flex flex-wrap gap-1.5">
-					<Button
-						variant="ghost"
-						size="sm"
-						className="h-6 px-2 text-xs"
-						onClick={onShowWaiting}
-					>
-						<Trans>Show the cards</Trans>
-					</Button>
-					{toRepair && toRepair.count > 0 && (
-						<Button
-							variant="outline"
-							size="sm"
-							className="h-6 px-2 text-xs"
-							disabled={repairing}
-							onClick={async () => {
-								setRepairing(true);
-								await toRepair.onRepair();
-								setRepairing(false);
-							}}
-						>
-							{t({
-								message: `Let the red PRs be repaired (${toRepair.count})`,
-							})}
-						</Button>
-					)}
-					{toMerge &&
-						toMerge.numbers.length > 0 &&
-						(mergeStep === "idle" ? (
-							<Button
-								variant="outline"
-								size="sm"
-								className="h-6 px-2 text-xs"
-								onClick={() => {
-									setConfirmedKey(mergeKey);
-									setMergeStep("confirm");
-								}}
-							>
-								{t({
-									message: `Merge the green PRs (${toMerge.numbers.length})`,
-								})}
-							</Button>
-						) : (
-							<span className="flex items-center gap-1.5 text-xs">
-								<span>
-									{t({
-										message: `Merge ${formatList(toMerge.numbers.map((n) => `#${n}`))} now, in this order?`,
-									})}
-								</span>
-								<Button
-									size="sm"
-									className="h-6 px-2 text-xs"
-									disabled={mergeStep === "busy"}
-									onClick={async () => {
-										setMergeStep("busy");
-										await toMerge.onMerge(toMerge.numbers);
-										setMergeStep("idle");
-									}}
-								>
-									<Trans>Merge</Trans>
-								</Button>
-								<Button
-									variant="ghost"
-									size="sm"
-									className="h-6 px-2 text-xs"
-									disabled={mergeStep === "busy"}
-									onClick={() => setMergeStep("idle")}
-								>
-									<Trans>Not now</Trans>
-								</Button>
-							</span>
-						))}
-				</div>
-			</ReportSection>
-
-			<ReportSection
-				title={<Trans>Ready for a release</Trans>}
-				empty={lines.release.length === 0}
-			>
-				{renderLines(lines.release)}
-			</ReportSection>
-
-			<ReportSection
-				title={<Trans>Finished or further along</Trans>}
-				empty={lines.plans.length === 0}
-			>
-				{renderLines(lines.plans)}
-			</ReportSection>
-
-			<ReportSection
-				title={<Trans>Where the plans stand</Trans>}
-				empty={shownPlans.length === 0}
-			>
-				<ul className="m-0 flex list-none flex-col gap-1 p-0">
-					{shownPlans.map((plan) => (
-						<li key={plan.key} className="flex items-center gap-2">
-							<span className="min-w-0 flex-1 truncate">{plan.title}</span>
-							<PlanStatusChip kind={plan.kind} />
-						</li>
-					))}
-				</ul>
-			</ReportSection>
-
-			<ReportSection
-				title={<Trans>Merged to dev</Trans>}
-				empty={lines.merged.length === 0}
-			>
-				{renderLines(lines.merged)}
-			</ReportSection>
-
-			<ReportSection
-				title={<Trans context="report section">Checks</Trans>}
-				empty={lines.checks.length === 0}
-			>
-				{renderLines(lines.checks)}
-			</ReportSection>
-
-			<ReportSection
-				title={<Trans>The night</Trans>}
-				empty={lines.night.length === 0}
-			>
-				{renderLines(lines.night)}
-			</ReportSection>
-
-			<ReportSection
-				title={<Trans>Choices I made</Trans>}
-				empty={report.sections.decisions.length === 0}
-			>
-				<ReportDecisions
-					decisions={report.sections.decisions}
-					undo={answered ? new Set(report.reply?.undo ?? []) : undo}
-					onToggle={
-						answered
-							? undefined
-							: (id) => {
-									holdReport();
-									setUndo((current) => {
-										const next = new Set(current);
-										if (!next.delete(id)) next.add(id);
-										return next;
-									});
+			<div className="flex min-w-0 flex-col gap-4">
+				<ForYouCard
+					title={
+						<>
+							<Trans>Morning report from</Trans>
+							<SessionTabChip
+								name={
+									written
+										? t({ message: "voorman" })
+										: t({ message: "a session" })
 								}
+								look={reporterLook}
+								className="normal-case tracking-normal"
+							/>
+						</>
 					}
+					aside={
+						reports.length > 1 ? (
+							<Select value={report.id} onValueChange={setChosenId}>
+								<SelectTrigger
+									size="sm"
+									className="h-7 w-auto text-xs"
+									aria-label={t({ message: "Earlier reports" })}
+								>
+									<SelectValue />
+								</SelectTrigger>
+								<SelectContent>
+									{reports.map((item) => (
+										<SelectItem key={item.id} value={item.id}>
+											{formatDateTime(item.createdAt)}
+										</SelectItem>
+									))}
+								</SelectContent>
+							</Select>
+						) : (
+							<span className="text-xs text-muted-foreground">
+								{formatDateTime(report.createdAt)}
+							</span>
+						)
+					}
+				>
+					<ReportFacts
+						report={report}
+						lines={lines}
+						redCount={repair?.count ?? 0}
+						greenNumbers={merge?.numbers ?? []}
+						waitingCount={waiting.length}
+						onRepair={repair ? runRepair : undefined}
+						repairing={repairing}
+						onShowWaiting={onShowWaiting}
+						onShowChecks={onShowChecks}
+						onOpenPlan={onOpenPlan}
+						onReact={react}
+					/>
+					<ReportActionBar
+						merge={merge ? { numbers: merge.numbers, step: mergeStep } : null}
+						onAskMerge={() => {
+							setConfirmedKey(mergeKey);
+							setMergeStep("confirm");
+						}}
+						onConfirmMerge={() => {
+							if (!merge) return;
+							setMergeStep("busy");
+							void merge
+								.onMerge(merge.numbers)
+								.finally(() => setMergeStep("idle"));
+						}}
+						onCancelMerge={() => setMergeStep("idle")}
+						repair={repair ? { count: repair.count, busy: repairing } : null}
+						onRepair={runRepair}
+					/>
+				</ForYouCard>
+
+				{waiting.length > 0 && (
+					<ForYouCard
+						tone="you"
+						lead="you"
+						title={t({ message: `Waiting on you · ${waiting.length}` })}
+					>
+						<ReportWaiting items={waiting} />
+					</ForYouCard>
+				)}
+
+				{openPullRequests.length > 0 && (
+					<ForYouCard
+						title={t({ message: `Open PRs · ${openPullRequests.length}` })}
+					>
+						<ReportPullRequests items={openPullRequests} />
+					</ForYouCard>
+				)}
+
+				{report.sections.merged.length > 0 && (
+					<ForYouCard
+						title={t({
+							message: `Merged to dev · ${report.sections.merged.length}`,
+						})}
+					>
+						<ReportMerged merged={report.sections.merged} onReact={react} />
+					</ForYouCard>
+				)}
+			</div>
+
+			<div className="flex min-w-0 flex-col gap-4">
+				{report.sections.decisions.length > 0 && (
+					<ForYouCard title={<Trans>Voorman's choices</Trans>}>
+						<ReportDecisions
+							decisions={report.sections.decisions}
+							undo={answered ? new Set(report.reply?.undo ?? []) : undo}
+							onToggle={
+								answered
+									? undefined
+									: (id) => {
+											holdReport();
+											setUndo((current) => {
+												const next = new Set(current);
+												if (!next.delete(id)) next.add(id);
+												return next;
+											});
+										}
+							}
+						/>
+					</ForYouCard>
+				)}
+
+				{shownPlans.length > 0 && (
+					<ForYouCard title={<Trans>Plans</Trans>}>
+						<ReportPlans plans={shownPlans} onOpenPlan={onOpenPlan} />
+					</ForYouCard>
+				)}
+
+				<ReportReplyBox
+					reply={report.reply}
+					sessionActive={report.sessionActive}
+					draft={draft}
+					onDraftChange={changeDraft}
+					undoCount={
+						report.sections.decisions.filter((decision) =>
+							undo.has(decision.id),
+						).length
+					}
+					textareaRef={textareaRef}
+					onSend={async () => {
+						try {
+							const known = new Set(
+								report.sections.decisions.map((decision) => decision.id),
+							);
+							await onReply(
+								report.id,
+								[...undo].filter((id) => known.has(id)),
+								draft.trim(),
+							);
+						} catch (error) {
+							toast.error(errorMessage(error));
+						}
+					}}
 				/>
-			</ReportSection>
-
-			<ReportSection
-				title={<Trans>Cleaned up</Trans>}
-				empty={lines.cleanedUp.length === 0}
-			>
-				{renderLines(lines.cleanedUp)}
-			</ReportSection>
-
-			<ReportReplyBox
-				reply={report.reply}
-				sessionActive={report.sessionActive}
-				draft={draft}
-				onDraftChange={changeDraft}
-				undoCount={
-					report.sections.decisions.filter((decision) => undo.has(decision.id))
-						.length
-				}
-				textareaRef={textareaRef}
-				onSend={async () => {
-					try {
-						const known = new Set(
-							report.sections.decisions.map((decision) => decision.id),
-						);
-						await onReply(
-							report.id,
-							[...undo].filter((id) => known.has(id)),
-							draft.trim(),
-						);
-					} catch (error) {
-						toast.error(errorMessage(error));
-					}
-				}}
-			/>
+			</div>
 		</article>
 	);
 }

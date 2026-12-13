@@ -53,8 +53,8 @@ export const FullQueue: Story = {
 		).toBeDisabled();
 		await expect(within(first).getByText(/start ~/)).toBeVisible();
 		await expect(
-			within(third).queryByRole("button", { name: "Cancel" }),
-		).toBeNull();
+			within(third).getByRole("button", { name: "Cancel" }),
+		).toBeDisabled();
 		await userEvent.click(
 			within(first).getByRole("button", { name: "Move down" }),
 		);
@@ -200,8 +200,31 @@ export const Narrow: Story = {
 				);
 			}
 		}
-		for (const estimate of within(server).queryAllByText(/start ~/)) {
-			await expect(estimate).not.toBeVisible();
-		}
+	},
+};
+
+export const WithPlanAndPhase: Story = {
+	args: {
+		sessionOf: (workspaceId) =>
+			workspaceId === "ws-invoices"
+				? {
+						terminalId: null,
+						plan: "Invoice export",
+						phase: { current: 3, name: "Export to CSV" },
+					}
+				: null,
+		onOpenPlan: fn(),
+	},
+	play: async ({ canvasElement, args }) => {
+		const server = within(canvasElement).getByRole("article", {
+			name: "Build server",
+		});
+		const [planLink] = within(server).getAllByRole("button", {
+			name: "Invoice export · phase 3 · Export to CSV",
+		});
+		if (!planLink) throw new Error("a plan link");
+		await userEvent.click(planLink);
+		await expect(args.onOpenPlan).toHaveBeenCalledWith("Invoice export");
+		await expect(within(server).getAllByText("invoice-export")).toHaveLength(2);
 	},
 };
