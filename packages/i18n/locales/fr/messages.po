@@ -1329,6 +1329,9 @@ msgstr "{minutes} min"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} min {rest} s"
 
+msgid "{movingList}."
+msgstr "{movingList}."
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Vos automatisations en échec lors de leur dernière exécution : {myFailedCount}"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, one {# PR} other {# PR}}"
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · cible {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# vérification attend son tour} other {# vérifications attendent leur tour}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# message en attente dans la file} other {# messages en attente dans la file}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} dans la file d'attente"
 
 msgid "{readPercent}% read"
 msgstr "{readPercent} % lu"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received} sur {total}"
 
-msgid "{red} red"
-msgstr "{red} rouges"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# vérification est rouge.} other {# vérifications sont rouges.}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR est rouge.} other {# PR sont rouges.}}"
@@ -1633,7 +1636,7 @@ msgstr "{remaining} tokens restants"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Modifications annulées sur # fichier.} other {Modifications annulées sur # fichiers.}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# vérification en cours} other {# vérifications en cours}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} Go"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} limite les téléchargements en ce moment. Patientez une minute et réessayez."
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {# chose vous attend.} other {# choses vous attendent.}}"
+
 msgid "{waiting} Waiting"
 msgstr "{waiting} en attente"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} vous attend"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {# chose vous attend.} other {# choses vous attendent.}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {# chose vous attend.} other {# choses vous a
 msgid "{windowLabel} limit {percent} used"
 msgstr "Limite {windowLabel} : {percent} utilisés"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# session travaille} other {# sessions travaillent}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "Rien ne vous attend pour l'instant"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Rien de publié sur les 30 derniers jours pour l'instant. Votre rang apparaîtra dès que l'usage de cette machine sera synchronisé, publié sous <0>{handle}</0>."
 
+msgid "Nothing runs now."
+msgstr "Rien n'est en cours."
+
 msgid "Nothing runs or waits here."
 msgstr "Rien ne tourne ni n’attend ici."
 
@@ -15211,6 +15217,9 @@ msgstr "Rien ne vous attend"
 
 msgid "Nothing waits on you in this plan."
 msgstr "Rien ne vous attend dans ce plan."
+
+msgid "Nothing waits on you."
+msgstr "Rien ne vous attend."
 
 msgid "Nothing was missed"
 msgstr "Rien n'a été manqué"

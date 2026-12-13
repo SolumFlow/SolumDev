@@ -1329,6 +1329,9 @@ msgstr "{minutes} min"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} min {rest} s"
 
+msgid "{movingList}."
+msgstr "{movingList}."
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Twoje automatyzacje z nieudanym ostatnim uruchomieniem: {myFailedCount}"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, one {# PR} few {# PR-y} many {# PR-ów} other
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · do {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# kontrola czeka na swoją kolej} few {# kontrole czekają na swoją kolej} many {# kontroli czeka na swoją kolej} other {# kontroli czeka na swoją kolej}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# wiadomość czeka w kolejce} few {# wiadomości czekają w kolejce} many {# wiadomości czeka w kolejce} other {# wiadomości czeka w kolejce}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} w kolejce"
 
 msgid "{readPercent}% read"
 msgstr "{readPercent}% przeczytane"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received} z {total}"
 
-msgid "{red} red"
-msgstr "{red} czerwonych"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# kontrola jest czerwona.} few {# kontrole są czerwone.} many {# kontroli jest czerwonych.} other {# kontroli jest czerwonych.}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR jest czerwony.} few {# PR-y są czerwone.} many {# PR-ów jest czerwonych.} other {# PR-a jest czerwone.}}"
@@ -1633,7 +1636,7 @@ msgstr "Pozostałe tokeny: {remaining}"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Cofnięto zmiany w # pliku.} few {Cofnięto zmiany w # plikach.} many {Cofnięto zmiany w # plikach.} other {Cofnięto zmiany w # pliku.}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# kontrola trwa} few {# kontrole trwają} many {# kontroli trwa} other {# kontroli trwa}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} ogranicza teraz pobieranie. Odczekaj minutę i spróbuj ponownie."
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {# rzecz czeka na Ciebie.} few {# rzeczy czekają na Ciebie.} many {# rzeczy czeka na Ciebie.} other {# rzeczy czeka na Ciebie.}}"
+
 msgid "{waiting} Waiting"
 msgstr "{waiting} oczekuje"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} czeka na Ciebie"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {# rzecz czeka na Ciebie.} few {# rzeczy czekają na Ciebie.} many {# rzeczy czeka na Ciebie.} other {# rzeczy czekają na Ciebie.}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {# rzecz czeka na Ciebie.} few {# rzeczy czek
 msgid "{windowLabel} limit {percent} used"
 msgstr "Limit {windowLabel}: wykorzystano {percent}"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# sesja pracuje} few {# sesje pracują} many {# sesji pracuje} other {# sesji pracuje}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "Teraz nic na Ciebie nie czeka"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Nic jeszcze nie opublikowano w ciągu ostatnich 30 dni. Twoja pozycja pojawi się, gdy zsynchronizuje się użycie z tej maszyny — publikacja jako <0>{handle}</0>."
 
+msgid "Nothing runs now."
+msgstr "Teraz nic nie działa."
+
 msgid "Nothing runs or waits here."
 msgstr "Nic tu nie działa ani nie czeka."
 
@@ -15211,6 +15217,9 @@ msgstr "Nic nie czeka na Ciebie"
 
 msgid "Nothing waits on you in this plan."
 msgstr "W tym planie nic na Ciebie nie czeka."
+
+msgid "Nothing waits on you."
+msgstr "Nic nie czeka na Ciebie."
 
 msgid "Nothing was missed"
 msgstr "Nic nie zostało pominięte"

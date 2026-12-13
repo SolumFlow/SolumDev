@@ -1329,6 +1329,9 @@ msgstr "{minutes}m"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} mnt {rest} dtk"
 
+msgid "{movingList}."
+msgstr "{movingList}."
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "{myFailedCount} otomatisasi Anda gagal pada run terakhirnya"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, other {# PR}}"
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · ke {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# pemeriksaan menunggu giliran} other {# pemeriksaan menunggu giliran}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# pesan menunggu dalam antrean} other {# pesan menunggu dalam antrean}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} dalam antrean"
 
 msgid "{readPercent}% read"
 msgstr "{readPercent}% dibaca"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received} dari {total}"
 
-msgid "{red} red"
-msgstr "{red} merah"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# pemeriksaan merah.} other {# pemeriksaan merah.}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR merah.} other {# PR merah.}}"
@@ -1633,7 +1636,7 @@ msgstr "Sisa {remaining} token"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Perubahan pada # file dibatalkan.} other {Perubahan pada # file dibatalkan.}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# pemeriksaan berjalan} other {# pemeriksaan berjalan}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} sedang membatasi unduhan. Tunggu sebentar, lalu coba lagi."
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {# hal menunggu Anda.} other {# hal menunggu Anda.}}"
+
 msgid "{waiting} Waiting"
 msgstr "{waiting} Menunggu"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} menunggu Anda"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {# hal menunggu Anda.} other {# hal menunggu Anda.}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {# hal menunggu Anda.} other {# hal menunggu 
 msgid "{windowLabel} limit {percent} used"
 msgstr "Batas {windowLabel}: {percent} terpakai"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# sesi bekerja} other {# sesi bekerja}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "Tidak ada yang menunggu Anda saat ini"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Belum ada yang dipublikasikan dalam 30 hari terakhir. Peringkat Anda muncul setelah penggunaan dari mesin ini tersinkron, dipublikasikan sebagai <0>{handle}</0>."
 
+msgid "Nothing runs now."
+msgstr "Tidak ada yang berjalan sekarang."
+
 msgid "Nothing runs or waits here."
 msgstr "Tidak ada yang berjalan atau menunggu di sini."
 
@@ -15211,6 +15217,9 @@ msgstr "Tidak ada yang menunggu Anda"
 
 msgid "Nothing waits on you in this plan."
 msgstr "Tidak ada yang menunggu Anda dalam rencana ini."
+
+msgid "Nothing waits on you."
+msgstr "Tidak ada yang menunggu Anda."
 
 msgid "Nothing was missed"
 msgstr "Tidak ada yang terlewat"

@@ -1329,6 +1329,9 @@ msgstr "{minutes} мин."
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} мин {rest} с"
 
+msgid "{movingList}."
+msgstr "{movingList}."
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Ваши автоматизации с ошибкой при последнем запуске: {myFailedCount}"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, one {# PR} few {# PR} many {# PR} other {# PR
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · в {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# проверка ждёт очереди} few {# проверки ждут очереди} many {# проверок ждут очереди} other {# проверки ждут очереди}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# сообщение ждёт в очереди} few {# сообщения ждут в очереди} many {# сообщений ждут в очереди} other {# сообщения ждут в очереди}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} в очереди"
 
 msgid "{readPercent}% read"
 msgstr "прочитано {readPercent}%"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received} из {total}"
 
-msgid "{red} red"
-msgstr "{red} красных"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# проверка красная.} few {# проверки красные.} many {# проверок красные.} other {# проверки красные.}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR красный.} few {# PR красные.} many {# PR красные.} other {# PR красные.}}"
@@ -1633,7 +1636,7 @@ msgstr "Осталось токенов: {remaining}"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Изменения в # файле отменены.} few {Изменения в # файлах отменены.} many {Изменения в # файлах отменены.} other {Изменения в # файла отменены.}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# проверка идёт} few {# проверки идут} many {# проверок идёт} other {# проверки идут}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} ГБ"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} сейчас ограничивает загрузки. Подождите минуту и повторите попытку."
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {Вас ждёт # дело.} few {Вас ждут # дела.} many {Вас ждут # дел.} other {Вас ждут # дела.}}"
+
 msgid "{waiting} Waiting"
 msgstr "Ожидают: {waiting}"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} ждёт вас"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {# дело ждёт вас.} few {# дела ждут вас.} many {# дел ждут вас.} other {# дела ждут вас.}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {# дело ждёт вас.} few {# дела
 msgid "{windowLabel} limit {percent} used"
 msgstr "Лимит «{windowLabel}»: использовано {percent}"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# сессия работает} few {# сессии работают} many {# сессий работают} other {# сессии работают}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "Сейчас ничего не ждёт вас"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "За последние 30 дней ещё ничего не опубликовано. Ваше место появится, как только синхронизируется использование с этой машины; публикация как <0>{handle}</0>."
 
+msgid "Nothing runs now."
+msgstr "Сейчас ничего не выполняется."
+
 msgid "Nothing runs or waits here."
 msgstr "Здесь ничего не выполняется и не ждёт."
 
@@ -15211,6 +15217,9 @@ msgstr "Вас ничего не ждёт"
 
 msgid "Nothing waits on you in this plan."
 msgstr "В этом плане вас ничего не ждёт."
+
+msgid "Nothing waits on you."
+msgstr "Вас ничего не ждёт."
 
 msgid "Nothing was missed"
 msgstr "Ничего не пропущено"

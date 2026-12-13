@@ -1329,6 +1329,9 @@ msgstr "{minutes}분"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes}분 {rest}초"
 
+msgid "{movingList}."
+msgstr "{movingList}."
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "내 자동화 {myFailedCount}개가 마지막 실행에 실패했습니다"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, other {PR #개}}"
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · 대상 {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# 검사 순서 대기 중} other {# 검사 순서 대기 중}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {대기열에서 대기 중인 메시지 #개} other {대기열에서 대기 중인 메시지 #개}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued}개 대기 중"
 
 msgid "{readPercent}% read"
 msgstr "{readPercent}% 읽음"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{total} 중 {received}"
 
-msgid "{red} red"
-msgstr "빨간색 {red}개"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {검사 #개가 빨간색입니다.} other {검사 #개가 빨간색입니다.}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR가 빨간색입니다.} other {# PR가 빨간색입니다.}}"
@@ -1633,7 +1636,7 @@ msgstr "{remaining} 토큰 남음"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {파일 #개의 변경을 취소했습니다.} other {파일 #개의 변경을 취소했습니다.}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# 검사 실행 중} other {# 검사 실행 중}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor}에서 지금 다운로드를 제한하고 있습니다. 잠시 후 다시 시도하세요."
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {#건이 당신을 기다리고 있습니다.} other {#건이 당신을 기다리고 있습니다.}}"
+
 msgid "{waiting} Waiting"
 msgstr "{waiting}명 대기 중"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting}개가 당신을 기다리는 중"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {# 가지가 당신을 기다리고 있습니다.} other {# 가지가 당신을 기다리고 있습니다.}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {# 가지가 당신을 기다리고 있습니
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} 한도: {percent} 사용됨"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# 세션 작업 중} other {# 세션 작업 중}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "지금 확인할 항목이 없습니다"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "최근 30일 동안 게시된 사용량이 아직 없습니다. 이 기기의 사용량이 동기화되면 <0>{handle}</0>(으)로 게시되며 순위가 표시됩니다."
 
+msgid "Nothing runs now."
+msgstr "지금 실행 중인 것이 없습니다."
+
 msgid "Nothing runs or waits here."
 msgstr "여기서 실행 중이거나 대기 중인 것이 없습니다."
 
@@ -15211,6 +15217,9 @@ msgstr "당신을 기다리는 것이 없습니다"
 
 msgid "Nothing waits on you in this plan."
 msgstr "이 계획에서 나를 기다리는 것이 없습니다."
+
+msgid "Nothing waits on you."
+msgstr "당신을 기다리는 것이 없습니다."
 
 msgid "Nothing was missed"
 msgstr "놓친 실행이 없습니다"

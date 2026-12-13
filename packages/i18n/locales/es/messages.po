@@ -1329,6 +1329,9 @@ msgstr "{minutes} min"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} min {rest} s"
 
+msgid "{movingList}."
+msgstr "{movingList}."
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Tus automatizaciones con error en su última ejecución: {myFailedCount}"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, one {# PR} other {# PR}}"
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · hacia {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# comprobación espera su turno} other {# comprobaciones esperan su turno}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# mensaje en espera en la cola} other {# mensajes en espera en la cola}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} en la cola"
 
 msgid "{readPercent}% read"
 msgstr "{readPercent}% leído"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received} de {total}"
 
-msgid "{red} red"
-msgstr "{red} en rojo"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# comprobación está en rojo.} other {# comprobaciones están en rojo.}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR está en rojo.} other {# PR están en rojo.}}"
@@ -1633,7 +1636,7 @@ msgstr "Quedan {remaining} tokens"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Se deshicieron los cambios en # archivo.} other {Se deshicieron los cambios en # archivos.}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# comprobación en curso} other {# comprobaciones en curso}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} está limitando las descargas en este momento. Espera un minuto y vuelve a intentarlo."
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {# cosa te espera.} other {# cosas te esperan.}}"
+
 msgid "{waiting} Waiting"
 msgstr "{waiting} en espera"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} te espera"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {# cosa te espera.} other {# cosas te esperan.}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {# cosa te espera.} other {# cosas te esperan
 msgid "{windowLabel} limit {percent} used"
 msgstr "Límite {windowLabel}: {percent} usado"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# sesión trabajando} other {# sesiones trabajando}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "Nada te necesita ahora"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Aún no has publicado nada en los últimos 30 días. Tu puesto aparecerá cuando se sincronice el uso de esta máquina, publicando como <0>{handle}</0>."
 
+msgid "Nothing runs now."
+msgstr "Ahora no hay nada en curso."
+
 msgid "Nothing runs or waits here."
 msgstr "Aquí no se ejecuta ni espera nada."
 
@@ -15211,6 +15217,9 @@ msgstr "Nada te espera"
 
 msgid "Nothing waits on you in this plan."
 msgstr "Nada te espera en este plan."
+
+msgid "Nothing waits on you."
+msgstr "Nada te espera."
 
 msgid "Nothing was missed"
 msgstr "No se perdió nada"

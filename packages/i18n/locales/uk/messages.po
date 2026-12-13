@@ -1323,6 +1323,9 @@ msgstr "{minutes} хв"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} хв {rest} с"
 
+msgid "{movingList}."
+msgstr "{movingList}."
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Ваших автоматизацій з помилкою під час останнього запуску: {myFailedCount}"
 
@@ -1595,11 +1598,11 @@ msgstr "{pullRequestCount, plural, one {# PR} few {# PR} many {# PR} other {# PR
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · у {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# перевірка чекає черги} few {# перевірки чекають черги} many {# перевірок чекає черги} other {# перевірки чекають черги}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# повідомлення чекає в черзі} few {# повідомлення чекають у черзі} many {# повідомлень чекають у черзі} other {# повідомлення чекає в черзі}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} у черзі"
 
 msgid "{readPercent}% read"
 msgstr "прочитано {readPercent}%"
@@ -1615,8 +1618,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received} з {total}"
 
-msgid "{red} red"
-msgstr "{red} червоних"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# перевірка червона.} few {# перевірки червоні.} many {# перевірок червоні.} other {# перевірки червоні.}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR червоний.} few {# PR червоні.} many {# PR червоних.} other {# PR червоного.}}"
@@ -1627,7 +1630,7 @@ msgstr "Залишилося токенів: {remaining}"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Скасовано зміни в # файлі.} few {Скасовано зміни в # файлах.} many {Скасовано зміни в # файлах.} other {Скасовано зміни в # файла.}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# перевірка триває} few {# перевірки тривають} many {# перевірок триває} other {# перевірки тривають}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1770,11 +1773,11 @@ msgstr "{vcpuCount} vCPU · {memory} ГБ"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} зараз обмежує завантаження. Зачекайте хвилину й спробуйте ще раз."
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {# справа чекає на вас.} few {# справи чекають на вас.} many {# справ чекає на вас.} other {# справи чекають на вас.}}"
+
 msgid "{waiting} Waiting"
 msgstr "Очікують: {waiting}"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} чекає на вас"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {# справа чекає на вас.} few {# справи чекають на вас.} many {# справ чекають на вас.} other {# справи чекають на вас.}}"
@@ -1782,7 +1785,7 @@ msgstr "{waitingCount, plural, one {# справа чекає на вас.} few 
 msgid "{windowLabel} limit {percent} used"
 msgstr "Ліміт «{windowLabel}»: використано {percent}"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# сеанс працює} few {# сеанси працюють} many {# сеансів працює} other {# сеансу працює}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15179,6 +15182,9 @@ msgstr "Зараз нічого не чекає на вас"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "За останні 30 днів ще нічого не опубліковано. Ваше місце з'явиться, щойно синхронізується використання з цього комп'ютера; публікація від імені <0>{handle}</0>."
 
+msgid "Nothing runs now."
+msgstr "Зараз нічого не виконується."
+
 msgid "Nothing runs or waits here."
 msgstr "Тут нічого не виконується і не чекає."
 
@@ -15205,6 +15211,9 @@ msgstr "Нічого не чекає на вас"
 
 msgid "Nothing waits on you in this plan."
 msgstr "У цьому плані на вас нічого не чекає."
+
+msgid "Nothing waits on you."
+msgstr "Нічого не чекає на вас."
 
 msgid "Nothing was missed"
 msgstr "Нічого не пропущено"
@@ -16902,7 +16911,7 @@ msgstr "Фаза {0}: перевірка триває"
 
 #. placeholder {0}: nowPhase.n
 msgid "Phase {0}: session is idle"
-msgstr "Фаза {0}: сесія простоює"
+msgstr "Фаза {0}: сеанс простоює"
 
 #. placeholder {0}: nowPhase.n
 msgid "Phase {0}: waiting for merge"

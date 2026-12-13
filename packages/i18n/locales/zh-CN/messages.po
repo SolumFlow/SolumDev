@@ -1329,6 +1329,9 @@ msgstr "{minutes}分"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} 分 {rest} 秒"
 
+msgid "{movingList}."
+msgstr "{movingList}。"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "你有{myFailedCount}个自动化上次运行失败"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, other {# 个 PR}}"
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · 目标 {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# 个检查排队中} other {# 个检查排队中}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {队列中有 # 条消息等待} other {队列中有 # 条消息等待}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} 个排队中"
 
 msgid "{readPercent}% read"
 msgstr "已读{readPercent}%"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received}/{total}"
 
-msgid "{red} red"
-msgstr "{red} 个红色"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# 个检查为红色。} other {# 个检查为红色。}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# 个 PR 为红色。} other {# 个 PR 为红色。}}"
@@ -1633,7 +1636,7 @@ msgstr "剩余 {remaining} 个 token"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {已撤销 # 个文件的更改。} other {已撤销 # 个文件的更改。}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# 个检查运行中} other {# 个检查运行中}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} 当前正在限制下载。请稍等片刻后重试。"
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {# 件事在等你。} other {# 件事在等你。}}"
+
 msgid "{waiting} Waiting"
 msgstr "{waiting}人等待"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} 项正在等你"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {有 # 件事等着你。} other {有 # 件事等着你。}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {有 # 件事等着你。} other {有 # 件�
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} 限额：已使用 {percent}"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# 个会话正在工作} other {# 个会话正在工作}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "目前没有需要你处理的内容"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "最近30天还没有已公开的数据。待本机用量同步后，你的排名就会显示，将以<0>{handle}</0>身份公开。"
 
+msgid "Nothing runs now."
+msgstr "当前没有任何运行。"
+
 msgid "Nothing runs or waits here."
 msgstr "这里没有正在运行或等待的项。"
 
@@ -15211,6 +15217,9 @@ msgstr "没有什么在等你"
 
 msgid "Nothing waits on you in this plan."
 msgstr "这个计划中没有在等你的事项。"
+
+msgid "Nothing waits on you."
+msgstr "没有什么在等你。"
 
 msgid "Nothing was missed"
 msgstr "没有错过的运行"

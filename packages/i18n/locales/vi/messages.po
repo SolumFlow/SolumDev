@@ -1329,6 +1329,9 @@ msgstr "{minutes} phút"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} phút {rest} giây"
 
+msgid "{movingList}."
+msgstr "{movingList}."
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "{myFailedCount} tự động hóa của bạn thất bại ở lần chạy gần nhất"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, other {# PR}}"
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · vào {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# kiểm tra đang chờ đến lượt} other {# kiểm tra đang chờ đến lượt}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# tin nhắn đang chờ trong hàng đợi} other {# tin nhắn đang chờ trong hàng đợi}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} trong hàng đợi"
 
 msgid "{readPercent}% read"
 msgstr "đã đọc {readPercent}%"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received} trên {total}"
 
-msgid "{red} red"
-msgstr "{red} đỏ"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# kiểm tra đang đỏ.} other {# kiểm tra đang đỏ.}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR đang đỏ.} other {# PR đang đỏ.}}"
@@ -1633,7 +1636,7 @@ msgstr "Còn {remaining} token"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Đã hoàn tác thay đổi ở # tệp.} other {Đã hoàn tác thay đổi ở # tệp.}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# kiểm tra đang chạy} other {# kiểm tra đang chạy}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} đang giới hạn lượt tải xuống. Hãy chờ một phút rồi thử lại."
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {# việc đang chờ bạn.} other {# việc đang chờ bạn.}}"
+
 msgid "{waiting} Waiting"
 msgstr "{waiting} đang chờ"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} đang chờ bạn"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {# điều đang chờ bạn.} other {# điều đang chờ bạn.}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {# điều đang chờ bạn.} other {# đi�
 msgid "{windowLabel} limit {percent} used"
 msgstr "Giới hạn {windowLabel}: đã dùng {percent}"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# phiên đang làm việc} other {# phiên đang làm việc}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "Hiện không có gì cần bạn"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Chưa có gì được công khai trong 30 ngày qua. Thứ hạng của bạn sẽ xuất hiện khi dữ liệu sử dụng từ máy này đồng bộ, công khai dưới tên <0>{handle}</0>."
 
+msgid "Nothing runs now."
+msgstr "Hiện không có gì đang chạy."
+
 msgid "Nothing runs or waits here."
 msgstr "Không có gì đang chạy hoặc chờ ở đây."
 
@@ -15211,6 +15217,9 @@ msgstr "Không có gì đang chờ bạn"
 
 msgid "Nothing waits on you in this plan."
 msgstr "Không có gì đang chờ bạn trong kế hoạch này."
+
+msgid "Nothing waits on you."
+msgstr "Không có gì đang chờ bạn."
 
 msgid "Nothing was missed"
 msgstr "Không có lần chạy nào bị bỏ lỡ"

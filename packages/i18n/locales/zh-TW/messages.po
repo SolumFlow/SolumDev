@@ -1329,6 +1329,9 @@ msgstr "{minutes}分"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} 分 {rest} 秒"
 
+msgid "{movingList}."
+msgstr "{movingList}。"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "你有{myFailedCount}個自動化上次執行失敗"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, other {# 個 PR}}"
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · 目標 {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# 個檢查排隊中} other {# 個檢查排隊中}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {佇列中有 # 則訊息等待} other {佇列中有 # 則訊息等待}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} 個排隊中"
 
 msgid "{readPercent}% read"
 msgstr "已讀{readPercent}%"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received}/{total}"
 
-msgid "{red} red"
-msgstr "{red} 個紅色"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# 個檢查為紅色。} other {# 個檢查為紅色。}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# 個 PR 為紅色。} other {# 個 PR 為紅色。}}"
@@ -1633,7 +1636,7 @@ msgstr "剩餘 {remaining} 個 token"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {已撤銷 # 個檔案的更改。} other {已撤銷 # 個檔案的更改。}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# 個檢查執行中} other {# 個檢查執行中}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} 目前正在限制下載。請稍候片刻再試一次。"
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {# 件事在等你。} other {# 件事在等你。}}"
+
 msgid "{waiting} Waiting"
 msgstr "{waiting}人等待"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} 項正在等你"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {有 # 件事等著你。} other {有 # 件事等著你。}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {有 # 件事等著你。} other {有 # 件�
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} 額度：已使用 {percent}"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# 個會話正在工作} other {# 個會話正在工作}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "目前沒有需要你處理的項目"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "最近 30 天尚未發佈任何資料。這台機器的用量同步後即會顯示你的排名，將以 <0>{handle}</0> 發佈。"
 
+msgid "Nothing runs now."
+msgstr "目前沒有任何執行中的項目。"
+
 msgid "Nothing runs or waits here."
 msgstr "這裡沒有正在執行或等待的項目。"
 
@@ -15211,6 +15217,9 @@ msgstr "沒有什麼在等你"
 
 msgid "Nothing waits on you in this plan."
 msgstr "這個計劃中沒有在等你的事項。"
+
+msgid "Nothing waits on you."
+msgstr "沒有什麼在等你。"
 
 msgid "Nothing was missed"
 msgstr "沒有錯過的執行"
@@ -16908,7 +16917,7 @@ msgstr "階段 {0}：檢查執行中"
 
 #. placeholder {0}: nowPhase.n
 msgid "Phase {0}: session is idle"
-msgstr "階段 {0}：工作階段閒置"
+msgstr "階段 {0}：會話閒置"
 
 #. placeholder {0}: nowPhase.n
 msgid "Phase {0}: waiting for merge"

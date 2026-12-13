@@ -1329,6 +1329,9 @@ msgstr "{minutes}dk"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} dk {rest} sn"
 
+msgid "{movingList}."
+msgstr "{movingList}."
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Otomasyonlarınızdan {myFailedCount} tanesi son çalıştırmasında başarısız oldu"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, one {# PR} other {# PR}}"
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · hedef {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# kontrol sırasını bekliyor} other {# kontrol sırasını bekliyor}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {Kuyrukta bekleyen # mesaj} other {Kuyrukta bekleyen # mesaj}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} sırada"
 
 msgid "{readPercent}% read"
 msgstr "%{readPercent} okundu"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{total} içinden {received}"
 
-msgid "{red} red"
-msgstr "{red} kırmızı"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# kontrol kırmızı.} other {# kontrol kırmızı.}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR kırmızı.} other {# PR kırmızı.}}"
@@ -1633,7 +1636,7 @@ msgstr "{remaining} token kaldı"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {# dosyadaki değişiklikler geri alındı.} other {# dosyadaki değişiklikler geri alındı.}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# kontrol çalışıyor} other {# kontrol çalışıyor}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} şu anda indirmeleri sınırlıyor. Bir dakika bekleyip yeniden deneyin."
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {# şey seni bekliyor.} other {# şey seni bekliyor.}}"
+
 msgid "{waiting} Waiting"
 msgstr "{waiting} bekliyor"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} sizi bekliyor"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {# şey seni bekliyor.} other {# şey seni bekliyor.}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {# şey seni bekliyor.} other {# şey seni be
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} sınırı: {percent} kullanıldı"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# oturum çalışıyor} other {# oturum çalışıyor}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "Şu an seni bekleyen bir şey yok"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Son 30 günde henüz hiçbir şey yayınlanmadı. Bu makinedeki kullanım eşitlendiğinde sıralamanız görünür; <0>{handle}</0> olarak yayınlanıyor."
 
+msgid "Nothing runs now."
+msgstr "Şu anda hiçbir şey çalışmıyor."
+
 msgid "Nothing runs or waits here."
 msgstr "Burada çalışan ya da bekleyen bir şey yok."
 
@@ -15211,6 +15217,9 @@ msgstr "Seni bekleyen bir şey yok"
 
 msgid "Nothing waits on you in this plan."
 msgstr "Bu planda sizi bekleyen bir şey yok."
+
+msgid "Nothing waits on you."
+msgstr "Seni bekleyen bir şey yok."
 
 msgid "Nothing was missed"
 msgstr "Hiçbir şey kaçırılmadı"

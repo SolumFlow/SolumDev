@@ -1329,6 +1329,9 @@ msgstr "{minutes} m"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} m {rest} s"
 
+msgid "{movingList}."
+msgstr "{movingList}."
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Vaše automatizace s neúspěšným posledním během: {myFailedCount}"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, one {# PR} few {# PR} many {# PR} other {# PR
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · cíl {base}"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# kontrola čeká na řadu} few {# kontroly čekají na řadu} many {# kontrol čeká na řadu} other {# kontroly čekají na řadu}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# zpráva čeká ve frontě} few {# zprávy čekají ve frontě} many {# zprávy čeká ve frontě} other {# zpráv čeká ve frontě}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} ve frontě"
 
 msgid "{readPercent}% read"
 msgstr "přečteno {readPercent} %"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received} z {total}"
 
-msgid "{red} red"
-msgstr "{red} červených"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# kontrola je červená.} few {# kontroly jsou červené.} many {# kontrol je červených.} other {# kontroly jsou červené.}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR je červený.} few {# PR jsou červené.} many {# PR je červených.} other {# PR je červených.}}"
@@ -1633,7 +1636,7 @@ msgstr "Zbývající tokeny: {remaining}"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Změny v # souboru byly vráceny.} few {Změny v # souborech byly vráceny.} many {Změny v # souboru byly vráceny.} other {Změny v # souborech byly vráceny.}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# kontrola běží} few {# kontroly běží} many {# kontrol běží} other {# kontroly běží}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} teď omezuje stahování. Počkejte minutu a zkuste to znovu."
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {# věc čeká na vás.} few {# věci čekají na vás.} many {# věcí čeká na vás.} other {# věci čeká na vás.}}"
+
 msgid "{waiting} Waiting"
 msgstr "Čeká: {waiting}"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} čeká na vás"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {# věc na vás čeká.} few {# věci na vás čekají.} many {# věcí na vás čeká.} other {# věci na vás čekají.}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {# věc na vás čeká.} few {# věci na vás
 msgid "{windowLabel} limit {percent} used"
 msgstr "Limit {windowLabel}: využito {percent}"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# relace pracuje} few {# relace pracují} many {# relace pracují} other {# relací pracuje}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "Teď na vás nic nečeká"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Za posledních 30 dní zatím nebylo nic publikováno. Vaše pozice se objeví, jakmile se synchronizuje využití z tohoto počítače; publikujete jako <0>{handle}</0>."
 
+msgid "Nothing runs now."
+msgstr "Teď nic neběží."
+
 msgid "Nothing runs or waits here."
 msgstr "Nic tu neběží ani nečeká."
 
@@ -15211,6 +15217,9 @@ msgstr "Nic na vás nečeká"
 
 msgid "Nothing waits on you in this plan."
 msgstr "V tomto plánu na vás nic nečeká."
+
+msgid "Nothing waits on you."
+msgstr "Nic na vás nečeká."
 
 msgid "Nothing was missed"
 msgstr "Nic nebylo zmeškáno"

@@ -1329,6 +1329,9 @@ msgstr "{minutes}分"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes}分{rest}秒"
 
+msgid "{movingList}."
+msgstr "{movingList}。"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "自分のオートメーションのうち{myFailedCount}件が前回の実行に失敗しました"
 
@@ -1601,11 +1604,11 @@ msgstr "{pullRequestCount, plural, other {# 件の PR}}"
 msgid "{pullRequests} · targets {base}"
 msgstr "{pullRequests} · {base} 向け"
 
+msgid "{queued, plural, one {# check waits its turn} other {# checks wait their turn}}"
+msgstr "{queued, plural, one {# チェックが順番待ち} other {# チェックが順番待ち}}"
+
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {キューで待機中のメッセージ #件} other {キューで待機中のメッセージ #件}}"
-
-msgid "{queued} in the queue"
-msgstr "{queued} 件待機中"
 
 msgid "{readPercent}% read"
 msgstr "{readPercent}%読了"
@@ -1621,8 +1624,8 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received}/{total}"
 
-msgid "{red} red"
-msgstr "赤 {red} 件"
+msgid "{red, plural, one {# check is red.} other {# checks are red.}}"
+msgstr "{red, plural, one {# 件のチェックが赤です。} other {# 件のチェックが赤です。}}"
 
 msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
 msgstr "{redCount, plural, one {# PR が赤です。} other {# PR が赤です。}}"
@@ -1633,7 +1636,7 @@ msgstr "残り {remaining} トークン"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {#件のファイルの変更を取り消しました。} other {#件のファイルの変更を取り消しました。}}"
 
-msgid "{running, plural, one {# check running} other {# checks running}}"
+msgid "{running, plural, one {# check runs} other {# checks run}}"
 msgstr "{running, plural, one {# チェック実行中} other {# チェック実行中}}"
 
 msgid "{seatLimit, plural, one {{seatsUsed} of # member} other {{seatsUsed} of # members}}"
@@ -1776,11 +1779,11 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} が現在ダウンロードを制限しています。少し待ってから、もう一度お試しください。"
 
+msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waiting, plural, one {# 件があなたを待っています。} other {# 件があなたを待っています。}}"
+
 msgid "{waiting} Waiting"
 msgstr "{waiting}件待機中"
-
-msgid "{waiting} waiting on you"
-msgstr "{waiting} 件があなたを待っています"
 
 msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
 msgstr "{waitingCount, plural, one {# 件があなたを待っています。} other {# 件があなたを待っています。}}"
@@ -1788,7 +1791,7 @@ msgstr "{waitingCount, plural, one {# 件があなたを待っています。} o
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} の上限: {percent} 使用済み"
 
-msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgid "{working, plural, one {# session works} other {# sessions work}}"
 msgstr "{working, plural, one {# セッションが作業中} other {# セッションが作業中}}"
 
 msgid "{workspaceName}: host is unavailable"
@@ -15185,6 +15188,9 @@ msgstr "今対応が必要なものはありません"
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "直近30日に公開された実績はまだありません。このマシンの利用状況が同期されるとランクが表示されます(<0>{handle}</0>として公開)。"
 
+msgid "Nothing runs now."
+msgstr "現在、実行中のものはありません。"
+
 msgid "Nothing runs or waits here."
 msgstr "ここでは何も実行・待機していません。"
 
@@ -15211,6 +15217,9 @@ msgstr "あなたを待っているものはありません"
 
 msgid "Nothing waits on you in this plan."
 msgstr "この計画であなたを待っているものはありません。"
+
+msgid "Nothing waits on you."
+msgstr "あなたを待っているものはありません。"
 
 msgid "Nothing was missed"
 msgstr "未実行はありません"
