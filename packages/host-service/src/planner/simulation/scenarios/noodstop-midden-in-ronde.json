@@ -1,0 +1,53 @@
+{
+	"name": "noodstop-midden-in-ronde",
+	"kind": "rounds",
+	"expectation": "No registration after the emergency stop; monitoring keeps running",
+	"start": "2026-12-13T14:00:00Z",
+	"steps": [
+		{
+			"label": "the stop arrives while the round reads",
+			"stopDuringRound": true,
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001",
+					"pullRequests": [
+						{
+							"number": 207,
+							"headSha": "7777777777777777777777777777777777777777",
+							"testedBaseSha": null,
+							"runId": null,
+							"attempt": null,
+							"state": "waiting-server-queue",
+							"stateSince": "2026-12-13T12:00:00Z"
+						}
+					]
+				}
+			},
+			"expect": {
+				"reserved": ["skipped sim-crm-test/P/F3: emergency-stop"],
+				"registered": 0,
+				"live": [],
+				"notifications": {
+					"check-stuck": 1
+				}
+			}
+		},
+		{
+			"label": "next round",
+			"advanceMinutes": 2,
+			"expect": {
+				"phases": {
+					"sim-crm-test/P/F3": {
+						"decision": "wait",
+						"reason": "emergency-stop",
+						"wouldBe": "start"
+					}
+				},
+				"registered": 0,
+				"notifications": {
+					"check-stuck": 1
+				}
+			}
+		}
+	]
+}

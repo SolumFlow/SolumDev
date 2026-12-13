@@ -1,0 +1,55 @@
+{
+	"name": "demo-001",
+	"kind": "rounds",
+	"expectation": "F2 shows its reason, F3 gets the proposal, the voorman's own choice (file_conflict) stays visible",
+	"start": "2026-12-13T12:00:00Z",
+	"steps": [
+		{
+			"label": "first round",
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001"
+				}
+			},
+			"expect": {
+				"phases": {
+					"sim-crm-test/P/F1": {
+						"reason": "in-review"
+					},
+					"sim-crm-test/P/F2": {
+						"decision": "wait",
+						"reason": "file-overlap"
+					},
+					"sim-crm-test/P/F3": {
+						"decision": "start",
+						"reason": "ready"
+					}
+				},
+				"proposals": ["sim-crm-test/P/F3"],
+				"reserved": ["registered sim-crm-test/P/F3"],
+				"legacy": {
+					"sim-crm-test": {
+						"candidate": null,
+						"reason": "file_conflict",
+						"rule": "no-file-overlap"
+					}
+				}
+			}
+		},
+		{
+			"label": "next round",
+			"advanceMinutes": 2,
+			"expect": {
+				"phases": {
+					"sim-crm-test/P/F3": {
+						"decision": "wait",
+						"reason": "running",
+						"group": "running"
+					}
+				},
+				"registered": 1,
+				"proposals": []
+			}
+		}
+	]
+}

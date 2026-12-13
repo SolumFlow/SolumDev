@@ -1,0 +1,28 @@
+{
+	"name": "twee-projecten-zelfde-fase",
+	"kind": "rounds",
+	"expectation": "Two projects with the same plan and phase ids: assignments, evidence and recipients never mix",
+	"start": "2026-12-13T12:00:00Z",
+	"steps": [
+		{
+			"label": "both projects ready on P/F3",
+			"projects": {
+				"sim-a": {
+					"$base": "demo-001"
+				},
+				"sim-b": {
+					"$base": "demo-001"
+				}
+			},
+			"expect": {
+				"proposals": ["sim-a/P/F3", "sim-b/P/F3"],
+				"reserved": ["registered sim-a/P/F3", "registered sim-b/P/F3"],
+				"live": ["sim-a/P/F3 auto active", "sim-b/P/F3 auto active"],
+				"assignmentsPerProject": {
+					"sim-a": 1,
+					"sim-b": 1
+				}
+			}
+		}
+	]
+}

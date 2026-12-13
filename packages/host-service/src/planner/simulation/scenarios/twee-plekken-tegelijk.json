@@ -1,0 +1,132 @@
+{
+	"name": "twee-plekken-tegelijk",
+	"kind": "rounds",
+	"expectation": "Both choices are shown, and capacity is checked again at every reservation",
+	"start": "2026-12-13T12:00:00Z",
+	"config": {
+		"maxOwnTotal": 4
+	},
+	"steps": [
+		{
+			"label": "two places free, two phases ready",
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001",
+					"snapshotId": "two-1",
+					"plans": [
+						{
+							"id": "X",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "X1",
+									"status": "Todo",
+									"dependsOn": [],
+									"files": ["x/a.ts"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "Y",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "Y1",
+									"status": "Todo",
+									"dependsOn": [],
+									"files": ["y/b.ts"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						}
+					],
+					"sessions": [],
+					"legacy": null
+				}
+			},
+			"expect": {
+				"proposals": ["sim-crm-test/X/X1", "sim-crm-test/Y/Y1"],
+				"reserved": [
+					"registered sim-crm-test/X/X1",
+					"registered sim-crm-test/Y/Y1"
+				]
+			}
+		},
+		{
+			"label": "weekly use jumps to 99.5% after the first reservation",
+			"advanceMinutes": 2,
+			"usageAfterFirstRegistration": 99.5,
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001",
+					"snapshotId": "two-2",
+					"plans": [
+						{
+							"id": "X",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "X1",
+									"status": "Todo",
+									"dependsOn": [],
+									"files": ["x/a.ts"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "Y",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "Y1",
+									"status": "Todo",
+									"dependsOn": [],
+									"files": ["y/b.ts"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "Z",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "Z1",
+									"status": "Todo",
+									"dependsOn": [],
+									"files": ["z/c.ts"],
+									"pr": null,
+									"work": "none"
+								},
+								{
+									"id": "Z2",
+									"status": "Todo",
+									"dependsOn": [],
+									"files": ["z/d.ts"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						}
+					],
+					"sessions": [],
+					"legacy": null
+				}
+			},
+			"expect": {
+				"proposals": ["sim-crm-test/Z/Z1", "sim-crm-test/Z/Z2"],
+				"reserved": [
+					"registered sim-crm-test/Z/Z1",
+					"skipped sim-crm-test/Z/Z2: capacity-changed"
+				],
+				"registered": 3
+			}
+		}
+	]
+}

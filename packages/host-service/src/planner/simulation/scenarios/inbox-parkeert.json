@@ -1,0 +1,131 @@
+{
+	"name": "inbox-parkeert",
+	"kind": "rounds",
+	"expectation": "One place free; Plate waits for #503; the independent cookie banner can start",
+	"start": "2026-12-13T14:02:00Z",
+	"config": {
+		"maxOwnTotal": 3
+	},
+	"steps": [
+		{
+			"label": "14:02, inbox parks on #503",
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001",
+					"snapshotId": "inbox-1402",
+					"plans": [
+						{
+							"id": "inbox",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "I1",
+									"status": "In Review",
+									"dependsOn": [],
+									"files": ["inbox/list.tsx"],
+									"pr": 503,
+									"work": "parked"
+								}
+							]
+						},
+						{
+							"id": "plate",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "P1",
+									"status": "Todo",
+									"dependsOn": ["inbox/I1"],
+									"files": ["editor/plate.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "cookiebanner",
+							"status": "Todo",
+							"phases": [
+								{
+									"id": "C1",
+									"status": "Todo",
+									"dependsOn": [],
+									"files": ["site/cookie-banner.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "agenda",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "A1",
+									"status": "In Progress",
+									"dependsOn": [],
+									"files": ["agenda/week.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "facturen",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "F1",
+									"status": "In Progress",
+									"dependsOn": [],
+									"files": ["invoices/pdf.ts"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						}
+					],
+					"sessions": [
+						{
+							"planId": "facturen",
+							"phaseId": "F1",
+							"state": "working",
+							"lastProgressAt": null,
+							"owner": "auto",
+							"alive": true
+						},
+						{
+							"planId": "agenda",
+							"phaseId": "A1",
+							"state": "working",
+							"lastProgressAt": null,
+							"owner": "auto",
+							"alive": true
+						}
+					],
+					"legacy": null
+				}
+			},
+			"expect": {
+				"phases": {
+					"sim-crm-test/plate/P1": {
+						"decision": "wait",
+						"reason": "depends-on-open-phase"
+					},
+					"sim-crm-test/cookiebanner/C1": {
+						"decision": "start",
+						"reason": "ready"
+					},
+					"sim-crm-test/agenda/A1": {
+						"reason": "running"
+					},
+					"sim-crm-test/facturen/F1": {
+						"reason": "running"
+					}
+				},
+				"proposals": ["sim-crm-test/cookiebanner/C1"],
+				"reserved": ["registered sim-crm-test/cookiebanner/C1"]
+			}
+		}
+	]
+}

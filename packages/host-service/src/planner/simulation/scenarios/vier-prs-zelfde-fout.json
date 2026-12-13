@@ -1,0 +1,109 @@
+{
+	"name": "vier-prs-zelfde-fout",
+	"kind": "rounds",
+	"expectation": "At 14:00 with Claude stopped: one lasting incident with four pull requests and one simulated diagnosis, also after a restart",
+	"start": "2026-12-13T14:00:00Z",
+	"steps": [
+		{
+			"label": "14:00, no session runs",
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001",
+					"sessions": [],
+					"pullRequests": [
+						{
+							"number": 201,
+							"headSha": "1111111111111111111111111111111111111111",
+							"testedBaseSha": null,
+							"runId": null,
+							"attempt": null,
+							"state": "failed",
+							"stateSince": "2026-12-13T13:30:00Z",
+							"failingStep": "install",
+							"errorSignature": "ENOSPC: no space left on device, write",
+							"sharedInfra": true
+						},
+						{
+							"number": 202,
+							"headSha": "2222222222222222222222222222222222222222",
+							"testedBaseSha": null,
+							"runId": null,
+							"attempt": null,
+							"state": "failed",
+							"stateSince": "2026-12-13T13:30:00Z",
+							"failingStep": "install",
+							"errorSignature": "ENOSPC: no space left on device, write",
+							"sharedInfra": true
+						},
+						{
+							"number": 203,
+							"headSha": "3333333333333333333333333333333333333333",
+							"testedBaseSha": null,
+							"runId": null,
+							"attempt": null,
+							"state": "failed",
+							"stateSince": "2026-12-13T13:30:00Z",
+							"failingStep": "install",
+							"errorSignature": "ENOSPC: no space left on device, write",
+							"sharedInfra": true
+						},
+						{
+							"number": 204,
+							"headSha": "4444444444444444444444444444444444444444",
+							"testedBaseSha": null,
+							"runId": null,
+							"attempt": null,
+							"state": "failed",
+							"stateSince": "2026-12-13T13:30:00Z",
+							"failingStep": "install",
+							"errorSignature": "ENOSPC: no space left on device, write",
+							"sharedInfra": true
+						}
+					]
+				}
+			},
+			"expect": {
+				"incidents": [
+					{
+						"numbers": [201, 202, 203, 204]
+					}
+				],
+				"diagnoses": 1,
+				"notifications": {
+					"incident": 1,
+					"check-failed": 0
+				}
+			}
+		},
+		{
+			"label": "next round",
+			"advanceMinutes": 2,
+			"expect": {
+				"incidents": [
+					{
+						"numbers": [201, 202, 203, 204]
+					}
+				],
+				"diagnoses": 1,
+				"notifications": {
+					"incident": 1
+				}
+			}
+		},
+		{
+			"label": "after a host restart",
+			"restart": true,
+			"expect": {
+				"incidents": [
+					{
+						"numbers": [201, 202, 203, 204]
+					}
+				],
+				"diagnoses": 1,
+				"notifications": {
+					"incident": 1
+				}
+			}
+		}
+	]
+}
