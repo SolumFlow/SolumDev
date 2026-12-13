@@ -1,0 +1,1 @@
+export { MoreText } from "./MoreText";

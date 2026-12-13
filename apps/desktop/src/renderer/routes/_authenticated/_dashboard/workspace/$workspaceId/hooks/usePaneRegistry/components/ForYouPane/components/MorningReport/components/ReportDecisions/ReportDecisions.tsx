@@ -1,7 +1,9 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
 import type { SessionReport } from "../../../../hooks/useSessionReports";
+import { headAndBody } from "../../utils/headAndBody";
+import { MoreText } from "../MoreText";
 
 interface ReportDecisionsProps {
 	decisions: SessionReport["sections"]["decisions"];
@@ -10,30 +12,44 @@ interface ReportDecisionsProps {
 	onToggle?: (id: string) => void;
 }
 
-/** The choices the session made on its own, each one the user can turn around. */
+/** The choices the session made on its own: one short line each, the exact record behind it, and a way to turn it around. */
 export function ReportDecisions({
 	decisions,
 	undo,
 	onToggle,
 }: ReportDecisionsProps) {
+	const { t } = useLingui();
 	return (
 		<ul className="m-0 flex list-none flex-col divide-y divide-border p-0">
 			{decisions.map((decision) => {
 				const turned = undo.has(decision.id);
+				const { head, body } = headAndBody(decision.text, decision.short, null);
 				return (
 					<li
 						key={decision.id}
 						className={cn(
-							"flex min-w-0 items-center justify-between gap-3 px-4 py-2.5",
+							"flex min-w-0 items-start justify-between gap-3 px-4 py-2.5",
 							turned && "bg-amber-500/10",
 						)}
 					>
 						<span className="min-w-0 flex-1">
-							<span
-								className={cn(turned && "text-muted-foreground line-through")}
-							>
-								{decision.text}
-							</span>
+							<MoreText
+								head={head}
+								body={body}
+								more={
+									decision.short
+										? t({ message: "technical line" })
+										: t({ message: "more" })
+								}
+								less={
+									decision.short
+										? t({ message: "hide the technical line" })
+										: t({ message: "less" })
+								}
+								headClassName={cn(
+									turned && "text-muted-foreground line-through",
+								)}
+							/>
 							{decision.issue && (
 								<span className="ml-2 text-xs text-muted-foreground">
 									{decision.issue}

@@ -306,43 +306,8 @@ export function ForYouPane({
 				content: (
 					<MorningReport
 						reports={sessionReports.reports}
-						waiting={model.first.map((thing) =>
-							thing.kind === "action"
-								? {
-										id: thing.id,
-										text: thing.action.title,
-										context: thing.planTitle,
-										needed: thing.action.need ?? null,
-										after: thing.action.after ?? null,
-									}
-								: {
-										id: thing.id,
-										text:
-											thing.set.questions[0]?.question ??
-											thing.set.questions[0]?.header ??
-											"",
-										context: thing.planTitle,
-									},
-						)}
-						plans={planEntries.map((entry) => ({
-							key: entry.model.plan.key,
-							title: entry.model.plan.title,
-							kind: entry.status.kind,
-							phases: entry.model.phases,
-						}))}
+						waitingCount={model.first.length}
 						pullRequests={reportPullRequests}
-						toRepair={{
-							count: redToRepair.length,
-							onRepair: async () => {
-								for (const pr of redToRepair) {
-									await voorman.request("repair", {
-										pr: pr.number,
-										...(pr.repo ? { repo: pr.repo } : {}),
-										...(pr.head ? { head: pr.head } : {}),
-									});
-								}
-							},
-						}}
 						toMerge={{
 							numbers: greenToMerge.map((pr) => pr.number),
 							onMerge: async (confirmed) => {
@@ -359,6 +324,7 @@ export function ForYouPane({
 								await voorman.request("merge", target(first), rest.map(target));
 							},
 						}}
+						nextRoundAt={voormanRound?.nextAt ?? null}
 						onShowChecks={() => onStateChange({ ...state, view: "checks" })}
 						onOpenPlan={(key) => openPlan(key)}
 						onShowWaiting={() =>
