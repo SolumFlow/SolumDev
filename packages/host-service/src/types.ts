@@ -61,6 +61,8 @@ export interface HostServiceContext {
 	isLocalCaller?: boolean;
 	/** Reports changed status and plan files of the projects the app looks at. */
 	statusFileWatcher?: { touch(projectId: string): void };
+	/** The planner of this host; its mode is `off` unless planner.json or PLANNER_MODE says otherwise. */
+	planner?: import("./planner/coordinator/start-planner").PlannerHandle;
 }
 
 export interface BrowserBridgeConfig {

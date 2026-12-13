@@ -1,0 +1,150 @@
+import { hostname } from "node:os";
+import type { HostDb } from "../../db";
+import type { TerminalAgentStore } from "../../terminal-agents/store";
+import {
+	loadPlannerConfig,
+	type PlannerConfig,
+	type PlannerMode,
+	type PlannerPaths,
+	plannerPaths,
+} from "../config/planner-config";
+import { LocalTestExecutor } from "../executor/local-test-executor";
+import { LIVE_DEMO_PROJECTS, loadLiveDemo } from "../simulation/live-demo";
+import { CommandProjectReader } from "../sources/command-project-reader";
+import { FixtureProjectReader } from "../sources/fixture-project-reader";
+import {
+	hostProjectOf,
+	hostSessionReports,
+} from "../sources/host-session-reports";
+import { readMachine } from "../sources/read-machine";
+import { PRODUCER_COMMANDS } from "../sources/trusted-producers";
+import { openNodePlannerDatabase } from "../store/open-node-planner-database";
+import type { PlannerDatabase } from "../store/planner-database";
+import { migratePlannerDatabase } from "../store/planner-migrations";
+import { PlannerCoordinator, type RoundHook } from "./coordinator";
+
+export interface PlannerHandle {
+	mode: PlannerMode;
+	paths: PlannerPaths;
+	config: PlannerConfig | null;
+	db: PlannerDatabase | null;
+	coordinator: PlannerCoordinator | null;
+	holder: string;
+	/** Simulation projects, or the linked projects read-only reads. */
+	projectIds: readonly string[];
+	problem: string | null;
+	ready: Promise<void>;
+	stop(): Promise<void>;
+}
+
+export interface StartPlannerOptions {
+	hostDb: HostDb;
+	terminalAgentStore: Pick<TerminalAgentStore, "getChatOrTerminalAgent">;
+	organizationId: string;
+	appHomeDir: string;
+	env?: Record<string, string | undefined>;
+	onChanged?: (projectIds: string[]) => void;
+	hooks?: (db: PlannerDatabase, config: PlannerConfig) => RoundHook[];
+	log?: (message: string, detail?: unknown) => void;
+}
+
+/**
+ * Starts the planner beside the host's other background work. `off`, the default, opens
+ * nothing. `simulation` runs only on planner-sim.db with the fixture reader and refuses real
+ * projects. `read-only` reads linked projects and never hands anything out. Nothing is
+ * installed or activated outside this process.
+ */
+export function startPlanner(options: StartPlannerOptions): PlannerHandle {
+	const paths = plannerPaths(options.appHomeDir, options.env);
+	const holder = `${hostname()}:${process.pid}:${options.organizationId}`;
+	const handle: PlannerHandle = {
+		mode: "off",
+		paths,
+		config: null,
+		db: null,
+		coordinator: null,
+		holder,
+		projectIds: [],
+		problem: null,
+		ready: Promise.resolve(),
+		stop: async () => {
+			await handle.ready.catch(() => undefined);
+			await handle.coordinator?.stop();
+			handle.db?.close();
+			handle.db = null;
+		},
+	};
+	handle.ready = (async () => {
+		const { config, problem } = await loadPlannerConfig(paths, options.env);
+		handle.config = config;
+		handle.mode = config.mode;
+		handle.problem = problem;
+		if (config.mode === "off") return;
+		const simulation = config.mode === "simulation";
+		const db = await openNodePlannerDatabase(
+			simulation ? paths.simDb : paths.db,
+		);
+		handle.db = db;
+		migratePlannerDatabase(db, Date.now());
+		const linked = Object.keys(PRODUCER_COMMANDS).filter(
+			(projectId) => hostProjectOf(options.hostDb, projectId) !== null,
+		);
+		handle.projectIds = simulation ? LIVE_DEMO_PROJECTS : linked;
+		const fixtures = new FixtureProjectReader(config.snapshotMaxAgeMs);
+		if (simulation) loadLiveDemo(fixtures);
+		const reader = simulation
+			? fixtures
+			: new CommandProjectReader({
+					plannerDir: paths.dir,
+					commands: PRODUCER_COMMANDS,
+					repoPathOf: (projectId) =>
+						hostProjectOf(options.hostDb, projectId)?.repoPath ?? null,
+					maxAgeMs: config.snapshotMaxAgeMs,
+				});
+		handle.coordinator = new PlannerCoordinator({
+			db,
+			mode: simulation ? "simulation" : "read-only",
+			me: {
+				holder,
+				pid: process.pid,
+				organizationId: options.organizationId,
+				mode: config.mode,
+			},
+			config,
+			reader,
+			projectIds: async () => [...handle.projectIds],
+			sessions: simulation
+				? async () => []
+				: () =>
+						hostSessionReports({
+							hostDb: options.hostDb,
+							store: options.terminalAgentStore,
+							projectIds: [...handle.projectIds],
+						}),
+			weeklyUsage: simulation
+				? async () => ({
+						percent: 40,
+						fetchedAt: Date.now(),
+						account: "simulation",
+					})
+				: async () => null,
+			machine: simulation
+				? async () => ({
+						freeMemoryPercent: 50,
+						load15: 1,
+						cores: 10,
+						measuredAt: Date.now(),
+					})
+				: () => readMachine(Date.now()),
+			executor: simulation ? new LocalTestExecutor(db, Date.now) : null,
+			onChanged: options.onChanged,
+			hooks: options.hooks?.(db, config),
+			log: options.log,
+		});
+		handle.coordinator.start();
+	})().catch((error) => {
+		handle.problem = (error as Error).message ?? "planner-start-failed";
+		options.log?.("planner failed to start", error);
+	});
+	return handle;
+}
