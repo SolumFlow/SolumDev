@@ -55,6 +55,8 @@ export interface ForYouViewProps {
 	checkWarnings?: CheckQueueWarning[];
 	/** The report tab; absent when no session wrote a report. */
 	report?: { unread: boolean; content: ReactNode };
+	/** The central planner's board, above the plans. */
+	planner?: ReactNode;
 }
 
 /** The For you tab: what waits on the user once, then plans or sessions. */
@@ -83,6 +85,7 @@ export function ForYouView({
 	checks,
 	checkWarnings,
 	report,
+	planner,
 }: ForYouViewProps) {
 	const voorman =
 		rows.find(
@@ -150,17 +153,20 @@ export function ForYouView({
 				planCount={planEntries.length}
 				sessionCount={rows.length - (voorman ? 1 : 0)}
 				plans={
-					<PlanList
-						entries={planEntries}
-						now={now}
-						asOf={asOf}
-						plansState={plansState}
-						sort={state.planSort}
-						grouping={state.planGroup ?? "status"}
-						onGroupingChange={(planGroup) => onStateChange({ planGroup })}
-						commands={commands}
-						onOpenPlan={onOpenPlan}
-					/>
+					<div className="flex flex-col gap-4">
+						{planner}
+						<PlanList
+							entries={planEntries}
+							now={now}
+							asOf={asOf}
+							plansState={plansState}
+							sort={state.planSort}
+							grouping={state.planGroup ?? "status"}
+							onGroupingChange={(planGroup) => onStateChange({ planGroup })}
+							commands={commands}
+							onOpenPlan={onOpenPlan}
+						/>
+					</div>
 				}
 				sessions={
 					<SessionTable

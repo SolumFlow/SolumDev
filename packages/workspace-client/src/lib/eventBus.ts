@@ -32,7 +32,8 @@ type EventType =
 	| "actions:changed"
 	| "plan-marks:changed"
 	| "session-status:changed"
-	| "plan-progress:changed";
+	| "plan-progress:changed"
+	| "planner:changed";
 
 interface FsEventsPayload {
 	events: FsWatchEvent[];
@@ -201,6 +202,7 @@ type EventListener<T extends EventType> = T extends "fs:events"
 																		| "plan-marks:changed"
 																		| "session-status:changed"
 																		| "plan-progress:changed"
+																		| "planner:changed"
 																? (
 																		projectId: string,
 																		payload: QuestionsChangedPayload,
@@ -401,7 +403,8 @@ function handleMessage(state: ConnectionState, data: unknown): void {
 				: message.type === "project:changed" ||
 						message.type === "plan-marks:changed" ||
 						message.type === "session-status:changed" ||
-						message.type === "plan-progress:changed"
+						message.type === "plan-progress:changed" ||
+						message.type === "planner:changed"
 					? message.projectId
 					: message.type === "tag-folders:changed"
 						? message.scope
@@ -496,7 +499,8 @@ function handleMessage(state: ConnectionState, data: unknown): void {
 		} else if (
 			message.type === "plan-marks:changed" ||
 			message.type === "session-status:changed" ||
-			message.type === "plan-progress:changed"
+			message.type === "plan-progress:changed" ||
+			message.type === "planner:changed"
 		) {
 			(entry.callback as EventListener<typeof message.type>)(
 				message.projectId,

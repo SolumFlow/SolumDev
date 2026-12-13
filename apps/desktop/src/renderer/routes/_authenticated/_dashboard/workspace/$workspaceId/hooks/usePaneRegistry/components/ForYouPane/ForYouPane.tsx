@@ -15,11 +15,13 @@ import { isOverviewView } from "./components/ForYouTabs";
 import { ForYouView } from "./components/ForYouView";
 import { MorningReport } from "./components/MorningReport";
 import { PlanDetail } from "./components/PlanDetail";
+import { PlannerBoard } from "./components/PlannerBoard";
 import type { PlanTableEntry } from "./components/PlanTable";
 import { QuestionRow } from "./components/QuestionRow";
 import { useCheckQueue } from "./hooks/useCheckQueue";
 import { useOverviewData } from "./hooks/useOverviewData";
 import { usePlanCommands } from "./hooks/usePlanCommands";
+import { usePlannerBoard } from "./hooks/usePlannerBoard";
 import { useRecentChanges } from "./hooks/useRecentChanges";
 import { useSessionReports } from "./hooks/useSessionReports";
 import { useVoormanBoard } from "./hooks/useVoormanBoard";
@@ -65,6 +67,7 @@ export function ForYouPane({
 		useOverviewData(workspaceId);
 	const { model, now } = forYou;
 	const voorman = useVoormanBoard(forYou.projectId);
+	const planner = usePlannerBoard();
 	const { rows } = sessions;
 	const actions = useSessionActions();
 	const agents = useLiveAgents();
@@ -452,6 +455,15 @@ export function ForYouPane({
 						checks={checks}
 						checkWarnings={checkQueue.warnings}
 						report={report}
+						planner={
+							<PlannerBoard
+								board={planner.state}
+								onCommand={planner.controls.command}
+								onEmergencyStop={planner.controls.emergencyStop}
+								onMarkRead={planner.controls.markRead}
+								onRetry={planner.controls.retry}
+							/>
+						}
 					/>
 				)}
 			</div>

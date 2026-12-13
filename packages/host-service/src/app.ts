@@ -293,6 +293,15 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 					terminalAgentStore,
 					organizationId: config.organizationId,
 					appHomeDir: resolveAppHomeDir(),
+					onChanged: (projectIds) => {
+						for (const projectId of projectIds) {
+							eventBus.broadcastPlannerChanged({
+								projectId,
+								occurredAt: Date.now(),
+							});
+						}
+					},
+					hasListeners: () => eventBus.hasClients(),
 					log: (message, detail) =>
 						console.warn(`[host-service:planner] ${message}`, detail ?? ""),
 				});
