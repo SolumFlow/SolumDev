@@ -118,7 +118,12 @@ export function ForYouView({
 		[rows],
 	);
 	const counts = useMemo(() => overviewCounts(model, rows), [model, rows]);
-	const overview = usePlannerOverview(planner.board, projectId, planEntries);
+	const overview = usePlannerOverview(
+		planner.board,
+		projectId,
+		planEntries,
+		plansState === "ready",
+	);
 	const lists = overview.lists;
 	const silentSince = live?.silentSince ?? null;
 	const renderSessionChip = (workspaceId: string) => {

@@ -12,10 +12,18 @@ export function usePlannerOverview(
 	board: PlannerBoardState,
 	projectId: string | null,
 	entries: readonly PlanTableEntry[],
+	entriesLoaded: boolean,
 ): PlannerOverview {
 	const pullRequests = usePullRequestActions();
 	return useMemo(
-		() => plannerOverviewOf({ board, projectId, entries, pullRequests }),
-		[board, projectId, entries, pullRequests],
+		() =>
+			plannerOverviewOf({
+				board,
+				projectId,
+				entries,
+				entriesLoaded,
+				pullRequests,
+			}),
+		[board, projectId, entries, entriesLoaded, pullRequests],
 	);
 }

@@ -1,5 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
-import { formatClockTime, formatList } from "@superset/i18n/format";
+import {
+	formatClockTime,
+	formatList,
+	formatRelativeTime,
+} from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
 import { useState } from "react";
 import type {
@@ -131,6 +135,40 @@ export function PlannerConditionNotice({
 					{t({
 						message: `It has version ${found} and this build reads version ${expected}. The planner stands still until the two match; the order below is from before.`,
 					})}
+				</PlannerConditionBanner>
+			);
+		}
+		case "behind": {
+			if (condition.problem) {
+				const problem = condition.problem;
+				return (
+					<PlannerConditionBanner
+						tone="stop"
+						title={t({ message: "The planner could not start." })}
+					>
+						{t({
+							message: `It said: ${problem}. The order below is from before, so no row offers a start.`,
+						})}
+					</PlannerConditionBanner>
+				);
+			}
+			const last =
+				condition.lastOkAt === null
+					? null
+					: formatRelativeTime(condition.lastOkAt, data.readAt);
+			return (
+				<PlannerConditionBanner
+					tone="warn"
+					title={t({ message: "The planner has no fresh order yet." })}
+				>
+					{last
+						? t({
+								message: `Its last complete round was ${last}. Until the next one is done, no row offers a start. What runs already goes on.`,
+							})
+						: t({
+								message:
+									"It has not finished a first round. The order comes when it has.",
+							})}
 				</PlannerConditionBanner>
 			);
 		}

@@ -124,6 +124,7 @@ export const READ_ONLY_BOARD: PlannerBoardData = {
 	rounds: {
 		lastAt: NOW - 2 * MIN,
 		lastOkAt: NOW - 2 * MIN,
+		fresh: true,
 		slots: { most: 3, used: 1, free: 2, proposed: 1, finishPlaceHeld: false },
 		capacity: {
 			most: 3,
@@ -204,6 +205,7 @@ export const OFF_BOARD: PlannerBoardData = {
 	rounds: {
 		lastAt: null,
 		lastOkAt: null,
+		fresh: false,
 		slots: null,
 		capacity: null,
 		machine: null,
@@ -267,24 +269,50 @@ export const SILENT_BOARD: PlannerBoardData = {
 		...READ_ONLY_BOARD.rounds,
 		lastAt: NOW - 38 * MIN,
 		lastOkAt: NOW - 38 * MIN,
+		fresh: false,
 	},
 };
+
+/** Turned on a moment ago after three days off: its first round is not done. */
+export const BEHIND_BOARD: PlannerBoardData = {
+	...READ_ONLY_BOARD,
+	rounds: {
+		...READ_ONLY_BOARD.rounds,
+		lastAt: NOW - MIN,
+		lastOkAt: NOW - 3 * 24 * 60 * MIN,
+		fresh: false,
+	},
+};
+
+/** What the planner would start, held back by a control of the user. */
+const heldBack = (
+	code: "emergency-stop" | "new-starts-paused",
+	nextAction: PlannerPhase["nextAction"],
+): PlannerPhase[] =>
+	PHASES.map((item) =>
+		item.decision === "start"
+			? {
+					...item,
+					decision: "wait",
+					reason: { code, params: {} },
+					wouldBe: "start",
+					nextAction,
+				}
+			: item,
+	);
 
 /** An emergency stop from an earlier simulation is still on. */
 export const EMERGENCY_STOP_BOARD: PlannerBoardData = {
 	...READ_ONLY_BOARD,
 	controls: { ...READ_ONLY_BOARD.controls, emergencyStop: true },
-	phases: PHASES.map((item) =>
-		item.decision === "start"
-			? {
-					...item,
-					decision: "wait",
-					reason: { code: "emergency-stop", params: {} },
-					wouldBe: "start",
-					nextAction: "release-emergency-stop",
-				}
-			: item,
-	),
+	phases: heldBack("emergency-stop", "release-emergency-stop"),
+};
+
+/** The user paused new starts: the planner sets the order and marks nothing as ready. */
+export const STARTS_PAUSED_BOARD: PlannerBoardData = {
+	...READ_ONLY_BOARD,
+	controls: { ...READ_ONLY_BOARD.controls, newStartsPaused: true },
+	phases: heldBack("new-starts-paused", "resume-new-starts"),
 };
 
 /** A project that cannot say which pull requests the planner may watch. */

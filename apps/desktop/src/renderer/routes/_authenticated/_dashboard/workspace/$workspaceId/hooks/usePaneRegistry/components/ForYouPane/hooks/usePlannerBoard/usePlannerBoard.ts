@@ -58,7 +58,7 @@ export interface PlannerBoardControls {
 const UNSUPPORTED = Symbol("unsupported");
 
 const routeMissing = (error: unknown) =>
-	/No procedure found|NOT_FOUND|404/.test(String(error));
+	/No procedure found/.test(String(error));
 
 /** The host's planner board; a host from before the planner says so instead of failing. */
 export function usePlannerBoard(): {

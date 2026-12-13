@@ -107,9 +107,11 @@ export function PlannerNowList({
 							onShowQueue={onShowChecks}
 							plan={{
 								title:
-									also.length > 0
-										? t({ message: `${plan} · also phase ${others}` })
-										: plan,
+									also.length > 1
+										? t({ message: `${plan} · also phases ${others}` })
+										: also.length === 1
+											? t({ message: `${plan} · also phase ${others}` })
+											: plan,
 								onOpen: () => onOpenPlan(entry.model.plan.key),
 							}}
 						/>

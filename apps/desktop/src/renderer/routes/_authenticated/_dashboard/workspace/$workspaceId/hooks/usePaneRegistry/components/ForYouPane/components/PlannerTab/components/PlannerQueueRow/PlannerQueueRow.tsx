@@ -48,7 +48,7 @@ export function PlannerQueueRow({
 				)}
 			>
 				<span
-					aria-hidden={position === undefined}
+					aria-hidden
 					className={cn(
 						"flex size-7 items-center justify-center rounded-lg text-xs font-bold tabular-nums",
 						position === undefined
@@ -59,26 +59,27 @@ export function PlannerQueueRow({
 					{position ?? "–"}
 				</span>
 				<div className="min-w-0">
-					<button
-						type="button"
-						onClick={onToggle}
-						className="max-w-full truncate rounded-sm text-left text-[13.5px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-					>
-						{title}
-					</button>
+					{position !== undefined && (
+						<span className="sr-only">
+							{t({ message: `Position ${position}` })}
+						</span>
+					)}
 					{onOpenPlan ? (
 						<button
 							type="button"
 							onClick={onOpenPlan}
-							className="block max-w-full truncate rounded-sm text-left text-xs text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							className="block max-w-full truncate rounded-sm text-left text-[13.5px] font-semibold hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 						>
-							{where}
+							{title}
 						</button>
 					) : (
-						<span className="block truncate text-xs text-muted-foreground">
-							{where}
+						<span className="block truncate text-[13.5px] font-semibold">
+							{title}
 						</span>
 					)}
+					<span className="block truncate text-xs text-muted-foreground">
+						{where}
+					</span>
 					{(why || prioritized) && (
 						<div className="mt-1.5 flex flex-wrap items-center gap-[7px]">
 							{why && (
