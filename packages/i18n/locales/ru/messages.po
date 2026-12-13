@@ -2244,6 +2244,10 @@ msgstr "Отдельный профиль, использующий ваши н�
 msgid "a session"
 msgstr "сессия"
 
+#. placeholder {0}: route.workspaceName
+msgid "A session already runs in {0}. Look there first, so two sessions do not do the same work."
+msgstr "В {0} уже работает сессия. Сначала посмотри там, чтобы две сессии не делали одну и ту же работу."
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "Сессия что-то спрашивает у вас, или действие этого плана ждёт вас."
 
@@ -17131,6 +17135,14 @@ msgstr "План"
 
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "План {title} ({key}) готов. Проверь, что рабочее пространство {workspace} уже в dev и чистое, затем убери его с твоими обычными пятью проверками. Если одна не проходит, скажи Тиму почему."
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "План {title} ({key}) стоит. Сначала проверь, не работает ли над ним уже сессия; запускай новую, только если ни одна не работает."
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+msgstr "План {title} ({key}) стоит на фазе {0}: {1}. Сначала проверь, не работает ли над ним уже сессия; запускай новую, только если ни одна не работает."
 
 msgid "Plan {title}: phase {n} done"
 msgstr "План {title}: фаза {n} готова"

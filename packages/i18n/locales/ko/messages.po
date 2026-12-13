@@ -2244,6 +2244,10 @@ msgstr "스킬, 플러그인, MCP 서버, 설정을 공유하는 별도 프로�
 msgid "a session"
 msgstr "세션"
 
+#. placeholder {0}: route.workspaceName
+msgid "A session already runs in {0}. Look there first, so two sessions do not do the same work."
+msgstr "{0}에서 이미 세션이 실행 중입니다. 두 세션이 같은 작업을 하지 않도록 먼저 그곳을 확인하세요."
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "세션이 무언가를 묻고 있거나 이 계획의 작업이 나를 기다리고 있습니다."
 
@@ -17131,6 +17135,14 @@ msgstr "계획"
 
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "계획 {title}({key})이(가) 끝났습니다. 워크스페이스 {workspace}이(가) dev에 들어가 있고 깨끗한지 확인한 다음, 평소의 다섯 가지 검사로 정리하세요. 하나라도 실패하면 Tim에게 이유를 알려 주세요."
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "계획 {title} ({key})이(가) 멈춰 있습니다. 먼저 이미 작업 중인 세션이 있는지 확인하고, 없을 때만 새로 시작하세요."
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+msgstr "계획 {title} ({key})이(가) 단계 {0}: {1}에서 멈춰 있습니다. 먼저 이미 작업 중인 세션이 있는지 확인하고, 없을 때만 새로 시작하세요."
 
 msgid "Plan {title}: phase {n} done"
 msgstr "계획 {title}: {n}단계 완료"

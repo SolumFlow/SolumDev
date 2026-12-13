@@ -100,9 +100,15 @@ export function usePlanCommands({
 			findLivingVoorman(rows, now),
 			agents ?? [],
 		);
+		const busyWorkspaceIds = new Set(
+			(agents ?? [])
+				.filter((agent) => agent.terminalId !== voorman?.terminalId)
+				.map((agent) => agent.workspaceId),
+		);
 		const targetsFor = (subject: PlanCommandSubject): PlanTargets => ({
 			voorman,
 			recipients: planRecipients(subject.model, rows, agents ?? []),
+			busyWorkspaceIds,
 		});
 		const routeFor = (
 			kind: PlanCommandKind,
@@ -194,7 +200,9 @@ export function usePlanCommands({
 			const { model } = subject;
 			const route = routeFor(kind, subject);
 			const text = i18n._(
-				planCommandMessage(kind, model, workspaceNameOf(route, model)),
+				planCommandMessage(kind, model, workspaceNameOf(route, model), {
+					toVoorman: route.kind === "voorman",
+				}),
 			);
 			if (kind === "queue") {
 				try {

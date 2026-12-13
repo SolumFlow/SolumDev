@@ -2244,6 +2244,10 @@ msgstr "Samostatný profil, který sdílí vaše skills, pluginy, MCP servery i 
 msgid "a session"
 msgstr "relace"
 
+#. placeholder {0}: route.workspaceName
+msgid "A session already runs in {0}. Look there first, so two sessions do not do the same work."
+msgstr "V {0} už běží relace. Podívej se nejdřív tam, ať dvě relace nedělají stejnou práci."
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "Relace se vás na něco ptá, nebo na vás čeká akce tohoto plánu."
 
@@ -17131,6 +17135,14 @@ msgstr "Plán"
 
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "Plán {title} ({key}) je hotový. Ověř, že pracovní prostor {workspace} je v dev a čistý, a pak ho ukliď se svými obvyklými pěti kontrolami. Když jedna selže, řekni Timovi proč."
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "Plán {title} ({key}) stojí. Nejdřív zkontroluj, jestli na něm už nepracuje nějaká relace; novou spusť, jen když žádná nepracuje."
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+msgstr "Plán {title} ({key}) stojí ve fázi {0}: {1}. Nejdřív zkontroluj, jestli na něm už nepracuje nějaká relace; novou spusť, jen když žádná nepracuje."
 
 msgid "Plan {title}: phase {n} done"
 msgstr "Plán {title}: fáze {n} hotová"

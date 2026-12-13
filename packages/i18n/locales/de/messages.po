@@ -2244,6 +2244,10 @@ msgstr "Ein eigenes Profil, das deine Skills, Plugins, MCP-Server und Einstellun
 msgid "a session"
 msgstr "eine Sitzung"
 
+#. placeholder {0}: route.workspaceName
+msgid "A session already runs in {0}. Look there first, so two sessions do not do the same work."
+msgstr "In {0} läuft bereits eine Sitzung. Sieh dort zuerst nach, damit nicht zwei Sitzungen dieselbe Arbeit machen."
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "Eine Sitzung fragt dich etwas, oder eine Aktion dieses Plans wartet auf dich."
 
@@ -17131,6 +17135,14 @@ msgstr "Plan"
 
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "Plan {title} ({key}) ist fertig. Prüfe, dass Workspace {workspace} in dev und sauber ist, und räume ihn dann mit deinen üblichen fünf Checks auf. Schlägt einer fehl, sag Tim warum."
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "Plan {title} ({key}) steht still. Prüfe zuerst, ob schon eine Sitzung daran arbeitet; starte nur dann eine, wenn keine es tut."
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+msgstr "Plan {title} ({key}) steht bei Phase {0} still: {1}. Prüfe zuerst, ob schon eine Sitzung daran arbeitet; starte nur dann eine, wenn keine es tut."
 
 msgid "Plan {title}: phase {n} done"
 msgstr "Plan {title}: Phase {n} erledigt"

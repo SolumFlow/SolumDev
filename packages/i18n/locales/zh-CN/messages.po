@@ -2244,6 +2244,10 @@ msgstr "共享你的技能、插件、MCP服务器和设置的独立配置文件
 msgid "a session"
 msgstr "某个会话"
 
+#. placeholder {0}: route.workspaceName
+msgid "A session already runs in {0}. Look there first, so two sessions do not do the same work."
+msgstr "{0} 中已有一个会话在运行。请先去那里看看，避免两个会话做同样的工作。"
+
 msgid "A session asks you something, or an action of this plan waits on you."
 msgstr "有会话在问你问题，或此计划的某项操作在等你。"
 
@@ -17131,6 +17135,14 @@ msgstr "计划"
 
 msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
 msgstr "计划 {title}（{key}）已完成。请确认工作区 {workspace} 已在 dev 中且是干净的，然后用你惯用的五项检查清理它。如有一项失败，告诉 Tim 原因。"
+
+msgid "Plan {title} ({key}) stands still. First check whether a session already works on it; only when none does, start one."
+msgstr "计划 {title}（{key}）停滞了。请先检查是否已有会话在处理它；只有在没有时才启动一个。"
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Plan {title} ({key}) stands still at phase {0}: {1}. First check whether a session already works on it; only when none does, start one."
+msgstr "计划 {title}（{key}）停在阶段 {0}：{1}。请先检查是否已有会话在处理它；只有在没有时才启动一个。"
 
 msgid "Plan {title}: phase {n} done"
 msgstr "计划 {title}：第 {n} 阶段完成"

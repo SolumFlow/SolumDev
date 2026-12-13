@@ -70,12 +70,15 @@ export type PlanRoute =
 	| { kind: "run"; workspaceId: string; name: string }
 	| { kind: "create"; name: string; branch: string | null }
 	| { kind: "queue-file" }
-	| { kind: "none"; reason: NoRouteReason };
+	| { kind: "none"; reason: NoRouteReason }
+	| { kind: "none"; reason: "session-runs"; workspaceName: string };
 
 /** Who can get a command about a plan right now. */
 export interface PlanTargets {
 	voorman: PlanRecipient | null;
 	recipients: PlanRecipients;
+	/** Workspaces where an agent runs now, the voorman's own agent left out. */
+	busyWorkspaceIds: ReadonlySet<string>;
 }
 
 /** The buttons a plan shows in its state; the primary one moves it on. */
@@ -119,9 +122,20 @@ export function planCommandMessage(
 	kind: PlanCommandKind,
 	model: Pick<AnyModelPlan, "plan" | "phases">,
 	workspaceName: string | null,
+	{ toVoorman = false }: { toVoorman?: boolean } = {},
 ): MessageDescriptor {
 	const { title, key } = model.plan;
 	const workspace = workspaceName ?? key;
+	if (kind === "continue" && toVoorman) {
+		const phase = firstOpenPhase(model);
+		return phase
+			? msg({
+					message: `Plan ${title} (${key}) stands still at phase ${phase.n}: ${phase.title}. First check whether a session already works on it; only when none does, start one.`,
+				})
+			: msg({
+					message: `Plan ${title} (${key}) stands still. First check whether a session already works on it; only when none does, start one.`,
+				});
+	}
 	switch (kind) {
 		case "look":
 			return msg({
@@ -215,18 +229,37 @@ function ownWorkspaces(model: Pick<AnyModelPlan, "plan">) {
 }
 
 /**
+ * A workspace of the plan where an agent already runs, though its status
+ * names no plan or another one. A new session there could do the same work.
+ */
+function busyPlanWorkspace(
+	model: Pick<AnyModelPlan, "plan">,
+	busyWorkspaceIds: ReadonlySet<string>,
+) {
+	return (model.plan.workspaces ?? []).find(
+		(workspace) =>
+			workspace.mergedIntoBase !== true &&
+			busyWorkspaceIds.has(workspace.workspaceId),
+	);
+}
+
+/**
  * Where work on the plan starts without the voorman: its one confirmed
  * session, else a new session in its own workspace, else a new workspace on
- * its branch.
+ * its branch. Never a new session while an agent runs in a plan workspace.
  */
 export function chooseStartRoute(
 	model: Pick<AnyModelPlan, "plan">,
-	recipients: PlanRecipients,
+	targets: Pick<PlanTargets, "recipients" | "busyWorkspaceIds">,
 ): PlanRoute {
-	const session = confirmedSessionRoute(recipients);
+	const session = confirmedSessionRoute(targets.recipients);
 	if (session.kind === "session") return session;
 	if (session.kind === "none" && session.reason === "several-sessions") {
 		return session;
+	}
+	const busy = busyPlanWorkspace(model, targets.busyWorkspaceIds);
+	if (busy) {
+		return { kind: "none", reason: "session-runs", workspaceName: busy.name };
 	}
 	const open = ownWorkspaces(model).find(
 		(workspace) => workspace.mergedIntoBase !== true,
@@ -241,7 +274,11 @@ export function chooseStartRoute(
 	};
 }
 
-/** Where a command goes: the living voorman for what he decides, the app itself for "start now". */
+/**
+ * Where a command goes: the living voorman for what he decides, the app
+ * itself for "start now". He knows which sessions run, so a stalled plan
+ * goes to him and never gets a second session past him.
+ */
 export function choosePlanRoute(
 	kind: PlanCommandKind,
 	model: Pick<AnyModelPlan, "plan">,
@@ -260,8 +297,9 @@ export function choosePlanRoute(
 		: null;
 	switch (kind) {
 		case "start":
+			return chooseStartRoute(model, targets);
 		case "continue":
-			return chooseStartRoute(model, targets.recipients);
+			return toVoorman ?? chooseStartRoute(model, targets);
 		case "queue":
 			return toVoorman ?? { kind: "queue-file" };
 		case "files-done":
