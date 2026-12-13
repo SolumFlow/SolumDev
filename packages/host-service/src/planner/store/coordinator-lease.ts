@@ -37,14 +37,16 @@ export function readLease(db: PlannerDatabase): LeaseRow | null {
 }
 
 /**
- * Takes the lease when nobody holds it or it expired; every takeover raises the generation.
- * Returns the generation this holder now has, or null while another holds it.
+ * Takes the lease when nobody holds it, it expired, or `holderIsGone` proves its holder no
+ * longer runs; every takeover raises the generation. Returns the generation this holder now
+ * has, or null while another holds it.
  */
 export function acquireLease(
 	db: PlannerDatabase,
 	me: LeaseHolder,
 	now: number,
 	ttlMs = LEASE_TTL_MS,
+	holderIsGone: (current: LeaseRow) => boolean = () => false,
 ): number | null {
 	return immediate(db, () => {
 		const current = readLease(db);
@@ -60,7 +62,7 @@ export function acquireLease(
 			).run(now, now + ttlMs, me.mode);
 			return current.generation;
 		}
-		if (current.expiresAt > now) return null;
+		if (current.expiresAt > now && !holderIsGone(current)) return null;
 		const generation = current.generation + 1;
 		db.prepare(
 			"UPDATE lease SET holder = ?, pid = ?, organization_id = ?, mode = ?, generation = ?, heartbeat_at = ?, expires_at = ? WHERE id = 1",

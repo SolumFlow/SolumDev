@@ -36,6 +36,7 @@ import {
 	LEASE_TTL_MS,
 	type LeaseHolder,
 	LeaseLostError,
+	type LeaseRow,
 	readLease,
 	releaseLease,
 	withLease,
@@ -108,6 +109,8 @@ export interface CoordinatorDeps {
 	executor: Executor | null;
 	clock?: PlannerClock;
 	leaseTtlMs?: number;
+	/** Lets a restarted host take over at once when the old holder's process is gone. */
+	holderIsGone?: (current: LeaseRow) => boolean;
 	onChanged?: (projectIds: string[]) => void;
 	hooks?: RoundHook[];
 	log?: (message: string, detail?: unknown) => void;
@@ -234,7 +237,13 @@ export class PlannerCoordinator {
 				this.generation = null;
 			}
 		}
-		this.generation = acquireLease(db, me, this.clock.now(), this.ttl);
+		this.generation = acquireLease(
+			db,
+			me,
+			this.clock.now(),
+			this.ttl,
+			this.deps.holderIsGone,
+		);
 		return this.generation;
 	}
 
