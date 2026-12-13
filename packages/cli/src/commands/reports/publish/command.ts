@@ -7,7 +7,7 @@ import { resolveHostClient } from "../../../lib/resolve-host-client";
 import { callReports } from "../shared";
 
 const EXAMPLE =
-	'{"key":"morning-2026-03-10","title":"Morning report 10 March","period":{"from":"2026-03-09T18:00:00Z","until":"2026-03-10T06:00:00Z"},"summary":"Two plans moved on; dev is green.","sections":{"release":[{"text":"dev is green and ready for a release"}],"night":[{"text":"14 checks on 2 computers"}],"checks":[{"name":"e2e","branch":"<branch>","pr":42,"outcome":"passed","minutes":38,"computer":"<computer>"}],"merged":[{"pr":42,"title":"Export invoices","url":"https://github.com/OWNER/REPO/pull/42"}],"plans":[{"planKey":"<plan folder>","title":"Invoices","from":"in progress 7/10","to":"completed"}],"decisions":[{"id":"d-1","text":"I put the invoice plan first","undo":"Search goes first"}],"cleanedUp":[{"text":"3 workspaces archived"}]}}';
+	'{"key":"morning-2026-03-10","title":"Morning report 10 March","period":{"from":"2026-03-09T18:00:00Z","until":"2026-03-10T06:00:00Z"},"summary":"Two plans moved on; dev is green.","sections":{"release":[{"text":"dev is green and ready for a release"}],"night":[{"text":"Test night: 14 checks on 2 computers, from 23:10 until 05:40","short":"14 checks ran on 2 computers"}],"checks":[{"name":"e2e","branch":"<branch>","pr":42,"outcome":"failed","minutes":38,"computer":"<computer>","cause":"One test hit its time limit"}],"checkTotals":{"ran":14,"passed":12,"failed":1,"averageMinutes":41},"merged":[{"pr":42,"title":"Export invoices","url":"https://github.com/OWNER/REPO/pull/42"}],"plans":[{"planKey":"<plan folder>","title":"Invoices","from":"in progress 7/10","to":"completed"}],"decisions":[{"id":"d-1","text":"queue: invoices before search (search waits on check 42)","short":"I put the invoice plan first","undo":"Search goes first"}],"cleanedUp":[{"text":"3 workspaces archived"}]}}';
 
 async function readReport(file?: string | null): Promise<unknown> {
 	const text = file ? await readFile(file, "utf8") : await readStdin();
@@ -37,7 +37,7 @@ async function readReport(file?: string | null): Promise<unknown> {
 
 export default command({
 	description:
-		"Publish a report for the user. Reads JSON from stdin or --file. A report with the same key replaces the earlier one until the user answered it. The user's answer arrives in the reporting terminal as one new message",
+		"Publish a report for the user. Reads JSON from stdin or --file. A report with the same key replaces the earlier one until the user answered it. The user's answer arrives in the reporting terminal as one new message. Optional, for a report that reads fast: `short` on a line or a decision (a few plain words, shown first), `cause` on a failed check (one plain sentence) and `sections.checkTotals` (how many checks ran, when `checks` lists only some)",
 	options: {
 		file: string().desc("Read the report JSON from this file instead of stdin"),
 		workspace: string().desc(
