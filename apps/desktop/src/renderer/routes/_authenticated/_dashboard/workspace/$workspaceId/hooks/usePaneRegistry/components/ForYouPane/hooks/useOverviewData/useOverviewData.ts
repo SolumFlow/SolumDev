@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useSessionQuestions } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { useSessionsOverview } from "../../../SessionsPane/hooks/useSessionsOverview";
@@ -12,7 +13,16 @@ import { usePlanMarks } from "../usePlanMarks";
 export function useOverviewData(workspaceId: string) {
 	const questions = useSessionQuestions();
 	const sessions = useSessionsOverview(workspaceId, questions);
-	const forYou = useForYouData(workspaceId, questions);
+	const working = useMemo(
+		() =>
+			new Set(
+				sessions.rows
+					.filter((row) => row.agentStatus === "working")
+					.map((row) => row.workspaceId),
+			),
+		[sessions.rows],
+	);
+	const forYou = useForYouData(workspaceId, questions, working);
 	const marks = usePlanMarks(forYou.projectId);
 	const { activeHostUrl } = useLocalHostService();
 	const live = useLiveUpdates(activeHostUrl, forYou.projectId);

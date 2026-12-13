@@ -104,6 +104,8 @@ export interface ModelPhase {
 	title: string;
 	state: PhaseState;
 	sessionName: string | null;
+	/** The session's agent works now. A session that only named the phase in its status file does not count. */
+	sessionWorking: boolean;
 	/** The one status every view shows for this phase. */
 	status: PhaseStatus;
 }
@@ -165,6 +167,7 @@ export const FINISHED_STATUSES: ReadonlySet<string> = new Set([
 	"done",
 ]);
 const RUNNING = new Set(["in-progress", "in-review"]);
+const NO_ONE_WORKS: ReadonlySet<string> = new Set();
 const QUICK_MINUTES = 10;
 
 /** `in_progress`, `In-Progress` and `complete` read as the statuses they mean. */
@@ -202,7 +205,11 @@ export function buildForYouModel<
 	actions: A[],
 	questionSets: Q[],
 	checks: CheckEvidence = NO_CHECK_EVIDENCE,
+	workingWorkspaceIds: ReadonlySet<string> = NO_ONE_WORKS,
 ): ForYouModel<A, Q> {
+	const worksOn = (phase: PlanInput["phases"][number]) =>
+		phase.session !== undefined &&
+		workingWorkspaceIds.has(phase.session.workspaceId);
 	const planByKey = new Map(plans.map((plan) => [plan.key, plan]));
 	const planByWorkspace = new Map<string, PlanInput>();
 	for (const plan of plans) {
@@ -262,6 +269,7 @@ export function buildForYouModel<
 					fileStatus: normalizePlanStatus(phase.status),
 					dependencies: phase.dependencies ?? [],
 					sessionName: phase.session?.name ?? null,
+					sessionWorking: worksOn(phase),
 					questionCount: sets
 						.filter((set) => asksPhase(set, phase))
 						.reduce((sum, set) => sum + set.questions.length, 0),
@@ -295,6 +303,7 @@ export function buildForYouModel<
 				title: phase.title,
 				state: phaseState(phase, status, blockedBy, asking),
 				sessionName: phase.session?.name ?? null,
+				sessionWorking: worksOn(phase),
 				status,
 			};
 		});

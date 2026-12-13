@@ -14,15 +14,16 @@ const URGENCY: readonly NowTone[] = [
 	"working",
 	"check",
 	"merge",
+	"idle",
 ];
 
-/** The phase that needs the eye first: yours, then a red one, then a working one. Quiet phases give none. */
+/** The phase that needs the eye first: yours, then a red one, then a working one; an idle session comes last. Quiet phases give none. */
 export function planNowPhase(
 	phases: ReadonlyArray<ModelPhase>,
 ): PlanNowPhase | null {
 	let best: PlanNowPhase | null = null;
 	for (const phase of phases) {
-		const tone = phaseTone(phase, phase.sessionName !== null);
+		const tone = phaseTone(phase);
 		if (tone === "done" || tone === "quiet") continue;
 		if (
 			!best ||

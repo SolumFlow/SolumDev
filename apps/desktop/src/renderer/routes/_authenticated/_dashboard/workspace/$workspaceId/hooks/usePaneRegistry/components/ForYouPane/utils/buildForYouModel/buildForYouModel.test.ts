@@ -103,6 +103,44 @@ describe("buildForYouModel", () => {
 		expect(model.plans[0]?.phases[1]?.sessionName).toBe("estimate");
 	});
 
+	test("a phase works only when its session's agent works now", () => {
+		const plans = [
+			plan("a", ["in-progress", "in-progress"], {
+				phases: [
+					{
+						n: 1,
+						title: "One",
+						status: "in-progress",
+						session: { workspaceId: "ws-busy", name: "import" },
+					},
+					{
+						n: 2,
+						title: "Two",
+						status: "in-progress",
+						session: { workspaceId: "ws-still", name: "export" },
+					},
+				],
+			}),
+		];
+		const model = buildForYouModel(
+			plans,
+			[],
+			[],
+			undefined,
+			new Set(["ws-busy"]),
+		);
+		const [busy, still] = model.plans[0]?.phases ?? [];
+		expect(busy?.sessionWorking).toBe(true);
+		expect(still?.sessionWorking).toBe(false);
+		expect(still?.status.next).toMatchObject({
+			owner: "session",
+			signal: { kind: "session", name: "export", working: false },
+		});
+		expect(
+			buildForYouModel(plans, [], []).plans[0]?.phases[0]?.sessionWorking,
+		).toBe(false);
+	});
+
 	test("puts a session's questions under its plan and phase", () => {
 		const model = buildForYouModel(
 			[

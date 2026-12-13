@@ -16,6 +16,7 @@ function phase(
 		title: `Phase ${n}`,
 		state: "later",
 		sessionName: null,
+		sessionWorking: false,
 		status,
 		...extra,
 	};
@@ -33,6 +34,7 @@ test("your phase comes before a working one, whatever the order", () => {
 		phase(3, quietPhaseStatus("started"), {
 			state: "running",
 			sessionName: "export",
+			sessionWorking: true,
 		}),
 		phase(5, quiet, { state: "you" }),
 		phase(4, quiet, { state: "you" }),
@@ -47,7 +49,22 @@ test("a working phase shows when nothing waits on you", () => {
 			phase(2, quietPhaseStatus("started"), {
 				state: "running",
 				sessionName: "export",
+				sessionWorking: true,
 			}),
 		]),
 	).toEqual({ n: 2, tone: "working" });
+});
+
+test("a phase whose session stands still is idle, never working", () => {
+	const idle = phase(2, quietPhaseStatus("started"), {
+		state: "running",
+		sessionName: "export",
+	});
+	expect(planNowPhase([phase(1, done), idle])).toEqual({ n: 2, tone: "idle" });
+	const working = phase(3, quietPhaseStatus("started"), {
+		state: "running",
+		sessionName: "import",
+		sessionWorking: true,
+	});
+	expect(planNowPhase([idle, working])).toEqual({ n: 3, tone: "working" });
 });
