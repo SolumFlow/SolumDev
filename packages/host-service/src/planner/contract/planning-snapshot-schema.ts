@@ -5,7 +5,18 @@ const MAX_ID = 200;
 const MAX_TEXT = 500;
 const MAX_PATH = 400;
 
-const id = z.string().trim().min(1).max(MAX_ID);
+const id = z
+	.string()
+	.trim()
+	.min(1)
+	.max(MAX_ID)
+	.regex(/^[^/\s][^/]*$/, { message: "An id holds no slash" });
+const dependency = z
+	.string()
+	.trim()
+	.min(1)
+	.max(MAX_ID * 2 + 1)
+	.regex(/^[^/\s][^/]*(\/[^/\s][^/]*)?$/);
 const isoTime = z.iso.datetime({ offset: true });
 
 export const relativePathSchema = z
@@ -49,7 +60,7 @@ const phaseSchema = z.object({
 	id,
 	number: z.number().int().min(0).nullish(),
 	status: z.string().trim().min(1).max(MAX_ID),
-	dependsOn: z.array(id).max(100).nullable(),
+	dependsOn: z.array(dependency).max(100).nullable(),
 	files: z.array(relativePathSchema).max(500).nullable().optional(),
 	pr: z.number().int().min(1).nullable(),
 	work: z.enum(PHASE_WORK).nullable(),
@@ -124,7 +135,7 @@ const pullRequestSchema = z.object({
 });
 
 const legacySchema = z.object({
-	candidate: id.nullable(),
+	candidate: dependency.nullable(),
 	reason: z.string().trim().min(1).max(MAX_ID).nullable(),
 });
 

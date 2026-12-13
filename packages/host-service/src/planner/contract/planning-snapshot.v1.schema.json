@@ -9,12 +9,14 @@
 		"projectId": {
 			"type": "string",
 			"minLength": 1,
-			"maxLength": 200
+			"maxLength": 200,
+			"pattern": "^[^/\\s][^/]*$"
 		},
 		"snapshotId": {
 			"type": "string",
 			"minLength": 1,
-			"maxLength": 200
+			"maxLength": 200,
+			"pattern": "^[^/\\s][^/]*$"
 		},
 		"measuredAt": {
 			"type": "string",
@@ -37,7 +39,8 @@
 			"propertyNames": {
 				"type": "string",
 				"minLength": 1,
-				"maxLength": 200
+				"maxLength": 200,
+				"pattern": "^[^/\\s][^/]*$"
 			},
 			"additionalProperties": {
 				"anyOf": [
@@ -79,7 +82,8 @@
 					"id": {
 						"type": "string",
 						"minLength": 1,
-						"maxLength": 200
+						"maxLength": 200,
+						"pattern": "^[^/\\s][^/]*$"
 					},
 					"title": {
 						"anyOf": [
@@ -110,7 +114,8 @@
 								"id": {
 									"type": "string",
 									"minLength": 1,
-									"maxLength": 200
+									"maxLength": 200,
+									"pattern": "^[^/\\s][^/]*$"
 								},
 								"number": {
 									"anyOf": [
@@ -137,7 +142,8 @@
 											"items": {
 												"type": "string",
 												"minLength": 1,
-												"maxLength": 200
+												"maxLength": 401,
+												"pattern": "^[^/\\s][^/]*(\\/[^/\\s][^/]*)?$"
 											}
 										},
 										{
@@ -262,14 +268,16 @@
 					"planId": {
 						"type": "string",
 						"minLength": 1,
-						"maxLength": 200
+						"maxLength": 200,
+						"pattern": "^[^/\\s][^/]*$"
 					},
 					"phaseId": {
 						"anyOf": [
 							{
 								"type": "string",
 								"minLength": 1,
-								"maxLength": 200
+								"maxLength": 200,
+								"pattern": "^[^/\\s][^/]*$"
 							},
 							{
 								"type": "null"
@@ -359,7 +367,8 @@
 							{
 								"type": "string",
 								"minLength": 1,
-								"maxLength": 200
+								"maxLength": 200,
+								"pattern": "^[^/\\s][^/]*$"
 							},
 							{
 								"type": "null"
@@ -371,7 +380,8 @@
 							{
 								"type": "string",
 								"minLength": 1,
-								"maxLength": 200
+								"maxLength": 200,
+								"pattern": "^[^/\\s][^/]*$"
 							},
 							{
 								"type": "null"
@@ -526,7 +536,8 @@
 								{
 									"type": "string",
 									"minLength": 1,
-									"maxLength": 200
+									"maxLength": 401,
+									"pattern": "^[^/\\s][^/]*(\\/[^/\\s][^/]*)?$"
 								},
 								{
 									"type": "null"

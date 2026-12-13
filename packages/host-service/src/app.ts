@@ -30,6 +30,10 @@ import {
 import { createDb, type HostDb } from "./db";
 import { EventBus, GitWatcher, registerEventBusRoute } from "./events";
 import { agentIsBusy, PageWatchManager } from "./page-watch/index.ts";
+import {
+	type PlannerHandle,
+	startPlanner,
+} from "./planner/coordinator/start-planner";
 import { registerForwardMuxRoute } from "./ports/forward-mux-route";
 import { portManager } from "./ports/port-manager";
 import {
@@ -271,6 +275,17 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		);
 	}
 	const terminalAgentStore = new TerminalAgentStore(terminalAgentPersistence);
+	const planner: PlannerHandle | null =
+		process.env.SUPERSET_HOST_RUN_MODE === "sandbox"
+			? null
+			: startPlanner({
+					hostDb: db,
+					terminalAgentStore,
+					organizationId: config.organizationId,
+					appHomeDir: resolveAppHomeDir(),
+					log: (message, detail) =>
+						console.warn(`[host-service:planner] ${message}`, detail ?? ""),
+				});
 
 	const pageWatch = new PageWatchManager({
 		api: {
@@ -600,6 +615,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 					apiAuth: providers.auth,
 					isLocalCaller: c.req.header(SUPERSET_RELAYED_HEADER) === undefined,
 					statusFileWatcher: statusFiles.watcher,
+					planner: planner ?? undefined,
 				} as Record<string, unknown>;
 			},
 		}),
@@ -629,6 +645,11 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 			pageWatch.stop();
 		} catch (err) {
 			console.warn("[host-service] pageWatch.stop failed:", err);
+		}
+		try {
+			await planner?.stop();
+		} catch (err) {
+			console.warn("[host-service] planner.stop failed:", err);
 		}
 		try {
 			await disposeLocalMobileDevices();
