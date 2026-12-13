@@ -17,6 +17,7 @@ import { LIVE_DEMO_PROJECTS, loadLiveDemo } from "../simulation/live-demo";
 import { CommandProjectReader } from "../sources/command-project-reader";
 import { FixtureProjectReader } from "../sources/fixture-project-reader";
 import {
+	hostProjectIdsOf,
 	hostProjectOf,
 	hostSessionReports,
 } from "../sources/host-session-reports";
@@ -44,6 +45,8 @@ export interface PlannerHandle {
 	holder: string;
 	/** Simulation projects, or the linked projects read-only reads. */
 	projectIds: readonly string[];
+	/** The host project behind each linked project; empty in the simulation. */
+	hostProjects: Readonly<Record<string, string>>;
 	problem: string | null;
 	ready: Promise<void>;
 	/** Writes the mode to planner.json and starts or stops the coordinator; no restart. */
@@ -81,6 +84,7 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 		coordinator: null,
 		holder,
 		projectIds: [],
+		hostProjects: {},
 		problem: null,
 		ready: Promise.resolve(),
 		setMode: (mode) => {
@@ -119,6 +123,7 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 		handle.db?.close();
 		handle.db = null;
 		handle.projectIds = [];
+		handle.hostProjects = {};
 	};
 	const open = () =>
 		start().catch((error) => {
@@ -141,6 +146,9 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 			(projectId) => hostProjectOf(options.hostDb, projectId) !== null,
 		);
 		handle.projectIds = simulation ? LIVE_DEMO_PROJECTS : linked;
+		handle.hostProjects = simulation
+			? {}
+			: hostProjectIdsOf(options.hostDb, linked);
 		const fixtures = new FixtureProjectReader(config.snapshotMaxAgeMs);
 		if (simulation) loadLiveDemo(fixtures);
 		const command = simulation
