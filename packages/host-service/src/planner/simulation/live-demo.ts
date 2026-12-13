@@ -1,4 +1,4 @@
-import demo from "../contract/examples/demo-001.json";
+import demo from "../contract/example-snapshots/demo-001.json";
 import type { FixtureProjectReader } from "../sources/fixture-project-reader";
 
 /** Simulation projects carry this prefix, so a choice in the simulation never names a real project. */
