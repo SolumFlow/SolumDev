@@ -72,6 +72,7 @@ function phase(
 		fileStatus: "in-progress",
 		dependencies: [],
 		sessionName: null,
+		sessionWorking: false,
 		questionCount: 0,
 		actions: [],
 		...extra,

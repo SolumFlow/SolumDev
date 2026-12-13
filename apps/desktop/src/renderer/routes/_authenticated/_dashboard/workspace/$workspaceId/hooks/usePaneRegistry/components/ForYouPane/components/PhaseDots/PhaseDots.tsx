@@ -10,6 +10,7 @@ const TONE_CLASS: Record<PhaseTone, string> = {
 	working: "border-yellow-500 bg-yellow-500",
 	check: "border-sky-500 bg-sky-500",
 	merge: "border-violet-500 bg-violet-500",
+	idle: "border-yellow-500 bg-transparent",
 	quiet: "border-border bg-transparent",
 };
 
@@ -38,7 +39,7 @@ export function PhaseDots({ phases, className }: PhaseDotsProps) {
 					title={t({ message: `Phase ${phase.n} · ${phase.title}` })}
 					className={cn(
 						"size-1.5 rounded-full border-[1.3px]",
-						TONE_CLASS[phaseTone(phase, phase.sessionName !== null)],
+						TONE_CLASS[phaseTone(phase)],
 					)}
 				/>
 			))}

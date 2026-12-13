@@ -10,6 +10,7 @@ function phases(states: ModelPhase["state"][]): ModelPhase[] {
 		title: `Phase ${index + 1}`,
 		state,
 		sessionName: null,
+		sessionWorking: false,
 		status: quietPhaseStatus(state === "done" ? "done" : "todo"),
 	}));
 }

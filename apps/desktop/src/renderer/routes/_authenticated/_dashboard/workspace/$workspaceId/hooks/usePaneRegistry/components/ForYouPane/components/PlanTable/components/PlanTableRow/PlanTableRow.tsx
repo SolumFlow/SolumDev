@@ -50,6 +50,7 @@ export function PlanTableRow({
 		working: t({ message: `Phase ${nowPhase.n}: working now` }),
 		check: t({ message: `Phase ${nowPhase.n}: check running` }),
 		merge: t({ message: `Phase ${nowPhase.n}: waiting for merge` }),
+		idle: t({ message: `Phase ${nowPhase.n}: session is idle` }),
 	};
 	return (
 		<div

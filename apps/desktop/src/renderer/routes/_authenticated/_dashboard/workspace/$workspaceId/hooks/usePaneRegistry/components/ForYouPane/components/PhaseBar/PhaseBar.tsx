@@ -12,7 +12,18 @@ const STATE_CLASS: Record<PhaseState, string> = {
 };
 
 type BarPhase = Pick<ModelPhase, "n" | "state" | "title"> &
-	Partial<Pick<ModelPhase, "sessionName">>;
+	Partial<Pick<ModelPhase, "sessionName" | "sessionWorking">>;
+
+const IDLE_CLASS = "border border-yellow-500 dark:border-yellow-300";
+
+/** Started in a session whose agent does not work now. */
+function isIdle(phase: BarPhase): boolean {
+	return (
+		phase.state === "running" &&
+		Boolean(phase.sessionName) &&
+		phase.sessionWorking === false
+	);
+}
 
 interface PhaseBarProps {
 	phases: BarPhase[];
@@ -31,9 +42,11 @@ export function PhaseBar({ phases, className, onPhaseClick }: PhaseBarProps) {
 			case "done":
 				return t({ message: "done" });
 			case "running":
+				if (isIdle(phase))
+					return t({ message: `${phase.sessionName} is idle` });
 				return phase.sessionName
 					? t({ message: `running in ${phase.sessionName}` })
-					: t({ message: "running" });
+					: t({ message: "started" });
 			case "you":
 				return t({ message: "waiting on you" });
 			case "later":
@@ -64,7 +77,7 @@ export function PhaseBar({ phases, className, onPhaseClick }: PhaseBarProps) {
 									className={cn(
 										"w-full rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
 										!onPhaseClick && "cursor-default",
-										STATE_CLASS[phase.state],
+										isIdle(phase) ? IDLE_CLASS : STATE_CLASS[phase.state],
 									)}
 								/>
 							</TooltipTrigger>

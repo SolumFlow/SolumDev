@@ -45,6 +45,8 @@ export type ForYouData = {
 export function useForYouData(
 	currentWorkspaceId: string,
 	questions: ReturnType<typeof useSessionQuestions>,
+	/** Workspaces whose agent works now. */
+	workingWorkspaceIds: ReadonlySet<string>,
 ): ForYouData {
 	const { activeHostUrl } = useLocalHostService();
 	const { all } = useAccessibleWorkspaces({ liveState: "cached" });
@@ -121,6 +123,7 @@ export function useForYouData(
 					projectWorkspaceIds.has(set.workspaceId),
 				),
 				checks,
+				workingWorkspaceIds,
 			),
 		[
 			plansQuery.data,
@@ -129,6 +132,7 @@ export function useForYouData(
 			projectId,
 			projectWorkspaceIds,
 			checks,
+			workingWorkspaceIds,
 		],
 	);
 
