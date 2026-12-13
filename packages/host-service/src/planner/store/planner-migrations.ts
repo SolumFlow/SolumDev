@@ -137,6 +137,95 @@ export const PLANNER_MIGRATIONS: string[] = [
 		summary TEXT
 	);
 	`,
+	`
+	CREATE TABLE pull_request_checks (
+		project_id TEXT NOT NULL,
+		number INTEGER NOT NULL,
+		plan_id TEXT,
+		phase_id TEXT,
+		head_sha TEXT,
+		tested_base_sha TEXT,
+		run_id TEXT,
+		attempt INTEGER,
+		state TEXT NOT NULL,
+		state_since INTEGER,
+		failing_step TEXT,
+		error_signature TEXT,
+		last_progress_at INTEGER,
+		process_active INTEGER,
+		shared_infra INTEGER,
+		verdict TEXT NOT NULL,
+		verdict_since INTEGER,
+		last_failed_head_sha TEXT,
+		first_seen_at INTEGER NOT NULL,
+		updated_at INTEGER NOT NULL,
+		PRIMARY KEY (project_id, number)
+	);
+	CREATE TABLE problems (
+		key TEXT PRIMARY KEY,
+		project_id TEXT NOT NULL,
+		kind TEXT NOT NULL,
+		subject TEXT NOT NULL,
+		head_sha TEXT,
+		occurrence INTEGER NOT NULL,
+		open INTEGER NOT NULL,
+		opened_at INTEGER NOT NULL,
+		closed_at INTEGER
+	);
+	CREATE TABLE incidents (
+		id TEXT PRIMARY KEY,
+		project_id TEXT NOT NULL,
+		failing_step TEXT NOT NULL,
+		error_signature TEXT NOT NULL,
+		cause TEXT NOT NULL DEFAULT 'unknown',
+		state TEXT NOT NULL,
+		occurrence INTEGER NOT NULL,
+		opened_at INTEGER NOT NULL,
+		resolved_at INTEGER,
+		diagnosis_assignment_id TEXT,
+		diagnosis_note TEXT,
+		updated_at INTEGER NOT NULL,
+		UNIQUE (project_id, failing_step, error_signature)
+	);
+	CREATE TABLE incident_pull_requests (
+		incident_id TEXT NOT NULL REFERENCES incidents (id),
+		number INTEGER NOT NULL,
+		head_sha TEXT,
+		added_at INTEGER NOT NULL,
+		PRIMARY KEY (incident_id, number)
+	);
+	CREATE TABLE repair_attempts (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		project_id TEXT NOT NULL,
+		number INTEGER NOT NULL,
+		attempt INTEGER NOT NULL,
+		failed_head_sha TEXT NOT NULL,
+		head_sha TEXT NOT NULL,
+		base_sha TEXT,
+		probe_test TEXT,
+		state TEXT NOT NULL,
+		started_at INTEGER NOT NULL,
+		finished_at INTEGER,
+		UNIQUE (project_id, number, head_sha)
+	);
+	CREATE TABLE outbox (
+		id TEXT PRIMARY KEY,
+		project_id TEXT NOT NULL,
+		kind TEXT NOT NULL,
+		subject TEXT NOT NULL,
+		head_sha TEXT,
+		occurrence INTEGER NOT NULL,
+		is_action INTEGER NOT NULL,
+		params TEXT NOT NULL,
+		created_at INTEGER NOT NULL,
+		delivered_at INTEGER,
+		read_at INTEGER
+	);
+	CREATE TABLE local_notifications (
+		notification_id TEXT PRIMARY KEY REFERENCES outbox (id),
+		delivered_at INTEGER NOT NULL
+	);
+	`,
 ];
 
 export const PLANNER_SCHEMA_VERSION = PLANNER_MIGRATIONS.length;

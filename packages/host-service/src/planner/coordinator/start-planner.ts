@@ -9,6 +9,7 @@ import {
 	plannerPaths,
 } from "../config/planner-config";
 import { LocalTestExecutor } from "../executor/local-test-executor";
+import { monitorHook } from "../monitor/monitor-round";
 import { LIVE_DEMO_PROJECTS, loadLiveDemo } from "../simulation/live-demo";
 import { CommandProjectReader } from "../sources/command-project-reader";
 import { FixtureProjectReader } from "../sources/fixture-project-reader";
@@ -138,7 +139,7 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 				: () => readMachine(Date.now()),
 			executor: simulation ? new LocalTestExecutor(db, Date.now) : null,
 			onChanged: options.onChanged,
-			hooks: options.hooks?.(db, config),
+			hooks: [monitorHook(config), ...(options.hooks?.(db, config) ?? [])],
 			log: options.log,
 		});
 		handle.coordinator.start();

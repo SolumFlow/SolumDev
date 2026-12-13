@@ -11,6 +11,7 @@ import type { MachineReading } from "../coordinator/round-inputs";
 import type { WeeklyUsage } from "../decide/capacity-from-weekly-usage";
 import type { SessionReport } from "../decide/live-sessions";
 import { LocalTestExecutor } from "../executor/local-test-executor";
+import { monitorHook } from "../monitor/monitor-round";
 import { FixtureProjectReader } from "../sources/fixture-project-reader";
 import { openBunPlannerDatabase } from "../store/open-bun-planner-database";
 import type { PlannerDatabase } from "../store/planner-database";
@@ -121,7 +122,7 @@ export async function createSimulatedPlanner(
 		executor: config.mode === "read-only" ? null : executor,
 		clock,
 		leaseTtlMs: options.leaseTtlMs,
-		hooks: options.hooks,
+		hooks: options.hooks ?? [monitorHook(config)],
 		onChanged: (projects) => sim.changed.push(projects),
 	};
 	sim.coordinator = new PlannerCoordinator(deps);
