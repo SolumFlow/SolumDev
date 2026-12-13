@@ -72,6 +72,23 @@ export const plannerRouter = router({
 			}),
 		),
 
+	/**
+	 * Off or read-only, without a restart. The simulation and a mode the environment names
+	 * are not the app's to change, and the answer says so.
+	 */
+	setMode: protectedProcedure
+		.input(z.object({ mode: z.enum(["off", "read-only"]) }))
+		.mutation(async ({ ctx, input }) => {
+			const planner = ctx.planner;
+			if (!planner) return { refused: "no-planner" as const };
+			const before = [...planner.projectIds];
+			const answer = await planner.setMode(input.mode);
+			if ("changed" in answer && answer.changed) {
+				changed(ctx)([...new Set([...before, ...planner.projectIds])]);
+			}
+			return answer;
+		}),
+
 	/** Reading is separate from delivery. */
 	markRead: protectedProcedure
 		.input(z.object({ id: z.string().regex(/^ntf_[0-9a-f]{24}$/) }))

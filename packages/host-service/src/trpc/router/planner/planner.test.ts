@@ -6,7 +6,7 @@ import {
 	DEFAULT_PLANNER_CONFIG,
 	plannerPaths,
 } from "../../../planner/config/planner-config";
-import demo from "../../../planner/contract/examples/demo-001.json";
+import demo from "../../../planner/contract/example-snapshots/demo-001.json";
 import type { PlannerHandle } from "../../../planner/coordinator/start-planner";
 import {
 	createSimulatedPlanner,
@@ -16,13 +16,15 @@ import { pendingCommands } from "../../../planner/store/command-inbox";
 import type { HostServiceContext } from "../../../types";
 import { plannerRouter } from "./planner";
 
-const START = Date.parse("2026-12-13T14:00:00Z");
+// The router reads the real clock, so the planner under test starts on it.
+const START = Date.now();
 const root = mkdtempSync(join(tmpdir(), "planner-router-"));
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 let n = 0;
 
 async function hostWithPlanner(
 	mode: "simulation" | "read-only" = "simulation",
+	setMode: PlannerHandle["setMode"] = async () => ({ refused: "simulation" }),
 ) {
 	n += 1;
 	const sim = await createSimulatedPlanner({
@@ -61,6 +63,7 @@ async function hostWithPlanner(
 		projectIds: ["sim-crm-test"],
 		problem: null,
 		ready: Promise.resolve(),
+		setMode,
 		stop: () => sim.close(),
 	};
 	const broadcasts: string[] = [];
@@ -156,6 +159,49 @@ describe("planner router", () => {
 		await sim.coordinator.requestRound();
 		expect((await caller.board()).controls.emergencyStop).toBe(true);
 		await close(sim);
+	});
+
+	test("a change of mode tells the app only when the mode changed", async () => {
+		const asked: string[] = [];
+		const { sim, caller, broadcasts } = await hostWithPlanner(
+			"read-only",
+			async (mode) => {
+				asked.push(mode);
+				return mode === "off"
+					? { changed: true, mode }
+					: { changed: false, mode };
+			},
+		);
+		expect(await caller.setMode({ mode: "read-only" })).toEqual({
+			changed: false,
+			mode: "read-only",
+		});
+		expect(broadcasts).toEqual([]);
+		expect(await caller.setMode({ mode: "off" })).toEqual({
+			changed: true,
+			mode: "off",
+		});
+		expect(asked).toEqual(["read-only", "off"]);
+		expect(broadcasts).toEqual(["sim-crm-test"]);
+		await close(sim);
+	});
+
+	test("the app cannot ask for the simulation, and a host without a planner says so", async () => {
+		const { sim, caller } = await hostWithPlanner();
+		await expect(
+			caller.setMode({ mode: "simulation" as "off" }),
+		).rejects.toThrow();
+		expect(await caller.setMode({ mode: "off" })).toEqual({
+			refused: "simulation",
+		});
+		await close(sim);
+		const bare = plannerRouter.createCaller({
+			isAuthenticated: true,
+			organizationId: "org",
+		} as unknown as HostServiceContext);
+		expect(await bare.setMode({ mode: "read-only" })).toEqual({
+			refused: "no-planner",
+		});
 	});
 
 	test("a host whose planner is off answers so instead of failing", async () => {

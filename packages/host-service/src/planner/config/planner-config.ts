@@ -1,5 +1,6 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { randomUUID } from "node:crypto";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { z } from "zod";
 import {
 	DEFAULT_WEEKLY_USAGE_TABLE,
@@ -146,9 +147,46 @@ export async function loadPlannerConfig(
 		};
 	}
 	if (problem) return { config: DEFAULT_PLANNER_CONFIG, problem };
-	const fromEnv = env.PLANNER_MODE?.trim();
-	if (fromEnv && (PLANNER_MODES as readonly string[]).includes(fromEnv)) {
-		config = { ...config, mode: fromEnv as PlannerMode };
-	}
+	const pinned = pinnedMode(env);
+	if (pinned) config = { ...config, mode: pinned };
 	return { config, problem };
+}
+
+export const pinnedMode = (
+	env: Record<string, string | undefined> = process.env,
+): PlannerMode | null => {
+	const fromEnv = env.PLANNER_MODE?.trim();
+	return fromEnv && (PLANNER_MODES as readonly string[]).includes(fromEnv)
+		? (fromEnv as PlannerMode)
+		: null;
+};
+
+/**
+ * Sets the mode in planner.json and keeps every other setting. False when the file is there
+ * and cannot be read as settings: a broken file is the owner's to repair, not to overwrite.
+ */
+export async function writePlannerMode(
+	paths: PlannerPaths,
+	mode: PlannerMode,
+): Promise<boolean> {
+	let raw: Record<string, unknown> = {};
+	try {
+		const parsed: unknown = JSON.parse(
+			await readFile(paths.configFile, "utf8"),
+		);
+		if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+			return false;
+		}
+		raw = parsed as Record<string, unknown>;
+		plannerConfigFrom(raw);
+	} catch (error) {
+		if ((error as { code?: string }).code !== "ENOENT") return false;
+	}
+	await mkdir(dirname(paths.configFile), { recursive: true, mode: 0o700 });
+	const temp = `${paths.configFile}.${randomUUID()}.tmp`;
+	await writeFile(temp, `${JSON.stringify({ ...raw, mode }, null, "\t")}\n`, {
+		mode: 0o600,
+	});
+	await rename(temp, paths.configFile);
+	return true;
 }

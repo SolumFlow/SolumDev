@@ -7,7 +7,9 @@ import {
 	type PlannerConfig,
 	type PlannerMode,
 	type PlannerPaths,
+	pinnedMode,
 	plannerPaths,
+	writePlannerMode,
 } from "../config/planner-config";
 import { LocalTestExecutor } from "../executor/local-test-executor";
 import { monitorHook } from "../monitor/monitor-round";
@@ -26,6 +28,13 @@ import type { PlannerDatabase } from "../store/planner-database";
 import { migratePlannerDatabase } from "../store/planner-migrations";
 import { PlannerCoordinator, type RoundHook } from "./coordinator";
 
+/** The modes the app may choose between; the simulation is set in planner.json or the environment. */
+export type SwitchableMode = "off" | "read-only";
+
+export type SetModeAnswer =
+	| { changed: boolean; mode: PlannerMode }
+	| { refused: "pinned-by-environment" | "simulation" | "config-unreadable" };
+
 export interface PlannerHandle {
 	mode: PlannerMode;
 	paths: PlannerPaths;
@@ -37,6 +46,8 @@ export interface PlannerHandle {
 	projectIds: readonly string[];
 	problem: string | null;
 	ready: Promise<void>;
+	/** Writes the mode to planner.json and starts or stops the coordinator; no restart. */
+	setMode(mode: SwitchableMode): Promise<SetModeAnswer>;
 	stop(): Promise<void>;
 }
 
@@ -72,16 +83,49 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 		projectIds: [],
 		problem: null,
 		ready: Promise.resolve(),
+		setMode: (mode) => {
+			const answer = handle.ready.then(async (): Promise<SetModeAnswer> => {
+				if (pinnedMode(options.env))
+					return { refused: "pinned-by-environment" };
+				if (handle.mode === "simulation") return { refused: "simulation" };
+				if (handle.mode === mode) return { changed: false, mode };
+				if (!(await writePlannerMode(paths, mode))) {
+					return { refused: "config-unreadable" };
+				}
+				await close();
+				await open();
+				return { changed: true, mode: handle.mode };
+			});
+			handle.ready = answer.then(
+				() => undefined,
+				() => undefined,
+			);
+			return answer;
+		},
 		stop: async () => {
-			await handle.ready.catch(() => undefined);
-			stopWatching();
-			await handle.coordinator?.stop();
-			handle.db?.close();
-			handle.db = null;
+			await handle.ready;
+			await close();
 		},
 	};
 	let stopWatching = () => {};
-	handle.ready = (async () => {
+	let stopReading = () => {};
+	const close = async () => {
+		stopWatching();
+		stopWatching = () => {};
+		stopReading();
+		stopReading = () => {};
+		await handle.coordinator?.stop();
+		handle.coordinator = null;
+		handle.db?.close();
+		handle.db = null;
+		handle.projectIds = [];
+	};
+	const open = () =>
+		start().catch((error) => {
+			handle.problem = (error as Error).message ?? "planner-start-failed";
+			options.log?.("planner failed to start", error);
+		});
+	const start = async () => {
 		const { config, problem } = await loadPlannerConfig(paths, options.env);
 		handle.config = config;
 		handle.mode = config.mode;
@@ -99,8 +143,8 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 		handle.projectIds = simulation ? LIVE_DEMO_PROJECTS : linked;
 		const fixtures = new FixtureProjectReader(config.snapshotMaxAgeMs);
 		if (simulation) loadLiveDemo(fixtures);
-		const reader = simulation
-			? fixtures
+		const command = simulation
+			? null
 			: new CommandProjectReader({
 					plannerDir: paths.dir,
 					commands: PRODUCER_COMMANDS,
@@ -108,6 +152,8 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 						hostProjectOf(options.hostDb, projectId)?.repoPath ?? null,
 					maxAgeMs: config.snapshotMaxAgeMs,
 				});
+		const reader = command ?? fixtures;
+		stopReading = () => command?.stop();
 		handle.coordinator = new PlannerCoordinator({
 			db,
 			mode: simulation ? "simulation" : "read-only",
@@ -159,10 +205,8 @@ export function startPlanner(options: StartPlannerOptions): PlannerHandle {
 			isHolder: () => readLease(db)?.holder === holder,
 			onChange: () => options.onChanged?.([...handle.projectIds]),
 		});
-	})().catch((error) => {
-		handle.problem = (error as Error).message ?? "planner-start-failed";
-		options.log?.("planner failed to start", error);
-	});
+	};
+	handle.ready = open();
 	return handle;
 }
 
