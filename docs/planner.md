@@ -4,6 +4,8 @@ The host-service can run a planner that decides, for every phase of every linked
 whether it may start, why it waits, and what happens next. It also watches pull request
 checks, groups failures that share a cause, and keeps notifications in an outbox. The code
 lives in `packages/host-service/src/planner/`; the board is the top of For you → Plans.
+The board gets the open phases, each with where its plan and phase file live, and a count of
+the finished ones.
 
 In this build the planner never hands out real work. It is **off** by default.
 
@@ -22,8 +24,12 @@ Set the mode in `<app home>/planner/planner.json`:
 ```
 
 or start the app with `PLANNER_MODE=simulation` (`PLANNER_MODE` wins over the file). A
-file that cannot be read or parsed keeps the planner off. To turn it off again, remove the
-line or set `"off"` and restart the app.
+file that cannot be read or parsed keeps the planner off.
+
+The app switches between `off` and `read-only` without a restart: `planner.setMode` writes the
+mode to `planner.json`, keeps the other settings, and starts or stops the coordinator. It
+refuses when `PLANNER_MODE` names the mode, when the planner runs the simulation, and when
+`planner.json` cannot be read. The simulation is set in the file or the environment only.
 
 `PLANNER_DIR`, `PLANNER_DB_PATH` and `PLANNER_SIM_DB_PATH` move the files, for tests and a
 local trial.
@@ -49,9 +55,23 @@ the inbox; only the coordinator acts on them. An emergency stop needs `confirmed
 
 A project describes itself with one JSON object: the schema is
 `src/planner/contract/planning-snapshot.v1.schema.json` (generated from
-`planning-snapshot-schema.ts`), the example is `src/planner/contract/examples/demo-001.json`.
+`planning-snapshot-schema.ts`), the example is `src/planner/contract/example-snapshots/demo-001.json`.
 A snapshot that does not parse blocks starts for that project and says why; it never leads to
 a guess.
+
+A project may say what it does not know, and the planner keeps it unknown:
+
+- A status of `null` on a plan or a phase. A phase without a status counts as finished only
+  when its own file says so (`fileStatus`) or its plan is finished; else it needs a decision
+  (`status-unknown`) and whatever depends on it waits.
+- A list of files that holds anything but paths inside the project is unknown as a whole.
+- A plan or a pull request that does not fit costs only itself: the snapshot is read, and the
+  problem (`plan-unreadable`, `pull-request-unreadable`) blocks starts for that project.
+- Pull requests given as a bare list (`number`, `headSha`, `checks`) are counted, not watched
+  (`pull-requests-unwatched`). The monitor needs one state per pull request.
+- A source may report `ok`, `failed`, `unknown` or `stale`, and also `error` and `missing`.
+
+`example-snapshots/unknown-statuses-and-listed-pull-requests.json` shows all of these.
 
 ### Producer requirements
 
@@ -59,18 +79,47 @@ The snapshot comes from a producer script inside the project. The command per pr
 fixed in `trusted-producers.ts`; nothing in the project, an issue or a branch can change it.
 The producer:
 
-- is one file and imports only `node:` modules;
-- writes exactly one JSON object to stdout (at most 1 MB) and diagnostics to stderr;
-- finishes within 60 seconds;
+- lives in a folder of its own, not at the top of the repository; that folder holds plain
+  files only (no links, no submodules);
+- imports only `node:` modules and files of that folder, in itself and in every module it
+  imports;
+- finds the project through git and its working directory, not through its own location: it
+  runs from a copy outside the repository, with `GIT_DIR` and `GIT_WORK_TREE` set;
+- writes exactly one JSON object to stdout (at most 8 MB) and diagnostics to stderr;
+- finishes within 60 seconds, or the limit its command names;
 - starts no work and changes nothing.
 
-### Trust per commit
+A command may name the branch whose checkout the producer reads (`checkoutBranch`); the planner
+finds that worktree with `git worktree list` and shows `producer-missing` when there is none.
 
-The planner runs a producer only at a commit that the owner of the machine trusted. The
-trust file `<planner dir>/trusted-producers.json` (mode 0600) records the commit, the path and
-the blob hash per project. Before each run the planner checks that the blob at that commit is
-still the trusted one and that it imports `node:` modules only; otherwise the project shows
-`untrusted-version`. The planner never writes this file itself.
+### Trust per folder
+
+The planner runs a producer only as the folder the owner of the machine trusted. The trust
+file `<planner dir>/trusted-producers.json` (mode 0600) records, per project, the commit, the
+path of the script and the git tree hash of its folder at that commit. That hash covers every
+file in the folder. Before each run the planner checks that the folder at that commit still
+has that hash and that the imports stay inside it; otherwise the project shows
+`untrusted-version`. It then writes the folder from git into
+`<planner dir>/producers/` (mode 0700), runs that copy, and removes it. A file of the working
+tree never runs. What the scripts start as other programs (git, a CLI) is not checked: the
+owner trusts the folder as a whole.
+
+The planner never writes the trust file itself. The owner does, with
+
+```bash
+bun run --cwd packages/host-service planner:trust <project> --repo <path to the clone>
+```
+
+which shows the commit, the files and the hash, and what changed since the version trusted
+before, and writes only after `yes`. A later commit of the project does not run until it is
+trusted the same way.
+
+### How often
+
+A producer asks the issue tracker and the code host, so it runs at most once per five minutes
+per project. Between runs, and after a run that failed, the planner answers with the last good
+output and its own time of measurement; after a failure it adds the problem, which blocks
+starts. The board shows how old the measurement is.
 
 ## Monitor
 
@@ -106,8 +155,10 @@ also part of `bun test`.
 
 ## Open integration work
 
-- Read-only coupling with the project's real producer, once its output follows contract v1.
-- Real weekly usage instead of the simulated capacity.
+- The state of each pull request's checks from a project that only lists them, so the monitor
+  and the shared-cause grouping work on real data.
+- Real weekly usage. In `read-only` the planner does not know it: the capacity is marked
+  unknown and the number of places comes from `unknownMost` in the weekly table.
 - A real executor. It must pass `expectedAgent` with `launchId` and `agentSessionId`, and must
   not leave text in the input line of a new agent.
 - A real notification channel that deduplicates on the notification id.
