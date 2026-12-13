@@ -104,6 +104,59 @@ test("a missing section is an empty list, and a link must be https", () => {
 	).toBe(false);
 });
 
+test("a report without the later fields stays valid, and one with them keeps them", () => {
+	const old = reportInputSchema.parse({
+		...report,
+		sections: {
+			night: [{ text: "14 checks on 2 computers" }],
+			checks: [{ name: "e2e", outcome: "failed" }],
+			decisions: [{ id: "d-1", text: "I put the invoice plan first" }],
+		},
+	});
+	expect(old.sections.checkTotals).toBeUndefined();
+	expect(old.sections.night[0]?.short).toBeUndefined();
+	expect(old.sections.checks[0]?.cause).toBeUndefined();
+	expect(old.sections.decisions[0]?.short).toBeUndefined();
+
+	const next = reportInputSchema.parse({
+		...report,
+		sections: {
+			night: [{ text: "14 checks on 2 computers", short: " 14 checks ran " }],
+			checks: [
+				{
+					name: "e2e",
+					outcome: "failed",
+					cause: "One test hit its time limit",
+				},
+			],
+			checkTotals: { ran: 86, passed: 5, failed: 2, averageMinutes: 47 },
+			decisions: [
+				{
+					id: "d-1",
+					text: "rerun --failed of job 12",
+					short: "Two checks run again",
+				},
+			],
+		},
+	});
+	expect(next.sections.checkTotals).toEqual({
+		ran: 86,
+		passed: 5,
+		failed: 2,
+		cancelled: 0,
+		averageMinutes: 47,
+	});
+	expect(next.sections.night[0]?.short).toBe("14 checks ran");
+	expect(next.sections.checks[0]?.cause).toBe("One test hit its time limit");
+	expect(next.sections.decisions[0]?.short).toBe("Two checks run again");
+	expect(
+		reportInputSchema.safeParse({
+			...report,
+			sections: { checkTotals: { ran: -1, passed: 0, failed: 0 } },
+		}).success,
+	).toBe(false);
+});
+
 test("one report per key: a second publish replaces the first and does not notify again", async () => {
 	const { caller } = await setup();
 	const first = await caller.publish({
