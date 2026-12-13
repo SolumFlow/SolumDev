@@ -91,11 +91,13 @@ export function PlannerTab({
 			items={overview.now}
 			rounds={lists?.data.rounds ?? null}
 			below={
-				!lists
+				!lists || !lists.linked
 					? "off"
-					: lists.startable > 0 && !lists.hold
-						? "can-start"
-						: "cannot-start"
+					: lists.hold
+						? "held"
+						: lists.startable > 0
+							? "can-start"
+							: "cannot-start"
 			}
 			now={now}
 			actions={actions}
@@ -179,32 +181,34 @@ export function PlannerTab({
 				onShowChecks={onShowChecks}
 			/>
 			{nowList}
-			<div className={hold ? "opacity-70" : undefined}>
-				<PlannerQueue
-					rows={lists.queue}
-					shared={
-						lists.causes.length > 0
-							? { count: lists.sharedNumbers.length, onShow: onShowChecks }
-							: undefined
-					}
-					later={lists.later}
-					aside={
-						hold && orderOf
-							? t({ message: `order of ${orderOf}` })
-							: t({ message: "in this order" })
-					}
-					renderRow={row}
-				>
-					<PlannerUnattended
-						groups={lists.unattended}
-						renderRow={(item) => row(item)}
-					/>
-					<PlannerIncidents
-						data={watched}
-						onMarkRead={(id) => void controls.markRead(id)}
-					/>
-				</PlannerQueue>
-			</div>
+			{lists.linked && (
+				<div className={hold ? "opacity-70" : undefined}>
+					<PlannerQueue
+						rows={lists.queue}
+						shared={
+							lists.causes.length > 0
+								? { count: lists.sharedNumbers.length, onShow: onShowChecks }
+								: undefined
+						}
+						later={lists.later}
+						aside={
+							hold && orderOf
+								? t({ message: `order of ${orderOf}` })
+								: t({ message: "in this order" })
+						}
+						renderRow={row}
+					>
+						<PlannerUnattended
+							groups={lists.unattended}
+							renderRow={(item) => row(item)}
+						/>
+						<PlannerIncidents
+							data={watched}
+							onMarkRead={(id) => void controls.markRead(id)}
+						/>
+					</PlannerQueue>
+				</div>
+			)}
 			{recent}
 			<PlannerFooter
 				lists={lists}
