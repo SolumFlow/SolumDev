@@ -183,6 +183,86 @@ export const CALENDAR_QUESTIONS: SessionQuestionSet = {
 	],
 };
 
+/** A long text, four answers that each say what they lead to, and why it is asked. */
+export const REMINDER_QUESTIONS: SessionQuestionSet = {
+	id: "questions-reminders",
+	workspaceId: "ws-invoices",
+	terminalId: "terminal-1",
+	askedAt: NOW - 2 * HOUR,
+	askedBy: "agent",
+	status: "open",
+	sessionActive: true,
+	questions: [
+		{
+			header: "Second reminder",
+			question:
+				"A customer who has not paid after the first reminder gets a second one. The first goes out seven days after the due date. For the second I can wait another seven days, send it together with a late fee, or stop after one and leave the rest to you. The late fee needs a line in your terms, and I could not find one. Which do you want? I build the schedule and the mail text for it, and the choice also decides what the overview of open invoices shows per customer.",
+			why: "The schedule is stored per invoice once it starts, so a later change only works for new invoices.",
+			options: [
+				{
+					label: "After seven more days",
+					description:
+						"A second mail on day 14, without a fee. Nothing else changes.",
+					recommended: true,
+				},
+				{
+					label: "With a late fee",
+					description:
+						"A second mail on day 14 that adds the fee. I add a line to the terms for you to check.",
+				},
+				{
+					label: "One reminder only",
+					description:
+						"No second mail. Open invoices stay in your overview until you act.",
+				},
+				{
+					label: "Ask per customer",
+					description:
+						"Each customer gets a setting. New customers start with one reminder.",
+				},
+			],
+		},
+	],
+};
+
+export const SEARCH_QUESTIONS: SessionQuestionSet = {
+	id: "questions-search",
+	workspaceId: "ws-search",
+	terminalId: "terminal-3",
+	askedAt: NOW - 3 * HOUR,
+	askedBy: "agent",
+	status: "open",
+	sessionActive: true,
+	questions: [
+		{
+			header: "Archived contacts",
+			question: "Should search also find contacts that are archived?",
+			options: [
+				{
+					label: "Only on request",
+					description: "A switch above the results shows them.",
+					recommended: true,
+				},
+				{ label: "Always", description: "They show greyed out in the list." },
+			],
+		},
+	],
+};
+
+export const MAIL_SECRET_ACTION = action("action-mail-secret", {
+	title: "Add the sending key of the mail provider",
+	need: "A key with permission to send only.",
+	after: "The session sends a test reminder to you.",
+	minutes: 5,
+	plan: INVOICE_PLAN.key,
+	blocksPhases: [5],
+	secret: {
+		label: "Sending key",
+		item: "Mail provider",
+		field: "sending key",
+	},
+});
+
 const QUIET_PLAN_TITLES = [
 	"Export contacts to a spreadsheet",
 	"Dark mode for the client portal",

@@ -9,6 +9,8 @@ interface AnswerNoticeProps {
 	onUndo: () => void;
 	onDismiss: () => void;
 	onWithdraw: () => void;
+	/** Sends the same answers again; absent when the questions are gone. */
+	onRetry?: () => void;
 }
 
 export function AnswerNotice({
@@ -17,6 +19,7 @@ export function AnswerNotice({
 	onUndo,
 	onDismiss,
 	onWithdraw,
+	onRetry,
 }: AnswerNoticeProps) {
 	const { t } = useLingui();
 	if (entry.status === "session-gone" || entry.status === "failed") {
@@ -41,6 +44,11 @@ export function AnswerNotice({
 						t({ message: `Sending to ${sessionName} failed: ${entry.message}` })
 					)}
 				</span>
+				{entry.status === "failed" && onRetry && (
+					<Button size="xs" onClick={onRetry}>
+						<Trans>Try again</Trans>
+					</Button>
+				)}
 				<Button size="xs" variant="outline" onClick={copy}>
 					<Trans>Copy answers</Trans>
 				</Button>

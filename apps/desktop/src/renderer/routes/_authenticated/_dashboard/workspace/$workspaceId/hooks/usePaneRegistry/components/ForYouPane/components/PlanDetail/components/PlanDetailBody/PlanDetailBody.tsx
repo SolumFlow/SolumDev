@@ -110,7 +110,8 @@ export function PlanDetailBody({
 			pr.stage !== "closed" &&
 			!pr.phases.some((n) => phaseNumbers.has(n)),
 	);
-	const waiting = model.openActions.length + model.questionSets.length;
+	const waiting = model.waitingCount;
+	const open = model.openActions.length + model.questionSets.length;
 	const liveRows = status.rows.filter((row) => !!row.agentTerminalId);
 
 	const selectPhase = (n: number) => {
@@ -206,24 +207,26 @@ export function PlanDetailBody({
 			)}
 			<PlanStatusBar entry={entry} commands={commands} now={now} />
 
-			{(waiting > 0 || model.closedActions.length > 0) && (
+			{(open > 0 || model.closedActions.length > 0) && (
 				<ForYouCard
 					tone="you"
 					lead="you"
 					title={t({ message: `Waiting on you · ${waiting}` })}
 				>
 					<div className="flex flex-col">
-						{model.questionSets.map((set) => (
-							<div key={set.id}>{renderQuestions(set)}</div>
-						))}
-						{model.openActions.map((action) => (
-							<div key={action.id}>{renderAction(action)}</div>
-						))}
 						{waiting === 0 && (
-							<p className="m-0 px-4 py-3 text-muted-foreground">
+							<p className="m-0 border-border border-b px-4 py-3 text-muted-foreground last:border-b-0">
 								<Trans>Nothing waits on you in this plan.</Trans>
 							</p>
 						)}
+						{model.questionSets.map((set) => (
+							<div key={set.id}>{renderQuestions(set)}</div>
+						))}
+						{[...model.openActions]
+							.sort((a, b) => Number(b.ready) - Number(a.ready))
+							.map((action) => (
+								<div key={action.id}>{renderAction(action)}</div>
+							))}
 					</div>
 					{model.closedActions.length > 0 && (
 						<details className="border-t border-border px-4 py-2.5 text-xs">

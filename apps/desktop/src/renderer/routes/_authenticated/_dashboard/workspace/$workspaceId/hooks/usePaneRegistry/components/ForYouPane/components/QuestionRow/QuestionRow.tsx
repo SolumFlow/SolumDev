@@ -1,10 +1,10 @@
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { Button } from "@superset/ui/button";
 import { Input } from "@superset/ui/input";
 import { toast } from "@superset/ui/sonner";
 import { type KeyboardEvent, type ReactNode, useState } from "react";
-import { LuX } from "react-icons/lu";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import {
 	chooseAnswer,
@@ -15,6 +15,8 @@ import {
 	questionCardId,
 } from "../../../QuestionCard";
 import { WaitingRow } from "../WaitingRow";
+import { AnswerOption } from "./components/AnswerOption";
+import { firstSentence } from "./utils/firstSentence";
 
 interface QuestionRowProps {
 	set: SessionQuestionSet;
@@ -22,17 +24,27 @@ interface QuestionRowProps {
 	failed: boolean;
 	/** Tab, plan, phase and time of the session that asks. */
 	meta: ReactNode;
+	/** The session's tab chip, for the closed row. */
+	chip?: ReactNode;
+	open: boolean;
+	/** Absent in a plan, where the row stays open. */
+	onToggle?: () => void;
 	onSend: (answers: string[]) => void;
 	/** Withdraws the questions without a word to the session. */
 	onDismiss?: () => Promise<void>;
 }
 
-/** The questions of one session as a compact row: a click on an answer sends it. */
+const TEXT = "m-0 max-w-[76ch] [text-wrap:pretty]";
+
+/** The questions of one session: the text, why it is asked, and each answer with what it leads to. */
 export function QuestionRow({
 	set,
 	sessionName,
 	failed,
 	meta,
+	chip,
+	open,
+	onToggle,
 	onSend,
 	onDismiss,
 }: QuestionRowProps) {
@@ -45,12 +57,6 @@ export function QuestionRow({
 	const summary = isSummary(state);
 	const complete = isComplete(state);
 	const question = summary ? null : (set.questions[state.index] ?? null);
-	const primaryLabel = question
-		? (
-				question.options.find((option) => option.recommended) ??
-				question.options[0]
-			)?.label
-		: undefined;
 
 	const answer = (label: string) => {
 		if (total === 1) {
@@ -80,7 +86,13 @@ export function QuestionRow({
 	};
 
 	const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-		if (event.target instanceof HTMLInputElement || !question) return;
+		if (!open || !question) return;
+		if (event.metaKey || event.ctrlKey || event.altKey) return;
+		if (
+			event.target instanceof HTMLInputElement ||
+			event.target instanceof HTMLTextAreaElement
+		)
+			return;
 		if (!/^[1-4]$/.test(event.key)) return;
 		const option = question.options[Number(event.key) - 1];
 		if (!option) return;
@@ -93,127 +105,13 @@ export function QuestionRow({
 			? t({ message: `Foreman doubts: ${question.why}` })
 			: question.why
 		: null;
-
-	const side = (
-		<>
-			{question?.options.map((option) => (
-				<Button
-					key={option.label}
-					size="xs"
-					variant={option.label === primaryLabel ? "default" : "outline"}
-					title={option.description || undefined}
-					onClick={() => answer(option.label)}
-				>
-					{option.label}
-				</Button>
-			))}
-			{question && (
-				<Button
-					size="xs"
-					variant="ghost"
-					className="text-muted-foreground"
-					aria-expanded={own !== null}
-					onClick={() => setOwn((current) => (current === null ? "" : null))}
-				>
-					<Trans>Something else</Trans>
-				</Button>
-			)}
-			{summary && (
-				<>
-					<Button size="xs" disabled={!complete} onClick={send}>
-						<Trans>Send</Trans>
-					</Button>
-					<Button
-						size="xs"
-						variant="ghost"
-						className="text-muted-foreground"
-						onClick={() => setState((current) => goTo(current, 0))}
-					>
-						<Trans>Change answers</Trans>
-					</Button>
-				</>
-			)}
-			{!summary && state.index > 0 && (
-				<Button
-					size="xs"
-					variant="ghost"
-					className="text-muted-foreground"
-					onClick={() =>
-						setState((current) => goTo(current, current.index - 1))
-					}
-				>
-					<Trans>Back</Trans>
-				</Button>
-			)}
-			{onDismiss && (
-				<Button
-					size="icon-xs"
-					variant="ghost"
-					className="text-muted-foreground"
-					aria-label={t({ message: "No longer needed" })}
-					title={t({ message: "No longer needed" })}
-					onClick={() => setConfirmingDismiss(true)}
-				>
-					<LuX />
-				</Button>
-			)}
-		</>
-	);
-
-	const below = confirmingDismiss ? (
-		<div className="flex flex-wrap items-center gap-2 text-xs">
-			<span className="mr-auto">
-				<Trans>Sure? The session hears nothing of it.</Trans>
-			</span>
-			<Button
-				size="xs"
-				variant="outline"
-				disabled={dismissing}
-				onClick={() => setConfirmingDismiss(false)}
-			>
-				<Trans>Keep</Trans>
-			</Button>
-			<Button
-				size="xs"
-				variant="destructive"
-				disabled={dismissing}
-				onClick={() => void dismiss()}
-			>
-				<Trans>Withdraw</Trans>
-			</Button>
-		</div>
-	) : summary ? (
-		<ol className="m-0 flex list-none flex-col gap-0.5 p-0 text-xs text-muted-foreground">
-			{set.questions.map((item, index) => (
-				// biome-ignore lint/suspicious/noArrayIndexKey: headers may repeat and the list never reorders
-				<li key={index}>
-					{index + 1}. {item.header}:{" "}
-					<b className="font-semibold text-foreground">
-						{state.answers[index]}
-					</b>
-				</li>
-			))}
-		</ol>
-	) : own !== null ? (
-		<form
-			className="flex max-w-xl items-center gap-2"
-			onSubmit={(event) => {
-				event.preventDefault();
-				if (own.trim()) answer(own.trim());
-			}}
-		>
-			<Input
-				value={own}
-				onChange={(event) => setOwn(event.target.value)}
-				placeholder={t({ message: "Your answer" })}
-				aria-label={t({ message: "Own answer" })}
-				className="h-7 flex-1 text-xs"
-			/>
-			<Button type="submit" size="xs" disabled={!own.trim()}>
-				<Trans>Send</Trans>
-			</Button>
-		</form>
-	) : undefined;
+	const answerCount = question?.options.length ?? 0;
+	const answersHint = t({
+		message: plural(answerCount, { one: "# answer", other: "# answers" }),
+	});
+	const title = question
+		? question.header || firstSentence(question.question)
+		: t({ message: "Ready to send" });
 
 	return (
 		<WaitingRow
@@ -221,22 +119,177 @@ export function QuestionRow({
 			label={t({ message: `Questions from ${sessionName}` })}
 			onKeyDown={onKeyDown}
 			failed={failed}
-			title={
-				summary ? t({ message: "Ready to send" }) : (question?.question ?? "")
+			open={open}
+			onToggle={onToggle}
+			title={title}
+			preview={
+				question?.question ??
+				set.questions.map((item) => item.header).join(" · ")
 			}
-			why={why}
-			side={side}
-			meta={
+			chip={chip}
+			hint={
 				<>
-					{meta}
-					{total > 1 && !summary && (
+					{failed && (
+						<span className="font-medium text-red-700 dark:text-red-400">
+							<Trans>Session failed</Trans>
+						</span>
+					)}
+					{question && total > 1 && (
 						<span className="tabular-nums">
 							{t({ message: `Question ${state.index + 1} of ${total}` })}
 						</span>
 					)}
+					{question && <span>{answersHint}</span>}
 				</>
 			}
-			below={below}
-		/>
+			meta={meta}
+			footAction={
+				!onDismiss ? null : confirmingDismiss ? (
+					<span className="flex flex-wrap items-center gap-2 text-xs">
+						<span>
+							<Trans>Sure? The session hears nothing of it.</Trans>
+						</span>
+						<Button
+							size="xs"
+							variant="outline"
+							disabled={dismissing}
+							onClick={() => setConfirmingDismiss(false)}
+						>
+							<Trans>Keep</Trans>
+						</Button>
+						<Button
+							size="xs"
+							variant="destructive"
+							disabled={dismissing}
+							onClick={() => void dismiss()}
+						>
+							<Trans>Withdraw</Trans>
+						</Button>
+					</span>
+				) : (
+					<Button
+						size="xs"
+						variant="ghost"
+						className="text-muted-foreground"
+						onClick={() => setConfirmingDismiss(true)}
+					>
+						<Trans>No longer needed</Trans>
+					</Button>
+				)
+			}
+		>
+			{question ? (
+				<>
+					<p className={`${TEXT} text-[13.5px] leading-relaxed`}>
+						{question.question}
+					</p>
+					{why && (
+						<p
+							className={`${TEXT} text-[12.5px] leading-normal text-muted-foreground`}
+						>
+							<span className="mb-0.5 block text-[11px] font-semibold uppercase tracking-wide">
+								<Trans>Why this question</Trans>
+							</span>
+							{why}
+						</p>
+					)}
+					<fieldset className="m-0 flex max-w-[76ch] min-w-0 flex-col gap-1.5 border-0 p-0">
+						<legend className="sr-only">
+							<Trans>Answers</Trans>
+						</legend>
+						{question.options.map((option, index) => (
+							<AnswerOption
+								key={option.label}
+								badge={String(index + 1)}
+								label={option.label}
+								description={option.description}
+								recommended={option.recommended}
+								onPick={() => answer(option.label)}
+							/>
+						))}
+						{own === null && (
+							<AnswerOption
+								quiet
+								badge="…"
+								label={t({ message: "Something else" })}
+								description={t({ message: "Type your own answer." })}
+								onPick={() => setOwn("")}
+							/>
+						)}
+					</fieldset>
+					{own !== null && (
+						<form
+							className="flex max-w-[76ch] items-center gap-2"
+							onSubmit={(event) => {
+								event.preventDefault();
+								if (own.trim()) answer(own.trim());
+							}}
+						>
+							<Input
+								autoFocus
+								value={own}
+								onChange={(event) => setOwn(event.target.value)}
+								placeholder={t({ message: "Your answer" })}
+								aria-label={t({ message: "Own answer" })}
+								className="h-8 flex-1 text-xs"
+							/>
+							<Button type="submit" size="sm" disabled={!own.trim()}>
+								<Trans>Send</Trans>
+							</Button>
+							<Button
+								type="button"
+								size="sm"
+								variant="ghost"
+								className="text-muted-foreground"
+								onClick={() => setOwn(null)}
+							>
+								<Trans>Cancel</Trans>
+							</Button>
+						</form>
+					)}
+					{state.index > 0 && (
+						<div>
+							<Button
+								size="xs"
+								variant="ghost"
+								className="text-muted-foreground"
+								onClick={() =>
+									setState((current) => goTo(current, current.index - 1))
+								}
+							>
+								<Trans>Back</Trans>
+							</Button>
+						</div>
+					)}
+				</>
+			) : (
+				<>
+					<ol className="m-0 flex max-w-[76ch] list-none flex-col gap-1 p-0 text-[13px] text-muted-foreground">
+						{set.questions.map((item, index) => (
+							// biome-ignore lint/suspicious/noArrayIndexKey: headers may repeat and the list never reorders
+							<li key={index}>
+								{index + 1}. {item.header}:{" "}
+								<b className="font-semibold text-foreground">
+									{state.answers[index]}
+								</b>
+							</li>
+						))}
+					</ol>
+					<div className="flex flex-wrap items-center gap-2">
+						<Button size="sm" disabled={!complete} onClick={send}>
+							<Trans>Send</Trans>
+						</Button>
+						<Button
+							size="sm"
+							variant="ghost"
+							className="text-muted-foreground"
+							onClick={() => setState((current) => goTo(current, 0))}
+						>
+							<Trans>Change answers</Trans>
+						</Button>
+					</div>
+				</>
+			)}
+		</WaitingRow>
 	);
 }
