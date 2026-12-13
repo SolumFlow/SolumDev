@@ -106,7 +106,7 @@ after(() => rm(root, { recursive: true, force: true }));
 test("a trusted folder of three files runs from the planner's own copy, with git told where the project is", async () => {
 	const found = await commit({
 		[PATH]: producer(
-			'snapshot.snapshotId += "|" + where() + "|" + label;\n' + PRINT,
+			`snapshot.snapshotId += "|" + where() + "|" + label;\n${PRINT}`,
 			'import { where } from "./lib/where.mjs";\nimport { label } from "./lib/label.mjs";',
 		),
 		"tools/lib/where.mjs": `import { execFileSync } from "node:child_process";
@@ -302,7 +302,7 @@ test("after a failed run the last good answer stays, with what went wrong", asyn
 test("the script reads the checkout of the branch the command names", async () => {
 	const found = await commit({
 		[PATH]: producer(
-			"snapshot.snapshotId = where();\n" + PRINT,
+			`snapshot.snapshotId = where();\n${PRINT}`,
 			'import { where } from "./where.mjs";',
 		),
 		"tools/where.mjs": `import { execFileSync } from "node:child_process";
