@@ -33,6 +33,7 @@ function phase(
 		group: "queue",
 		order: null,
 		category: "normal",
+		filesUnchecked: false,
 		about: {
 			planTitle: null,
 			planPath: `plans/${folder}/plan.md`,
@@ -313,6 +314,14 @@ export const STARTS_PAUSED_BOARD: PlannerBoardData = {
 	...READ_ONLY_BOARD,
 	controls: { ...READ_ONLY_BOARD.controls, newStartsPaused: true },
 	phases: heldBack("new-starts-paused", "resume-new-starts"),
+};
+
+/** The planner only watches and offers a start although it cannot see which files the phase touches. */
+export const FILES_UNCHECKED_BOARD: PlannerBoardData = {
+	...READ_ONLY_BOARD,
+	phases: PHASES.map((item) =>
+		item.decision === "start" ? { ...item, filesUnchecked: true } : item,
+	),
 };
 
 /** A project that cannot say which pull requests the planner may watch. */

@@ -36,6 +36,7 @@ function phase(
 		group: "queue",
 		order: null,
 		category: "normal",
+		filesUnchecked: false,
 		about: {
 			planTitle: null,
 			planPath: `plans/${plan}/plan.md`,

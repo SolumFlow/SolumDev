@@ -24,6 +24,7 @@ import {
 	ALL_DONE_BOARD,
 	BEHIND_BOARD,
 	EMERGENCY_STOP_BOARD,
+	FILES_UNCHECKED_BOARD,
 	HOST_PROJECT,
 	OFF_BOARD,
 	OLD_DATA_BOARD,
@@ -235,7 +236,20 @@ export const ScriptNotTrusted: Story = {
 		await expect(
 			canvas.getByText(/You have not trusted this version/),
 		).toBeVisible();
+		await expect(
+			canvas.getByText(/bun run planner:trust billing-app --repo/),
+		).toBeVisible();
 		await expect(canvas.getByText("Nothing is ready.")).toBeVisible();
+	},
+};
+
+export const FilesUnknownWhileWatching: Story = {
+	args: at(ready(FILES_UNCHECKED_BOARD)),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByText(/Files unknown: the planner cannot see/),
+		).toBeVisible();
 	},
 };
 
