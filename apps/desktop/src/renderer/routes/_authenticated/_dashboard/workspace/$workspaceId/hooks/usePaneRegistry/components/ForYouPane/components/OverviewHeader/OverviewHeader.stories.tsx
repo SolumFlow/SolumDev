@@ -58,3 +58,53 @@ export const ZeroIsLeftOut: Story = {
 		await expect(canvas.queryByText(/check/)).toBeNull();
 	},
 };
+
+export const Live: Story = {
+	args: {
+		live: {
+			connected: true,
+			lastChangeAt: NOW - 60_000,
+			silentSince: null,
+		},
+	},
+	play: async ({ canvasElement }) => {
+		await expect(
+			within(canvasElement).getByText("live · last change 1 minute ago"),
+		).toBeVisible();
+	},
+};
+
+export const LiveBeforeTheFirstChange: Story = {
+	args: {
+		live: { connected: true, lastChangeAt: null, silentSince: null },
+	},
+	play: async ({ canvasElement }) => {
+		await expect(within(canvasElement).getByText("live")).toBeVisible();
+	},
+};
+
+export const NoConnection: Story = {
+	args: {
+		live: {
+			connected: false,
+			lastChangeAt: NOW - 9 * 60_000,
+			silentSince: NOW - 6 * 60_000,
+		},
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.getByText(/^no connection since /)).toBeVisible();
+		await expect(canvas.queryByText(/^live/)).toBeNull();
+	},
+};
+
+export const StillConnecting: Story = {
+	args: {
+		live: { connected: false, lastChangeAt: null, silentSince: null },
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.queryByText(/^live/)).toBeNull();
+		await expect(canvas.queryByText(/^no connection/)).toBeNull();
+	},
+};
