@@ -9,16 +9,16 @@ import { LuCircleX } from "react-icons/lu";
 import {
 	SessionTabChip,
 	type TabLook,
-} from "../../../../../../../../../SessionsPane/components/SessionTabChip";
-import { useDescribeCheck } from "../../../../../../../../../SessionsPane/hooks/useDescribeCheck";
-import type { SessionRow } from "../../../../../../../../../SessionsPane/utils/deriveSessionRows";
-import { usePhaseStatusText } from "../../../../../../../../hooks/usePhaseStatusText";
-import { usePullRequestActions } from "../../../../../../../../providers/PullRequestActionsProvider";
-import type { MergeState } from "../../../../../../../../utils/mergeState";
-import type { RepairState } from "../../../../../../../../utils/repairState";
-import { MergeControls } from "../../../../../../../PullRequestLine/components/MergeControls";
-import { RepairControls } from "../../../../../../../PullRequestLine/components/RepairControls";
-import type { PhaseMoveItem } from "../../../../PhaseMoves";
+} from "../../../../../SessionsPane/components/SessionTabChip";
+import { useDescribeCheck } from "../../../../../SessionsPane/hooks/useDescribeCheck";
+import type { SessionRow } from "../../../../../SessionsPane/utils/deriveSessionRows";
+import { usePhaseStatusText } from "../../../../hooks/usePhaseStatusText";
+import { usePullRequestActions } from "../../../../providers/PullRequestActionsProvider";
+import type { MergeState } from "../../../../utils/mergeState";
+import type { PhaseMoveItem } from "../../../../utils/phaseMoveItems";
+import type { RepairState } from "../../../../utils/repairState";
+import { MergeControls } from "../../../PullRequestLine/components/MergeControls";
+import { RepairControls } from "../../../PullRequestLine/components/RepairControls";
 
 interface PhaseMoveDetailsProps {
 	item: PhaseMoveItem;
