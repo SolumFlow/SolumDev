@@ -12,8 +12,11 @@ interface RepairControlsProps {
 	state: RepairState;
 	actions: PullRequestActions;
 	now: number;
-	/** A phase row shows the buttons and keeps the words for its details. */
-	show?: "all" | "buttons" | "words";
+	/**
+	 * A phase row shows the buttons and keeps the words for its details. A table
+	 * row shows the one button the PR needs now, or how far the repair got.
+	 */
+	show?: "all" | "buttons" | "words" | "primary";
 }
 
 /** ‘Let it be repaired’ and ‘Test again’ for a red PR, and how far each one got. */
@@ -99,12 +102,14 @@ export function RepairControls({
 			: t({ message: "Test again" });
 	const retestWaiting =
 		retestProgress.kind === "requested" || retestProgress.kind === "asked";
+	/** In a table every row has a button, so none of them is the screen's main one. */
+	const quiet = show === "primary";
 	const repairButton = (repair.kind === "offer" ||
 		repair.kind === "no-voorman") && (
 		<Button
 			key="repair"
-			size="sm"
-			variant={state.primary === "repair" ? "default" : "outline"}
+			size={quiet ? "xs" : "sm"}
+			variant={!quiet && state.primary === "repair" ? "default" : "outline"}
 			disabled={repair.kind === "no-voorman" || busy !== null}
 			onClick={() => void run("repair")}
 		>
@@ -115,8 +120,8 @@ export function RepairControls({
 		retest.kind !== "unavailable" && (
 			<Button
 				key="retest"
-				size="sm"
-				variant={state.primary === "retest" ? "default" : "outline"}
+				size={quiet ? "xs" : "sm"}
+				variant={!quiet && state.primary === "retest" ? "default" : "outline"}
 				disabled={retestWaiting || busy !== null}
 				onClick={() => void run("retest")}
 			>
@@ -128,6 +133,29 @@ export function RepairControls({
 			? repair.session
 			: null;
 
+	if (show === "primary") {
+		const button =
+			state.primary === "retest"
+				? retestButton
+				: state.primary === "repair" || repair.kind === "no-voorman"
+					? repairButton
+					: null;
+		const words = button
+			? retestProgress.kind === "idle"
+				? null
+				: retestText
+			: (repairText ?? retestText);
+		return button || words ? (
+			<span className="flex flex-col items-end gap-1 text-right">
+				{button}
+				{words && (
+					<span className="max-w-[240px] text-xs text-muted-foreground">
+						{words}
+					</span>
+				)}
+			</span>
+		) : null;
+	}
 	if (show === "buttons") {
 		return repairButton || retestButton ? (
 			<span className="flex flex-wrap gap-1.5">
