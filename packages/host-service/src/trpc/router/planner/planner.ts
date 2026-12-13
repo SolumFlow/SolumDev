@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { readPlannerBoard } from "../../../planner/board/read-planner-board";
+import {
+	readPlannerBoard,
+	readWatchdogAlarm,
+} from "../../../planner/board/read-planner-board";
 import type { HostServiceContext } from "../../../types";
 import { protectedProcedure, queryProcedure, router } from "../../index";
 import {
@@ -19,6 +22,9 @@ export const plannerRouter = router({
 	/** What the planner decided and why, its places, its sources and what it watches. */
 	board: queryProcedure.query(async ({ ctx }) => {
 		const planner = ctx.planner;
+		const watchdog = planner
+			? await readWatchdogAlarm(planner.paths.alarmFile)
+			: null;
 		await planner?.ready;
 		return readPlannerBoard(
 			{
@@ -29,7 +35,7 @@ export const plannerRouter = router({
 				holder: planner?.holder ?? "",
 				projectIds: planner?.projectIds ?? [],
 				hostProjects: planner?.hostProjects ?? {},
-				alarmFile: planner?.paths.alarmFile ?? "",
+				watchdog,
 			},
 			Date.now(),
 		);
