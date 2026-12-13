@@ -95,6 +95,9 @@ A project may say what it does not know, and the planner keeps it unknown:
   when its own file says so (`fileStatus`) or its plan is finished; else it needs a decision
   (`status-unknown`) and whatever depends on it waits.
 - A list of files that holds anything but paths inside the project is unknown as a whole.
+  Unknown files never run beside other work in `simulation` (`files-unknown`). In `read-only`
+  the planner offers such a phase anyway and marks it `filesUnchecked`: the tab says it cannot
+  see whether the phase collides with work in progress, and the user decides.
 - A plan or a pull request that does not fit costs only itself: the snapshot is read, and the
   problem (`plan-unreadable`, `pull-request-unreadable`) blocks starts for that project.
 - Pull requests given as a bare list (`number`, `headSha`, `checks`) are counted, not watched
@@ -143,6 +146,10 @@ bun run --cwd packages/host-service planner:trust <project> --repo <path to the 
 which shows the commit, the files and the hash, and what changed since the version trusted
 before, and writes only after `yes`. A later commit of the project does not run until it is
 trusted the same way.
+
+Run it in a terminal of the app. The trust file is found through the app home, and the app
+passes it to its terminals as `SUPERSET_HOME_DIR`; in another terminal, set that variable to
+the app home first. The Planner tab shows this command when a project is not trusted.
 
 ### How often
 
