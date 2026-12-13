@@ -76,6 +76,11 @@ export interface DecideInput {
 	machine: MachineVerdict;
 	limits: PlannerLimits;
 	controls: PlannerControls;
+	/**
+	 * Watching only: a phase whose files are unknown is still offered, marked as unchecked. A
+	 * planner that starts work keeps it waiting, because nobody can see what it would collide with.
+	 */
+	unknownFilesWait?: boolean;
 }
 
 /** Where the plan and the phase of a decision live, so a screen can find them in its own lists. */
@@ -109,6 +114,8 @@ export interface PhaseDecision {
 	category: WorkCategory;
 	/** Absent on a decision that an older build stored. */
 	about?: DecisionSubject;
+	/** Offered although its files, or the files of other work in the project, are unknown. */
+	filesUnchecked?: boolean;
 }
 
 export interface SlotSummary {
@@ -457,11 +464,20 @@ export function decidePhases(input: DecideInput): DecideOutput {
 	for (const candidate of candidates) {
 		const { base } = candidate;
 		order += 1;
-		const queued = { ...base, order };
+		let queued: typeof base & { order: number } = { ...base, order };
 		const group: PhaseGroup =
 			candidate.kind === "resume" ? "unattended" : "queue";
 		if (candidate.kind === "start") {
-			const conflict = occupancy.conflict(base.projectId, base.key, base.files);
+			let conflict = occupancy.conflict(base.projectId, base.key, base.files);
+			if (
+				conflict?.code === "files-unknown" &&
+				input.unknownFilesWait === false
+			) {
+				conflict = occupancy.conflict(base.projectId, base.key, base.files, {
+					unknownOverlaps: false,
+				});
+				if (!conflict) queued = { ...queued, filesUnchecked: true };
+			}
 			if (conflict) {
 				pushDecision(
 					queued,

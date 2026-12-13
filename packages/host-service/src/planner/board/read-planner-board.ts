@@ -44,11 +44,15 @@ type BoardDecision = Pick<
 	| "order"
 	| "category"
 	| "about"
+	| "filesUnchecked"
 >;
 
 const pickDecision = (
 	decision: PhaseDecision,
-): Omit<BoardDecision, "about"> & { about: DecisionSubject | null } => ({
+): Omit<BoardDecision, "about" | "filesUnchecked"> & {
+	about: DecisionSubject | null;
+	filesUnchecked: boolean;
+} => ({
 	key: decision.key,
 	projectId: decision.projectId,
 	planId: decision.planId,
@@ -65,6 +69,7 @@ const pickDecision = (
 	order: decision.order,
 	category: decision.category,
 	about: decision.about ?? null,
+	filesUnchecked: decision.filesUnchecked ?? false,
 });
 
 export async function readWatchdogAlarm(
