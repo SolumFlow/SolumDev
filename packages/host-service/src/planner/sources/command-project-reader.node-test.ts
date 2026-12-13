@@ -130,7 +130,7 @@ export const label = readFileSync(new URL("./label.txt", import.meta.url), "utf8
 		if (!result.ok) return;
 		assert.equal(
 			result.snapshot.snapshotId,
-			"env:GIT_DIR,GIT_WORK_TREE,HOME,PATH|repo|pinned",
+			"env:ELECTRON_RUN_AS_NODE,GIT_DIR,GIT_WORK_TREE,HOME,PATH|repo|pinned",
 		);
 	} finally {
 		delete process.env.NODE_OPTIONS;

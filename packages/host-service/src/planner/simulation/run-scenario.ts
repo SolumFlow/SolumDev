@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
@@ -633,7 +633,7 @@ async function runWatchdog(
 /** Runs one scenario on its own temporary database; nothing outside it is touched. */
 export async function runScenario(raw: unknown): Promise<ScenarioResult> {
 	const scenario = scenarioSchema.parse(raw);
-	const dir = mkdtempSync(join(tmpdir(), "planner-scenario-"));
+	const dir = await mkdtemp(join(tmpdir(), "planner-scenario-"));
 	try {
 		switch (scenario.kind) {
 			case "rounds":
@@ -646,6 +646,6 @@ export async function runScenario(raw: unknown): Promise<ScenarioResult> {
 				return await runWatchdog(scenario, dir);
 		}
 	} finally {
-		rmSync(dir, { recursive: true, force: true });
+		await rm(dir, { recursive: true, force: true });
 	}
 }
