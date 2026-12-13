@@ -67,7 +67,9 @@ const pickDecision = (
 	about: decision.about ?? null,
 });
 
-async function readAlarm(path: string): Promise<WatchdogAlarm | null> {
+export async function readWatchdogAlarm(
+	path: string,
+): Promise<WatchdogAlarm | null> {
 	try {
 		const parsed = JSON.parse(await readFile(path, "utf8")) as WatchdogAlarm;
 		return parsed.state === "alarm" || parsed.state === "recovered"
@@ -86,15 +88,18 @@ export interface BoardSource {
 	holder: string;
 	projectIds: readonly string[];
 	hostProjects: Readonly<Record<string, string>>;
-	alarmFile: string;
+	watchdog: WatchdogAlarm | null;
 }
+
+const orderGoesOldAfterMs = (config: PlannerConfig | null) =>
+	config ? Math.max(config.snapshotMaxAgeMs, 3 * config.checkIntervalMs) : 0;
 
 /**
  * Everything the board shows, read from planner.db. Reasons travel as codes with parameters;
  * free text from a project (an error signature) stays in its own field and is data.
+ * Synchronous: a change of mode closes the database between two awaits.
  */
-export async function readPlannerBoard(source: BoardSource, now: number) {
-	const watchdog = await readAlarm(source.alarmFile);
+export function readPlannerBoard(source: BoardSource, now: number) {
 	const base = {
 		available: true as const,
 		mode: source.mode,
@@ -102,7 +107,7 @@ export async function readPlannerBoard(source: BoardSource, now: number) {
 		problem: source.problem,
 		projectIds: [...source.projectIds],
 		hostProjects: { ...source.hostProjects },
-		watchdog,
+		watchdog: source.watchdog,
 		readAt: now,
 	};
 	const db = source.db;
@@ -114,6 +119,7 @@ export async function readPlannerBoard(source: BoardSource, now: number) {
 			rounds: {
 				lastAt: null,
 				lastOkAt: null,
+				fresh: false,
 				slots: null,
 				capacity: null,
 				machine: null,
@@ -144,6 +150,9 @@ export async function readPlannerBoard(source: BoardSource, now: number) {
 	} | null;
 	const controls = readControls(db);
 	const running = lease !== null && lease.expiresAt > now;
+	const okAt = lastOk?.finishedAt ?? null;
+	const decidedByThisCoordinator =
+		running && okAt !== null && lastOk?.generation === lease?.generation;
 	const decisions = readDecisions(db);
 	const open = decisions.filter((stored) => stored.current.group !== "done");
 	return {
@@ -162,7 +171,10 @@ export async function readPlannerBoard(source: BoardSource, now: number) {
 			: null,
 		rounds: {
 			lastAt: last?.finishedAt ?? last?.startedAt ?? null,
-			lastOkAt: lastOk?.finishedAt ?? null,
+			lastOkAt: okAt,
+			fresh:
+				decidedByThisCoordinator &&
+				now - (okAt ?? 0) <= orderGoesOldAfterMs(source.config),
 			slots: summary?.slots ?? null,
 			capacity: summary?.capacity ?? null,
 			machine: summary?.machine ?? null,
@@ -227,4 +239,4 @@ export async function readPlannerBoard(source: BoardSource, now: number) {
 	};
 }
 
-export type PlannerBoard = Awaited<ReturnType<typeof readPlannerBoard>>;
+export type PlannerBoard = ReturnType<typeof readPlannerBoard>;
