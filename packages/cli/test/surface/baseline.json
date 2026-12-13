@@ -3338,6 +3338,153 @@
 				}
 			]
 		},
+		"progress": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"progress link-pr": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "phases",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "plan",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "pr",
+					"aliases": [],
+					"type": "number",
+					"required": true
+				},
+				{
+					"name": "repo",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "workspace",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"progress report": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "clear",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "needs",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "phase",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "phase-name",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "plan",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ref",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ref-kind",
+					"aliases": [],
+					"type": "string",
+					"required": false,
+					"enum": ["pr", "check", "question", "action", "phase"]
+				},
+				{
+					"name": "repo",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "role",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "state",
+					"aliases": [],
+					"type": "string",
+					"required": false,
+					"enum": [
+						"working",
+						"fixing",
+						"waiting-for-check",
+						"waiting-for-merge",
+						"waiting-for-voorman",
+						"waiting-for-you",
+						"done"
+					]
+				},
+				{
+					"name": "step",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "terminal",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "workspace",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
 		"projects": {
 			"runnable": false,
 			"options": [],
@@ -4926,6 +5073,77 @@
 				},
 				{
 					"name": "version",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"voorman": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"voorman answer": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "note",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "results",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "status",
+					"aliases": [],
+					"type": "string",
+					"required": true,
+					"enum": ["taken", "done", "refused"]
+				},
+				{
+					"name": "workspace",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"voorman requests": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "all",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "workspace",
 					"aliases": [],
 					"type": "string",
 					"required": false
