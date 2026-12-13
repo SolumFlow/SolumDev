@@ -2,11 +2,10 @@ import { type ReactNode, useCallback, useMemo } from "react";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import type { OverviewPaneState, OverviewView } from "../../../../types";
-import { QuestionCard } from "../QuestionCard";
 import { useLiveAgents } from "../SessionsPane/hooks/useLiveAgents";
 import { useSessionActions } from "../SessionsPane/hooks/useSessionActions";
-import type { SessionRow } from "../SessionsPane/utils/deriveSessionRows";
 import { CheckQueue } from "./components/CheckQueue";
+import type { WaitingRowControl } from "./components/FirstThis";
 import {
 	type ActionMutations,
 	ForYouActionCard,
@@ -18,6 +17,7 @@ import { PlanDetail } from "./components/PlanDetail";
 import { PlannerBoard } from "./components/PlannerBoard";
 import type { PlanTableEntry } from "./components/PlanTable";
 import { QuestionRow } from "./components/QuestionRow";
+import { WaitingMeta } from "./components/WaitingMeta";
 import { useCheckQueue } from "./hooks/useCheckQueue";
 import { useOverviewData } from "./hooks/useOverviewData";
 import { usePlanCommands } from "./hooks/usePlanCommands";
@@ -37,23 +37,6 @@ interface ForYouPaneProps {
 	/** The view of a pane that never chose one: an older Sessions tab opens on sessions. */
 	defaultView: OverviewView;
 	onStateChange: (state: OverviewPaneState) => void;
-}
-
-function phaseContext(row: SessionRow | undefined): string | null {
-	const activity = row?.activity;
-	if (!activity || activity.unreadable) return null;
-	return (
-		[
-			activity.plan,
-			activity.phase
-				? [activity.phase.current, activity.phase.total]
-						.filter((part) => part !== null)
-						.join("/")
-				: null,
-		]
-			.filter(Boolean)
-			.join(" · ") || null
-	);
 }
 
 /** What waits on the user in this project, then its plans or its sessions. */
@@ -168,42 +151,8 @@ export function ForYouPane({
 				: null,
 		[client, refresh],
 	);
-	const renderAction = useCallback(
-		(action: ForYouAction) => {
-			return mutations ? (
-				<ForYouActionCard
-					action={action}
-					now={now}
-					runWorkspace={chooseRunWorkspace(action, forYou.workspaces)}
-					mutations={mutations}
-				/>
-			) : null;
-		},
-		[now, mutations, forYou.workspaces],
-	);
-	const renderQuestions = useCallback(
-		(set: SessionQuestionSet) => {
-			const row = rowById.get(set.workspaceId);
-			return (
-				<QuestionCard
-					set={set}
-					sessionName={
-						row?.name ??
-						forYou.workspaceNames.get(set.workspaceId) ??
-						set.workspaceId
-					}
-					context={phaseContext(row)}
-					failed={row?.waitingOn.kind === "failed"}
-					now={now}
-					onSend={(answers) => questions.answer(set, answers)}
-					onDismiss={() => questions.withdraw(set.id)}
-				/>
-			);
-		},
-		[now, questions, rowById, forYou.workspaceNames],
-	);
 	const renderActionRow = useCallback(
-		(action: ForYouAction, meta: ReactNode) =>
+		(action: ForYouAction, meta: ReactNode, row?: WaitingRowControl) =>
 			mutations ? (
 				<ForYouActionCard
 					action={action}
@@ -211,29 +160,70 @@ export function ForYouPane({
 					runWorkspace={chooseRunWorkspace(action, forYou.workspaces)}
 					mutations={mutations}
 					meta={meta}
+					chip={row?.chip}
+					open={row?.open ?? true}
+					onToggle={row?.onToggle}
 				/>
 			) : null,
 		[now, mutations, forYou.workspaces],
 	);
 	const renderQuestionRow = useCallback(
-		(set: SessionQuestionSet, meta: ReactNode) => {
-			const row = rowById.get(set.workspaceId);
+		(set: SessionQuestionSet, meta: ReactNode, row?: WaitingRowControl) => {
+			const session = rowById.get(set.workspaceId);
 			return (
 				<QuestionRow
 					set={set}
 					sessionName={
-						row?.name ??
+						session?.name ??
 						forYou.workspaceNames.get(set.workspaceId) ??
 						set.workspaceId
 					}
-					failed={row?.waitingOn.kind === "failed"}
+					failed={session?.waitingOn.kind === "failed"}
 					meta={meta}
+					chip={row?.chip}
+					open={row?.open ?? true}
+					onToggle={row?.onToggle}
 					onSend={(answers) => questions.answer(set, answers)}
 					onDismiss={() => questions.withdraw(set.id)}
 				/>
 			);
 		},
 		[questions, rowById, forYou.workspaceNames],
+	);
+	const renderPlanAction = useCallback(
+		(action: ForYouAction) =>
+			action.status === "open"
+				? renderActionRow(
+						action,
+						<WaitingMeta
+							chip={null}
+							planTitle={null}
+							phase={action.reported?.phase ?? action.blocksPhases?.[0] ?? null}
+							at={action.createdAt}
+						/>,
+					)
+				: mutations && (
+						<ForYouActionCard
+							action={action}
+							now={now}
+							runWorkspace={chooseRunWorkspace(action, forYou.workspaces)}
+							mutations={mutations}
+						/>
+					),
+		[renderActionRow, now, mutations, forYou.workspaces],
+	);
+	const renderPlanQuestions = useCallback(
+		(set: SessionQuestionSet) =>
+			renderQuestionRow(
+				set,
+				<WaitingMeta
+					chip={null}
+					planTitle={null}
+					phase={set.reported?.phase ?? null}
+					at={set.askedAt}
+				/>,
+			),
+		[renderQuestionRow],
 	);
 	const assessment = voorman.data?.assessment ?? null;
 	const voormanRound = useMemo(() => {
@@ -424,8 +414,8 @@ export function ForYouPane({
 							const { plan: _closed, ...rest } = state;
 							onStateChange({ ...rest, view: "checks" });
 						}}
-						renderAction={renderAction}
-						renderQuestions={renderQuestions}
+						renderAction={renderPlanAction}
+						renderQuestions={renderPlanQuestions}
 						voorman={voorman}
 						checkQueue={checkQueue}
 					/>
@@ -450,6 +440,7 @@ export function ForYouPane({
 						renderQuestions={renderQuestionRow}
 						voormanRound={voormanRound}
 						onWithdraw={questions.withdraw}
+						onRetryAnswers={questions.answer}
 						live={live}
 						recent={recent}
 						checks={checks}

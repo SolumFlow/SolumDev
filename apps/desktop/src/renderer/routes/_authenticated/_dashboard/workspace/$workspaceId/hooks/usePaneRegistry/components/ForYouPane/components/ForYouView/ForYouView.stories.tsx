@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button } from "@superset/ui/button";
 import { expect, fn, userEvent, within } from "storybook/test";
 import {
 	CALENDAR_PLAN,
@@ -20,11 +19,11 @@ import {
 	type ForYouModel,
 } from "../../utils/buildForYouModel";
 import { planStatus } from "../../utils/planStatus";
+import { ActionRow } from "../ActionRow";
 import { CheckQueue } from "../CheckQueue";
 import { ALLOWED_STATUS, FULL_QUEUE, QUEUE_NOW } from "../CheckQueue/fixtures";
 import type { PlanTableEntry } from "../PlanTable";
 import { QuestionRow } from "../QuestionRow";
-import { WaitingRow } from "../WaitingRow";
 import { ForYouView } from "./ForYouView";
 
 const MODEL = buildForYouModel(
@@ -72,20 +71,29 @@ const meta = {
 		defaultView: "plans",
 		onOpenPlan: fn(),
 		actions: NOOP_SESSION_ACTIONS,
-		renderAction: (action, meta) => (
-			<WaitingRow
-				title={action.title}
-				why={action.why}
+		renderAction: (action, meta, row) => (
+			<ActionRow
+				action={action}
 				meta={meta}
-				side={<Button size="xs">Done</Button>}
+				chip={row.chip}
+				open={row.open}
+				onToggle={row.onToggle}
+				busy={false}
+				onDone={() => {}}
+				onCancel={() => {}}
+				onReadyNow={() => {}}
+				onOpenSource={() => {}}
 			/>
 		),
-		renderQuestions: (set, meta) => (
+		renderQuestions: (set, meta, row) => (
 			<QuestionRow
 				set={set}
 				sessionName="calendar-sync"
 				failed={false}
 				meta={meta}
+				chip={row.chip}
+				open={row.open}
+				onToggle={row.onToggle}
 				onSend={() => {}}
 			/>
 		),

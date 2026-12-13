@@ -117,7 +117,7 @@ export interface ModelPlan<A extends ActionInput, Q extends QuestionSetInput> {
 	openActions: A[];
 	closedActions: A[];
 	questionSets: Q[];
-	/** Ready actions plus open questions. */
+	/** Ready actions plus sessions that ask: the rows the user can act on now. */
 	waitingCount: number;
 	/** Oldest open thing for the user, else the plan's last update. Waiting plans list oldest first, the others newest first. */
 	quietSince: number | null;
@@ -148,11 +148,15 @@ export interface ForYouModel<
 	plans: ModelPlan<A, Q>[];
 	looseActions: A[];
 	looseQuestionSets: Q[];
+	/** The length of `first`: the one number every view shows. */
 	waitingCount: number;
 	/** Things that take ten minutes or less; a question counts as one click. */
 	quickCount: number;
 	waitingPlanCount: number;
+	/** Every thing the user can act on now, the one that frees the most work first. */
 	first: FirstThing<A, Q>[];
+	/** Open actions that wait for something else first; they count in no number. */
+	later: FirstThing<A, Q>[];
 }
 
 export const FINISHED_STATUSES: ReadonlySet<string> = new Set([
@@ -224,6 +228,7 @@ export function buildForYouModel<
 	const looseActions: A[] = [];
 	const looseQuestionSets: Q[] = [];
 	const first: FirstThing<A, Q>[] = [];
+	const later: FirstThing<A, Q>[] = [];
 
 	const models = plans.map((plan): ModelPlan<A, Q> => {
 		const own = actions.filter((action) => planOfAction(action) === plan);
@@ -306,8 +311,7 @@ export function buildForYouModel<
 			openActions,
 			closedActions,
 			questionSets: sets,
-			waitingCount:
-				ready.length + sets.reduce((sum, set) => sum + set.questions.length, 0),
+			waitingCount: ready.length + sets.length,
 			quietSince:
 				since.length > 0
 					? Math.min(...since)
@@ -321,8 +325,7 @@ export function buildForYouModel<
 		if (action.status !== "open") continue;
 		const plan = planOfAction(action);
 		if (!plan) looseActions.push(action);
-		if (!action.ready) continue;
-		first.push({
+		(action.ready ? first : later).push({
 			kind: "action",
 			action,
 			id: action.id,
@@ -371,7 +374,7 @@ export function buildForYouModel<
 		plans: sorted,
 		looseActions,
 		looseQuestionSets,
-		waitingCount: readyActions.length + questionCount,
+		waitingCount: first.length,
 		quickCount:
 			readyActions.filter(
 				(action) =>
@@ -381,5 +384,6 @@ export function buildForYouModel<
 			).length + questionCount,
 		waitingPlanCount: models.filter((model) => model.waitingCount > 0).length,
 		first: rankFirstThings(first),
+		later: rankFirstThings(later),
 	};
 }

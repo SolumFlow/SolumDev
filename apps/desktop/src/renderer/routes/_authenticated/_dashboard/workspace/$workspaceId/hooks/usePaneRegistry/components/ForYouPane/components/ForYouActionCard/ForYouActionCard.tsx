@@ -1,11 +1,7 @@
-import { plural } from "@lingui/core/macro";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
-import { Button } from "@superset/ui/button";
-import { Input } from "@superset/ui/input";
 import { toast } from "@superset/ui/sonner";
 import { type ReactNode, useState } from "react";
-import { LuCheck, LuExternalLink } from "react-icons/lu";
 import { useCopyToClipboard } from "renderer/hooks/useCopyToClipboard";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
@@ -14,11 +10,11 @@ import {
 	useRunActionCommand,
 } from "../../hooks/useRunActionCommand";
 import type { RunWorkspaceChoice } from "../../utils/chooseRunWorkspace";
-import { ActionCard, actionCardId } from "../ActionCard";
+import { ActionCard } from "../ActionCard";
 import { DoneForm } from "../ActionCard/components/DoneForm";
 import { RunCommandBlock } from "../ActionCard/components/RunCommandBlock";
 import { SecretField } from "../ActionCard/components/SecretField";
-import { WaitingRow } from "../WaitingRow";
+import { ActionRow } from "../ActionRow";
 
 export const DEFAULT_SECRET_VAULT = "Solumdev";
 
@@ -39,8 +35,13 @@ interface ForYouActionCardProps {
 	now: number;
 	runWorkspace: RunWorkspaceChoice;
 	mutations: ActionMutations;
-	/** Where it comes from; with it the action shows as a compact row instead of a card. */
+	/** Where it comes from; with it the action shows as a row that opens instead of a card. */
 	meta?: ReactNode;
+	/** The session's tab chip, for the closed row. */
+	chip?: ReactNode;
+	open?: boolean;
+	/** Absent in a plan, where the row stays open. */
+	onToggle?: () => void;
 }
 
 /** An action card, or a row when `meta` is given, with its controls: run, key, done. */
@@ -50,10 +51,12 @@ export function ForYouActionCard({
 	runWorkspace,
 	mutations,
 	meta,
+	chip,
+	open = true,
+	onToggle,
 }: ForYouActionCardProps) {
 	const { t } = useLingui();
 	const openUrl = electronTrpc.external.openUrl.useMutation();
-	const [note, setNote] = useState<string | null>(null);
 	const { run, lastLink, openTerminal } = useRunActionCommand();
 	const { copyToClipboard } = useCopyToClipboard();
 	const [started, setStarted] = useState<StartedRun | null>(null);
@@ -134,10 +137,6 @@ export function ForYouActionCard({
 			}}
 		/>
 	);
-	const finish = (
-		work: (input: { id: string; note?: string }) => Promise<unknown>,
-	) => attempt(() => work({ id: action.id, note: note?.trim() || undefined }));
-
 	if (!row) {
 		return (
 			<ActionCard action={action} now={now}>
@@ -156,98 +155,25 @@ export function ForYouActionCard({
 		);
 	}
 
-	const source = action.source;
-	const waiting = !action.ready;
-	const minutes = action.minutes;
 	return (
-		<WaitingRow
-			id={actionCardId(action.id)}
-			title={action.title}
-			why={action.why}
-			meta={
-				<>
-					{meta}
-					{waiting && (
-						<span className="rounded border border-border px-1.5 text-[10.5px] font-semibold uppercase tracking-wide">
-							<Trans>Later</Trans>
-						</span>
-					)}
-					{minutes !== null && minutes !== undefined && (
-						<span>
-							{t({
-								message: plural(minutes, {
-									one: "# minute",
-									other: "# minutes",
-								}),
-							})}
-						</span>
-					)}
-				</>
+		<ActionRow
+			action={action}
+			meta={meta}
+			chip={chip}
+			open={open}
+			onToggle={onToggle}
+			busy={busy}
+			onDone={(note) =>
+				void attempt(() => mutations.complete({ id: action.id, note }))
 			}
-			side={
-				<>
-					<Button
-						size="xs"
-						disabled={busy}
-						onClick={() => void finish(mutations.complete)}
-					>
-						<LuCheck />
-						<Trans>Done</Trans>
-					</Button>
-					{source && (
-						<Button
-							size="xs"
-							variant="outline"
-							onClick={() => openUrl.mutate(source.url)}
-						>
-							<LuExternalLink />
-							{source.label}
-						</Button>
-					)}
-					<Button
-						size="xs"
-						variant="ghost"
-						className="text-muted-foreground"
-						aria-expanded={note !== null}
-						onClick={() => setNote((current) => (current === null ? "" : null))}
-					>
-						<Trans>Add a note</Trans>
-					</Button>
-					<Button
-						size="xs"
-						variant="ghost"
-						className="text-muted-foreground"
-						disabled={busy}
-						onClick={() => void finish(mutations.cancel)}
-					>
-						<Trans>No longer needed</Trans>
-					</Button>
-				</>
+			onCancel={(note) =>
+				void attempt(() => mutations.cancel({ id: action.id, note }))
 			}
-			below={
-				runBlock || secretField || note !== null || action.steps?.length ? (
-					<div className="flex flex-col gap-2">
-						{action.steps && action.steps.length > 0 && (
-							<ol className="m-0 flex list-decimal flex-col gap-0.5 pl-5 text-xs">
-								{action.steps.map((step) => (
-									<li key={step}>{step}</li>
-								))}
-							</ol>
-						)}
-						{runBlock}
-						{secretField}
-						{note !== null && (
-							<Input
-								value={note}
-								onChange={(event) => setNote(event.target.value)}
-								placeholder={t({ message: "Note for the session (optional)" })}
-								aria-label={t({ message: "Note for the session" })}
-								className="h-7 max-w-xl text-xs"
-							/>
-						)}
-					</div>
-				) : undefined
-			}
-		/>
+			onReadyNow={() => void attempt(() => mutations.ready(action.id))}
+			onOpenSource={(url) => openUrl.mutate(url)}
+		>
+			{runBlock}
+			{secretField}
+		</ActionRow>
 	);
 }

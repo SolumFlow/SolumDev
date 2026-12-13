@@ -13,7 +13,7 @@ import type { LiveUpdates } from "../../hooks/useLiveUpdates";
 import type { PlanCommands } from "../../hooks/usePlanCommands";
 import type { ForYouModel } from "../../utils/buildForYouModel";
 import type { RecentChange } from "../../utils/recentChanges";
-import { FirstThis } from "../FirstThis";
+import { FirstThis, type WaitingRowControl } from "../FirstThis";
 import { ForYouTabs, isOverviewView } from "../ForYouTabs";
 import { OverviewHeader } from "../OverviewHeader";
 import { overviewCounts } from "../OverviewHeader/utils/overviewCounts";
@@ -41,12 +41,22 @@ export interface ForYouViewProps {
 	onOpenPlan: (key: string) => void;
 	actions: SessionActions;
 	/** One row for an action; `meta` says where it comes from. */
-	renderAction: (action: ForYouAction, meta: ReactNode) => ReactNode;
+	renderAction: (
+		action: ForYouAction,
+		meta: ReactNode,
+		row: WaitingRowControl,
+	) => ReactNode;
 	/** One row for the questions of a session. */
-	renderQuestions: (set: SessionQuestionSet, meta: ReactNode) => ReactNode;
+	renderQuestions: (
+		set: SessionQuestionSet,
+		meta: ReactNode,
+		row: WaitingRowControl,
+	) => ReactNode;
 	/** The voorman's last round and the next one, from his assessment file. */
 	voormanRound?: { at: number | null; nextAt: number | null } | null;
 	onWithdraw: (setId: string) => Promise<void>;
+	/** Sends answers that did not arrive once more. */
+	onRetryAnswers?: (set: SessionQuestionSet, answers: string[]) => void;
 	live?: LiveUpdates;
 	/** What just happened in the project, newest first. */
 	recent?: ReadonlyArray<RecentChange>;
@@ -80,6 +90,7 @@ export function ForYouView({
 	renderQuestions,
 	voormanRound = null,
 	onWithdraw,
+	onRetryAnswers,
 	live,
 	recent = [],
 	checks,
@@ -134,6 +145,7 @@ export function ForYouView({
 				renderSessionChip={renderSessionChip}
 				onOpenPlan={onOpenPlan}
 				onWithdraw={onWithdraw}
+				onRetry={onRetryAnswers}
 				checkWarnings={checkWarnings}
 				onOpenChecks={() => onStateChange({ view: "checks" })}
 			/>
