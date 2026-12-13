@@ -7,6 +7,8 @@ import { TabCount } from "./components/TabCount";
 interface ForYouTabsProps {
 	view: OverviewView;
 	onViewChange: (view: OverviewView) => void;
+	/** What runs now and what comes next; the mark says the planner cannot be relied on. */
+	planner: { trouble: boolean; content: ReactNode };
 	planCount: number;
 	sessionCount: number;
 	plans: ReactNode;
@@ -24,6 +26,7 @@ const TRIGGER_CLASS =
 	"h-[30px] flex-none gap-1.5 rounded-[7px] border-0 px-3 font-semibold text-muted-foreground hover:text-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm dark:data-[state=active]:bg-card";
 
 const VIEWS: readonly OverviewView[] = [
+	"planner",
 	"plans",
 	"sessions",
 	"checks",
@@ -34,10 +37,11 @@ export function isOverviewView(value: unknown): value is OverviewView {
 	return VIEWS.includes(value as OverviewView);
 }
 
-/** Plans or sessions: two views of the same work; and the checks they wait on. */
+/** What runs and what comes next, then plans or sessions as two views of the same work, and the checks they wait on. */
 export function ForYouTabs({
 	view,
 	onViewChange,
+	planner,
 	planCount,
 	sessionCount,
 	plans,
@@ -46,7 +50,7 @@ export function ForYouTabs({
 	report,
 }: ForYouTabsProps) {
 	const { t } = useLingui();
-	const shown = view === "report" && !report ? "plans" : view;
+	const shown = view === "report" && !report ? "planner" : view;
 	return (
 		<Tabs
 			value={shown}
@@ -56,6 +60,20 @@ export function ForYouTabs({
 			className="gap-3"
 		>
 			<TabsList className={LIST_CLASS}>
+				<TabsTrigger value="planner" className={TRIGGER_CLASS}>
+					<Trans context="the tab with what runs now and what comes next">
+						Planner
+					</Trans>
+					{planner.trouble && (
+						<span
+							role="img"
+							aria-label={t({ message: "something is wrong with the planner" })}
+							className="flex size-4 items-center justify-center rounded-full bg-red-600 text-[10px] font-bold leading-none text-white"
+						>
+							!
+						</span>
+					)}
+				</TabsTrigger>
 				<TabsTrigger value="plans" className={TRIGGER_CLASS}>
 					<Trans>Plans</Trans>
 					<TabCount value={planCount} />
@@ -81,6 +99,7 @@ export function ForYouTabs({
 					</TabsTrigger>
 				)}
 			</TabsList>
+			<TabsContent value="planner">{planner.content}</TabsContent>
 			<TabsContent value="plans">{plans}</TabsContent>
 			<TabsContent value="sessions">{sessions}</TabsContent>
 			<TabsContent value="checks">{checks.content}</TabsContent>

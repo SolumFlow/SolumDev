@@ -15,6 +15,7 @@ interface PlannerPhaseDetailProps {
 	data: PlannerBoardData;
 	busy: boolean;
 	onCommand: (command: PlannerCommandInput) => void;
+	onOpenPlan?: () => void;
 }
 
 function Line({ label, children }: { label: ReactNode; children: ReactNode }) {
@@ -32,6 +33,7 @@ export function PlannerPhaseDetail({
 	data,
 	busy,
 	onCommand,
+	onOpenPlan,
 }: PlannerPhaseDetailProps) {
 	const { t } = useLingui();
 	const words = usePlannerReasonText();
@@ -46,7 +48,25 @@ export function PlannerPhaseDetail({
 	)?.comparison;
 	const measured = phase.measuredAt ? formatClockTime(phase.measuredAt) : null;
 	const source = phase.source;
-	const next = words.nextAction(phase.nextAction);
+	const watches = data.mode === "read-only";
+	const next =
+		watches &&
+		(phase.nextAction === "register-assignment" ||
+			phase.nextAction === "link-existing-work")
+			? t({ message: "You start it; the planner starts nothing in this mode" })
+			: words.nextAction(phase.nextAction);
+	const owner = ((): string => {
+		switch (phase.owner) {
+			case "auto":
+				return t({ message: "the planner" });
+			case "manual":
+				return t({ message: "started by hand" });
+			case "unknown":
+				return t({ message: "not known" });
+			default:
+				return t({ message: "nobody yet" });
+		}
+	})();
 	const nextCheck = formatClockTime(phase.nextCheckAt);
 	const wouldBe = phase.wouldBe ? words.decision(phase.wouldBe) : null;
 	const legacy = comparison?.legacyCandidate ?? null;
@@ -55,14 +75,9 @@ export function PlannerPhaseDetail({
 	const phaseId = phase.phaseId;
 	return (
 		<section
-			id={`planner-detail-${phase.key}`}
-			tabIndex={-1}
 			aria-label={t({ message: `Phase ${phaseId} of plan ${plan}` })}
-			className="flex flex-col gap-3 px-4 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+			className="flex flex-col gap-3 py-3 pr-4 pl-[56px]"
 		>
-			<h3 className="m-0 text-[13px] font-semibold" title={phase.key}>
-				{phase.planId} · {phase.phaseId}
-			</h3>
 			<dl className="m-0 flex flex-col gap-1.5">
 				<Line label={<Trans>Why</Trans>}>{words.reason(phase.reason)}</Line>
 				{wouldBe && (
@@ -74,9 +89,7 @@ export function PlannerPhaseDetail({
 						: source}
 				</Line>
 				{next && <Line label={<Trans>Next</Trans>}>{next}</Line>}
-				<Line label={<Trans>Owner</Trans>}>
-					{phase.owner ?? t({ message: "nobody yet" })}
-				</Line>
+				<Line label={<Trans>Owner</Trans>}>{owner}</Line>
 				<Line label={<Trans>Next check</Trans>}>{nextCheck}</Line>
 				{phase.previous && (
 					<Line label={<Trans>Before</Trans>}>
@@ -131,6 +144,11 @@ export function PlannerPhaseDetail({
 				>
 					{paused ? <Trans>Resume plan</Trans> : <Trans>Pause plan</Trans>}
 				</Button>
+				{onOpenPlan && (
+					<Button size="xs" variant="ghost" onClick={onOpenPlan}>
+						<Trans>Open plan</Trans>
+					</Button>
+				)}
 				{reservation && (
 					<ConfirmInRow
 						disabled={busy}

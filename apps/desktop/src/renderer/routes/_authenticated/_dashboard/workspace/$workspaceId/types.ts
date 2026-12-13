@@ -146,7 +146,12 @@ export interface ReviewPaneData {
 	kind: "review";
 }
 
-export type OverviewView = "plans" | "sessions" | "checks" | "report";
+export type OverviewView =
+	| "planner"
+	| "plans"
+	| "sessions"
+	| "checks"
+	| "report";
 
 export type SortDirection = "asc" | "desc";
 

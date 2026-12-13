@@ -881,7 +881,7 @@ export function usePaneRegistry({
 						<ForYouPane
 							workspaceId={workspaceId}
 							state={ctx.pane.data as ForYouPaneData}
-							defaultView="plans"
+							defaultView="planner"
 							onStateChange={(state) =>
 								ctx.actions.updateData({ ...state, kind: "for-you" })
 							}
