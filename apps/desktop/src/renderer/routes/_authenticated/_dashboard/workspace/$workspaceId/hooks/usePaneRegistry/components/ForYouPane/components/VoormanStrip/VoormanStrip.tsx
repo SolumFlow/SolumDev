@@ -1,7 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatClockTime, formatElapsed } from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
-import { LuPlay, LuSquareTerminal } from "react-icons/lu";
+import { useId, useState } from "react";
+import {
+	LuChevronDown,
+	LuChevronUp,
+	LuPlay,
+	LuSquareTerminal,
+} from "react-icons/lu";
 import {
 	SessionTabChip,
 	type TabLook,
@@ -22,7 +28,7 @@ interface VoormanStripProps {
 	round: { at: number | null; nextAt: number | null } | null;
 }
 
-/** One narrow line about the voorman: his tab, when he comes next and what he did last. */
+/** One short line about the voorman: his tab and when he comes next. What he last wrote opens on request. */
 export function VoormanStrip({
 	row,
 	now,
@@ -36,12 +42,9 @@ export function VoormanStrip({
 	const alive = isVoormanAlive(row, now);
 	const busy = row.agentStatus === "working";
 	const last = round?.at ? formatClockTime(round.at) : null;
-	const text = [
-		last ? t({ message: `Last round ${last}` }) : null,
-		activity?.step,
-	]
-		.filter(Boolean)
-		.join(" · ");
+	const step = activity?.step ?? null;
+	const [open, setOpen] = useState(false);
+	const stepId = useId();
 	return (
 		<ForYouCard>
 			<section
@@ -70,9 +73,22 @@ export function VoormanStrip({
 							: t({ message: "quiet" })}
 					</ToneChip>
 				)}
-				<p className="m-0 min-w-0 flex-1 basis-48 truncate text-muted-foreground">
-					{text}
+				<p className="m-0 min-w-0 flex-1 basis-32 truncate text-muted-foreground">
+					{last && t({ message: `Last round ${last}` })}
 				</p>
+				{step && (
+					<Button
+						size="xs"
+						variant="ghost"
+						className="text-muted-foreground"
+						aria-expanded={open}
+						aria-controls={stepId}
+						onClick={() => setOpen((value) => !value)}
+					>
+						{open ? <LuChevronUp /> : <LuChevronDown />}
+						<Trans>His last step</Trans>
+					</Button>
+				)}
 				{!alive && (
 					<Button
 						size="xs"
@@ -99,6 +115,15 @@ export function VoormanStrip({
 							"The voorman divides phases over sessions and merges green PRs. Why he starts nothing for a plan, you see in that plan.",
 					})}
 				/>
+				{step && (
+					<p
+						id={stepId}
+						hidden={!open}
+						className="m-0 basis-full break-words text-xs leading-relaxed text-muted-foreground [overflow-wrap:anywhere]"
+					>
+						{step}
+					</p>
+				)}
 			</section>
 		</ForYouCard>
 	);

@@ -4,9 +4,56 @@ import type {
 	SortDirection,
 } from "../../../../../../types";
 import type { PlanWhere } from "../buildForYouModel";
-import { PLAN_STATUS_ORDER, type PlanStatusKind } from "../planStatus";
+import {
+	PLAN_STATUS_ORDER,
+	type PlanStatusKind,
+	STUCK_AFTER_MS,
+} from "../planStatus";
 
 const WHERE_ORDER: readonly PlanWhere[] = ["branch", "dev", "main", "unknown"];
+
+/** Who moves a plan on, from "the user" down to "nobody for days" and "it is done". */
+export const PLAN_TURN_ORDER = [
+	"you",
+	"moving",
+	"next",
+	"idle",
+	"silent",
+	"finished",
+] as const;
+
+export type PlanTurn = (typeof PLAN_TURN_ORDER)[number];
+
+/**
+ * The group a plan belongs in. A plan that never started and had no word for
+ * two days stands with the silent ones: nothing moves it by itself either.
+ */
+export function planTurn(
+	status: { kind: PlanStatusKind; updatedAt: number | null },
+	now: number,
+): PlanTurn {
+	switch (status.kind) {
+		case "you":
+			return "you";
+		case "check":
+		case "running":
+			return "moving";
+		case "queued":
+			return "next";
+		case "paused":
+			return "idle";
+		case "later":
+			return status.updatedAt !== null &&
+				now - status.updatedAt <= STUCK_AFTER_MS
+				? "idle"
+				: "silent";
+		case "stuck":
+			return "silent";
+		case "done-open":
+		case "done":
+			return "finished";
+	}
+}
 
 export interface PlanSort {
 	column: PlanSortColumn;
@@ -23,8 +70,8 @@ export interface SortablePlan {
 }
 
 export interface PlanTableGroup<T> {
-	/** A status, a place of the work, or "all" when the table is not grouped. */
-	key: PlanStatusKind | PlanWhere | "all";
+	/** Whose turn it is, a place of the work, or "all" when the table is not grouped. */
+	key: PlanTurn | PlanWhere | "all";
 	entries: T[];
 }
 
@@ -84,11 +131,12 @@ export function sortPlans<T extends SortablePlan>(
 		.map(({ entry }) => entry);
 }
 
-/** Groups by status or by where the work is, in a fixed order: finished plans and unknown places come last. */
+/** Groups by whose turn it is or by where the work is, in a fixed order: finished plans and unknown places come last. */
 export function sortAndGroupPlans<T extends SortablePlan>(
 	entries: T[],
 	sort: PlanSort | undefined,
 	grouping: PlanGrouping,
+	now: number,
 ): PlanTableGroup<T>[] {
 	const sorted = sortPlans(entries, sort);
 	if (grouping === "none") {
@@ -102,8 +150,8 @@ export function sortAndGroupPlans<T extends SortablePlan>(
 			),
 		})).filter((group) => group.entries.length > 0);
 	}
-	return PLAN_STATUS_ORDER.map((kind) => ({
-		key: kind,
-		entries: sorted.filter((entry) => entry.status.kind === kind),
+	return PLAN_TURN_ORDER.map((turn) => ({
+		key: turn,
+		entries: sorted.filter((entry) => planTurn(entry.status, now) === turn),
 	})).filter((group) => group.entries.length > 0);
 }

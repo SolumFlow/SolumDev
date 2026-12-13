@@ -73,6 +73,33 @@ describe("progress report", () => {
 		await expect(invoke({ phase: "six" })).rejects.toThrow("Not a phase");
 	});
 
+	test("warns when another living session already claims the phase", async () => {
+		report.mockImplementationOnce(async (input: unknown) => ({
+			progress: input,
+			agentKnown: true,
+			othersOnPhase: [
+				{
+					workspaceName: "SOL-3079 basis-preset",
+					terminalId: "t-old",
+					step: "Uploader bouwen",
+					updatedAt: "2026-12-13T17:50:00Z",
+				},
+			],
+		}));
+		const result = (await invoke({ plan: "Plate", phase: "5/21" })) as {
+			message?: string;
+			data?: { warning?: string };
+		};
+		expect(result.data?.warning).toContain("Do not work on this phase");
+		expect(result.message).toContain(
+			"another session already works on phase 5 of plan Plate",
+		);
+		expect(result.message).toContain(
+			"workspace SOL-3079 basis-preset, terminal t-old",
+		);
+		expect(result.message).toContain("Do not work on this phase as well");
+	});
+
 	test("--clear removes the progress", async () => {
 		await invoke({ clear: true });
 		expect(clear).toHaveBeenCalledTimes(1);

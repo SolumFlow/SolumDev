@@ -13,6 +13,7 @@ const phase = (
 	title: `Phase ${n}`,
 	state: "later",
 	sessionName: null,
+	sessionWorking: false,
 	status,
 	...extra,
 });
@@ -33,9 +34,14 @@ const meta = {
 			phase(3, quietPhaseStatus("started"), {
 				state: "running",
 				sessionName: "export-csv",
+				sessionWorking: true,
 			}),
 			phase(4, quietPhaseStatus("todo"), { state: "you" }),
-			phase(5, quietPhaseStatus("todo")),
+			phase(5, quietPhaseStatus("started"), {
+				state: "running",
+				sessionName: "import-csv",
+			}),
+			phase(6, quietPhaseStatus("todo")),
 		],
 	},
 } satisfies Meta<typeof PhaseDots>;
@@ -46,7 +52,7 @@ type Story = StoryObj<typeof meta>;
 export const EveryTint: Story = {
 	play: async ({ canvasElement }) => {
 		await expect(
-			within(canvasElement).getByRole("list", { name: "2 of 5 phases done" }),
+			within(canvasElement).getByRole("list", { name: "2 of 6 phases done" }),
 		).toBeVisible();
 	},
 };

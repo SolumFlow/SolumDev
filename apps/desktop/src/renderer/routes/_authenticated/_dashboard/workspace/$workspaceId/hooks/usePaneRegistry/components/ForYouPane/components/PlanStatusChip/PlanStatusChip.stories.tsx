@@ -31,7 +31,7 @@ export const EveryStatus: Story = {
 export const RuleOnHover: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await userEvent.hover(canvas.getByText("Stalled"));
+		await userEvent.hover(canvas.getByText("Silent for days"));
 		const body = within(canvasElement.ownerDocument.body);
 		await waitFor(() =>
 			expect(body.getByRole("tooltip")).toHaveTextContent(

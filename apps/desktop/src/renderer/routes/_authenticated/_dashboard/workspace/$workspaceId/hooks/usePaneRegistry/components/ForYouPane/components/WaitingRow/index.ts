@@ -1,1 +1,1 @@
-export { WaitingRow } from "./WaitingRow";
+export { WaitingRow, waitingRowHeadId } from "./WaitingRow";

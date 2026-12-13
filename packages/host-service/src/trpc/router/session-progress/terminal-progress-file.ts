@@ -158,7 +158,7 @@ export async function reportedPlanOf(
 	return { plan: progress.plan, phase: progress.phase?.current ?? null };
 }
 
-function sameStart(
+export function sameStart(
 	a: TerminalProgress["agent"],
 	b: TerminalProgress["agent"],
 ): boolean {

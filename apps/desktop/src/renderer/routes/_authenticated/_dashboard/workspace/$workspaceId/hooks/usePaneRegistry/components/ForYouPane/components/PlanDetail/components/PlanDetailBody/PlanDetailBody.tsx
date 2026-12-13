@@ -16,20 +16,17 @@ import { usePhaseMoveText } from "../../../../hooks/usePhaseMoveText";
 import type { PlanCommands } from "../../../../hooks/usePlanCommands";
 import type { VoormanBoard } from "../../../../hooks/useVoormanBoard";
 import { usePullRequestActions } from "../../../../providers/PullRequestActionsProvider";
-import {
-	movingPhases,
-	PHASE_MOVE_TONE,
-	phaseMove,
-} from "../../../../utils/phaseMove";
+import { movingPhases, PHASE_MOVE_TONE } from "../../../../utils/phaseMove";
+import { phaseMoveItemsOf } from "../../../../utils/phaseMoveItems";
 import { planMessageSuggestions } from "../../../../utils/planMessage";
 import { ForYouCard } from "../../../ForYouCard";
+import { phaseRowId } from "../../../PhaseMoveRow";
 import { PlanLocationChip } from "../../../PlanLocationChip";
 import { PlanStatusChip } from "../../../PlanStatusChip";
 import type { PlanTableEntry } from "../../../PlanTable";
 import { PullRequestLine } from "../../../PullRequestLine";
 import { PhaseMap } from "../PhaseMap";
-import { type PhaseMoveItem, PhaseMoves } from "../PhaseMoves";
-import { phaseRowId } from "../PhaseMoves/components/PhaseMoveRow";
+import { PhaseMoves } from "../PhaseMoves";
 import { PlanMessageBox } from "../PlanMessageBox";
 import { PlanStatusBar } from "../PlanStatusBar";
 import { VoormanVerdict } from "../VoormanVerdict";
@@ -70,32 +67,10 @@ export function PlanDetailBody({
 	const lookOf = (row: SessionRow) =>
 		tabLook(row.workspaceId, row.agentTerminalId);
 
-	const items = useMemo<PhaseMoveItem[]>(() => {
-		const rowsOfPhase = (n: number) => {
-			const workspaceId = model.plan.phases.find((phase) => phase.n === n)
-				?.session?.workspaceId;
-			return status.rows.filter((row) => {
-				if (row.workspaceId === workspaceId) return true;
-				const activity =
-					row.activity && !row.activity.unreadable ? row.activity : null;
-				return activity?.phase?.current === n;
-			});
-		};
-		return model.phases.map((phase) => {
-			const rows = phase.status.progress === "done" ? [] : rowsOfPhase(phase.n);
-			return {
-				phase,
-				rows,
-				move: phaseMove({
-					phase,
-					working: rows.some((row) => row.agentStatus === "working"),
-					hasSession: rows.some((row) => !!row.agentTerminalId),
-					repairOf: (pr) => prActions?.stateOf(pr) ?? null,
-					mergeOf: (pr) => prActions?.mergeOf(pr) ?? null,
-				}),
-			};
-		});
-	}, [model, status.rows, prActions]);
+	const items = useMemo(
+		() => phaseMoveItemsOf(model, status.rows, prActions),
+		[model, status.rows, prActions],
+	);
 	const moving = movingPhases(items);
 
 	const total = model.phases.length;
@@ -110,7 +85,8 @@ export function PlanDetailBody({
 			pr.stage !== "closed" &&
 			!pr.phases.some((n) => phaseNumbers.has(n)),
 	);
-	const waiting = model.openActions.length + model.questionSets.length;
+	const waiting = model.waitingCount;
+	const open = model.openActions.length + model.questionSets.length;
 	const liveRows = status.rows.filter((row) => !!row.agentTerminalId);
 
 	const selectPhase = (n: number) => {
@@ -206,24 +182,26 @@ export function PlanDetailBody({
 			)}
 			<PlanStatusBar entry={entry} commands={commands} now={now} />
 
-			{(waiting > 0 || model.closedActions.length > 0) && (
+			{(open > 0 || model.closedActions.length > 0) && (
 				<ForYouCard
 					tone="you"
 					lead="you"
 					title={t({ message: `Waiting on you · ${waiting}` })}
 				>
 					<div className="flex flex-col">
-						{model.questionSets.map((set) => (
-							<div key={set.id}>{renderQuestions(set)}</div>
-						))}
-						{model.openActions.map((action) => (
-							<div key={action.id}>{renderAction(action)}</div>
-						))}
 						{waiting === 0 && (
-							<p className="m-0 px-4 py-3 text-muted-foreground">
+							<p className="m-0 border-border border-b px-4 py-3 text-muted-foreground last:border-b-0">
 								<Trans>Nothing waits on you in this plan.</Trans>
 							</p>
 						)}
+						{model.questionSets.map((set) => (
+							<div key={set.id}>{renderQuestions(set)}</div>
+						))}
+						{[...model.openActions]
+							.sort((a, b) => Number(b.ready) - Number(a.ready))
+							.map((action) => (
+								<div key={action.id}>{renderAction(action)}</div>
+							))}
 					</div>
 					{model.closedActions.length > 0 && (
 						<details className="border-t border-border px-4 py-2.5 text-xs">

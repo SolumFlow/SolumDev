@@ -113,6 +113,14 @@ describe("planCommandMessage", () => {
 	});
 });
 
+test("a stalled plan asks the voorman to check for a running session first", () => {
+	const text =
+		planCommandMessage("continue", modelOf(plan), null, { toVoorman: true })
+			.message ?? "";
+	expect(text).toContain("phase 2: Editor");
+	expect(text).toContain("already works on it");
+});
+
 describe("choosePlanRoute", () => {
 	const status = { next: null };
 	const agent = { agentId: "claude", startedAt: 1 };
@@ -132,23 +140,29 @@ describe("choosePlanRoute", () => {
 	const targets = (
 		sessions: PlanRecipient[] = [],
 		voorman: PlanRecipient | null = null,
+		busy: string[] = [],
 	): PlanTargets => ({
 		voorman,
 		recipients: { sessions, defaultTerminalId: null },
+		busyWorkspaceIds: new Set(busy),
 	});
 
 	test("a living voorman gets what he decides; a start goes past him", () => {
 		const model = modelOf(plan);
 		const voorman = recipient("ws-voorman", { workspaceName: "Voorman" });
-		expect(
-			choosePlanRoute("look", model, status, targets([], voorman)),
-		).toEqual({
-			kind: "voorman",
+		const toVoorman = {
+			kind: "voorman" as const,
 			workspaceId: "ws-voorman",
 			name: "Voorman",
 			terminalId: "t-ws-voorman",
 			agent,
-		});
+		};
+		expect(
+			choosePlanRoute("look", model, status, targets([], voorman)),
+		).toEqual(toVoorman);
+		expect(
+			choosePlanRoute("continue", model, status, targets([], voorman)),
+		).toEqual(toVoorman);
 		expect(
 			choosePlanRoute("start", model, status, targets([], voorman)),
 		).toEqual({
@@ -232,6 +246,40 @@ describe("choosePlanRoute", () => {
 			terminalId: "t-ws-plan",
 			agent,
 		});
+	});
+
+	test("no second session starts while an agent runs in a workspace of the plan", () => {
+		const model = modelOf({
+			...plan,
+			workspaces: [
+				{
+					workspaceId: "ws-plan",
+					name: "plan-table",
+					mergedIntoBase: false,
+					link: "branch",
+				},
+				{
+					workspaceId: "ws-files",
+					name: "plan-files",
+					mergedIntoBase: false,
+					link: "files",
+				},
+			],
+		});
+		for (const busy of ["ws-plan", "ws-files"]) {
+			for (const kind of ["start", "continue"] as const) {
+				expect(
+					choosePlanRoute(kind, model, status, targets([], null, [busy])),
+				).toEqual({
+					kind: "none",
+					reason: "session-runs",
+					workspaceName: busy === "ws-plan" ? "plan-table" : "plan-files",
+				});
+			}
+		}
+		expect(
+			choosePlanRoute("continue", model, status, targets([], null, ["ws-x"])),
+		).toEqual({ kind: "run", workspaceId: "ws-plan", name: "plan-table" });
 	});
 
 	test("a workspace that only holds the plan's files never runs its work", () => {

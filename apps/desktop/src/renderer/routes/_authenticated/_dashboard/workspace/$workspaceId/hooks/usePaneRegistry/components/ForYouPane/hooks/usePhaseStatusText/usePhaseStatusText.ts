@@ -91,7 +91,9 @@ export function usePhaseStatusText() {
 			}
 			case "work": {
 				const name = signal?.kind === "session" ? signal.name : "";
-				return t({ message: `Next: ${name} works on it` });
+				return signal?.kind === "session" && !signal.working
+					? t({ message: `${name} has this phase and is idle` })
+					: t({ message: `Next: ${name} works on it` });
 			}
 			case "start":
 			case "none":

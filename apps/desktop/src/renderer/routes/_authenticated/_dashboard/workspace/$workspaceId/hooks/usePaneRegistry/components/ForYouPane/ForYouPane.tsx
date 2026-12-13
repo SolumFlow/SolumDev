@@ -2,11 +2,10 @@ import { type ReactNode, useCallback, useMemo } from "react";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import type { OverviewPaneState, OverviewView } from "../../../../types";
-import { QuestionCard } from "../QuestionCard";
 import { useLiveAgents } from "../SessionsPane/hooks/useLiveAgents";
 import { useSessionActions } from "../SessionsPane/hooks/useSessionActions";
-import type { SessionRow } from "../SessionsPane/utils/deriveSessionRows";
-import { CheckQueue } from "./components/CheckQueue";
+import { ChecksTab } from "./components/ChecksTab";
+import type { WaitingRowControl } from "./components/FirstThis";
 import {
 	type ActionMutations,
 	ForYouActionCard,
@@ -17,12 +16,15 @@ import { MorningReport } from "./components/MorningReport";
 import { PlanDetail } from "./components/PlanDetail";
 import type { PlanTableEntry } from "./components/PlanTable";
 import { QuestionRow } from "./components/QuestionRow";
+import { WaitingMeta } from "./components/WaitingMeta";
 import { useCheckQueue } from "./hooks/useCheckQueue";
 import { useOverviewData } from "./hooks/useOverviewData";
 import { usePlanCommands } from "./hooks/usePlanCommands";
+import { usePlannerBoard } from "./hooks/usePlannerBoard";
 import { useRecentChanges } from "./hooks/useRecentChanges";
 import { useSessionReports } from "./hooks/useSessionReports";
 import { useVoormanBoard } from "./hooks/useVoormanBoard";
+import { OverviewPullRequestActions } from "./providers/OverviewPullRequestActions";
 import { chooseRunWorkspace } from "./utils/chooseRunWorkspace";
 import { mergeState } from "./utils/mergeState";
 import { planStatus } from "./utils/planStatus";
@@ -37,23 +39,6 @@ interface ForYouPaneProps {
 	onStateChange: (state: OverviewPaneState) => void;
 }
 
-function phaseContext(row: SessionRow | undefined): string | null {
-	const activity = row?.activity;
-	if (!activity || activity.unreadable) return null;
-	return (
-		[
-			activity.plan,
-			activity.phase
-				? [activity.phase.current, activity.phase.total]
-						.filter((part) => part !== null)
-						.join("/")
-				: null,
-		]
-			.filter(Boolean)
-			.join(" · ") || null
-	);
-}
-
 /** What waits on the user in this project, then its plans or its sessions. */
 export function ForYouPane({
 	workspaceId,
@@ -65,6 +50,7 @@ export function ForYouPane({
 		useOverviewData(workspaceId);
 	const { model, now } = forYou;
 	const voorman = useVoormanBoard(forYou.projectId);
+	const planner = usePlannerBoard();
 	const { rows } = sessions;
 	const actions = useSessionActions();
 	const agents = useLiveAgents();
@@ -165,42 +151,8 @@ export function ForYouPane({
 				: null,
 		[client, refresh],
 	);
-	const renderAction = useCallback(
-		(action: ForYouAction) => {
-			return mutations ? (
-				<ForYouActionCard
-					action={action}
-					now={now}
-					runWorkspace={chooseRunWorkspace(action, forYou.workspaces)}
-					mutations={mutations}
-				/>
-			) : null;
-		},
-		[now, mutations, forYou.workspaces],
-	);
-	const renderQuestions = useCallback(
-		(set: SessionQuestionSet) => {
-			const row = rowById.get(set.workspaceId);
-			return (
-				<QuestionCard
-					set={set}
-					sessionName={
-						row?.name ??
-						forYou.workspaceNames.get(set.workspaceId) ??
-						set.workspaceId
-					}
-					context={phaseContext(row)}
-					failed={row?.waitingOn.kind === "failed"}
-					now={now}
-					onSend={(answers) => questions.answer(set, answers)}
-					onDismiss={() => questions.withdraw(set.id)}
-				/>
-			);
-		},
-		[now, questions, rowById, forYou.workspaceNames],
-	);
 	const renderActionRow = useCallback(
-		(action: ForYouAction, meta: ReactNode) =>
+		(action: ForYouAction, meta: ReactNode, row?: WaitingRowControl) =>
 			mutations ? (
 				<ForYouActionCard
 					action={action}
@@ -208,29 +160,70 @@ export function ForYouPane({
 					runWorkspace={chooseRunWorkspace(action, forYou.workspaces)}
 					mutations={mutations}
 					meta={meta}
+					chip={row?.chip}
+					open={row?.open ?? true}
+					onToggle={row?.onToggle}
 				/>
 			) : null,
 		[now, mutations, forYou.workspaces],
 	);
 	const renderQuestionRow = useCallback(
-		(set: SessionQuestionSet, meta: ReactNode) => {
-			const row = rowById.get(set.workspaceId);
+		(set: SessionQuestionSet, meta: ReactNode, row?: WaitingRowControl) => {
+			const session = rowById.get(set.workspaceId);
 			return (
 				<QuestionRow
 					set={set}
 					sessionName={
-						row?.name ??
+						session?.name ??
 						forYou.workspaceNames.get(set.workspaceId) ??
 						set.workspaceId
 					}
-					failed={row?.waitingOn.kind === "failed"}
+					failed={session?.waitingOn.kind === "failed"}
 					meta={meta}
+					chip={row?.chip}
+					open={row?.open ?? true}
+					onToggle={row?.onToggle}
 					onSend={(answers) => questions.answer(set, answers)}
 					onDismiss={() => questions.withdraw(set.id)}
 				/>
 			);
 		},
 		[questions, rowById, forYou.workspaceNames],
+	);
+	const renderPlanAction = useCallback(
+		(action: ForYouAction) =>
+			action.status === "open"
+				? renderActionRow(
+						action,
+						<WaitingMeta
+							chip={null}
+							planTitle={null}
+							phase={action.reported?.phase ?? action.blocksPhases?.[0] ?? null}
+							at={action.createdAt}
+						/>,
+					)
+				: mutations && (
+						<ForYouActionCard
+							action={action}
+							now={now}
+							runWorkspace={chooseRunWorkspace(action, forYou.workspaces)}
+							mutations={mutations}
+						/>
+					),
+		[renderActionRow, now, mutations, forYou.workspaces],
+	);
+	const renderPlanQuestions = useCallback(
+		(set: SessionQuestionSet) =>
+			renderQuestionRow(
+				set,
+				<WaitingMeta
+					chip={null}
+					planTitle={null}
+					phase={set.reported?.phase ?? null}
+					at={set.askedAt}
+				/>,
+			),
+		[renderQuestionRow],
 	);
 	const assessment = voorman.data?.assessment ?? null;
 	const voormanRound = useMemo(() => {
@@ -253,7 +246,6 @@ export function ForYouPane({
 		showingChecks,
 		!!selected,
 	);
-	const queueStatus = checkQueue.status;
 	const liveCount = checkQueue.reading?.snapshot?.computers.reduce(
 		(sum, computer) =>
 			sum +
@@ -313,43 +305,8 @@ export function ForYouPane({
 				content: (
 					<MorningReport
 						reports={sessionReports.reports}
-						waiting={model.first.map((thing) =>
-							thing.kind === "action"
-								? {
-										id: thing.id,
-										text: thing.action.title,
-										context: thing.planTitle,
-										needed: thing.action.need ?? null,
-										after: thing.action.after ?? null,
-									}
-								: {
-										id: thing.id,
-										text:
-											thing.set.questions[0]?.question ??
-											thing.set.questions[0]?.header ??
-											"",
-										context: thing.planTitle,
-									},
-						)}
-						plans={planEntries.map((entry) => ({
-							key: entry.model.plan.key,
-							title: entry.model.plan.title,
-							kind: entry.status.kind,
-							phases: entry.model.phases,
-						}))}
+						waitingCount={model.first.length}
 						pullRequests={reportPullRequests}
-						toRepair={{
-							count: redToRepair.length,
-							onRepair: async () => {
-								for (const pr of redToRepair) {
-									await voorman.request("repair", {
-										pr: pr.number,
-										...(pr.repo ? { repo: pr.repo } : {}),
-										...(pr.head ? { head: pr.head } : {}),
-									});
-								}
-							},
-						}}
 						toMerge={{
 							numbers: greenToMerge.map((pr) => pr.number),
 							onMerge: async (confirmed) => {
@@ -366,6 +323,7 @@ export function ForYouPane({
 								await voorman.request("merge", target(first), rest.map(target));
 							},
 						}}
+						nextRoundAt={voormanRound?.nextAt ?? null}
 						onShowChecks={() => onStateChange({ ...state, view: "checks" })}
 						onOpenPlan={(key) => openPlan(key)}
 						onShowWaiting={() =>
@@ -379,28 +337,24 @@ export function ForYouPane({
 				),
 			}
 		: undefined;
-	const checks =
-		queueStatus && queueStatus.state !== "none"
-			? {
-					count: showingChecks
-						? (liveCount ?? checkQueue.count)
-						: (checkQueue.count ?? liveCount ?? null),
-					content: (
-						<CheckQueue
-							status={queueStatus}
-							reading={checkQueue.reading}
-							readError={checkQueue.readError}
-							now={sessions.now}
-							pending={checkQueue.pending}
-							onAllow={checkQueue.allow}
-							onChange={(change) => void checkQueue.change(change)}
-							onOpenLog={(logId) => void checkQueue.openLog(logId)}
-							sessionOf={sessionOf}
-							onOpenPlan={(key) => openPlan(key)}
-						/>
-					),
-				}
-			: undefined;
+	const checks = {
+		count: showingChecks
+			? (liveCount ?? checkQueue.count)
+			: (checkQueue.count ?? liveCount ?? null),
+		content: (
+			<ChecksTab
+				checkQueue={checkQueue}
+				voorman={voorman}
+				planner={planner.state}
+				projectId={forYou.projectId}
+				plans={model.plans}
+				voormanAlive={commands.voormanAlive}
+				now={sessions.now}
+				sessionOf={sessionOf}
+				onOpenPlan={(key) => openPlan(key)}
+			/>
+		),
+	};
 	const openPlan = (key: string | undefined) => {
 		const { plan: _closed, ...rest } = state;
 		onStateChange(key ? { ...rest, plan: key } : rest);
@@ -421,38 +375,49 @@ export function ForYouPane({
 							const { plan: _closed, ...rest } = state;
 							onStateChange({ ...rest, view: "checks" });
 						}}
-						renderAction={renderAction}
-						renderQuestions={renderQuestions}
+						renderAction={renderPlanAction}
+						renderQuestions={renderPlanQuestions}
 						voorman={voorman}
 						checkQueue={checkQueue}
 					/>
 				) : (
-					<ForYouView
-						projectName={forYou.projectName ?? sessions.projectName}
-						model={model}
-						planEntries={planEntries}
-						commands={commands}
+					<OverviewPullRequestActions
+						checkQueue={checkQueue}
+						voorman={voorman}
 						rows={rows}
-						statusState={sessions.statusState}
-						plansState={forYou.plansState}
-						asOf={forYou.asOf}
+						voormanAlive={commands.voormanAlive}
 						now={sessions.now}
-						workspaceNames={projectNames}
-						state={state}
-						onStateChange={(patch) => onStateChange({ ...state, ...patch })}
-						defaultView={defaultView}
-						onOpenPlan={openPlan}
-						actions={actions}
-						renderAction={renderActionRow}
-						renderQuestions={renderQuestionRow}
-						voormanRound={voormanRound}
-						onWithdraw={questions.withdraw}
-						live={live}
-						recent={recent}
-						checks={checks}
-						checkWarnings={checkQueue.warnings}
-						report={report}
-					/>
+					>
+						<ForYouView
+							projectName={forYou.projectName ?? sessions.projectName}
+							projectId={forYou.projectId}
+							model={model}
+							planEntries={planEntries}
+							commands={commands}
+							rows={rows}
+							statusState={sessions.statusState}
+							plansState={forYou.plansState}
+							asOf={forYou.asOf}
+							now={sessions.now}
+							workspaceNames={projectNames}
+							state={state}
+							onStateChange={(patch) => onStateChange({ ...state, ...patch })}
+							defaultView={defaultView}
+							onOpenPlan={openPlan}
+							actions={actions}
+							renderAction={renderActionRow}
+							renderQuestions={renderQuestionRow}
+							voormanRound={voormanRound}
+							onWithdraw={questions.withdraw}
+							onRetryAnswers={questions.answer}
+							live={live}
+							recent={recent}
+							checks={checks}
+							checkWarnings={checkQueue.warnings}
+							report={report}
+							planner={{ board: planner.state, controls: planner.controls }}
+						/>
+					</OverviewPullRequestActions>
 				)}
 			</div>
 		</div>

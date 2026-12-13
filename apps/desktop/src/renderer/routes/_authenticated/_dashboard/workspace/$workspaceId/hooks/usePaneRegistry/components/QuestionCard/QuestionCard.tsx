@@ -27,8 +27,14 @@ export function questionCardId(workspaceId: string): string {
 	return `session-questions-${workspaceId}`;
 }
 
+/** Sent with the workspace id, so a list that keeps the card out of view can show it. */
+export const QUESTION_CARD_FOCUS_EVENT = "session-questions:focus";
+
 /** Scrolls the card of a session into view and moves focus to it, so the keys work at once. */
 export function focusQuestionCard(workspaceId: string): boolean {
+	window.dispatchEvent(
+		new CustomEvent(QUESTION_CARD_FOCUS_EVENT, { detail: workspaceId }),
+	);
 	const card = document.getElementById(questionCardId(workspaceId));
 	if (!card) return false;
 	card.scrollIntoView({ block: "nearest" });

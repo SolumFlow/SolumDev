@@ -29,7 +29,14 @@ const phase = (
 	status: PhaseStatus,
 	n = 1,
 	state: ModelPhase["state"] = "running",
-): ModelPhase => ({ n, title: `Phase ${n}`, state, sessionName: null, status });
+): ModelPhase => ({
+	n,
+	title: `Phase ${n}`,
+	state,
+	sessionName: null,
+	sessionWorking: false,
+	status,
+});
 
 const withPr = (item: PullRequestStatus): PhaseStatus => ({
 	progress: "review",

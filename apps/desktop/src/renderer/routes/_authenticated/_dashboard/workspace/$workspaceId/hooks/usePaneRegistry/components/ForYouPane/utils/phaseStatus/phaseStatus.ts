@@ -210,7 +210,7 @@ export type PhaseSignal =
 	| { kind: "action"; id: string; title: string }
 	| { kind: "dependency"; phase: number }
 	| { kind: "pull-request"; pr: PullRequestStatus }
-	| { kind: "session"; name: string };
+	| { kind: "session"; name: string; working: boolean };
 
 export type NextOwner = "you" | "session" | "voorman" | "nobody";
 
@@ -243,6 +243,8 @@ export interface PhaseStatusInput {
 	fileStatus: string;
 	dependencies: number[];
 	sessionName: string | null;
+	/** The session's agent works now; a status file alone does not say so. */
+	sessionWorking: boolean;
 	questionCount: number;
 	actions: { id: string; title: string; ready: boolean }[];
 }
@@ -500,7 +502,11 @@ export function phaseStatus(
 		if (pr.stage !== "closed" || open.length === 0)
 			signals.push({ kind: "pull-request", pr });
 	if (phase.sessionName)
-		signals.push({ kind: "session", name: phase.sessionName });
+		signals.push({
+			kind: "session",
+			name: phase.sessionName,
+			working: phase.sessionWorking,
+		});
 	return {
 		progress,
 		signals,

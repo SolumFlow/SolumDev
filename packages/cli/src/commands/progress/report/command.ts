@@ -27,6 +27,31 @@ function parsePhase(
 	};
 }
 
+interface OtherSessionOnPhase {
+	workspaceName: string;
+	terminalId: string;
+	step: string | null;
+	updatedAt: string;
+}
+
+/** Lines that stop a second session from doing a phase that another session already does. */
+function othersOnPhaseWarning(result: {
+	progress: { plan: string | null; phase: { current: number } | null };
+	othersOnPhase?: OtherSessionOnPhase[];
+}): string[] {
+	const others = result.othersOnPhase ?? [];
+	if (others.length === 0) return [];
+	const { plan, phase } = result.progress;
+	return [
+		`WARNING: another session already works on phase ${phase?.current} of plan ${plan}:`,
+		...others.map(
+			(other) =>
+				`- workspace ${other.workspaceName}, terminal ${other.terminalId}, last report ${other.updatedAt}${other.step ? `: ${other.step}` : ""}`,
+		),
+		"Do not work on this phase as well. Stop, and tell the voorman (or the user, when there is no voorman) before you go on.",
+	];
+}
+
 export default command({
 	description:
 		"Report what this terminal's session works on. Only the given fields change; another --plan starts over. An empty value clears a field",
@@ -123,11 +148,18 @@ export default command({
 				...(options.role != null ? { role: options.role } : {}),
 			}),
 		);
+		const reported = result.agentKnown
+			? "Progress reported."
+			: "Progress reported, but no agent runs in this terminal: the app shows it as history.";
+		const warning = othersOnPhaseWarning(result);
 		return {
-			data: { workspaceId, terminalId, ...result },
-			message: result.agentKnown
-				? "Progress reported."
-				: "Progress reported, but no agent runs in this terminal: the app shows it as history.",
+			data: {
+				workspaceId,
+				terminalId,
+				...result,
+				...(warning.length > 0 ? { warning: warning.join("\n") } : {}),
+			},
+			message: [reported, ...warning].join("\n"),
 		};
 	},
 });

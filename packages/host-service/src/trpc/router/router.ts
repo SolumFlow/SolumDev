@@ -19,6 +19,7 @@ import { pageWatchRouter } from "./page-watch";
 import { panesRouter } from "./panes";
 import { planMarksRouter } from "./plan-marks";
 import { planProgressRouter } from "./plan-progress";
+import { plannerRouter } from "./planner";
 import { portsRouter } from "./ports";
 import { projectRouter } from "./project";
 import { pullRequestsRouter } from "./pull-requests";
@@ -49,6 +50,7 @@ export const appRouter = router({
 	sessionStatus: sessionStatusRouter,
 	sessionProgress: sessionProgressRouter,
 	voormanBoard: voormanBoardRouter,
+	planner: plannerRouter,
 	sessionQuestions: sessionQuestionsRouter,
 	sessionActions: sessionActionsRouter,
 	planProgress: planProgressRouter,

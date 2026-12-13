@@ -52,6 +52,10 @@ export function usePlanRouteText(): (
 								message:
 									"The host has not said yet which sessions run. Wait a moment.",
 							});
+						case "session-runs":
+							return t({
+								message: `A session already runs in ${route.workspaceName}. Look there first, so two sessions do not do the same work.`,
+							});
 					}
 			}
 		},

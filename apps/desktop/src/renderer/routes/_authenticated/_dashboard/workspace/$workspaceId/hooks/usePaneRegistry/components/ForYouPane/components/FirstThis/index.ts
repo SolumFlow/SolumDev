@@ -1,1 +1,1 @@
-export { FirstThis } from "./FirstThis";
+export { FirstThis, type WaitingRowControl } from "./FirstThis";

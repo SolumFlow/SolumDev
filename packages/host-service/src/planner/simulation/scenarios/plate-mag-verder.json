@@ -1,0 +1,327 @@
+{
+	"name": "plate-mag-verder",
+	"kind": "rounds",
+	"expectation": "Files and capacity are checked again, then Plate may continue",
+	"start": "2026-12-13T14:02:00Z",
+	"config": {
+		"maxOwnTotal": 3
+	},
+	"steps": [
+		{
+			"label": "14:02, cookie banner takes the last place",
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001",
+					"snapshotId": "inbox-1402",
+					"plans": [
+						{
+							"id": "inbox",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "I1",
+									"status": "In Review",
+									"dependsOn": [],
+									"files": ["inbox/list.tsx"],
+									"pr": 503,
+									"work": "parked"
+								}
+							]
+						},
+						{
+							"id": "plate",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "P1",
+									"status": "Todo",
+									"dependsOn": ["inbox/I1"],
+									"files": ["editor/plate.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "cookiebanner",
+							"status": "Todo",
+							"phases": [
+								{
+									"id": "C1",
+									"status": "Todo",
+									"dependsOn": [],
+									"files": ["site/cookie-banner.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "agenda",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "A1",
+									"status": "In Progress",
+									"dependsOn": [],
+									"files": ["agenda/week.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "facturen",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "F1",
+									"status": "In Progress",
+									"dependsOn": [],
+									"files": ["invoices/pdf.ts"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						}
+					],
+					"sessions": [
+						{
+							"planId": "facturen",
+							"phaseId": "F1",
+							"state": "working",
+							"lastProgressAt": null,
+							"owner": "auto",
+							"alive": true
+						},
+						{
+							"planId": "agenda",
+							"phaseId": "A1",
+							"state": "working",
+							"lastProgressAt": null,
+							"owner": "auto",
+							"alive": true
+						}
+					],
+					"legacy": null
+				}
+			},
+			"expect": {
+				"reserved": ["registered sim-crm-test/cookiebanner/C1"]
+			}
+		},
+		{
+			"label": "14:25, #503 merged but every place is taken",
+			"advanceMinutes": 23,
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001",
+					"snapshotId": "inbox-1425",
+					"plans": [
+						{
+							"id": "inbox",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "I1",
+									"status": "Done",
+									"dependsOn": [],
+									"files": ["inbox/list.tsx"],
+									"pr": 503,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "plate",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "P1",
+									"status": "Todo",
+									"dependsOn": ["inbox/I1"],
+									"files": ["editor/plate.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "cookiebanner",
+							"status": "Todo",
+							"phases": [
+								{
+									"id": "C1",
+									"status": "Todo",
+									"dependsOn": [],
+									"files": ["site/cookie-banner.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "agenda",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "A1",
+									"status": "In Progress",
+									"dependsOn": [],
+									"files": ["agenda/week.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "facturen",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "F1",
+									"status": "In Progress",
+									"dependsOn": [],
+									"files": ["invoices/pdf.ts"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						}
+					],
+					"sessions": [
+						{
+							"planId": "facturen",
+							"phaseId": "F1",
+							"state": "working",
+							"lastProgressAt": null,
+							"owner": "auto",
+							"alive": true
+						},
+						{
+							"planId": "agenda",
+							"phaseId": "A1",
+							"state": "working",
+							"lastProgressAt": null,
+							"owner": "auto",
+							"alive": true
+						}
+					],
+					"legacy": null
+				}
+			},
+			"expect": {
+				"phases": {
+					"sim-crm-test/plate/P1": {
+						"decision": "wait",
+						"reason": "capacity-full"
+					}
+				},
+				"proposals": []
+			}
+		},
+		{
+			"label": "14:27, agenda is done and frees a place",
+			"advanceMinutes": 2,
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001",
+					"snapshotId": "inbox-1427",
+					"plans": [
+						{
+							"id": "inbox",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "I1",
+									"status": "Done",
+									"dependsOn": [],
+									"files": ["inbox/list.tsx"],
+									"pr": 503,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "plate",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "P1",
+									"status": "Todo",
+									"dependsOn": ["inbox/I1"],
+									"files": ["editor/plate.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "cookiebanner",
+							"status": "Todo",
+							"phases": [
+								{
+									"id": "C1",
+									"status": "Todo",
+									"dependsOn": [],
+									"files": ["site/cookie-banner.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "agenda",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "A1",
+									"status": "Done",
+									"dependsOn": [],
+									"files": ["agenda/week.tsx"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						},
+						{
+							"id": "facturen",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "F1",
+									"status": "In Progress",
+									"dependsOn": [],
+									"files": ["invoices/pdf.ts"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						}
+					],
+					"sessions": [
+						{
+							"planId": "facturen",
+							"phaseId": "F1",
+							"state": "working",
+							"lastProgressAt": null,
+							"owner": "auto",
+							"alive": true
+						}
+					],
+					"legacy": null
+				}
+			},
+			"expect": {
+				"phases": {
+					"sim-crm-test/plate/P1": {
+						"decision": "start",
+						"reason": "ready"
+					}
+				},
+				"reserved": ["registered sim-crm-test/plate/P1"],
+				"registered": 2
+			}
+		}
+	]
+}

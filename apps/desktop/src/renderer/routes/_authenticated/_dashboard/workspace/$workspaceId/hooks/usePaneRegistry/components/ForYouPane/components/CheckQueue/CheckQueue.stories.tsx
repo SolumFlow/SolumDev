@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ComponentProps } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { PullRequestActionsProvider } from "../../providers/PullRequestActionsProvider";
 import { CheckQueue } from "./CheckQueue";
 import {
 	ALLOWED_STATUS,
@@ -7,27 +9,54 @@ import {
 	EMPTY_QUEUE,
 	FULL_QUEUE,
 	ONE_GONE,
+	OPEN_PULL_REQUESTS,
+	PULL_REQUESTS_ON_ONE_CAUSE,
 	QUEUE_NOW,
+	SHARED_CAUSE,
+	VOORMAN_ROUND,
 } from "./fixtures";
+
+type AskVoorman = ComponentProps<
+	typeof PullRequestActionsProvider
+>["askVoorman"];
+const ASK_VOORMAN = fn<AskVoorman>(async () => true);
 
 const meta = {
 	component: CheckQueue,
 	decorators: [
 		(Story) => (
-			<div className="@container w-[1100px] bg-background p-5 text-[13px]">
-				<Story />
-			</div>
+			<PullRequestActionsProvider
+				sessions={[]}
+				requests={[]}
+				retests={[]}
+				round={VOORMAN_ROUND}
+				now={QUEUE_NOW}
+				voormanAlive
+				canRetestLocally={false}
+				askVoorman={ASK_VOORMAN}
+				retestInQueue={async () => true}
+				openLog={null}
+				lookOf={() => null}
+			>
+				<div className="@container w-[1100px] bg-background p-5 text-[13px]">
+					<Story />
+				</div>
+			</PullRequestActionsProvider>
 		),
 	],
 	args: {
+		pullRequests: [],
+		causes: [],
 		status: ALLOWED_STATUS,
 		reading: FULL_QUEUE,
 		readError: null,
 		now: QUEUE_NOW,
 		pending: null,
 		onAllow: fn(async () => {}),
+		onRetry: fn(),
 		onChange: fn(),
 		onOpenLog: fn(),
+		onOpenPlan: fn(),
 	},
 } satisfies Meta<typeof CheckQueue>;
 
@@ -226,5 +255,232 @@ export const WithPlanAndPhase: Story = {
 		await userEvent.click(planLink);
 		await expect(args.onOpenPlan).toHaveBeenCalledWith("Invoice export");
 		await expect(within(server).getAllByText("invoice-export")).toHaveLength(2);
+	},
+};
+
+const pullRequestRows = (canvasElement: HTMLElement) => {
+	const card = within(canvasElement)
+		.getByText(/^Open pull requests · /)
+		.closest("section");
+	if (!card) throw new Error("the card with open pull requests");
+	return [...card.querySelectorAll("li")];
+};
+
+export const OpenPullRequestsAboveTheComputers: Story = {
+	args: { pullRequests: OPEN_PULL_REQUESTS },
+	play: async ({ canvasElement, args }) => {
+		const canvas = within(canvasElement);
+		const rows = pullRequestRows(canvasElement);
+		await expect(
+			rows.map((row) => row.textContent?.match(/#(\d+)/)?.[1]),
+		).toEqual(["41", "44", "45", "36", "47", "38"]);
+		const server = canvas.getByRole("article", { name: "Build server" });
+		await expect(
+			rows[0]?.compareDocumentPosition(server) &
+				Node.DOCUMENT_POSITION_FOLLOWING,
+		).toBeTruthy();
+		for (const row of rows) {
+			await expect(
+				within(row).queryAllByRole("button", {
+					name: /^(Merge|Let it be repaired|Test again)$/,
+				}).length,
+			).toBeLessThanOrEqual(1);
+		}
+		const red = rows[0] as HTMLElement;
+		await userEvent.click(
+			within(red).getByRole("button", { name: "Let it be repaired" }),
+		);
+		await waitFor(() =>
+			expect(ASK_VOORMAN).toHaveBeenCalledWith(
+				"repair",
+				expect.objectContaining({ pr: 41 }),
+			),
+		);
+		await userEvent.click(
+			within(red).getByRole("button", { name: "Invoice export · phase 3" }),
+		);
+		await expect(args.onOpenPlan).toHaveBeenCalledWith("invoice-export");
+	},
+};
+
+export const GreenPullRequestMergesFromItsRow: Story = {
+	args: { pullRequests: OPEN_PULL_REQUESTS },
+	play: async ({ canvasElement }) => {
+		const green = pullRequestRows(canvasElement).at(-1) as HTMLElement;
+		await expect(
+			within(green).getByText("green, ready to merge"),
+		).toBeVisible();
+		await userEvent.click(within(green).getByRole("button", { name: "Merge" }));
+		await expect(within(green).getByText("Merge #38 now?")).toBeVisible();
+		await userEvent.click(within(green).getByRole("button", { name: "Merge" }));
+		await waitFor(() =>
+			expect(ASK_VOORMAN).toHaveBeenCalledWith(
+				"merge",
+				expect.objectContaining({ pr: 38 }),
+				[],
+			),
+		);
+	},
+};
+
+export const OneCauseForSeveralRedPullRequests: Story = {
+	args: { pullRequests: PULL_REQUESTS_ON_ONE_CAUSE, causes: [SHARED_CAUSE] },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByText("Red · 3 pull requests · one cause"),
+		).toBeVisible();
+		await expect(
+			canvas.getByText(
+				/The step unit fails in all of them with the same error, since/,
+			),
+		).toBeVisible();
+		await expect(canvas.getByText("Test timed out in 5000ms")).toBeVisible();
+		await expect(
+			canvas.getByText(/would do the same work 3 times/),
+		).toBeVisible();
+		const shared = pullRequestRows(canvasElement).slice(0, 3);
+		for (const row of shared) {
+			await expect(
+				within(row).getByText("Same cause, see above"),
+			).toBeVisible();
+			await expect(
+				within(row).queryByRole("button", { name: "Let it be repaired" }),
+			).toBeNull();
+		}
+		await expect(
+			canvas.getAllByRole("button", { name: "Let it be repaired" }),
+		).toHaveLength(1);
+	},
+};
+
+export const FoundCauseNobodyLooksYet: Story = {
+	args: {
+		pullRequests: PULL_REQUESTS_ON_ONE_CAUSE,
+		causes: [
+			{
+				...SHARED_CAUSE,
+				cause: "The test computer gives each test five seconds under load.",
+				diagnosis: "none",
+			},
+		],
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByText(
+				"The test computer gives each test five seconds under load.",
+			),
+		).toBeVisible();
+		await expect(
+			canvas.getByText("Nobody looks for the cause yet."),
+		).toBeVisible();
+	},
+};
+
+export const NoQueueInThisProject: Story = {
+	args: { status: { state: "none" }, reading: undefined },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByText(/This project has no check queue/),
+		).toBeVisible();
+		await expect(
+			canvas.getByText("No plan of this project has an open pull request."),
+		).toBeVisible();
+	},
+};
+
+export const PullRequestsWithoutAQueue: Story = {
+	args: {
+		status: { state: "none" },
+		reading: undefined,
+		pullRequests: OPEN_PULL_REQUESTS,
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(pullRequestRows(canvasElement)).toHaveLength(6);
+		await expect(
+			canvas.getByText(/This project has no check queue/),
+		).toBeVisible();
+	},
+};
+
+export const HostTooOld: Story = {
+	args: { status: { state: "old-host" }, reading: undefined },
+	play: async ({ canvasElement }) => {
+		await expect(
+			within(canvasElement).getByText(
+				/This host service is too old to show a check queue/,
+			),
+		).toBeVisible();
+	},
+};
+
+export const HostDidNotAnswer: Story = {
+	args: {
+		status: { state: "unreadable", message: "fetch failed" },
+		reading: undefined,
+	},
+	play: async ({ canvasElement, args }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByText(
+				/did not say whether this project has a check queue: fetch failed/,
+			),
+		).toBeVisible();
+		await userEvent.click(canvas.getByRole("button", { name: "Ask again" }));
+		await expect(args.onRetry).toHaveBeenCalled();
+	},
+};
+
+export const NoHost: Story = {
+	args: {
+		status: { state: "unreadable", message: null },
+		reading: undefined,
+	},
+	play: async ({ canvasElement }) => {
+		await expect(
+			within(canvasElement).getByText(/The host service does not answer/),
+		).toBeVisible();
+	},
+};
+
+export const LookingForTheQueue: Story = {
+	args: {
+		status: undefined,
+		reading: undefined,
+		pullRequests: OPEN_PULL_REQUESTS,
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByText("Looking for the check queue…"),
+		).toBeVisible();
+		await expect(pullRequestRows(canvasElement)).toHaveLength(6);
+	},
+};
+
+export const NarrowPullRequests: Story = {
+	args: { pullRequests: PULL_REQUESTS_ON_ONE_CAUSE, causes: [SHARED_CAUSE] },
+	decorators: [
+		(Story) => (
+			<div className="@container w-[340px] bg-background p-4 text-[13px]">
+				<Story />
+			</div>
+		),
+	],
+	play: async ({ canvasElement }) => {
+		const rows = pullRequestRows(canvasElement);
+		const card = rows[0]?.closest("section");
+		if (!card) throw new Error("the card with open pull requests");
+		const right = card.getBoundingClientRect().right;
+		for (const row of rows) {
+			for (const part of row.querySelectorAll("span, button")) {
+				await expect(part.getBoundingClientRect().right).toBeLessThanOrEqual(
+					right + 0.5,
+				);
+			}
+		}
 	},
 };

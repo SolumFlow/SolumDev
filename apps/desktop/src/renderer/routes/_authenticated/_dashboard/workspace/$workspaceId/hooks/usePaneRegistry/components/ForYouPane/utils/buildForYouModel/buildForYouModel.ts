@@ -104,6 +104,8 @@ export interface ModelPhase {
 	title: string;
 	state: PhaseState;
 	sessionName: string | null;
+	/** The session's agent works now. A session that only named the phase in its status file does not count. */
+	sessionWorking: boolean;
 	/** The one status every view shows for this phase. */
 	status: PhaseStatus;
 }
@@ -117,7 +119,7 @@ export interface ModelPlan<A extends ActionInput, Q extends QuestionSetInput> {
 	openActions: A[];
 	closedActions: A[];
 	questionSets: Q[];
-	/** Ready actions plus open questions. */
+	/** Ready actions plus sessions that ask: the rows the user can act on now. */
 	waitingCount: number;
 	/** Oldest open thing for the user, else the plan's last update. Waiting plans list oldest first, the others newest first. */
 	quietSince: number | null;
@@ -148,11 +150,15 @@ export interface ForYouModel<
 	plans: ModelPlan<A, Q>[];
 	looseActions: A[];
 	looseQuestionSets: Q[];
+	/** The length of `first`: the one number every view shows. */
 	waitingCount: number;
 	/** Things that take ten minutes or less; a question counts as one click. */
 	quickCount: number;
 	waitingPlanCount: number;
+	/** Every thing the user can act on now, the one that frees the most work first. */
 	first: FirstThing<A, Q>[];
+	/** Open actions that wait for something else first; they count in no number. */
+	later: FirstThing<A, Q>[];
 }
 
 export const FINISHED_STATUSES: ReadonlySet<string> = new Set([
@@ -161,6 +167,7 @@ export const FINISHED_STATUSES: ReadonlySet<string> = new Set([
 	"done",
 ]);
 const RUNNING = new Set(["in-progress", "in-review"]);
+const NO_ONE_WORKS: ReadonlySet<string> = new Set();
 const QUICK_MINUTES = 10;
 
 /** `in_progress`, `In-Progress` and `complete` read as the statuses they mean. */
@@ -198,7 +205,11 @@ export function buildForYouModel<
 	actions: A[],
 	questionSets: Q[],
 	checks: CheckEvidence = NO_CHECK_EVIDENCE,
+	workingWorkspaceIds: ReadonlySet<string> = NO_ONE_WORKS,
 ): ForYouModel<A, Q> {
+	const worksOn = (phase: PlanInput["phases"][number]) =>
+		phase.session !== undefined &&
+		workingWorkspaceIds.has(phase.session.workspaceId);
 	const planByKey = new Map(plans.map((plan) => [plan.key, plan]));
 	const planByWorkspace = new Map<string, PlanInput>();
 	for (const plan of plans) {
@@ -224,6 +235,7 @@ export function buildForYouModel<
 	const looseActions: A[] = [];
 	const looseQuestionSets: Q[] = [];
 	const first: FirstThing<A, Q>[] = [];
+	const later: FirstThing<A, Q>[] = [];
 
 	const models = plans.map((plan): ModelPlan<A, Q> => {
 		const own = actions.filter((action) => planOfAction(action) === plan);
@@ -257,6 +269,7 @@ export function buildForYouModel<
 					fileStatus: normalizePlanStatus(phase.status),
 					dependencies: phase.dependencies ?? [],
 					sessionName: phase.session?.name ?? null,
+					sessionWorking: worksOn(phase),
 					questionCount: sets
 						.filter((set) => asksPhase(set, phase))
 						.reduce((sum, set) => sum + set.questions.length, 0),
@@ -290,6 +303,7 @@ export function buildForYouModel<
 				title: phase.title,
 				state: phaseState(phase, status, blockedBy, asking),
 				sessionName: phase.session?.name ?? null,
+				sessionWorking: worksOn(phase),
 				status,
 			};
 		});
@@ -306,8 +320,7 @@ export function buildForYouModel<
 			openActions,
 			closedActions,
 			questionSets: sets,
-			waitingCount:
-				ready.length + sets.reduce((sum, set) => sum + set.questions.length, 0),
+			waitingCount: ready.length + sets.length,
 			quietSince:
 				since.length > 0
 					? Math.min(...since)
@@ -321,8 +334,7 @@ export function buildForYouModel<
 		if (action.status !== "open") continue;
 		const plan = planOfAction(action);
 		if (!plan) looseActions.push(action);
-		if (!action.ready) continue;
-		first.push({
+		(action.ready ? first : later).push({
 			kind: "action",
 			action,
 			id: action.id,
@@ -371,7 +383,7 @@ export function buildForYouModel<
 		plans: sorted,
 		looseActions,
 		looseQuestionSets,
-		waitingCount: readyActions.length + questionCount,
+		waitingCount: first.length,
 		quickCount:
 			readyActions.filter(
 				(action) =>
@@ -381,5 +393,6 @@ export function buildForYouModel<
 			).length + questionCount,
 		waitingPlanCount: models.filter((model) => model.waitingCount > 0).length,
 		first: rankFirstThings(first),
+		later: rankFirstThings(later),
 	};
 }

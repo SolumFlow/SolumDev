@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button } from "@superset/ui/button";
 import { expect, fn, userEvent, within } from "storybook/test";
 import {
 	CALENDAR_PLAN,
@@ -20,11 +19,17 @@ import {
 	type ForYouModel,
 } from "../../utils/buildForYouModel";
 import { planStatus } from "../../utils/planStatus";
+import { ActionRow } from "../ActionRow";
 import { CheckQueue } from "../CheckQueue";
 import { ALLOWED_STATUS, FULL_QUEUE, QUEUE_NOW } from "../CheckQueue/fixtures";
+import {
+	HOST_PROJECT,
+	NOOP_PLANNER_CONTROLS,
+	READ_ONLY_BOARD,
+	SILENT_BOARD,
+} from "../PlannerTab/fixtures";
 import type { PlanTableEntry } from "../PlanTable";
 import { QuestionRow } from "../QuestionRow";
-import { WaitingRow } from "../WaitingRow";
 import { ForYouView } from "./ForYouView";
 
 const MODEL = buildForYouModel(
@@ -45,6 +50,25 @@ function entriesOf(
 	}));
 }
 
+const CHECKS_WITHOUT_QUEUE = {
+	count: null,
+	content: (
+		<CheckQueue
+			pullRequests={[]}
+			causes={[]}
+			status={{ state: "none" }}
+			reading={undefined}
+			readError={null}
+			now={QUEUE_NOW}
+			pending={null}
+			onAllow={async () => {}}
+			onRetry={() => {}}
+			onChange={() => {}}
+			onOpenLog={() => {}}
+		/>
+	),
+};
+
 const meta = {
 	component: ForYouView,
 	decorators: [
@@ -56,6 +80,11 @@ const meta = {
 	],
 	args: {
 		projectName: "Billing app",
+		projectId: HOST_PROJECT,
+		planner: {
+			board: { kind: "ready", data: READ_ONLY_BOARD },
+			controls: NOOP_PLANNER_CONTROLS,
+		},
 		model: MODEL,
 		planEntries: entriesOf(MODEL, [NOTES_PLAN.key]),
 		commands: NOOP_PLAN_COMMANDS,
@@ -68,24 +97,34 @@ const meta = {
 			SESSION_ROWS.map((row) => [row.workspaceId, row.name]),
 		),
 		state: {},
+		checks: CHECKS_WITHOUT_QUEUE,
 		onStateChange: fn(),
-		defaultView: "plans",
+		defaultView: "planner",
 		onOpenPlan: fn(),
 		actions: NOOP_SESSION_ACTIONS,
-		renderAction: (action, meta) => (
-			<WaitingRow
-				title={action.title}
-				why={action.why}
+		renderAction: (action, meta, row) => (
+			<ActionRow
+				action={action}
 				meta={meta}
-				side={<Button size="xs">Done</Button>}
+				chip={row.chip}
+				open={row.open}
+				onToggle={row.onToggle}
+				busy={false}
+				onDone={() => {}}
+				onCancel={() => {}}
+				onReadyNow={() => {}}
+				onOpenSource={() => {}}
 			/>
 		),
-		renderQuestions: (set, meta) => (
+		renderQuestions: (set, meta, row) => (
 			<QuestionRow
 				set={set}
 				sessionName="calendar-sync"
 				failed={false}
 				meta={meta}
+				chip={row.chip}
+				open={row.open}
+				onToggle={row.onToggle}
 				onSend={() => {}}
 			/>
 		),
@@ -100,7 +139,41 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Planner: Story = {
+	play: async ({ canvasElement, args }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.getByRole("tab", { name: /Planner/ })).toHaveAttribute(
+			"aria-selected",
+			"true",
+		);
+		await expect(canvas.getByText("Running now · 0")).toBeVisible();
+		await expect(canvas.getByText("Next · 3")).toBeVisible();
+		await expect(canvas.getByText(/1 phase can start\./)).toBeVisible();
+		await expect(canvas.queryByRole("img", { name: /wrong/ })).toBeNull();
+		await userEvent.click(canvas.getByRole("tab", { name: /Plans/ }));
+		await expect(args.onStateChange).toHaveBeenCalledWith({ view: "plans" });
+	},
+};
+
+export const PlannerStandsStill: Story = {
+	args: {
+		planner: {
+			board: { kind: "ready", data: SILENT_BOARD },
+			controls: NOOP_PLANNER_CONTROLS,
+		},
+	},
+	play: async ({ canvasElement }) => {
+		const tab = within(canvasElement).getByRole("tab", { name: /Planner/ });
+		await expect(
+			within(tab).getByRole("img", {
+				name: "something is wrong with the planner",
+			}),
+		).toBeVisible();
+	},
+};
+
 export const Plans: Story = {
+	args: { state: { view: "plans" } },
 	play: async ({ canvasElement, args }) => {
 		const canvas = within(canvasElement);
 		const question = CALENDAR_QUESTIONS.questions[0]?.question ?? "";
@@ -163,12 +236,15 @@ const CHECKS = {
 	count: 6,
 	content: (
 		<CheckQueue
+			pullRequests={[]}
+			causes={[]}
 			status={ALLOWED_STATUS}
 			reading={FULL_QUEUE}
 			readError={null}
 			now={QUEUE_NOW}
 			pending={null}
 			onAllow={async () => {}}
+			onRetry={() => {}}
 			onChange={() => {}}
 			onOpenLog={() => {}}
 		/>
@@ -215,11 +291,13 @@ export const ChecksTabWithoutQueue: Story = {
 	args: { state: { view: "checks" } },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await expect(canvas.queryByRole("tab", { name: /Checks/ })).toBeNull();
-		await expect(canvas.getByRole("tab", { name: /Plans/ })).toHaveAttribute(
+		await expect(canvas.getByRole("tab", { name: /Checks/ })).toHaveAttribute(
 			"aria-selected",
 			"true",
 		);
+		await expect(
+			canvas.getByText(/This project has no check queue/),
+		).toBeVisible();
 	},
 };
 
@@ -233,6 +311,19 @@ export const UnknownSavedView: Story = {
 	play: async ({ canvasElement }) => {
 		await expect(
 			within(canvasElement).getByRole("tab", { name: /Sessions/ }),
+		).toHaveAttribute("aria-selected", "true");
+	},
+};
+
+export const UnknownSavedViewOpensTheFirstTab: Story = {
+	args: {
+		state: { view: "a-view-from-a-newer-build" } as unknown as {
+			view: "plans";
+		},
+	},
+	play: async ({ canvasElement }) => {
+		await expect(
+			within(canvasElement).getByRole("tab", { name: /Planner/ }),
 		).toHaveAttribute("aria-selected", "true");
 	},
 };
@@ -259,7 +350,7 @@ export const ReportTabWithoutReport: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.queryByRole("tab", { name: /Report/ })).toBeNull();
-		await expect(canvas.getByRole("tab", { name: /Plans/ })).toHaveAttribute(
+		await expect(canvas.getByRole("tab", { name: /Planner/ })).toHaveAttribute(
 			"aria-selected",
 			"true",
 		);

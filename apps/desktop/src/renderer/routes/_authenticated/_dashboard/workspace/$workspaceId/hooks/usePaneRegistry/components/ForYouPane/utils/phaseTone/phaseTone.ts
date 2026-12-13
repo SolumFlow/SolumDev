@@ -1,6 +1,9 @@
 import type { ModelPhase } from "../buildForYouModel";
 
-/** One colour per phase: orange is your task, yellow only a confirmed working agent. */
+/**
+ * One colour per phase: orange is your task, yellow only an agent that works
+ * now. A phase whose session stands still is idle, not working.
+ */
 export type PhaseTone =
 	| "done"
 	| "you"
@@ -8,9 +11,10 @@ export type PhaseTone =
 	| "working"
 	| "check"
 	| "merge"
+	| "idle"
 	| "quiet";
 
-export function phaseTone(phase: ModelPhase, working: boolean): PhaseTone {
+export function phaseTone(phase: ModelPhase): PhaseTone {
 	const { status } = phase;
 	if (status.progress === "done" || status.progress === "cancelled")
 		return "done";
@@ -22,11 +26,12 @@ export function phaseTone(phase: ModelPhase, working: boolean): PhaseTone {
 		prs.some((pr) => pr.checks === "failed" || pr.stage === "changes-requested")
 	)
 		return "failed";
-	if (working) return "working";
+	if (phase.sessionWorking) return "working";
 	if (
 		prs.some((pr) => ["running", "queued", "outstanding"].includes(pr.checks))
 	)
 		return "check";
 	if (status.progress === "ready-to-merge") return "merge";
+	if (phase.sessionName !== null) return "idle";
 	return "quiet";
 }

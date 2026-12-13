@@ -239,6 +239,16 @@ Three traps worth knowing before you touch catalogs:
   Mock that module with a Proxy, never a spread — `i18n` is a class instance and a spread
   drops `load`/`activate`.
 
+## New UI starts with a mock-up
+
+Before you build UI that does not exist yet (a screen, pane, board, form or new component), make a
+mock-up first and get the user's approval. Build the real thing only after that, even when a plan is
+already approved: a plan says what comes, the mock-up shows how it looks and what the user does with
+it. A mock-up is one self-contained HTML page in the app's style, with realistic example data, the
+states that matter (normal, empty, error, warning) and, where it helps, two variants side by side.
+Keep its source in `plans/local/` and show it as an org page (`superset pages publish`). A small change
+to existing UI (a label, a colour, one field or button) needs no mock-up.
+
 ## Animations
 
 A looping or scroll-driven animation may only change `transform`, `opacity`, `translate`, `rotate`, `scale` or `filter`. No unused keyframes, no stylesheet with keyframes that nothing imports, no indicator built from many separately animated elements, no looping animation on an `<svg>` or icon element (Chromium cannot composite its transform; wrap it, e.g. `SpinningIcon`), no `setInterval` under 1000 ms that sets React state.

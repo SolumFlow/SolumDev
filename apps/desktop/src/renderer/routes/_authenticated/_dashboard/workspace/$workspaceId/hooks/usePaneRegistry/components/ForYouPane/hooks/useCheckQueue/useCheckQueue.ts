@@ -10,7 +10,12 @@ import { useCollections } from "renderer/routes/_authenticated/providers/Collect
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { runPaneLayoutOp } from "renderer/routes/_authenticated/utils/runPaneLayoutOp";
 import { keepWithinProject } from "../../utils/keepWithinProject";
-import type { CheckQueueStatus, PendingChange } from "./types";
+import type { PendingChange } from "./types";
+import {
+	isOldHost,
+	queueStatusOf,
+	statusOrOldHost,
+} from "./utils/queueStatusOf";
 
 /** How often the open Checks tab reads the queue; chosen after measuring one read. */
 export const CHECK_QUEUE_REFRESH_MS = 5_000;
@@ -18,18 +23,12 @@ export const CHECK_QUEUE_REFRESH_MS = 5_000;
 const WARNINGS_REFRESH_MS = 60_000;
 const STATUS_REFRESH_MS = 60_000;
 
-const NO_QUEUE: CheckQueueStatus = { state: "none" };
-
 /** The cache key of the queue's full read; plan views read the same answer. */
 export function checkQueueReadKey(
 	hostUrl: string | null | undefined,
 	projectId: string | null,
 ) {
 	return ["check-queue", "read", hostUrl, projectId] as const;
-}
-
-function isOldHost(error: unknown): boolean {
-	return /No procedure found/.test(String(error));
 }
 
 /**
@@ -63,14 +62,10 @@ export function useCheckQueue(
 	const status = useQuery({
 		queryKey: statusKey,
 		enabled,
-		queryFn: async () => {
-			try {
-				return await client().status.query({ projectId: projectId ?? "" });
-			} catch (error) {
-				if (isOldHost(error)) return NO_QUEUE;
-				throw error;
-			}
-		},
+		queryFn: () =>
+			statusOrOldHost(() =>
+				client().status.query({ projectId: projectId ?? "" }),
+			),
 		refetchInterval: STATUS_REFRESH_MS,
 		placeholderData: keepWithinProject(projectId),
 	});
@@ -199,9 +194,22 @@ export function useCheckQueue(
 		[client, projectId, queryClient, readKey, t],
 	);
 
+	const refetchStatus = status.refetch;
+	const retryStatus = useCallback(() => void refetchStatus(), [refetchStatus]);
+	const view = useMemo(
+		() =>
+			queueStatusOf({
+				hasHost: !!activeHostUrl,
+				answer: status.data,
+				failure: status.isError ? errorMessage(status.error) : null,
+			}),
+		[activeHostUrl, status.data, status.isError, status.error],
+	);
+
 	return useMemo(
 		() => ({
-			status: status.data ?? (status.isError ? NO_QUEUE : undefined),
+			status: view,
+			retryStatus,
 			reading: reading.data,
 			readError: reading.error ? errorMessage(reading.error) : null,
 			warnings: warnings.data?.warnings ?? [],
@@ -213,8 +221,8 @@ export function useCheckQueue(
 			retest,
 		}),
 		[
-			status.data,
-			status.isError,
+			view,
+			retryStatus,
 			reading.data,
 			reading.error,
 			warnings.data,

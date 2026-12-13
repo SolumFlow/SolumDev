@@ -1,5 +1,6 @@
 export {
 	focusQuestionCard,
+	QUESTION_CARD_FOCUS_EVENT,
 	QuestionCard,
 	questionCardId,
 } from "./QuestionCard";

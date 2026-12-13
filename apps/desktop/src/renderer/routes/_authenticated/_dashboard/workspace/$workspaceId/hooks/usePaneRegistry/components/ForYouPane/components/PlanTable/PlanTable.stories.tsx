@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, within } from "storybook/test";
 import {
 	CALENDAR_PLAN,
 	CALENDAR_QUESTIONS,
@@ -14,6 +14,7 @@ import {
 	SEARCH_PLAN,
 	SESSION_ROWS,
 } from "../../fixtures";
+import type { PlanCommands } from "../../hooks/usePlanCommands";
 import { buildForYouModel } from "../../utils/buildForYouModel";
 import { planStatus } from "../../utils/planStatus";
 import { PlanTable } from "./PlanTable";
@@ -106,18 +107,90 @@ const ENTRIES: PlanTableEntry[] = MODEL.plans.map((plan) => ({
 	status: planStatus(plan, ROWS, MARKED.has(plan.plan.key), NOW),
 }));
 
+const DAY = 24 * 60 * 60_000;
+
+const MANY_TITLES = [
+	"Reminder mails for open invoices",
+	"Shared calendars per team",
+	"Search across notes and mails",
+	"Import contacts from a spreadsheet",
+	"Price lists per customer",
+	"Quote templates with fixed blocks",
+	"Time sheets per project",
+	"A public page per event",
+	"Cookie notice with four choices",
+	"Sign-in with a code by mail",
+	"Archive for closed projects",
+	"Labels on tickets",
+];
+
+/** 57 plans in the shape of a real project: a few move, most had no word for days. */
+const MANY_ENTRIES: PlanTableEntry[] = Array.from(
+	{ length: 57 },
+	(_, index) => {
+		const base = QUIET_PLANS[index % QUIET_PLANS.length];
+		if (!base) throw new Error("The fixtures have no quiet plan");
+		const title = `${MANY_TITLES[index % MANY_TITLES.length]} ${Math.floor(index / MANY_TITLES.length) + 1}`;
+		const [plan] = buildForYouModel(
+			[{ ...base, key: `many-${index}`, title }],
+			[],
+			[],
+		).plans;
+		if (!plan) throw new Error("The model lost a plan");
+		const kind =
+			index < 2
+				? ("running" as const)
+				: index < 6
+					? ("paused" as const)
+					: index < 39
+						? ("stuck" as const)
+						: ("done" as const);
+		const updatedAt =
+			kind === "running"
+				? NOW - 60_000
+				: kind === "paused"
+					? NOW - (index + 2) * 60 * 60_000
+					: NOW - (index - 3) * DAY;
+		return {
+			model: plan,
+			marked: false,
+			status: {
+				kind,
+				rows: [],
+				updatedAt,
+				next:
+					kind === "paused" || kind === "stuck"
+						? {
+								kind: "quiet" as const,
+								since: updatedAt,
+								reason:
+									index % 2 === 0
+										? ("no-workspace" as const)
+										: ("no-session" as const),
+								step: null,
+							}
+						: null,
+			},
+		};
+	},
+);
+
+const PRESS = fn<PlanCommands["press"]>(async () => true);
+
 function StatefulTable({
 	grouping,
+	entries = ENTRIES,
 }: {
 	grouping: "status" | "where" | "none";
+	entries?: PlanTableEntry[];
 }) {
 	return (
 		<PlanTable
-			entries={ENTRIES}
+			entries={entries}
 			sort={undefined}
 			grouping={grouping}
 			now={NOW}
-			commands={NOOP_PLAN_COMMANDS}
+			commands={{ ...NOOP_PLAN_COMMANDS, press: PRESS }}
 			onOpenPlan={() => {}}
 		/>
 	);
@@ -138,32 +211,79 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const EveryStatus: Story = {
+/** The groups say whose turn it is; plans without word for days and finished plans start closed. */
+export const GroupedByWhoseTurnItIs: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		for (const label of [
-			"Waiting on you",
-			"Check",
-			"Running",
-			"Stalled",
-			"Done, not cleaned up",
-			"Not started",
-		]) {
+		for (const label of ["Waiting on you", "Check", "Running"]) {
 			await expect(
 				canvas.getAllByText(label, { exact: true }).length,
 			).toBeGreaterThan(0);
 		}
+		await expect(canvas.getByText(/^Your turn/)).toBeVisible();
+		await expect(canvas.getByText(/^Moving/)).toBeVisible();
 		await expect(canvas.queryByText(NOTES_PLAN.title)).toBeNull();
-		await userEvent.click(canvas.getByRole("button", { name: /^Done · 1/ }));
+		await expect(canvas.queryByText(STUCK_PLAN.title)).toBeNull();
+		await userEvent.click(canvas.getByRole("button", { name: /^Done · / }));
 		await expect(canvas.getByText(NOTES_PLAN.title)).toBeVisible();
+		await expect(
+			canvas.getAllByText("Done, not cleaned up").length,
+		).toBeGreaterThan(0);
+	},
+};
+
+/** A plan that stands still starts from its row; the menu keeps the rest. */
+export const SilentPlansOpenWithTheirButton: Story = {
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const toggle = canvas.getByRole("button", { name: /^Silent for days · / });
+		await expect(toggle).toHaveAttribute("aria-expanded", "false");
+		await userEvent.click(toggle);
+		await expect(toggle).toHaveAttribute("aria-expanded", "true");
+		await expect(
+			canvas.getByText(/^Nothing happened to these plans/),
+		).toBeVisible();
+		const [button] = canvas.getAllByRole("button", { name: "Continue" });
+		if (!button) throw new Error("no Continue button on a silent plan");
+		PRESS.mockClear();
+		await userEvent.click(button);
+		await expect(PRESS).toHaveBeenCalledTimes(1);
+		await expect(PRESS.mock.calls[0]?.[0]).toBe("continue");
+	},
+};
+
+/** The first screen of a project with 57 plans holds only what moves and what stands still for a short time. */
+export const FiftySevenPlans: Story = {
+	args: { entries: MANY_ENTRIES },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.getByText(/^Moving/)).toHaveTextContent("· 2");
+		await expect(
+			canvas.getByRole("button", { name: /^Silent for days · 33/ }),
+		).toBeVisible();
+		await expect(
+			canvas.getByRole("button", { name: /^Done · 18/ }),
+		).toBeVisible();
+		await expect(
+			canvasElement.querySelectorAll('[class*="group/row"]').length,
+		).toBe(6);
 	},
 };
 
 const rowOf = (element: Element) => element.closest('[class*="group/row"]');
 
+async function openClosedGroups(canvasElement: HTMLElement) {
+	for (const toggle of canvasElement.querySelectorAll(
+		'button[aria-expanded="false"]',
+	)) {
+		await userEvent.click(toggle);
+	}
+}
+
 /** A long plan name wraps to two lines and stays inside its row. */
 export const LongPlanName: Story = {
 	play: async ({ canvasElement }) => {
+		await openClosedGroups(canvasElement);
 		const title = within(canvasElement).getByTitle(LONG_TITLE);
 		const row = rowOf(title);
 		if (!row) throw new Error("no row for the long plan");
@@ -178,6 +298,7 @@ export const LongPlanName: Story = {
 export const StatusStaysInItsCell: Story = {
 	globals: { locale: "id" },
 	play: async ({ canvasElement }) => {
+		await openClosedGroups(canvasElement);
 		const labels = within(canvasElement).getAllByText(
 			"Selesai, belum dibersihkan",
 		);

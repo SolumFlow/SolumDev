@@ -103,6 +103,44 @@ describe("buildForYouModel", () => {
 		expect(model.plans[0]?.phases[1]?.sessionName).toBe("estimate");
 	});
 
+	test("a phase works only when its session's agent works now", () => {
+		const plans = [
+			plan("a", ["in-progress", "in-progress"], {
+				phases: [
+					{
+						n: 1,
+						title: "One",
+						status: "in-progress",
+						session: { workspaceId: "ws-busy", name: "import" },
+					},
+					{
+						n: 2,
+						title: "Two",
+						status: "in-progress",
+						session: { workspaceId: "ws-still", name: "export" },
+					},
+				],
+			}),
+		];
+		const model = buildForYouModel(
+			plans,
+			[],
+			[],
+			undefined,
+			new Set(["ws-busy"]),
+		);
+		const [busy, still] = model.plans[0]?.phases ?? [];
+		expect(busy?.sessionWorking).toBe(true);
+		expect(still?.sessionWorking).toBe(false);
+		expect(still?.status.next).toMatchObject({
+			owner: "session",
+			signal: { kind: "session", name: "export", working: false },
+		});
+		expect(
+			buildForYouModel(plans, [], []).plans[0]?.phases[0]?.sessionWorking,
+		).toBe(false);
+	});
+
 	test("puts a session's questions under its plan and phase", () => {
 		const model = buildForYouModel(
 			[
@@ -126,6 +164,42 @@ describe("buildForYouModel", () => {
 		expect(model.plans[0]?.phases[1]?.state).toBe("you");
 		expect(model.looseQuestionSets.map((set) => set.id)).toEqual(["q-2"]);
 		expect(model.waitingCount).toBe(2);
+	});
+
+	test("one number for what waits: each ready action and each asking session once", () => {
+		const fourQuestions: QuestionSetInput = {
+			id: "q-four",
+			workspaceId: "ws-a",
+			askedAt: 50,
+			questions: [{}, {}, {}, {}],
+		};
+		const model = buildForYouModel(
+			[
+				plan("a", ["in-progress"], {
+					sessions: [{ workspaceId: "ws-a", name: "feature" }],
+				}),
+			],
+			[
+				action("now", { plan: "a" }),
+				action("loose-now", { plan: "missing" }),
+				action("after-release", { plan: "a", ready: false, waitsFor: "x" }),
+				action("loose-later", { ready: false, waitsFor: "y" }),
+				action("closed", { plan: "a", status: "done" }),
+			],
+			[fourQuestions, question("q-one", "ws-elsewhere")],
+		);
+		expect(model.first.map((thing) => thing.id).sort()).toEqual([
+			"loose-now",
+			"now",
+			"q-four",
+			"q-one",
+		]);
+		expect(model.waitingCount).toBe(model.first.length);
+		expect(model.plans[0]?.waitingCount).toBe(2);
+		expect(model.later.map((thing) => thing.id).sort()).toEqual([
+			"after-release",
+			"loose-later",
+		]);
 	});
 
 	test("an action for an unknown plan is loose, and waiting plans come first", () => {

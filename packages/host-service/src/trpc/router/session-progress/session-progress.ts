@@ -8,6 +8,7 @@ import { protectedProcedure, router } from "../../index";
 import { forgetPlanProgress } from "../plan-progress/plan-progress";
 import { resolveCommonGitDir } from "../session-actions/resolve-common-git-dir";
 import { resolveGitDir } from "../session-status/read-status-files";
+import { findOtherSessionsOnPhase } from "./other-sessions-on-phase";
 import { planLinksPath, recordPlanLink } from "./plan-links-file";
 import {
 	mergeProgress,
@@ -148,6 +149,20 @@ export const sessionProgressRouter = router({
 				) {
 					plansChanged(ctx, workspaceId);
 				}
+				const claimsPhase =
+					update.plan !== undefined || update.phase !== undefined;
+				const othersOnPhase =
+					claimsPhase && next.plan && next.phase
+						? await findOtherSessionsOnPhase(ctx, {
+								workspaceId,
+								terminalId,
+								plan: next.plan,
+								phase: next.phase.current,
+							}).catch((error) => {
+								console.warn("[session-progress] claims not read", error);
+								return [];
+							})
+						: [];
 				const pr = next.ref?.kind === "pr" ? Number(next.ref.id) : Number.NaN;
 				if (next.plan && next.phase && Number.isInteger(pr) && pr > 0) {
 					// The report is saved; a link that fails is tried again by the next report.
@@ -162,7 +177,11 @@ export const sessionProgressRouter = router({
 							console.warn("[session-progress] PR link not saved", error);
 						});
 				}
-				return { progress: next, agentKnown: next.agent !== null };
+				return {
+					progress: next,
+					agentKnown: next.agent !== null,
+					othersOnPhase,
+				};
 			});
 		}),
 

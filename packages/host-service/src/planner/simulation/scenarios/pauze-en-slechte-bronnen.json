@@ -1,0 +1,126 @@
+{
+	"name": "pauze-en-slechte-bronnen",
+	"kind": "rounds",
+	"expectation": "Pause, stale measurement, wrong schema, a failed source and a measurement in the future: no unfounded start; monitoring and the reason stay visible",
+	"start": "2026-12-13T14:00:00Z",
+	"steps": [
+		{
+			"label": "new starts paused, every source still good",
+			"commands": [
+				{
+					"kind": "new-starts-pause"
+				},
+				{
+					"kind": "plan-pause",
+					"planKey": "sim-paused/P"
+				}
+			],
+			"projects": {
+				"sim-paused": {
+					"$base": "demo-001"
+				},
+				"sim-stale": {
+					"$base": "demo-001"
+				},
+				"sim-schema": {
+					"$base": "demo-001"
+				},
+				"sim-source": {
+					"$base": "demo-001"
+				},
+				"sim-future": {
+					"$base": "demo-001"
+				}
+			},
+			"expect": {
+				"proposals": [],
+				"phases": {
+					"sim-stale/P/F3": {
+						"decision": "wait",
+						"reason": "new-starts-paused",
+						"wouldBe": "start"
+					},
+					"sim-paused/P/F3": {
+						"reason": "plan-paused"
+					}
+				}
+			}
+		},
+		{
+			"label": "new starts resume while the sources go bad",
+			"advanceMinutes": 2,
+			"commands": [
+				{
+					"kind": "new-starts-resume"
+				}
+			],
+			"projects": {
+				"sim-stale": {
+					"$base": "demo-001",
+					"measuredAt": "2026-12-13T13:00:00Z",
+					"pullRequests": [
+						{
+							"number": 207,
+							"headSha": "7777777777777777777777777777777777777777",
+							"testedBaseSha": null,
+							"runId": null,
+							"attempt": null,
+							"state": "waiting-server-queue",
+							"stateSince": "2026-12-13T11:00:00Z"
+						}
+					]
+				},
+				"sim-schema": {
+					"$base": "demo-001",
+					"version": 9
+				},
+				"sim-source": {
+					"$base": "demo-001",
+					"sources": {
+						"plan": "ok",
+						"linear": "ok",
+						"git": "failed",
+						"sessions": "ok"
+					}
+				},
+				"sim-future": {
+					"$base": "demo-001",
+					"measuredAt": "2026-12-13T14:15:00Z"
+				}
+			},
+			"expect": {
+				"proposals": [],
+				"registered": 0,
+				"notifications": {
+					"check-stuck": 1
+				},
+				"phases": {
+					"sim-paused/P/F3": {
+						"decision": "wait",
+						"reason": "plan-paused",
+						"wouldBe": "start"
+					},
+					"sim-stale/P/F3": {
+						"decision": "wait",
+						"reason": "stale-measurement"
+					},
+					"sim-schema/P/F3": {
+						"decision": "wait",
+						"reason": "source-missing"
+					},
+					"sim-source/P/F3": {
+						"decision": "wait",
+						"reason": "source-missing"
+					},
+					"sim-future/P/F3": {
+						"decision": "wait",
+						"reason": "source-missing"
+					},
+					"sim-stale/P/F2": {
+						"reason": "stale-measurement"
+					}
+				}
+			}
+		}
+	]
+}

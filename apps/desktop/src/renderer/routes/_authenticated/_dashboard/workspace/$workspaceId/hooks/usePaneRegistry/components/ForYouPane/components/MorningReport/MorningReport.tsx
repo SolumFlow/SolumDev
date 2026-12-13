@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { formatDateTime } from "@superset/i18n/format";
+import { Button } from "@superset/ui/button";
 import {
 	Select,
 	SelectContent,
@@ -8,68 +9,39 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@superset/ui/select";
-import { toast } from "@superset/ui/sonner";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SessionTabChip } from "../../../SessionsPane/components/SessionTabChip";
 import { useTabAppearances } from "../../../SessionsPane/hooks/useTabAppearances";
 import type { SessionReport } from "../../hooks/useSessionReports";
-import type { ModelPhase } from "../../utils/buildForYouModel";
-import type { PlanStatusKind } from "../../utils/planStatus";
 import { ForYouCard } from "../ForYouCard";
+import { HelpTip } from "../HelpTip";
+import { MoreText } from "./components/MoreText";
 import { ReportActionBar } from "./components/ReportActionBar";
+import { ReportChecksSummary } from "./components/ReportChecksSummary";
 import { ReportDecisions } from "./components/ReportDecisions";
-import { ReportFacts } from "./components/ReportFacts";
-import { ReportMerged } from "./components/ReportMerged";
-import { ReportPlans } from "./components/ReportPlans";
-import {
-	type ReportPullRequest,
-	ReportPullRequests,
-} from "./components/ReportPullRequests";
+import { ReportFacts, type ReportPullRequest } from "./components/ReportFacts";
+import { ReportNightLog } from "./components/ReportNightLog";
 import { ReportReplyBox } from "./components/ReportReplyBox";
-import { ReportWaiting } from "./components/ReportWaiting";
-import { type ReportLineModel, reportLines } from "./utils/reportLines";
+import { checkSummary } from "./utils/checkSummary";
+import { headAndBody } from "./utils/headAndBody";
+import { type ReportAbout, reportLines } from "./utils/reportLines";
 
 export type { ReportPullRequest };
 
-export interface ReportWaitingItem {
-	id: string;
-	text: string;
-	context: string | null;
-	/** What the action says is needed; absent for a question. */
-	needed?: string | null;
-	/** What happens once it is done. */
-	after?: string | null;
-}
-
-export interface ReportPlan {
-	key: string;
-	title: string;
-	kind: PlanStatusKind;
-	/** One block per phase; absent shows the plan without them. */
-	phases?: Pick<ModelPhase, "n" | "state" | "title">[];
-}
-
-/** Plans that show their status now: the ones the report names, and the ones that move or wait. */
-const LIVE_KINDS: ReadonlySet<PlanStatusKind> = new Set([
-	"you",
-	"check",
-	"running",
-]);
-
 export interface MorningReportProps {
 	reports: SessionReport[];
-	waiting: ReportWaitingItem[];
-	plans: ReportPlan[];
-	/** Open PRs of the project's plans, each with where it stands. */
+	/** How many questions and actions wait on the user; they show at the top of For you. */
+	waitingCount: number;
+	/** Open PRs of the project's plans, each with where it stands now. */
 	pullRequests?: ReportPullRequest[];
-	/** Red PRs that no session repairs yet; one click asks the voorman for each. */
-	toRepair?: { count: number; onRepair: () => Promise<void> };
 	/** Green PRs the voorman would merge; one click, after a confirmation, asks him to merge them in this order. */
 	/** `onMerge` gets the PRs the person confirmed, in the order shown. */
 	toMerge?: {
 		numbers: number[];
 		onMerge: (numbers: number[]) => Promise<void>;
 	};
+	/** When the voorman's next round is, if he said so. */
+	nextRoundAt?: number | null;
 	onShowWaiting: () => void;
 	onShowChecks?: () => void;
 	onOpenPlan?: (planKey: string) => void;
@@ -81,14 +53,13 @@ export interface MorningReportProps {
 	) => Promise<{ delivered: boolean }>;
 }
 
-/** The report a session wrote for the user, with its open PRs and plans beside it and one answer back. */
+/** The report a session wrote for the user: a handful of lines, the checks as numbers, the rest on request, and one answer back. */
 export function MorningReport({
 	reports,
-	waiting,
-	plans,
+	waitingCount,
 	pullRequests = [],
-	toRepair,
 	toMerge,
+	nextRoundAt = null,
 	onShowWaiting,
 	onShowChecks,
 	onOpenPlan,
@@ -101,7 +72,7 @@ export function MorningReport({
 	const report =
 		reports.find((candidate) => candidate.id === chosenId) ?? reports[0];
 	const [draft, setDraft] = useState("");
-	const [repairing, setRepairing] = useState(false);
+	const [sendError, setSendError] = useState<string | null>(null);
 	const [mergeStepState, setMergeStep] = useState<"idle" | "confirm" | "busy">(
 		"idle",
 	);
@@ -125,21 +96,20 @@ export function MorningReport({
 	useEffect(() => {
 		if (reportId === undefined) return;
 		setDraft("");
+		setSendError(null);
 		setUndo(new Set());
 	}, [reportId]);
 
 	const lines = useMemo(
-		() => (report ? reportLines(report.sections) : null),
+		() => (report ? reportLines(report.sections) : []),
 		[report],
 	);
-	const shownPlans = useMemo(() => {
-		const named = new Set(report?.sections.plans.map((plan) => plan.planKey));
-		return plans.filter(
-			(plan) => named.has(plan.key) || LIVE_KINDS.has(plan.kind),
-		);
-	}, [plans, report]);
+	const checks = useMemo(
+		() => (report ? checkSummary(report.sections) : null),
+		[report],
+	);
 
-	if (!report || !lines) {
+	if (!report) {
 		return (
 			<p className="text-xs text-muted-foreground">
 				<Trans>No report yet.</Trans>
@@ -156,7 +126,7 @@ export function MorningReport({
 	};
 	const react = answered
 		? undefined
-		: (about: NonNullable<ReportLineModel["about"]>) => {
+		: (about: ReportAbout) => {
 				const name = about.name;
 				const prefix =
 					about.kind === "plan"
@@ -167,18 +137,19 @@ export function MorningReport({
 				changeDraft(draft.trim() ? `${draft.trimEnd()}\n${prefix}` : prefix);
 				textareaRef.current?.focus();
 			};
-	const repair = toRepair && toRepair.count > 0 ? toRepair : null;
-	const runRepair = () => {
-		if (!toRepair) return;
-		setRepairing(true);
-		void toRepair.onRepair().finally(() => setRepairing(false));
-	};
 	const merge = toMerge && toMerge.numbers.length > 0 ? toMerge : null;
 	const openPullRequests = pullRequests.filter(
 		({ pr }) => pr.stage !== "merged" && pr.stage !== "closed",
 	);
 	const written = report.createdBy === "voorman";
 	const reporterLook = tabLook(report.workspaceId, report.terminalId);
+	const summary = report.summary
+		? headAndBody(report.summary, null, null)
+		: null;
+	const period = report.period
+		? `${formatDateTime(Date.parse(report.period.from))} – ${formatDateTime(Date.parse(report.period.until))}`
+		: null;
+	const decisions = report.sections.decisions;
 
 	return (
 		<article
@@ -226,17 +197,31 @@ export function MorningReport({
 						)
 					}
 				>
+					{(summary || period) && (
+						<p className="m-0 max-w-[72ch] px-4 pt-3 text-[13.5px]">
+							{summary && (
+								<MoreText
+									head={summary.head}
+									body={summary.body}
+									more={t({ message: "more" })}
+									less={t({ message: "less" })}
+								/>
+							)}
+							{period && (
+								<span className="mt-0.5 block text-xs text-muted-foreground">
+									{period}
+								</span>
+							)}
+						</p>
+					)}
 					<ReportFacts
 						report={report}
-						lines={lines}
-						redCount={repair?.count ?? 0}
+						pullRequests={openPullRequests}
 						greenNumbers={merge?.numbers ?? []}
-						waitingCount={waiting.length}
-						onRepair={repair ? runRepair : undefined}
-						repairing={repairing}
+						nextRoundAt={nextRoundAt}
+						waitingCount={waitingCount}
 						onShowWaiting={onShowWaiting}
 						onShowChecks={onShowChecks}
-						onOpenPlan={onOpenPlan}
 						onReact={react}
 					/>
 					<ReportActionBar
@@ -253,45 +238,50 @@ export function MorningReport({
 								.finally(() => setMergeStep("idle"));
 						}}
 						onCancelMerge={() => setMergeStep("idle")}
-						repair={repair ? { count: repair.count, busy: repairing } : null}
-						onRepair={runRepair}
 					/>
 				</ForYouCard>
 
-				{waiting.length > 0 && (
+				{checks && (
 					<ForYouCard
-						tone="you"
-						lead="you"
-						title={t({ message: `Waiting on you · ${waiting.length}` })}
+						title={<Trans>Checks last night</Trans>}
+						aside={
+							onShowChecks && (
+								<Button variant="ghost" size="xs" onClick={onShowChecks}>
+									<Trans>To Checks</Trans>
+								</Button>
+							)
+						}
 					>
-						<ReportWaiting items={waiting} />
+						<ReportChecksSummary summary={checks} onReact={react} />
 					</ForYouCard>
 				)}
 
-				{openPullRequests.length > 0 && (
-					<ForYouCard
-						title={t({ message: `Open PRs · ${openPullRequests.length}` })}
-					>
-						<ReportPullRequests items={openPullRequests} />
-					</ForYouCard>
-				)}
-
-				{report.sections.merged.length > 0 && (
-					<ForYouCard
-						title={t({
-							message: `Merged to dev · ${report.sections.merged.length}`,
-						})}
-					>
-						<ReportMerged merged={report.sections.merged} onReact={react} />
-					</ForYouCard>
+				{lines.length > 0 && (
+					<ReportNightLog
+						lines={lines}
+						onOpenPlan={onOpenPlan}
+						onReact={react}
+					/>
 				)}
 			</div>
 
 			<div className="flex min-w-0 flex-col gap-4">
-				{report.sections.decisions.length > 0 && (
-					<ForYouCard title={<Trans>Voorman's choices</Trans>}>
+				{decisions.length > 0 && (
+					<ForYouCard
+						title={
+							<span className="inline-flex items-center gap-2">
+								{t({ message: `Voorman's choices · ${decisions.length}` })}
+								<HelpTip
+									text={t({
+										message:
+											"The voorman decided these himself. Turn around what you want different and send it to him.",
+									})}
+								/>
+							</span>
+						}
+					>
 						<ReportDecisions
-							decisions={report.sections.decisions}
+							decisions={decisions}
 							undo={answered ? new Set(report.reply?.undo ?? []) : undo}
 							onToggle={
 								answered
@@ -309,35 +299,27 @@ export function MorningReport({
 					</ForYouCard>
 				)}
 
-				{shownPlans.length > 0 && (
-					<ForYouCard title={<Trans>Plans</Trans>}>
-						<ReportPlans plans={shownPlans} onOpenPlan={onOpenPlan} />
-					</ForYouCard>
-				)}
-
 				<ReportReplyBox
 					reply={report.reply}
 					sessionActive={report.sessionActive}
 					draft={draft}
 					onDraftChange={changeDraft}
 					undoCount={
-						report.sections.decisions.filter((decision) =>
-							undo.has(decision.id),
-						).length
+						decisions.filter((decision) => undo.has(decision.id)).length
 					}
 					textareaRef={textareaRef}
+					sendError={sendError}
 					onSend={async () => {
+						setSendError(null);
 						try {
-							const known = new Set(
-								report.sections.decisions.map((decision) => decision.id),
-							);
+							const known = new Set(decisions.map((decision) => decision.id));
 							await onReply(
 								report.id,
 								[...undo].filter((id) => known.has(id)),
 								draft.trim(),
 							);
 						} catch (error) {
-							toast.error(errorMessage(error));
+							setSendError(errorMessage(error));
 						}
 					}}
 				/>

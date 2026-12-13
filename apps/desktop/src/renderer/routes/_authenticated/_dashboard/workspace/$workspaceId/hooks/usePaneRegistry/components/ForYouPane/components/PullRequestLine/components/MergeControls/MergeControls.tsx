@@ -17,6 +17,8 @@ interface MergeControlsProps {
 	now: number;
 	/** A phase row shows the button and keeps the conditions for its details. */
 	show?: "all" | "buttons" | "words";
+	/** In a table every row has a button, so none of them is the screen's main one. */
+	quiet?: boolean;
 }
 
 /** Whether the voorman would merge this PR, why not, and ‘Merge’ with an inline confirmation. */
@@ -26,6 +28,7 @@ export function MergeControls({
 	actions,
 	now,
 	show = "all",
+	quiet = false,
 }: MergeControlsProps) {
 	const { t } = useLingui();
 	const [confirmedHead, setConfirmedHead] = useState<string | null | false>(
@@ -90,6 +93,7 @@ export function MergeControls({
 		) : (
 			<Button
 				size="sm"
+				variant={quiet ? "outline" : "default"}
 				className="h-6 px-2 text-xs"
 				onClick={() => setConfirming(true)}
 			>

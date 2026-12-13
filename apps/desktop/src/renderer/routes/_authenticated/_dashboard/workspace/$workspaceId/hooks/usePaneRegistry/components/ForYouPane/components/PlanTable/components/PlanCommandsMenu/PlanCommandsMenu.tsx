@@ -14,6 +14,7 @@ import {
 	availablePlanCommands,
 	isPlanCommand,
 	PLAN_BUTTON_LABELS,
+	type PlanButtonKind,
 } from "../../../../utils/planCommands";
 import { StartLoadLine } from "../../../StartLoadLine";
 import type { PlanTableEntry } from "../../types";
@@ -21,17 +22,25 @@ import type { PlanTableEntry } from "../../types";
 interface PlanCommandsMenuProps {
 	entry: PlanTableEntry;
 	commands: PlanCommands;
+	/** The command that already has a button on the row; the menu leaves it out. */
+	onRow?: PlanButtonKind | null;
 }
 
 /** The plan's buttons behind "…": commands first, then the user's own marks. */
-export function PlanCommandsMenu({ entry, commands }: PlanCommandsMenuProps) {
+export function PlanCommandsMenu({
+	entry,
+	commands,
+	onRow = null,
+}: PlanCommandsMenuProps) {
 	const { t, i18n } = useLingui();
 	const { model, status, marked, queued = false } = entry;
 	const { primary, others } = availablePlanCommands(status, {
 		marked,
 		queued,
 	});
-	const buttons = primary ? [primary, ...others] : others;
+	const buttons = (primary ? [primary, ...others] : others).filter(
+		(kind) => kind !== onRow,
+	);
 	if (buttons.length === 0) return null;
 	const firstMark = buttons.findIndex((kind) => !isPlanCommand(kind));
 	return (
