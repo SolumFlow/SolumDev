@@ -1300,6 +1300,9 @@ msgstr "{label} を手動サインインに設定しました"
 msgid "{label} quota used: {summary}. Open usage settings"
 msgstr "{label} の使用済みクォータ: {summary}。使用量の設定を開く"
 
+msgid "{later, plural, one {# later phase of these plans comes up after them.} other {# later phases of these plans come up after them.}}"
+msgstr "{later, plural, one {# later phase of these plans comes up after them.} other {# later phases of these plans come up after them.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1475,12 +1478,6 @@ msgstr "{name} がより多くのアクセスを求めています"
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} は伝えられた内容からこれらのメモを自分で書きます。変更するには、チャットで伝えてください。"
 
-msgid "{name}: {code}"
-msgstr "{name}: {code}"
-
-msgid "{name}: {code}, measured at {at}"
-msgstr "{name}: {code}、{at} に測定"
-
 msgid "{name}: {error}"
 msgstr "{name}: {error}"
 
@@ -1551,6 +1548,9 @@ msgstr "{passing}/{total}件のチェック"
 msgid "{passingChecks}/{0} checks passing"
 msgstr "{passingChecks}/{0}件のチェックが成功"
 
+msgid "{pending, plural, one {# choice of yours waits for the next round} other {# choices of yours wait for the next round}}"
+msgstr "{pending, plural, one {# choice of yours waits for the next round} other {# choices of yours wait for the next round}}"
+
 msgid "{pending} of {total} check running"
 msgstr "{total}件中{pending}件のチェックが実行中"
 
@@ -1559,6 +1559,9 @@ msgstr "{total}件中{pending}件のチェックが実行中"
 
 msgid "{percent} used"
 msgstr "{percent} 使用済み"
+
+msgid "{plan} · also phase {others}"
+msgstr "{plan} · also phase {others}"
 
 #. placeholder {0}: phase.current
 msgid "{plan} · phase {0}"
@@ -1687,6 +1690,12 @@ msgstr "{selectedCount}件選択中"
 msgid "{share}% human"
 msgstr "人間{share}%"
 
+msgid "{sharedCount} pull requests are red for the same cause."
+msgstr "{sharedCount} pull requests are red for the same cause."
+
+msgid "{sharedCount} red pull requests wait for one repair"
+msgstr "{sharedCount} red pull requests wait for one repair"
+
 msgid "{shown} of {total}"
 msgstr "{total}件中{shown}件"
 
@@ -1709,6 +1718,9 @@ msgstr "スター{starCount}件、まだ増えています"
 
 msgid "{start} – {end}"
 msgstr "{start}～{end}"
+
+msgid "{startable, plural, one {# phase can start.} other {# phases can start.}}"
+msgstr "{startable, plural, one {# phase can start.} other {# phases can start.}}"
 
 msgid "{started, plural, one {Started # automation} other {Started # automations}}"
 msgstr "{started, plural, one {#件のオートメーションを開始しました} other {#件のオートメーションを開始しました}}"
@@ -1782,8 +1794,8 @@ msgstr "{uploading, plural, other {# 件のファイルをアップロード中�
 msgid "{used} of {limit} environments"
 msgstr "{limit} 件中 {used} 件の環境"
 
-msgid "{used} of {most} places used · {free} free"
-msgstr "{most}枠中{used}枠使用 · {free}枠空き"
+msgid "{used} of {most} places taken"
+msgstr "{used} of {most} places taken"
 
 msgid "{used} of {size} tokens"
 msgstr "{size} トークン中 {used}"
@@ -2804,6 +2816,9 @@ msgstr "変更後"
 msgid "After delay (3s)"
 msgstr "遅延後（3秒）"
 
+msgid "after phase {earlier}"
+msgstr "after phase {earlier}"
+
 msgid "After that"
 msgstr "その後"
 
@@ -3786,6 +3801,9 @@ msgstr "スリープ中"
 msgid "Aspect Ratio"
 msgstr "Aspect Ratio"
 
+msgid "Assess again now"
+msgstr "Assess again now"
+
 msgid "Assign"
 msgstr "割り当て"
 
@@ -3806,6 +3824,9 @@ msgstr "補助"
 
 msgid "at"
 msgstr "at"
+
+msgid "At {percent}% weekly use of Claude, {most} sessions may build or repair at the same time."
+msgstr "At {percent}% weekly use of Claude, {most} sessions may build or repair at the same time."
 
 msgid "At a glance"
 msgstr "概要"
@@ -4616,6 +4637,9 @@ msgstr "チームでワークスペースを共有できますか？"
 msgid "Can only be done after the release"
 msgstr "リリース後でないと対応できません"
 
+msgid "can start"
+msgstr "can start"
+
 msgid "Can the headline say what happens after sign-up?"
 msgstr "登録後に何が起きるか見出しで伝えられますか？"
 
@@ -5115,9 +5139,6 @@ msgstr "チェックをスキップ"
 
 msgid "Checks unavailable"
 msgstr "チェックを取得できません"
-
-msgid "Choices waiting for the next round: {waiting}"
-msgstr "次のラウンドを待つ判断: {waiting}"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "{pluginLabel} アカウントを選択"
@@ -6302,6 +6323,9 @@ msgstr "ブラウザで続ける"
 
 msgid "Continue in your browser"
 msgstr "ブラウザで続行してください"
+
+msgid "Continue it, or correct its status in the project"
+msgstr "Continue it, or correct its status in the project"
 
 msgid "Continue plan {title} ({key}) from phase {n}: {phaseTitle}. Follow the rules of the repo; questions go to the voorman."
 msgstr "計画 {title} ({key}) をフェーズ {n} から続けてください: {phaseTitle}。リポジトリのルールに従い、質問は voorman にしてください。"
@@ -8558,6 +8582,9 @@ msgstr "ドキュメント"
 msgid "Does it run on Windows?"
 msgstr "Windows で動きますか？"
 
+msgid "Does not come up by itself · {total}"
+msgstr "Does not come up by itself · {total}"
+
 msgid "doing his round"
 msgstr "ラウンド中"
 
@@ -9008,12 +9035,6 @@ msgstr "メールサポート"
 msgid "Embedded browser improvements"
 msgstr "内蔵ブラウザの改善"
 
-msgid "Emergency stop"
-msgstr "緊急停止"
-
-msgid "Emergency stop is on: nothing new is handed out"
-msgstr "緊急停止が有効です: 新しい割り当ては行われません"
-
 msgid "Emoji"
 msgstr "絵文字"
 
@@ -9185,6 +9206,9 @@ msgstr "毎分"
 msgid "Every objective is carrying its weight for the next rung. Measured over the trailing 30 days."
 msgstr "すべての目標が次の段に向けて力を発揮しています。直近30日間で計測。"
 
+msgid "Every open phase runs already or waits on you. A new phase of a plan shows up here."
+msgstr "Every open phase runs already or waits on you. A new phase of a plan shows up here."
+
 msgid "Every open pull request through #{prNumber} joins the merge queue for {base}, in order. GitHub merges them when their turn comes and their checks pass."
 msgstr "#{prNumber} までのすべてのオープンなプルリクエストが、順番に {base} のマージキューに入ります。順番が来てチェックが通ると GitHub がマージします。"
 
@@ -9266,6 +9290,9 @@ msgstr "公開したものはすべて削除され、非表示になるわけで
 msgid "Evidence"
 msgstr "根拠"
 
+msgid "Example data: none of this is real work."
+msgstr "Example data: none of this is real work."
+
 msgid "Executable"
 msgstr "実行ファイル"
 
@@ -9277,9 +9304,6 @@ msgstr "{hostName}上の既存リポジトリのパス"
 
 msgid "Existing task"
 msgstr "既存のタスク"
-
-msgid "Existing work is resumed instead of a new start"
-msgstr "新規開始ではなく既存の作業を再開します"
 
 msgid "existing work is to be resumed"
 msgstr "既存の作業を再開する必要あり"
@@ -9357,6 +9381,9 @@ msgstr "このリポジトリの仕組みを説明…"
 
 msgid "Explain to me how this repository works"
 msgstr "このリポジトリの仕組みを教えて"
+
+msgid "Explanation of {title}, {where}"
+msgstr "Explanation of {title}, {where}"
 
 msgid "Explanation: {text}"
 msgstr "説明：{text}"
@@ -11543,6 +11570,9 @@ msgstr "マージキュー内"
 msgid "In the merge queue. GitHub merges it when its turn comes."
 msgstr "マージキュー内です。順番が来ると GitHub がマージします。"
 
+msgid "In the mode “watches” it sets the order and says why, but starts nothing itself."
+msgstr "In the mode “watches” it sets the order and says why, but starts nothing itself."
+
 msgid "In the Paradev desktop app, open <0>Settings → Appearance → Theme</0>."
 msgstr "Paradevデスクトップアプリで<0>設定 → 外観 → テーマ</0>を開きます。"
 
@@ -11556,6 +11586,9 @@ msgstr "キュー内"
 msgctxt "plan status"
 msgid "In the queue"
 msgstr "キュー内"
+
+msgid "in this order"
+msgstr "in this order"
 
 msgid "in this period"
 msgstr "この期間"
@@ -11987,6 +12020,9 @@ msgstr "元に戻すことはできません。"
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "\"{profileName}\" プロファイルの Cookie をアプリ内ブラウザにコピーします。エージェントはその後、あなたがログインしているサイトで操作できます。"
 
+msgid "It has version {found} and this build reads version {expected}. The planner stands still until the two match; the order below is from before."
+msgstr "It has version {found} and this build reads version {expected}. The planner stands still until the two match; the order below is from before."
+
 msgid "It is already linked to an organization you are not a member of. Ask its owner to invite you."
 msgstr "このサブスクリプションは、あなたがメンバーではない組織にすでにリンクされています。組織のオーナーに招待を依頼してください。"
 
@@ -12011,6 +12047,15 @@ msgstr "新しい実行なしでマージ可能"
 msgid "It must join again and pass its checks to merge."
 msgstr "マージするには、もう一度キューに入れてチェックに合格する必要があります。"
 
+msgid "It reads {names}. Running now still shows what this project does."
+msgstr "It reads {names}. Running now still shows what this project does."
+
+msgid "It reads no project on this Mac. Running now still shows what this project does."
+msgstr "It reads no project on this Mac. Running now still shows what this project does."
+
+msgid "It sets the order and says why, but starts nothing."
+msgstr "It sets the order and says why, but starts nothing."
+
 msgid "It takes a few minutes, and you can keep Orca installed while you try it."
 msgstr "数分で完了します。試している間、Orca はインストールしたままで構いません。"
 
@@ -12019,6 +12064,9 @@ msgstr "数分で完了します。試している間、T3 Code はインスト�
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "数分で完了します。Conductor Cloud をお使いの場合は、まず<0>クラウドガイド</0>をご覧ください。"
+
+msgid "It then sets no order and explains nothing. The rest of this screen works as usual; what starts is up to the voorman or you."
+msgstr "It then sets no order and explains nothing. The rest of this screen works as usual; what starts is up to the voorman or you."
 
 msgid "It will open once the connection is back."
 msgstr "接続が戻ると開きます。"
@@ -12044,6 +12092,9 @@ msgstr "コメントと履歴も削除されます。"
 msgid "Its connected accounts were disconnected."
 msgstr "接続済みのアカウントは切断されました。"
 
+msgid "Its dependencies are not known"
+msgstr "Its dependencies are not known"
+
 msgid "its file list is missing"
 msgstr "ファイル一覧がない"
 
@@ -12058,6 +12109,9 @@ msgstr "そのメモはまだここでは読めません。"
 
 msgid "Its own branch and copy of the files"
 msgstr "独自のブランチとファイルのコピー"
+
+msgid "Its plan does not list the files it changes, so it may clash with running work"
+msgstr "Its plan does not list the files it changes, so it may clash with running work"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "同期が完了するとプラグインが表示されます。"
@@ -12301,9 +12355,6 @@ msgstr "毎月末日 {time}"
 
 msgid "Last finished"
 msgstr "最後に完了"
-
-msgid "Last good round {lastOk}"
-msgstr "最後に成功したラウンド {lastOk}"
 
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
@@ -12659,6 +12710,9 @@ msgstr "自分に割り当てられたタスクをすべて出して"
 
 msgid "List members of your active organization."
 msgstr "アクティブな組織のメンバーを一覧します。"
+
+msgid "List the files in the phase file, or start it yourself from its plan"
+msgstr "List the files in the phase file, or start it yourself from its plan"
 
 msgid "List the machines you have access to run workspaces on."
 msgstr "ワークスペースを実行できるマシンを一覧します。"
@@ -13030,6 +13084,9 @@ msgstr "開発サーバーなど、実行し続けるコマンドです。各ワ
 
 msgid "Look"
 msgstr "見る"
+
+msgid "Look again now"
+msgstr "Look again now"
 
 msgid "Look at it"
 msgstr "確認する"
@@ -14101,8 +14158,8 @@ msgstr "新しいシェル"
 msgid "New stars"
 msgstr "新規スター"
 
-msgid "new starts paused"
-msgstr "新規開始を一時停止中"
+msgid "New starts are paused."
+msgstr "New starts are paused."
 
 msgid "new tab"
 msgstr "新しいタブ"
@@ -14170,6 +14227,9 @@ msgstr "次へ"
 msgctxt "plan group"
 msgid "Next"
 msgstr "次"
+
+msgid "Next · {count}"
+msgstr "Next · {count}"
 
 msgid "Next (Enter)"
 msgstr "次へ (Enter)"
@@ -14692,9 +14752,6 @@ msgstr "{organizationName}に一致するユーザーはいません。新しい
 msgid "No open issues."
 msgstr "オープンなissueはありません。"
 
-msgid "No open phases: the projects the planner reads have nothing left to do."
-msgstr "開いているフェーズはありません: プランナーが読み取るプロジェクトにはもうやることがありません。"
-
 msgid "No open plans found in plans/ of this project."
 msgstr "このプロジェクトの plans/ に未完了の計画が見つかりません。"
 
@@ -14867,11 +14924,11 @@ msgstr "レビューなし"
 msgid "No role fits me. Should I still reach out?"
 msgstr "合うポジションがありません。それでも連絡してよいですか?"
 
-msgid "No round finished yet"
-msgstr "まだ完了したラウンドはありません"
-
 msgid "No route to test again: the queue cannot do it here, and the voorman is not there."
 msgstr "再テストの手段がありません: ここではキューが対応できず、Voorman もいません。"
+
+msgid "No row offers a start until it answers again."
+msgstr "No row offers a start until it answers again."
 
 msgid "No runs yet"
 msgstr "実行はまだありません"
@@ -14888,8 +14945,17 @@ msgstr "セッションはもうありません。"
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "このプランのセッションは動いておらず、voorman もいません。"
 
+msgid "No session works and no check runs."
+msgstr "No session works and no check runs."
+
+msgid "No session works and no check runs. Below is what can start first."
+msgstr "No session works and no check runs. Below is what can start first."
+
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "このプランで作業中のセッションがなく、voorman もいません。先にセッションを開始してください。"
+
+msgid "No session works, and nothing can start now either. Below is why."
+msgstr "No session works, and nothing can start now either. Below is why."
 
 msgid "No session yet."
 msgstr "まだセッションはありません。"
@@ -14920,6 +14986,9 @@ msgstr "スタックフレームなし"
 
 msgid "No stars in this range."
 msgstr "この期間にスターはありません。"
+
+msgid "no start: the order is uncertain"
+msgstr "no start: the order is uncertain"
 
 msgid "No step finished"
 msgstr "完了したステップなし"
@@ -15077,6 +15146,9 @@ msgstr "まだ誰も参加していません。"
 msgid "Nobody here by that name."
 msgstr "その名前の人は見つかりません。"
 
+msgid "Nobody is known to own the running work"
+msgstr "Nobody is known to own the running work"
+
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "テストが開始したか誰にも分かりません。再試行する前にチェックを確認してください。"
 
@@ -15184,6 +15256,9 @@ msgstr "未インストール · チャットとタスクを実行します"
 
 msgid "Not installed. Add it in Plugins first."
 msgstr "未インストールです。先にプラグインで追加してください。"
+
+msgid "not known"
+msgstr "not known"
 
 msgid "not linked to a phase"
 msgstr "フェーズに紐付いていません"
@@ -15301,6 +15376,9 @@ msgstr "まだ何もありません。"
 
 msgid "Nothing here."
 msgstr "何もありません。"
+
+msgid "Nothing is ready."
+msgstr "Nothing is ready."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "何も実行されていません。アーカイブして新しく作成してください。"
@@ -15546,9 +15624,6 @@ msgstr "選択したリポジトリのいずれか"
 
 msgid "One paragraph"
 msgstr "1 段落"
-
-msgid "one place kept for finishing"
-msgstr "完了用に枠を1つ確保"
 
 msgid "One plugin, every coding agent: Claude Code, Codex, Cursor, OpenCode and more. Install once, use it on your machines and in the cloud."
 msgstr "ひとつのプラグインを、すべてのコーディングエージェントで。Claude Code、Codex、Cursor、OpenCodeなど。一度インストールすれば、手元のマシンでもクラウドでも使えます。"
@@ -16336,6 +16411,9 @@ msgstr "オーケストレーションチャット"
 msgid "Orchestration guide"
 msgstr "オーケストレーションガイド"
 
+msgid "order of {orderOf}"
+msgstr "order of {orderOf}"
+
 msgid "Ordering"
 msgstr "並び順"
 
@@ -16905,9 +16983,6 @@ msgstr "一時停止"
 msgid "Pause automation"
 msgstr "オートメーションを一時停止"
 
-msgid "Pause new starts"
-msgstr "新規開始を一時停止"
-
 msgid "Pause plan"
 msgstr "計画を一時停止"
 
@@ -17063,6 +17138,12 @@ msgstr "フェーズ{0}：あなたを待っています"
 #. placeholder {0}: nowPhase.n
 msgid "Phase {0}: working now"
 msgstr "フェーズ{0}：作業中"
+
+msgid "phase {n}"
+msgstr "phase {n}"
+
+msgid "phase {n} · {plan}"
+msgstr "phase {n} · {plan}"
 
 msgid "Phase {n}: {reason}"
 msgstr "フェーズ {n}: {reason}"
@@ -17257,8 +17338,24 @@ msgctxt "project state"
 msgid "Planned"
 msgstr "計画中"
 
+msgctxt "the tab with what runs now and what comes next"
 msgid "Planner"
-msgstr "プランナー"
+msgstr "Planner"
+
+msgid "planner has not looked yet"
+msgstr "planner has not looked yet"
+
+msgid "planner looked at {at}"
+msgstr "planner looked at {at}"
+
+msgid "Planner stands still"
+msgstr "Planner stands still"
+
+msgid "Planner watches"
+msgstr "Planner watches"
+
+msgid "planner.json cannot be read, so the app leaves it as it is."
+msgstr "planner.json cannot be read, so the app leaves it as it is."
 
 msgid "Planning the tooltip refactor"
 msgstr "tooltipのリファクタリングを計画中"
@@ -17597,6 +17694,9 @@ msgstr "印刷"
 
 msgid "Priority"
 msgstr "優先度"
+
+msgid "priority from you"
+msgstr "priority from you"
 
 msgid "Priority support"
 msgstr "優先サポート"
@@ -17983,10 +18083,6 @@ msgstr "ご質問、フィードバック、サポート、その他何でも。
 msgid "Queue"
 msgstr "キューに追加"
 
-msgctxt "planner group of phases waiting their turn"
-msgid "Queue"
-msgstr "待ち行列"
-
 msgid "Queue a message · {SEND_NOW_KEYS} to send now"
 msgstr "メッセージをキューに追加 · {SEND_NOW_KEYS} で今すぐ送信"
 
@@ -18278,9 +18374,6 @@ msgstr "ソースコードとすべてのプルリクエストを読む。"
 msgid "Read your browsing history"
 msgstr "閲覧履歴の読み取り"
 
-msgid "Read-only"
-msgstr "読み取り専用"
-
 msgctxt "shell intent"
 msgid "Reading"
 msgstr "読み取り中"
@@ -18381,9 +18474,6 @@ msgstr "推論"
 
 msgid "Reassess"
 msgstr "再評価"
-
-msgid "Reassess now"
-msgstr "今すぐ再評価"
 
 msgid "Reassign"
 msgstr "再割り当て"
@@ -19178,6 +19268,9 @@ msgstr "ターミナルデーモンを再起動しますか?"
 msgid "Restart terminals"
 msgstr "ターミナルを再起動"
 
+msgid "Restart the planner"
+msgstr "Restart the planner"
+
 msgid "Restart workspace"
 msgstr "ワークスペースを再起動"
 
@@ -19734,6 +19827,9 @@ msgstr "{0} で実行中"
 
 msgid "Running now"
 msgstr "実行中"
+
+msgid "Running now · {count}"
+msgstr "Running now · {count}"
 
 msgid "Running, started by hand"
 msgstr "実行中、手動で開始"
@@ -20685,6 +20781,9 @@ msgstr "グループの色を設定"
 msgid "Set icon to {0}"
 msgstr "アイコンを{0}に設定"
 
+msgid "Set its status in the project"
+msgstr "Set its status in the project"
+
 msgid "Set project…"
 msgstr "プロジェクトを設定…"
 
@@ -21065,6 +21164,9 @@ msgstr "このエージェントのステータス表示と通知を有効にし
 
 msgid "Show text"
 msgstr "テキストを表示"
+
+msgid "Show the {sharedCount}"
+msgstr "Show the {sharedCount}"
 
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "フォーカスを移動せずに右サイドバーの次のタブを表示"
@@ -21544,6 +21646,9 @@ msgstr "ほかの回答がありますか？自由に入力"
 msgid "Something for the voorman?"
 msgstr "voorman に何か伝えますか？"
 
+msgid "something is wrong with the planner"
+msgstr "something is wrong with the planner"
+
 msgid "Something went wrong"
 msgstr "問題が発生しました"
 
@@ -21889,6 +21994,9 @@ msgstr "着手済み"
 
 msgid "Started"
 msgstr "開始"
+
+msgid "started by hand"
+msgstr "started by hand"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22818,6 +22926,9 @@ msgstr "エージェントがスキルとツールを使い、IssueがLinearに�
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "ページを見ているエージェントが各コメントを読み、ページを更新してスレッドで返信します。"
 
+msgid "The app gets no answer from the host service."
+msgstr "The app gets no answer from the host service."
+
 msgid "The app gets no answer from the host."
 msgstr "アプリがホストから応答を受け取れません。"
 
@@ -22909,17 +23020,14 @@ msgstr "接続が閉じられました"
 msgid "The connection was lost."
 msgstr "接続が切れました。"
 
-msgid "The coordinator has not run yet"
-msgstr "コーディネーターはまだ実行されていません"
-
-msgid "The coordinator is not running; last heartbeat {at}"
-msgstr "コーディネーターは稼働していません。最後のハートビート: {at}"
-
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "現在のプロンプトが選択したバージョンで置き換えられます。履歴に新しい「復元済み」エントリが追加されるので、元に戻せます。"
 
 msgid "The daemon couldn't hand off your live sessions to the new binary. Reason:"
 msgstr "デーモンは実行中のセッションを新しいバイナリに引き継げませんでした。理由:"
+
+msgid "The data of this project is from {measured}."
+msgstr "The data of this project is from {measured}."
 
 msgid "The desktop app runs on macOS and Linux today. Drop your email and we'll let you know the moment the Windows build ships."
 msgstr "デスクトップアプリは現在macOSとLinuxに対応しています。メールアドレスをご登録いただければ、Windows版がリリースされ次第すぐにお知らせします。"
@@ -22956,6 +23064,9 @@ msgstr "ダウンロードが {vendor} によって署名されていないた�
 
 msgid "The download looked wrong, so Paradev didn't install it. Try again."
 msgstr "ダウンロードに問題があったため、Paradevはインストールしませんでした。もう一度お試しください。"
+
+msgid "The emergency stop is on."
+msgstr "The emergency stop is on."
 
 msgid "The endpoint must use https."
 msgstr "エンドポイントは https を使用する必要があります。"
@@ -23081,6 +23192,9 @@ msgstr "職務の中身が変わります。エンジニアは審美眼のある
 msgid "The key goes straight to 1Password. The session only gets an op:// reference."
 msgstr "キーは直接 1Password に送られます。セッションが受け取るのは op:// の参照だけです。"
 
+msgid "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
+msgstr "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
+
 msgid "The latest updates, improvements, and new features in Paradev."
 msgstr "Paradevの最新のアップデート、改善、新機能。"
 
@@ -23120,6 +23234,12 @@ msgstr "メイン issue がクローズ済み"
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "マージされたエージェントのPRの過半数が、レビューのみで済み、人間の編集がゼロである。"
 
+msgid "The mode could not be changed. Try again."
+msgstr "The mode could not be changed. Try again."
+
+msgid "The mode is set by an environment variable; the app cannot change it."
+msgstr "The mode is set by an environment variable; the app cannot change it."
+
 msgid "The model declined to continue"
 msgstr "モデルが続行を拒否しました"
 
@@ -23152,6 +23272,12 @@ msgstr "Claude Code、Codex、そしてあらゆるエージェントのため�
 
 msgid "The open-source workspace for Claude Code, Codex, OpenCode, and any agent, locally or in the cloud. Run tasks in parallel on separate branches, and review everything in one place."
 msgstr "Claude Code、Codex、OpenCode、そしてあらゆるエージェントのための、ローカルでもクラウドでも使えるオープンソースのワークスペース。タスクを別々のブランチで並行して実行し、すべてを1か所でレビューできます。"
+
+msgid "The order and the reasons come with a newer host service. Running now works without it."
+msgstr "The order and the reasons come with a newer host service. Running now works without it."
+
+msgid "The order under Next may be old. Running now is right: that comes straight from the sessions and the checks."
+msgstr "The order under Next may be old. Running now is right: that comes straight from the sessions and the checks."
 
 msgid "The organization reached its usage limit."
 msgstr "組織が使用量の上限に達しました。"
@@ -23202,17 +23328,56 @@ msgstr "Paradevのホストサービスが予期せず停止し ({cause})、自�
 msgid "serverError.plugins.pluginSourcePathOutside"
 msgstr "パスはリポジトリ内にある必要があります"
 
+msgid "The plan does not list the files of the phase"
+msgstr "The plan does not list the files of the phase"
+
 msgid "the plan has its two sessions"
 msgstr "プランのセッションが既に2つ"
+
+msgid "The plan is not approved"
+msgstr "The plan is not approved"
 
 msgid "The plan's workspace is in dev, not in main yet."
 msgstr "計画のワークスペースは dev にあり、まだ main にはありません。"
 
-msgid "The planner board could not be read from this host."
-msgstr "このホストからプランナーボードを読み取れませんでした。"
+msgid "the planner"
+msgstr "the planner"
 
-msgid "The planner database has version {found}; this build needs {expected}"
-msgstr "プランナーのデータベースはバージョン {found} です。このビルドには {expected} が必要です。"
+msgid "The planner could not be read."
+msgstr "The planner could not be read."
+
+msgid "The planner does not read this project."
+msgstr "The planner does not read this project."
+
+msgid "The planner does nothing."
+msgstr "The planner does nothing."
+
+msgid "The planner has done nothing since {since}."
+msgstr "The planner has done nothing since {since}."
+
+msgid "The planner has no data of this project."
+msgstr "The planner has no data of this project."
+
+msgid "The planner holds back everything that has yet to start. Sessions that work already finish their step."
+msgstr "The planner holds back everything that has yet to start. Sessions that work already finish their step."
+
+msgid "The planner is off"
+msgstr "The planner is off"
+
+msgid "The planner is read…"
+msgstr "The planner is read…"
+
+msgid "The planner reads a project by running its script, and it runs only a version you trusted. Until then it reads nothing here and sets no order. docs/planner.md says how to trust it."
+msgstr "The planner reads a project by running its script, and it runs only a version you trusted. Until then it reads nothing here and sets no order. docs/planner.md says how to trust it."
+
+msgid "The planner still sets the order, but marks nothing as ready to start."
+msgstr "The planner still sets the order, but marks nothing as ready to start."
+
+msgid "The planner waits for the one repair and queues no repair for each of them."
+msgstr "The planner waits for the one repair and queues no repair for each of them."
+
+msgid "The planner's database is from another version."
+msgstr "The planner's database is from another version."
 
 msgid "The plugin change did not finish in {seconds} seconds."
 msgstr "プラグインの変更が {seconds} 秒以内に完了しませんでした。"
@@ -23223,8 +23388,23 @@ msgstr "プールは毎月リセットされます。"
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "プライマリリポジトリは環境のリポジトリのいずれかである必要があります"
 
+msgid "The project could not tell the planner everything: {what} ({count}). Nothing waits for it."
+msgstr "The project could not tell the planner everything: {what} ({count}). Nothing waits for it."
+
+msgid "The project could not tell the planner everything: {what}. Nothing waits for it."
+msgstr "The project could not tell the planner everything: {what}. Nothing waits for it."
+
+msgid "The project knows no status of it"
+msgstr "The project knows no status of it"
+
 msgid "The project lists no check computers."
 msgstr "プロジェクトにチェック用のコンピューターがありません。"
+
+msgid "The project says it runs, but no session is on it"
+msgstr "The project says it runs, but no session is on it"
+
+msgid "The project says it runs, but no session works on it"
+msgstr "The project says it runs, but no session works on it"
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "プロジェクトのチェックアウトをそのまま使用: ファイルとブランチは共有されます"
@@ -23300,6 +23480,9 @@ msgstr "サーバーが見つかりませんでした"
 msgid "The session asks you something"
 msgstr "セッションが何か質問しています"
 
+msgid "The session is alive, but has said nothing for a while"
+msgstr "The session is alive, but has said nothing for a while"
+
 msgid "The session is quiet"
 msgstr "セッションは静かです"
 
@@ -23317,6 +23500,9 @@ msgstr "選んだセッションが終了しました。テキストは残って
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "サインインリンクが不完全でした。もう一度お試しください。"
+
+msgid "The simulation is set in planner.json only."
+msgstr "The simulation is set in planner.json only."
 
 msgid "The site's certificate authority is not trusted"
 msgstr "サイトの認証局が信頼されていません"
@@ -23432,6 +23618,9 @@ msgstr "Voorman は現在このプランで何も開始しません"
 msgid "the week budget is used up"
 msgstr "今週の予算を使い切った"
 
+msgid "The weekly use of Claude is not known, so the planner counts with {most} places."
+msgstr "The weekly use of Claude is not known, so the planner counts with {most} places."
+
 msgid "The work is on branch {name} and not in dev yet."
 msgstr "作業はブランチ {name} にあり、まだ dev にはありません。"
 
@@ -23497,6 +23686,9 @@ msgstr "これらのフォルダにはファイルが残っていますが、新
 
 msgid "These ports are still in use"
 msgstr "これらのポートはまだ使用中です"
+
+msgid "They fail on the same step, so the planner queues no repair for each of them."
+msgstr "They fail on the same step, so the planner queues no repair for each of them."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "お持ちのサブスクリプションとキーでそのまま動きます。"
@@ -23693,9 +23885,6 @@ msgstr "このGitHubインストールは別のParadev組織にすでに接続�
 msgid "This host"
 msgstr "このホスト"
 
-msgid "This host has no planner yet. It comes with a newer host service."
-msgstr "このホストにはまだプランナーがありません。プランナーは新しい host service から利用できます。"
-
 msgid "This host has not reported a version yet."
 msgstr "このホストはまだバージョンを報告していません。"
 
@@ -23707,6 +23896,12 @@ msgstr "このホストは古すぎてチェックを再開できません。そ
 
 msgid "This host needs an update"
 msgstr "このホストは更新が必要です"
+
+msgid "This host service cannot switch the mode yet. It comes with a newer host service."
+msgstr "This host service cannot switch the mode yet. It comes with a newer host service."
+
+msgid "This host service has no planner yet."
+msgstr "This host service has no planner yet."
 
 msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
 msgstr "このホストサービスは古すぎてチェックキューを表示できません。実行しているコンピューターで Paradev アプリを更新してください。"
@@ -23728,6 +23923,9 @@ msgstr "通常より時間がかかっています。セッションはすでに
 
 msgid "This is taking longer than usual. The workspace may already be ready. Reloading can pick it up."
 msgstr "通常より時間がかかっています。ワークスペースはすでに準備できているかもしれません。再読み込みで表示される場合があります。"
+
+msgid "This is the planner as it was at {lookedAt}. No row offers a start until it answers again."
+msgstr "This is the planner as it was at {lookedAt}. No row offers a start until it answers again."
 
 msgid "This issue link is invalid."
 msgstr "このissueリンクは無効です。"
@@ -24413,9 +24611,6 @@ msgstr "トンネル確立"
 msgid "Turn around"
 msgstr "取り消す"
 
-msgid "Turn emergency stop off"
-msgstr "緊急停止を解除"
-
 msgid "Turn Fast mode on or off"
 msgstr "高速モードのオン/オフを切り替え"
 
@@ -24424,6 +24619,9 @@ msgstr "タスクにする"
 
 msgid "Turn it back on in Settings → General."
 msgstr "「設定 → 全般」から再び表示できます。"
+
+msgid "Turn it off"
+msgstr "Turn it off"
 
 msgid "Turn off"
 msgstr "オフにする"
@@ -24443,6 +24641,9 @@ msgstr "デザインをオンにして、変更したいページの部分をク
 msgid "Turn on device code sign-in for Codex."
 msgstr "Codex のデバイスコードによるサインインを有効にします。"
 
+msgid "Turn on: watches"
+msgstr "Turn on: watches"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slackの会話をタスクに変え、ワークスペースからエージェントを実行し、仕事が始まる場所でチームと共有できます。"
 
@@ -24451,6 +24652,9 @@ msgstr "緊急停止を解除する"
 
 msgid "turn the onboarding findings into a page"
 msgstr "オンボーディングの調査結果をページにして"
+
+msgid "Turn the planner off"
+msgstr "Turn the planner off"
 
 msgid "turned around"
 msgstr "取り消し済み"
@@ -25529,9 +25733,6 @@ msgstr "待機中: この Mac はビジー状態です (空きメモリ {memory}
 msgid "Waits: this plan already has {most} live sessions"
 msgstr "待機中: この計画にはすでに {most} 件のアクティブなセッションがあります"
 
-msgid "Waits: which files this phase changes is not known"
-msgstr "待機中: このフェーズがどのファイルを変更するか不明です"
-
 msgid "Waits: you paused this plan"
 msgstr "待機中: この計画を一時停止しました"
 
@@ -25553,17 +25754,11 @@ msgstr "警告"
 msgid "Warning occurred."
 msgstr "警告が発生しました。"
 
-msgid "Warnings"
-msgstr "警告"
-
 msgid "Watch a design review go from comment to new version."
 msgstr "デザインレビューがコメントから新しいバージョンになるまでをご覧ください。"
 
 msgid "Watch the Paradev Automations video on YouTube"
 msgstr "YouTubeでParadev オートメーションの動画を見る"
-
-msgid "Watchdog alarm since {since}: {missed} rounds without a heartbeat"
-msgstr "{since} からウォッチドッグ警報: ハートビートのないラウンドが {missed} 回"
 
 msgid "Wayfinding and disclosure"
 msgstr "案内と情報の開示"
@@ -25831,6 +26026,9 @@ msgstr "これまでのリリース"
 msgid "What would you like to know?"
 msgstr "何を知りたいですか?"
 
+msgid "What you can do: {todo}"
+msgstr "What you can do: {todo}"
+
 msgid "What you get"
 msgstr "得られるもの"
 
@@ -25970,9 +26168,6 @@ msgstr "優先度を取り下げる"
 msgid "Withdraw questions"
 msgstr "質問を取り下げる"
 
-msgid "Without a building session"
-msgstr "作業セッションなし"
-
 msgid "Without a plan"
 msgstr "計画なし"
 
@@ -25985,8 +26180,14 @@ msgstr "ワードマーク（黒）"
 msgid "Wordmark, white"
 msgstr "ワードマーク（白）"
 
+msgid "Work exists, but no session is on it"
+msgstr "Work exists, but no session is on it"
+
 msgid "Work from tickets"
 msgstr "チケットから作業を始める"
+
+msgid "Work on this phase exists already, but no session is on it"
+msgstr "Work on this phase exists already, but no session is on it"
 
 msgid "Work the action items from a call"
 msgstr "通話のアクションアイテムを処理"
@@ -26250,9 +26451,6 @@ msgstr "はい"
 msgid "Yes, demote me"
 msgstr "はい、降格します"
 
-msgid "Yes, hand out work again"
-msgstr "はい、作業の割り当てを再開"
-
 msgid "Yes, on paid plans."
 msgstr "はい、有料プランで可能です。"
 
@@ -26261,9 +26459,6 @@ msgstr "はい、または現在のチェックアウト"
 
 msgid "Yes, resumes Claude Code sessions"
 msgstr "対応（Claude Code のセッションを再開可能）"
-
-msgid "Yes, stop handing out work"
-msgstr "はい、作業の割り当てを停止"
 
 msgid "Yes, under the MIT License. You can fork the code and build it yourself, so you're never locked in."
 msgstr "はい、MIT ライセンスです。コードをフォークして自分でビルドできるので、ロックインされることはありません。"
@@ -26413,6 +26608,9 @@ msgstr "このメンバーを削除する権限がありません"
 msgid "You don't own or administer an organization yet. Create one, then open this link again."
 msgstr "オーナーまたは管理者である組織がまだありません。組織を作成してから、このリンクをもう一度開いてください。"
 
+msgid "You have not trusted this version of the project's planning script."
+msgstr "You have not trusted this version of the project's planning script."
+
 msgid "You have unsaved environment variables. Are you sure you want to close?"
 msgstr "保存していない環境変数があります。閉じてもよろしいですか？"
 
@@ -26428,11 +26626,17 @@ msgstr "連携を使うには組織に所属している必要があります。
 msgid "You need to do nothing until then."
 msgstr "それまでは何もする必要はありません。"
 
+msgid "You paused the plan"
+msgstr "You paused the plan"
+
 msgid "You put it in the voorman's queue. He starts it when there is room."
 msgstr "voorman のキューに入れました。空きができたら開始します。"
 
 msgid "You should be a member of at least one team"
 msgstr "少なくとも 1 つのチームに所属している必要があります"
+
+msgid "You start it; the planner starts nothing in this mode"
+msgstr "You start it; the planner starts nothing in this mode"
 
 #. placeholder {0}: Math.floor(seconds / 60)
 #. placeholder {1}: seconds % 60

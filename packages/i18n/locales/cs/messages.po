@@ -1300,6 +1300,9 @@ msgstr "{label} nyní používá ruční přihlášení"
 msgid "{label} quota used: {summary}. Open usage settings"
 msgstr "Využitá kvóta {label}: {summary}. Otevřít nastavení využití"
 
+msgid "{later, plural, one {# later phase of these plans comes up after them.} other {# later phases of these plans come up after them.}}"
+msgstr "{later, plural, one {# later phase of these plans comes up after them.} other {# later phases of these plans come up after them.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1475,12 +1478,6 @@ msgstr "{name} chce rozšířený přístup"
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} si tyto poznámky píše samo podle toho, co se dozví. Chcete-li některou změnit, řekněte mu to v chatu."
 
-msgid "{name}: {code}"
-msgstr "{name}: {code}"
-
-msgid "{name}: {code}, measured at {at}"
-msgstr "{name}: {code}, měřeno v {at}"
-
 msgid "{name}: {error}"
 msgstr "{name}: {error}"
 
@@ -1551,6 +1548,9 @@ msgstr "{passing}/{total} kontrol"
 msgid "{passingChecks}/{0} checks passing"
 msgstr "Prošlo {passingChecks}/{0} kontrol"
 
+msgid "{pending, plural, one {# choice of yours waits for the next round} other {# choices of yours wait for the next round}}"
+msgstr "{pending, plural, one {# choice of yours waits for the next round} other {# choices of yours wait for the next round}}"
+
 msgid "{pending} of {total} check running"
 msgstr "Běží {pending} z {total} kontroly"
 
@@ -1559,6 +1559,9 @@ msgstr "Běží {pending} z {total} kontrol"
 
 msgid "{percent} used"
 msgstr "Využito {percent}"
+
+msgid "{plan} · also phase {others}"
+msgstr "{plan} · also phase {others}"
 
 #. placeholder {0}: phase.current
 msgid "{plan} · phase {0}"
@@ -1687,6 +1690,12 @@ msgstr "vybráno: {selectedCount}"
 msgid "{share}% human"
 msgstr "{share} % člověk"
 
+msgid "{sharedCount} pull requests are red for the same cause."
+msgstr "{sharedCount} pull requests are red for the same cause."
+
+msgid "{sharedCount} red pull requests wait for one repair"
+msgstr "{sharedCount} red pull requests wait for one repair"
+
 msgid "{shown} of {total}"
 msgstr "{shown} z {total}"
 
@@ -1709,6 +1718,9 @@ msgstr "{starCount} hvězd a přibývá"
 
 msgid "{start} – {end}"
 msgstr "{start} – {end}"
+
+msgid "{startable, plural, one {# phase can start.} other {# phases can start.}}"
+msgstr "{startable, plural, one {# phase can start.} other {# phases can start.}}"
 
 msgid "{started, plural, one {Started # automation} other {Started # automations}}"
 msgstr "{started, plural, one {Spuštěna # automatizace} few {Spuštěny # automatizace} many {Spuštěno # automatizace} other {Spuštěno # automatizací}}"
@@ -1782,8 +1794,8 @@ msgstr "{uploading, plural, one {Nahrává se # soubor…} few {Nahrávají se #
 msgid "{used} of {limit} environments"
 msgstr "{used} z {limit} prostředí"
 
-msgid "{used} of {most} places used · {free} free"
-msgstr "{used} z {most} míst použito · {free} volných"
+msgid "{used} of {most} places taken"
+msgstr "{used} of {most} places taken"
 
 msgid "{used} of {size} tokens"
 msgstr "{used} z {size} tokenů"
@@ -2804,6 +2816,9 @@ msgstr "Po"
 msgid "After delay (3s)"
 msgstr "Po zpoždění (3s)"
 
+msgid "after phase {earlier}"
+msgstr "after phase {earlier}"
+
 msgid "After that"
 msgstr "Potom"
 
@@ -3786,6 +3801,9 @@ msgstr "Uspáno"
 msgid "Aspect Ratio"
 msgstr "Poměr stran"
 
+msgid "Assess again now"
+msgstr "Assess again now"
+
 msgid "Assign"
 msgstr "Přiřadit"
 
@@ -3806,6 +3824,9 @@ msgstr "Asistovaný"
 
 msgid "at"
 msgstr "at"
+
+msgid "At {percent}% weekly use of Claude, {most} sessions may build or repair at the same time."
+msgstr "At {percent}% weekly use of Claude, {most} sessions may build or repair at the same time."
 
 msgid "At a glance"
 msgstr "Přehled"
@@ -4616,6 +4637,9 @@ msgstr "Může můj tým sdílet pracovní prostory?"
 msgid "Can only be done after the release"
 msgstr "Lze provést až po vydání"
 
+msgid "can start"
+msgstr "can start"
+
 msgid "Can the headline say what happens after sign-up?"
 msgstr "Může nadpis říct, co se stane po registraci?"
 
@@ -5115,9 +5139,6 @@ msgstr "Kontroly přeskočeny"
 
 msgid "Checks unavailable"
 msgstr "Kontroly nejsou dostupné"
-
-msgid "Choices waiting for the next round: {waiting}"
-msgstr "Volby čekající na další kolo: {waiting}"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "Vyberte účet {pluginLabel}"
@@ -6302,6 +6323,9 @@ msgstr "Pokračovat v prohlížeči"
 
 msgid "Continue in your browser"
 msgstr "Pokračujte v prohlížeči"
+
+msgid "Continue it, or correct its status in the project"
+msgstr "Continue it, or correct its status in the project"
 
 msgid "Continue plan {title} ({key}) from phase {n}: {phaseTitle}. Follow the rules of the repo; questions go to the voorman."
 msgstr "Pokračuj v plánu {title} ({key}) od fáze {n}: {phaseTitle}. Dodržuj pravidla repozitáře; otázky jdou voormanovi."
@@ -8558,6 +8582,9 @@ msgstr "Dokumentace"
 msgid "Does it run on Windows?"
 msgstr "Běží na Windows?"
 
+msgid "Does not come up by itself · {total}"
+msgstr "Does not come up by itself · {total}"
+
 msgid "doing his round"
 msgstr "probíhá jeho kolo"
 
@@ -9008,12 +9035,6 @@ msgstr "Podpora e-mailem"
 msgid "Embedded browser improvements"
 msgstr "Vylepšení vestavěného prohlížeče"
 
-msgid "Emergency stop"
-msgstr "Nouzové zastavení"
-
-msgid "Emergency stop is on: nothing new is handed out"
-msgstr "Nouzové zastavení je zapnuté: nic nového se nepřiděluje"
-
 msgid "Emoji"
 msgstr "Emoji"
 
@@ -9185,6 +9206,9 @@ msgstr "Každou minutu"
 msgid "Every objective is carrying its weight for the next rung. Measured over the trailing 30 days."
 msgstr "Všechny cíle táhnou k dalšímu stupni. Měřeno za posledních 30 dní."
 
+msgid "Every open phase runs already or waits on you. A new phase of a plan shows up here."
+msgstr "Every open phase runs already or waits on you. A new phase of a plan shows up here."
+
 msgid "Every open pull request through #{prNumber} joins the merge queue for {base}, in order. GitHub merges them when their turn comes and their checks pass."
 msgstr "Všechny otevřené pull requesty až po #{prNumber} se v pořadí zařadí do fronty slučování pro {base}. GitHub je sloučí, až přijdou na řadu a projdou kontrolami."
 
@@ -9266,6 +9290,9 @@ msgstr "Všechno, co jste zveřejnili, se smaže, ne jen skryje. Můžete se poz
 msgid "Evidence"
 msgstr "Důkaz"
 
+msgid "Example data: none of this is real work."
+msgstr "Example data: none of this is real work."
+
 msgid "Executable"
 msgstr "Spustitelný soubor"
 
@@ -9277,9 +9304,6 @@ msgstr "Cesta k existujícímu repozitáři na {hostName}"
 
 msgid "Existing task"
 msgstr "Existující úkol"
-
-msgid "Existing work is resumed instead of a new start"
-msgstr "Místo nového startu pokračuje stávající práce"
 
 msgid "existing work is to be resumed"
 msgstr "je třeba navázat na existující práci"
@@ -9357,6 +9381,9 @@ msgstr "Vysvětli, jak tento repozitář funguje…"
 
 msgid "Explain to me how this repository works"
 msgstr "Vysvětlit mi, jak tento repozitář funguje"
+
+msgid "Explanation of {title}, {where}"
+msgstr "Explanation of {title}, {where}"
 
 msgid "Explanation: {text}"
 msgstr "Vysvětlení: {text}"
@@ -11543,6 +11570,9 @@ msgstr "Ve frontě slučování"
 msgid "In the merge queue. GitHub merges it when its turn comes."
 msgstr "Ve frontě slučování. GitHub ho sloučí, až přijde na řadu."
 
+msgid "In the mode “watches” it sets the order and says why, but starts nothing itself."
+msgstr "In the mode “watches” it sets the order and says why, but starts nothing itself."
+
 msgid "In the Paradev desktop app, open <0>Settings → Appearance → Theme</0>."
 msgstr "V desktopové aplikaci Paradev otevřete <0>Nastavení → Vzhled → Motiv</0>."
 
@@ -11556,6 +11586,9 @@ msgstr "Ve frontě"
 msgctxt "plan status"
 msgid "In the queue"
 msgstr "Ve frontě"
+
+msgid "in this order"
+msgstr "in this order"
 
 msgid "in this period"
 msgstr "v tomto období"
@@ -11987,6 +12020,9 @@ msgstr "Nepůjde ho obnovit."
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "Zkopíruje soubory cookie z vašeho profilu „{profileName}“ do prohlížeče v aplikaci. Agenti pak mohou jednat na webech, kde jste přihlášeni."
 
+msgid "It has version {found} and this build reads version {expected}. The planner stands still until the two match; the order below is from before."
+msgstr "It has version {found} and this build reads version {expected}. The planner stands still until the two match; the order below is from before."
+
 msgid "It is already linked to an organization you are not a member of. Ask its owner to invite you."
 msgstr "Je už propojeno s organizací, jejímž nejste členem. Požádejte jejího vlastníka o pozvánku."
 
@@ -12011,6 +12047,15 @@ msgstr "Smí se mergovat bez nového běhu"
 msgid "It must join again and pass its checks to merge."
 msgstr "Aby se sloučil, musí se znovu zařadit a projít kontrolami."
 
+msgid "It reads {names}. Running now still shows what this project does."
+msgstr "It reads {names}. Running now still shows what this project does."
+
+msgid "It reads no project on this Mac. Running now still shows what this project does."
+msgstr "It reads no project on this Mac. Running now still shows what this project does."
+
+msgid "It sets the order and says why, but starts nothing."
+msgstr "It sets the order and says why, but starts nothing."
+
 msgid "It takes a few minutes, and you can keep Orca installed while you try it."
 msgstr "Zabere to pár minut a Orca si můžete nechat nainstalovaný, dokud to zkoušíte."
 
@@ -12019,6 +12064,9 @@ msgstr "Zabere to pár minut a T3 Code si můžete nechat nainstalovaný, dokud 
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Zabere to pár minut. Používáte Conductor Cloud? Začněte <0>průvodcem pro cloud</0>."
+
+msgid "It then sets no order and explains nothing. The rest of this screen works as usual; what starts is up to the voorman or you."
+msgstr "It then sets no order and explains nothing. The rest of this screen works as usual; what starts is up to the voorman or you."
 
 msgid "It will open once the connection is back."
 msgstr "Otevře se, jakmile se připojení vrátí."
@@ -12044,6 +12092,9 @@ msgstr "Smažou se i jeho komentáře a historie."
 msgid "Its connected accounts were disconnected."
 msgstr "Připojené účty byly odpojeny."
 
+msgid "Its dependencies are not known"
+msgstr "Its dependencies are not known"
+
 msgid "its file list is missing"
 msgstr "chybí seznam souborů"
 
@@ -12058,6 +12109,9 @@ msgstr "Jeho poznámky zde zatím nelze číst."
 
 msgid "Its own branch and copy of the files"
 msgstr "Vlastní větev a vlastní kopie souborů"
+
+msgid "Its plan does not list the files it changes, so it may clash with running work"
+msgstr "Its plan does not list the files it changes, so it may clash with running work"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "Jeho pluginy se objeví po dokončení synchronizace."
@@ -12301,9 +12355,6 @@ msgstr "Poslední den v měsíci v {time}"
 
 msgid "Last finished"
 msgstr "Poslední dokončená"
-
-msgid "Last good round {lastOk}"
-msgstr "Poslední dobré kolo {lastOk}"
 
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
@@ -12659,6 +12710,9 @@ msgstr "Vypiš všechny úkoly přiřazené mně"
 
 msgid "List members of your active organization."
 msgstr "Vypsat členy vaší aktivní organizace."
+
+msgid "List the files in the phase file, or start it yourself from its plan"
+msgstr "List the files in the phase file, or start it yourself from its plan"
 
 msgid "List the machines you have access to run workspaces on."
 msgstr "Vypsat počítače, na kterých můžete spouštět pracovní prostory."
@@ -13030,6 +13084,9 @@ msgstr "Dlouho běžící příkazy, například vývojový server. Každý prac
 
 msgid "Look"
 msgstr "Podívat se"
+
+msgid "Look again now"
+msgstr "Look again now"
 
 msgid "Look at it"
 msgstr "Podívej se na to"
@@ -14101,8 +14158,8 @@ msgstr "Nový shell"
 msgid "New stars"
 msgstr "Nové hvězdy"
 
-msgid "new starts paused"
-msgstr "nové starty pozastaveny"
+msgid "New starts are paused."
+msgstr "New starts are paused."
 
 msgid "new tab"
 msgstr "nová karta"
@@ -14170,6 +14227,9 @@ msgstr "Další"
 msgctxt "plan group"
 msgid "Next"
 msgstr "Na řadě"
+
+msgid "Next · {count}"
+msgstr "Next · {count}"
 
 msgid "Next (Enter)"
 msgstr "Další (Enter)"
@@ -14692,9 +14752,6 @@ msgstr "V {organizationName} nikdo neodpovídá. Zadejte celou e-mailovou adresu
 msgid "No open issues."
 msgstr "Žádné otevřené issues."
 
-msgid "No open phases: the projects the planner reads have nothing left to do."
-msgstr "Žádné otevřené fáze: projekty, které plánovač sleduje, už nemají co dělat."
-
 msgid "No open plans found in plans/ of this project."
 msgstr "Ve složce plans/ tohoto projektu nebyly nalezeny žádné otevřené plány."
 
@@ -14867,11 +14924,11 @@ msgstr "Žádné revize"
 msgid "No role fits me. Should I still reach out?"
 msgstr "Žádná pozice mi nesedí. Mám se i tak ozvat?"
 
-msgid "No round finished yet"
-msgstr "Zatím nedokončeno žádné kolo"
-
 msgid "No route to test again: the queue cannot do it here, and the voorman is not there."
 msgstr "Znovu otestovat nejde: fronta to tu neumí a voorman tu není."
+
+msgid "No row offers a start until it answers again."
+msgstr "No row offers a start until it answers again."
 
 msgid "No runs yet"
 msgstr "Zatím žádné běhy"
@@ -14888,8 +14945,17 @@ msgstr "Už žádná relace."
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "Žádná relace tohoto plánu neběží a voorman tu není."
 
+msgid "No session works and no check runs."
+msgstr "No session works and no check runs."
+
+msgid "No session works and no check runs. Below is what can start first."
+msgstr "No session works and no check runs. Below is what can start first."
+
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "Na tomto plánu nepracuje žádná relace a voorman tu není. Nejprve nějakou spusťte."
+
+msgid "No session works, and nothing can start now either. Below is why."
+msgstr "No session works, and nothing can start now either. Below is why."
 
 msgid "No session yet."
 msgstr "Zatím žádná relace."
@@ -14920,6 +14986,9 @@ msgstr "Žádné rámce zásobníku"
 
 msgid "No stars in this range."
 msgstr "V tomto období žádné hvězdy."
+
+msgid "no start: the order is uncertain"
+msgstr "no start: the order is uncertain"
 
 msgid "No step finished"
 msgstr "Žádný krok nedokončen"
@@ -15077,6 +15146,9 @@ msgstr "Do žebříčku se zatím nikdo nezapojil."
 msgid "Nobody here by that name."
 msgstr "Nikdo takový tu není."
 
+msgid "Nobody is known to own the running work"
+msgstr "Nobody is known to own the running work"
+
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "Nikdo neví, jestli test začal. Než to zkusíte znovu, podívejte se do Kontrol."
 
@@ -15184,6 +15256,9 @@ msgstr "Nenainstalováno · spouští vaše chaty a úlohy"
 
 msgid "Not installed. Add it in Plugins first."
 msgstr "Není nainstalováno. Nejprve ho přidejte v Pluginech."
+
+msgid "not known"
+msgstr "not known"
 
 msgid "not linked to a phase"
 msgstr "nepropojeno s žádnou fází"
@@ -15301,6 +15376,9 @@ msgstr "Zatím tu nic není."
 
 msgid "Nothing here."
 msgstr "Nic tu není."
+
+msgid "Nothing is ready."
+msgstr "Nothing is ready."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Nic neběží. Archivujte ho a vytvořte nový."
@@ -15546,9 +15624,6 @@ msgstr "jeden z vybraných repozitářů"
 
 msgid "One paragraph"
 msgstr "Jeden odstavec"
-
-msgid "one place kept for finishing"
-msgstr "jedno místo vyhrazeno pro dokončení"
 
 msgid "One plugin, every coding agent: Claude Code, Codex, Cursor, OpenCode and more. Install once, use it on your machines and in the cloud."
 msgstr "Jeden plugin, každý programovací agent: Claude Code, Codex, Cursor, OpenCode a další. Nainstalujte jednou a používejte na svých počítačích i v cloudu."
@@ -16336,6 +16411,9 @@ msgstr "Orchestrační chat"
 msgid "Orchestration guide"
 msgstr "Průvodce orchestrací"
 
+msgid "order of {orderOf}"
+msgstr "order of {orderOf}"
+
 msgid "Ordering"
 msgstr "Řazení"
 
@@ -16905,9 +16983,6 @@ msgstr "Pozastavit"
 msgid "Pause automation"
 msgstr "Pozastavit automatizaci"
 
-msgid "Pause new starts"
-msgstr "Pozastavit nové starty"
-
 msgid "Pause plan"
 msgstr "Pozastavit plán"
 
@@ -17063,6 +17138,12 @@ msgstr "Fáze {0}: čeká na vás"
 #. placeholder {0}: nowPhase.n
 msgid "Phase {0}: working now"
 msgstr "Fáze {0}: nyní pracuje"
+
+msgid "phase {n}"
+msgstr "phase {n}"
+
+msgid "phase {n} · {plan}"
+msgstr "phase {n} · {plan}"
 
 msgid "Phase {n}: {reason}"
 msgstr "Fáze {n}: {reason}"
@@ -17257,8 +17338,24 @@ msgctxt "project state"
 msgid "Planned"
 msgstr "Plánováno"
 
+msgctxt "the tab with what runs now and what comes next"
 msgid "Planner"
-msgstr "Plánovač"
+msgstr "Planner"
+
+msgid "planner has not looked yet"
+msgstr "planner has not looked yet"
+
+msgid "planner looked at {at}"
+msgstr "planner looked at {at}"
+
+msgid "Planner stands still"
+msgstr "Planner stands still"
+
+msgid "Planner watches"
+msgstr "Planner watches"
+
+msgid "planner.json cannot be read, so the app leaves it as it is."
+msgstr "planner.json cannot be read, so the app leaves it as it is."
 
 msgid "Planning the tooltip refactor"
 msgstr "Plánuji refaktor tooltipů"
@@ -17597,6 +17694,9 @@ msgstr "Tisk"
 
 msgid "Priority"
 msgstr "Priorita"
+
+msgid "priority from you"
+msgstr "priority from you"
 
 msgid "Priority support"
 msgstr "Prioritní podpora"
@@ -17983,10 +18083,6 @@ msgstr "Dotazy, zpětná vazba, podpora nebo cokoli jiného. Napište nám a př
 msgid "Queue"
 msgstr "Zařadit do fronty"
 
-msgctxt "planner group of phases waiting their turn"
-msgid "Queue"
-msgstr "Fronta"
-
 msgid "Queue a message · {SEND_NOW_KEYS} to send now"
 msgstr "Zařaďte zprávu do fronty · {SEND_NOW_KEYS} pro okamžité odeslání"
 
@@ -18278,9 +18374,6 @@ msgstr "Přečtěte si zdrojový kód a každý pull request."
 msgid "Read your browsing history"
 msgstr "Číst historii prohlížení"
 
-msgid "Read-only"
-msgstr "Jen pro čtení"
-
 msgctxt "shell intent"
 msgid "Reading"
 msgstr "Čtení"
@@ -18381,9 +18474,6 @@ msgstr "Uvažování"
 
 msgid "Reassess"
 msgstr "Znovu posoudit"
-
-msgid "Reassess now"
-msgstr "Přehodnotit nyní"
 
 msgid "Reassign"
 msgstr "Přiřadit znovu"
@@ -19178,6 +19268,9 @@ msgstr "Restartovat terminálového démona?"
 msgid "Restart terminals"
 msgstr "Restartovat terminály"
 
+msgid "Restart the planner"
+msgstr "Restart the planner"
+
 msgid "Restart workspace"
 msgstr "Restartovat pracovní prostor"
 
@@ -19734,6 +19827,9 @@ msgstr "běží v {0}"
 
 msgid "Running now"
 msgstr "Spouštím"
+
+msgid "Running now · {count}"
+msgstr "Running now · {count}"
 
 msgid "Running, started by hand"
 msgstr "Běží, spuštěno ručně"
@@ -20685,6 +20781,9 @@ msgstr "Nastavit barvu skupiny"
 msgid "Set icon to {0}"
 msgstr "Nastavit ikonu na {0}"
 
+msgid "Set its status in the project"
+msgstr "Set its status in the project"
+
 msgid "Set project…"
 msgstr "Nastavit projekt…"
 
@@ -21065,6 +21164,9 @@ msgstr "Zobrazovat stav a posílat oznámení pro tohoto agenta."
 
 msgid "Show text"
 msgstr "Zobrazit text"
+
+msgid "Show the {sharedCount}"
+msgstr "Show the {sharedCount}"
 
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "Zobrazit další kartu v pravém postranním panelu bez přesunu fokusu"
@@ -21544,6 +21646,9 @@ msgstr "Něco jiného? Napište vlastní odpověď"
 msgid "Something for the voorman?"
 msgstr "Něco pro voormana?"
 
+msgid "something is wrong with the planner"
+msgstr "something is wrong with the planner"
+
 msgid "Something went wrong"
 msgstr "Něco se pokazilo"
 
@@ -21889,6 +21994,9 @@ msgstr "zahájeno"
 
 msgid "Started"
 msgstr "Zahájeno"
+
+msgid "started by hand"
+msgstr "started by hand"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22818,6 +22926,9 @@ msgstr "Agent použije své skills a nástroje. Issue skončí v Linearu."
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Agent, který stránku sleduje, čte každý komentář. Aktualizuje stránku a odpoví ve vlákně."
 
+msgid "The app gets no answer from the host service."
+msgstr "The app gets no answer from the host service."
+
 msgid "The app gets no answer from the host."
 msgstr "Aplikace nedostává od hostitele odpověď."
 
@@ -22909,17 +23020,14 @@ msgstr "Spojení bylo uzavřeno"
 msgid "The connection was lost."
 msgstr "Spojení bylo přerušeno."
 
-msgid "The coordinator has not run yet"
-msgstr "Koordinátor ještě neběžel"
-
-msgid "The coordinator is not running; last heartbeat {at}"
-msgstr "Koordinátor neběží; poslední tep {at}"
-
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "Současný prompt bude nahrazen vybranou verzí. Do historie přibude nový záznam „Obnoveno“, takže půjde vrátit zpět."
 
 msgid "The daemon couldn't hand off your live sessions to the new binary. Reason:"
 msgstr "Démon nedokázal předat vaše živé relace nové binárce. Důvod:"
+
+msgid "The data of this project is from {measured}."
+msgstr "The data of this project is from {measured}."
 
 msgid "The desktop app runs on macOS and Linux today. Drop your email and we'll let you know the moment the Windows build ships."
 msgstr "Paradev chystáme i pro Windows a Linux. Nechte nám e-mail a dáme vám vědět, jakmile bude hotovo."
@@ -22956,6 +23064,9 @@ msgstr "Stažený soubor není podepsaný společností {vendor}, proto ho Parad
 
 msgid "The download looked wrong, so Paradev didn't install it. Try again."
 msgstr "Stažený soubor vypadal špatně, proto ho Paradev nenainstaloval. Zkuste to znovu."
+
+msgid "The emergency stop is on."
+msgstr "The emergency stop is on."
 
 msgid "The endpoint must use https."
 msgstr "Koncový bod musí používat https."
@@ -23081,6 +23192,9 @@ msgstr "Popis práce se posouvá. Z inženýrů přestávají být písaři s vk
 msgid "The key goes straight to 1Password. The session only gets an op:// reference."
 msgstr "Klíč jde přímo do 1Password. Relace dostane jen odkaz op://."
 
+msgid "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
+msgstr "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
+
 msgid "The latest updates, improvements, and new features in Paradev."
 msgstr "Nejnovější aktualizace, vylepšení a nové funkce v Paradevu."
 
@@ -23120,6 +23234,12 @@ msgstr "hlavní issue je uzavřené"
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "Většina sloučených PR od agentů potřebuje jen revizi, bez jediné lidské úpravy."
 
+msgid "The mode could not be changed. Try again."
+msgstr "The mode could not be changed. Try again."
+
+msgid "The mode is set by an environment variable; the app cannot change it."
+msgstr "The mode is set by an environment variable; the app cannot change it."
+
 msgid "The model declined to continue"
 msgstr "Model odmítl pokračovat"
 
@@ -23152,6 +23272,12 @@ msgstr "Open-source pracovní prostor pro Claude Code, Codex a jakéhokoli agent
 
 msgid "The open-source workspace for Claude Code, Codex, OpenCode, and any agent, locally or in the cloud. Run tasks in parallel on separate branches, and review everything in one place."
 msgstr "Open-source pracovní prostor pro Claude Code, Codex, OpenCode a jakéhokoli agenta, lokálně nebo v cloudu. Spouštějte úkoly paralelně na samostatných větvích a vše kontrolujte na jednom místě."
+
+msgid "The order and the reasons come with a newer host service. Running now works without it."
+msgstr "The order and the reasons come with a newer host service. Running now works without it."
+
+msgid "The order under Next may be old. Running now is right: that comes straight from the sessions and the checks."
+msgstr "The order under Next may be old. Running now is right: that comes straight from the sessions and the checks."
 
 msgid "The organization reached its usage limit."
 msgstr "Organizace dosáhla svého limitu využití."
@@ -23202,17 +23328,56 @@ msgstr "Host service Paradev se nečekaně zastavila ({cause}) a nešlo ji autom
 msgid "serverError.plugins.pluginSourcePathOutside"
 msgstr "Cesta musí zůstat uvnitř repozitáře"
 
+msgid "The plan does not list the files of the phase"
+msgstr "The plan does not list the files of the phase"
+
 msgid "the plan has its two sessions"
 msgstr "plán už má své dvě relace"
+
+msgid "The plan is not approved"
+msgstr "The plan is not approved"
 
 msgid "The plan's workspace is in dev, not in main yet."
 msgstr "Pracovní prostor plánu je v dev, ještě ne v main."
 
-msgid "The planner board could not be read from this host."
-msgstr "Nástěnku plánovače se nepodařilo načíst z tohoto hostu."
+msgid "the planner"
+msgstr "the planner"
 
-msgid "The planner database has version {found}; this build needs {expected}"
-msgstr "Databáze plánovače má verzi {found}; tento build potřebuje {expected}"
+msgid "The planner could not be read."
+msgstr "The planner could not be read."
+
+msgid "The planner does not read this project."
+msgstr "The planner does not read this project."
+
+msgid "The planner does nothing."
+msgstr "The planner does nothing."
+
+msgid "The planner has done nothing since {since}."
+msgstr "The planner has done nothing since {since}."
+
+msgid "The planner has no data of this project."
+msgstr "The planner has no data of this project."
+
+msgid "The planner holds back everything that has yet to start. Sessions that work already finish their step."
+msgstr "The planner holds back everything that has yet to start. Sessions that work already finish their step."
+
+msgid "The planner is off"
+msgstr "The planner is off"
+
+msgid "The planner is read…"
+msgstr "The planner is read…"
+
+msgid "The planner reads a project by running its script, and it runs only a version you trusted. Until then it reads nothing here and sets no order. docs/planner.md says how to trust it."
+msgstr "The planner reads a project by running its script, and it runs only a version you trusted. Until then it reads nothing here and sets no order. docs/planner.md says how to trust it."
+
+msgid "The planner still sets the order, but marks nothing as ready to start."
+msgstr "The planner still sets the order, but marks nothing as ready to start."
+
+msgid "The planner waits for the one repair and queues no repair for each of them."
+msgstr "The planner waits for the one repair and queues no repair for each of them."
+
+msgid "The planner's database is from another version."
+msgstr "The planner's database is from another version."
 
 msgid "The plugin change did not finish in {seconds} seconds."
 msgstr "Změna pluginu nebyla dokončena do {seconds} sekund."
@@ -23223,8 +23388,23 @@ msgstr "Fond se každý měsíc obnoví."
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Primární repozitář musí být jedním z repozitářů prostředí"
 
+msgid "The project could not tell the planner everything: {what} ({count}). Nothing waits for it."
+msgstr "The project could not tell the planner everything: {what} ({count}). Nothing waits for it."
+
+msgid "The project could not tell the planner everything: {what}. Nothing waits for it."
+msgstr "The project could not tell the planner everything: {what}. Nothing waits for it."
+
+msgid "The project knows no status of it"
+msgstr "The project knows no status of it"
+
 msgid "The project lists no check computers."
 msgstr "Projekt neuvádí žádné počítače pro kontroly."
+
+msgid "The project says it runs, but no session is on it"
+msgstr "The project says it runs, but no session is on it"
+
+msgid "The project says it runs, but no session works on it"
+msgstr "The project says it runs, but no session works on it"
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "Checkout projektu tak, jak je: soubory a větev jsou sdílené"
@@ -23300,6 +23480,9 @@ msgstr "Server se nepodařilo najít"
 msgid "The session asks you something"
 msgstr "Relace se vás na něco ptá"
 
+msgid "The session is alive, but has said nothing for a while"
+msgstr "The session is alive, but has said nothing for a while"
+
 msgid "The session is quiet"
 msgstr "Relace je potichu"
 
@@ -23317,6 +23500,9 @@ msgstr "Zvolená relace skončila. Text zůstává; vyberte, kdo ho dostane."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Přihlašovací odkaz byl neúplný. Zkuste to prosím znovu."
+
+msgid "The simulation is set in planner.json only."
+msgstr "The simulation is set in planner.json only."
 
 msgid "The site's certificate authority is not trusted"
 msgstr "Certifikační autorita webu není důvěryhodná"
@@ -23432,6 +23618,9 @@ msgstr "Voorman teď v tomto plánu nic nespouští"
 msgid "the week budget is used up"
 msgstr "týdenní rozpočet je vyčerpán"
 
+msgid "The weekly use of Claude is not known, so the planner counts with {most} places."
+msgstr "The weekly use of Claude is not known, so the planner counts with {most} places."
+
 msgid "The work is on branch {name} and not in dev yet."
 msgstr "Práce je ve větvi {name} a ještě není v dev."
 
@@ -23497,6 +23686,9 @@ msgstr "Tyto složky stále obsahují vaše soubory, ale do nového Paradevu se 
 
 msgid "These ports are still in use"
 msgstr "Tyto porty se stále používají"
+
+msgid "They fail on the same step, so the planner queues no repair for each of them."
+msgstr "They fail on the same step, so the planner queues no repair for each of them."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "Běží na předplatných a klíčích, které už máte."
@@ -23693,9 +23885,6 @@ msgstr "Tato instalace GitHubu je už připojená k jiné organizaci Paradev. Od
 msgid "This host"
 msgstr "Tento host"
 
-msgid "This host has no planner yet. It comes with a newer host service."
-msgstr "Tento host ještě nemá plánovač. Ten přichází až s novější host service."
-
 msgid "This host has not reported a version yet."
 msgstr "Tento hostitel zatím nenahlásil verzi."
 
@@ -23707,6 +23896,12 @@ msgstr "Tento host je příliš starý na opětovné spuštění kontroly. Aktua
 
 msgid "This host needs an update"
 msgstr "Tento host potřebuje aktualizaci"
+
+msgid "This host service cannot switch the mode yet. It comes with a newer host service."
+msgstr "This host service cannot switch the mode yet. It comes with a newer host service."
+
+msgid "This host service has no planner yet."
+msgstr "This host service has no planner yet."
 
 msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
 msgstr "Tato host service je příliš stará na zobrazení fronty kontrol. Aktualizujte aplikaci Paradev na počítači, kde běží."
@@ -23728,6 +23923,9 @@ msgstr "Trvá to déle než obvykle. Relace už možná je připravená. Načten
 
 msgid "This is taking longer than usual. The workspace may already be ready. Reloading can pick it up."
 msgstr "Trvá to déle než obvykle. Pracovní prostor už možná je připravený. Načtení znovu ho může zachytit."
+
+msgid "This is the planner as it was at {lookedAt}. No row offers a start until it answers again."
+msgstr "This is the planner as it was at {lookedAt}. No row offers a start until it answers again."
 
 msgid "This issue link is invalid."
 msgstr "Tento odkaz na issue je neplatný."
@@ -24413,9 +24611,6 @@ msgstr "Tunel navázán"
 msgid "Turn around"
 msgstr "Obrátit"
 
-msgid "Turn emergency stop off"
-msgstr "Vypnout nouzové zastavení"
-
 msgid "Turn Fast mode on or off"
 msgstr "Zapnout nebo vypnout rychlý režim"
 
@@ -24424,6 +24619,9 @@ msgstr "Změnit na úkol"
 
 msgid "Turn it back on in Settings → General."
 msgstr "Znovu ho můžete zapnout v Nastavení → Obecné."
+
+msgid "Turn it off"
+msgstr "Turn it off"
 
 msgid "Turn off"
 msgstr "Vypnout"
@@ -24443,6 +24641,9 @@ msgstr "Zapněte Design a klikněte na část stránky, kterou chcete změnit."
 msgid "Turn on device code sign-in for Codex."
 msgstr "Zapněte pro Codex přihlášení kódem zařízení."
 
+msgid "Turn on: watches"
+msgstr "Turn on: watches"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Proměňte konverzace ve Slacku v úkoly, spouštějte agenty ze svého pracovního prostoru a držte kolegy v obraze tam, kde práce začíná."
 
@@ -24451,6 +24652,9 @@ msgstr "Vypnout nouzové zastavení"
 
 msgid "turn the onboarding findings into a page"
 msgstr "udělej z poznatků o onboardingu stránku"
+
+msgid "Turn the planner off"
+msgstr "Turn the planner off"
 
 msgid "turned around"
 msgstr "obráceno"
@@ -25529,9 +25733,6 @@ msgstr "Čeká: tento Mac je vytížený ({memory} % volné paměti, zátěž {l
 msgid "Waits: this plan already has {most} live sessions"
 msgstr "Čeká: tento plán už má {most} aktivních relací"
 
-msgid "Waits: which files this phase changes is not known"
-msgstr "Čeká: není známo, které soubory tato fáze mění"
-
 msgid "Waits: you paused this plan"
 msgstr "Čeká: tento plán byl pozastaven"
 
@@ -25553,17 +25754,11 @@ msgstr "Varování"
 msgid "Warning occurred."
 msgstr "Došlo k varování."
 
-msgid "Warnings"
-msgstr "Upozornění"
-
 msgid "Watch a design review go from comment to new version."
 msgstr "Podívejte se, jak se design review dostane od komentáře k nové verzi."
 
 msgid "Watch the Paradev Automations video on YouTube"
 msgstr "Podívejte se na video o Automatizacích Paradev na YouTube"
-
-msgid "Watchdog alarm since {since}: {missed} rounds without a heartbeat"
-msgstr "Poplach watchdogu od {since}: {missed} kol bez tepu"
 
 msgid "Wayfinding and disclosure"
 msgstr "Orientace a postupné odkrývání"
@@ -25831,6 +26026,9 @@ msgstr "Co jsme vydali"
 msgid "What would you like to know?"
 msgstr "Co byste chtěli vědět?"
 
+msgid "What you can do: {todo}"
+msgstr "What you can do: {todo}"
+
 msgid "What you get"
 msgstr "Co získáte"
 
@@ -25970,9 +26168,6 @@ msgstr "Stáhnout prioritu"
 msgid "Withdraw questions"
 msgstr "Stáhnout otázky"
 
-msgid "Without a building session"
-msgstr "Bez pracující relace"
-
 msgid "Without a plan"
 msgstr "Bez plánu"
 
@@ -25985,8 +26180,14 @@ msgstr "Logotyp, černý"
 msgid "Wordmark, white"
 msgstr "Logotyp, bílý"
 
+msgid "Work exists, but no session is on it"
+msgstr "Work exists, but no session is on it"
+
 msgid "Work from tickets"
 msgstr "Práce z ticketů"
+
+msgid "Work on this phase exists already, but no session is on it"
+msgstr "Work on this phase exists already, but no session is on it"
 
 msgid "Work the action items from a call"
 msgstr "Plnění úkolů z hovoru"
@@ -26250,9 +26451,6 @@ msgstr "Ano"
 msgid "Yes, demote me"
 msgstr "Ano, degradovat mě"
 
-msgid "Yes, hand out work again"
-msgstr "Ano, znovu přidělovat práci"
-
 msgid "Yes, on paid plans."
 msgstr "Ano, v placených tarifech."
 
@@ -26261,9 +26459,6 @@ msgstr "Ano, nebo aktuální checkout"
 
 msgid "Yes, resumes Claude Code sessions"
 msgstr "Ano, obnovuje relace Claude Code"
-
-msgid "Yes, stop handing out work"
-msgstr "Ano, přestat přidělovat práci"
 
 msgid "Yes, under the MIT License. You can fork the code and build it yourself, so you're never locked in."
 msgstr "Ano, pod licencí MIT. Kód můžete forknout a sestavit sami, takže nikdy nejste závislí na dodavateli."
@@ -26413,6 +26608,9 @@ msgstr "Nemáte oprávnění tohoto člena odebrat"
 msgid "You don't own or administer an organization yet. Create one, then open this link again."
 msgstr "Zatím nevlastníte ani nespravujete žádnou organizaci. Vytvořte ji a pak tento odkaz otevřete znovu."
 
+msgid "You have not trusted this version of the project's planning script."
+msgstr "You have not trusted this version of the project's planning script."
+
 msgid "You have unsaved environment variables. Are you sure you want to close?"
 msgstr "Máte neuložené proměnné prostředí. Opravdu chcete zavřít?"
 
@@ -26428,11 +26626,17 @@ msgstr "Pro používání integrací musíte být součástí organizace."
 msgid "You need to do nothing until then."
 msgstr "Do té doby nemusíte nic dělat."
 
+msgid "You paused the plan"
+msgstr "You paused the plan"
+
 msgid "You put it in the voorman's queue. He starts it when there is room."
 msgstr "Zařadili jste ho do fronty voormana. Spustí ho, až bude místo."
 
 msgid "You should be a member of at least one team"
 msgstr "Musíte být členem alespoň jednoho týmu"
+
+msgid "You start it; the planner starts nothing in this mode"
+msgstr "You start it; the planner starts nothing in this mode"
 
 #. placeholder {0}: Math.floor(seconds / 60)
 #. placeholder {1}: seconds % 60

@@ -1300,6 +1300,9 @@ msgstr "{label} artık manuel oturum açma kullanıyor"
 msgid "{label} quota used: {summary}. Open usage settings"
 msgstr "{label} kullanılan kota: {summary}. Kullanım ayarlarını aç"
 
+msgid "{later, plural, one {# later phase of these plans comes up after them.} other {# later phases of these plans come up after them.}}"
+msgstr "{later, plural, one {# later phase of these plans comes up after them.} other {# later phases of these plans come up after them.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1475,12 +1478,6 @@ msgstr "{name} daha fazla erişim istiyor"
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} bu notları kendisine söylenenlerden kendisi yazar. Birini değiştirmek için sohbette söyleyin."
 
-msgid "{name}: {code}"
-msgstr "{name}: {code}"
-
-msgid "{name}: {code}, measured at {at}"
-msgstr "{name}: {code}, {at} saatinde ölçüldü"
-
 msgid "{name}: {error}"
 msgstr "{name}: {error}"
 
@@ -1551,6 +1548,9 @@ msgstr "{passing}/{total} kontrol"
 msgid "{passingChecks}/{0} checks passing"
 msgstr "{passingChecks}/{0} kontrol geçiyor"
 
+msgid "{pending, plural, one {# choice of yours waits for the next round} other {# choices of yours wait for the next round}}"
+msgstr "{pending, plural, one {# choice of yours waits for the next round} other {# choices of yours wait for the next round}}"
+
 msgid "{pending} of {total} check running"
 msgstr "{total} kontrolden {pending} tanesi çalışıyor"
 
@@ -1559,6 +1559,9 @@ msgstr "{total} kontrolden {pending} tanesi çalışıyor"
 
 msgid "{percent} used"
 msgstr "{percent} kullanıldı"
+
+msgid "{plan} · also phase {others}"
+msgstr "{plan} · also phase {others}"
 
 #. placeholder {0}: phase.current
 msgid "{plan} · phase {0}"
@@ -1687,6 +1690,12 @@ msgstr "{selectedCount} seçildi"
 msgid "{share}% human"
 msgstr "%{share} insan"
 
+msgid "{sharedCount} pull requests are red for the same cause."
+msgstr "{sharedCount} pull requests are red for the same cause."
+
+msgid "{sharedCount} red pull requests wait for one repair"
+msgstr "{sharedCount} red pull requests wait for one repair"
+
 msgid "{shown} of {total}"
 msgstr "{total} içinden {shown}"
 
@@ -1709,6 +1718,9 @@ msgstr "{starCount} yıldız ve artıyor"
 
 msgid "{start} – {end}"
 msgstr "{start} – {end}"
+
+msgid "{startable, plural, one {# phase can start.} other {# phases can start.}}"
+msgstr "{startable, plural, one {# phase can start.} other {# phases can start.}}"
 
 msgid "{started, plural, one {Started # automation} other {Started # automations}}"
 msgstr "{started, plural, one {# otomasyon başlatıldı} other {# otomasyon başlatıldı}}"
@@ -1782,8 +1794,8 @@ msgstr "{uploading, plural, other {# dosya yükleniyor…}}"
 msgid "{used} of {limit} environments"
 msgstr "{limit} ortamdan {used} tanesi"
 
-msgid "{used} of {most} places used · {free} free"
-msgstr "{most} yerden {used} kullanılıyor · {free} boş"
+msgid "{used} of {most} places taken"
+msgstr "{used} of {most} places taken"
 
 msgid "{used} of {size} tokens"
 msgstr "{used} / {size} token"
@@ -2804,6 +2816,9 @@ msgstr "Sonra"
 msgid "After delay (3s)"
 msgstr "Gecikmeden sonra (3 sn)"
 
+msgid "after phase {earlier}"
+msgstr "after phase {earlier}"
+
 msgid "After that"
 msgstr "Ondan sonra"
 
@@ -3786,6 +3801,9 @@ msgstr "Uykuda"
 msgid "Aspect Ratio"
 msgstr "En boy oranı"
 
+msgid "Assess again now"
+msgstr "Assess again now"
+
 msgid "Assign"
 msgstr "Ata"
 
@@ -3806,6 +3824,9 @@ msgstr "Destekli"
 
 msgid "at"
 msgstr "at"
+
+msgid "At {percent}% weekly use of Claude, {most} sessions may build or repair at the same time."
+msgstr "At {percent}% weekly use of Claude, {most} sessions may build or repair at the same time."
 
 msgid "At a glance"
 msgstr "Bir bakışta"
@@ -4616,6 +4637,9 @@ msgstr "Ekibim çalışma alanlarını paylaşabilir mi?"
 msgid "Can only be done after the release"
 msgstr "Yalnızca sürümden sonra yapılabilir"
 
+msgid "can start"
+msgstr "can start"
+
 msgid "Can the headline say what happens after sign-up?"
 msgstr "Başlık, kayıttan sonra ne olacağını söyleyebilir mi?"
 
@@ -5115,9 +5139,6 @@ msgstr "Kontroller atlandı"
 
 msgid "Checks unavailable"
 msgstr "Kontroller kullanılamıyor"
-
-msgid "Choices waiting for the next round: {waiting}"
-msgstr "Sonraki turu bekleyen kararlar: {waiting}"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "Bir {pluginLabel} hesabı seçin"
@@ -6302,6 +6323,9 @@ msgstr "Tarayıcıda devam et"
 
 msgid "Continue in your browser"
 msgstr "Tarayıcınızda devam edin"
+
+msgid "Continue it, or correct its status in the project"
+msgstr "Continue it, or correct its status in the project"
 
 msgid "Continue plan {title} ({key}) from phase {n}: {phaseTitle}. Follow the rules of the repo; questions go to the voorman."
 msgstr "{title} ({key}) planına {n}. aşamadan devam et: {phaseTitle}. Deponun kurallarına uy; sorular voorman'a gider."
@@ -8558,6 +8582,9 @@ msgstr "Belgeler"
 msgid "Does it run on Windows?"
 msgstr "Windows'ta çalışıyor mu?"
 
+msgid "Does not come up by itself · {total}"
+msgstr "Does not come up by itself · {total}"
+
 msgid "doing his round"
 msgstr "turunu yapıyor"
 
@@ -9008,12 +9035,6 @@ msgstr "E-posta desteği"
 msgid "Embedded browser improvements"
 msgstr "Gömülü tarayıcı iyileştirmeleri"
 
-msgid "Emergency stop"
-msgstr "Acil durdurma"
-
-msgid "Emergency stop is on: nothing new is handed out"
-msgstr "Acil durdurma açık: yeni iş dağıtılmıyor"
-
 msgid "Emoji"
 msgstr "Emoji"
 
@@ -9185,6 +9206,9 @@ msgstr "Her dakika"
 msgid "Every objective is carrying its weight for the next rung. Measured over the trailing 30 days."
 msgstr "Tüm hedefler bir sonraki basamak için üzerine düşeni yapıyor. Son 30 gün üzerinden ölçülür."
 
+msgid "Every open phase runs already or waits on you. A new phase of a plan shows up here."
+msgstr "Every open phase runs already or waits on you. A new phase of a plan shows up here."
+
 msgid "Every open pull request through #{prNumber} joins the merge queue for {base}, in order. GitHub merges them when their turn comes and their checks pass."
 msgstr "#{prNumber} dahil tüm açık pull request'ler sırayla {base} için birleştirme kuyruğuna girer. Sıraları geldiğinde ve kontrolleri geçtiğinde GitHub onları birleştirir."
 
@@ -9266,6 +9290,9 @@ msgstr "Yayımladığınız her şey gizlenmez, silinir. Daha sonra yeniden kat�
 msgid "Evidence"
 msgstr "Kanıt"
 
+msgid "Example data: none of this is real work."
+msgstr "Example data: none of this is real work."
+
 msgid "Executable"
 msgstr "Çalıştırılabilir dosya"
 
@@ -9277,9 +9304,6 @@ msgstr "{hostName} üzerindeki mevcut depo yolu"
 
 msgid "Existing task"
 msgstr "Mevcut görev"
-
-msgid "Existing work is resumed instead of a new start"
-msgstr "Yeni bir başlatma yerine mevcut iş devam ettiriliyor"
 
 msgid "existing work is to be resumed"
 msgstr "mevcut iş sürdürülmeli"
@@ -9357,6 +9381,9 @@ msgstr "Bu deponun nasıl çalıştığını açıkla…"
 
 msgid "Explain to me how this repository works"
 msgstr "Bu deponun nasıl çalıştığını anlat"
+
+msgid "Explanation of {title}, {where}"
+msgstr "Explanation of {title}, {where}"
 
 msgid "Explanation: {text}"
 msgstr "Açıklama: {text}"
@@ -11543,6 +11570,9 @@ msgstr "Birleştirme kuyruğunda"
 msgid "In the merge queue. GitHub merges it when its turn comes."
 msgstr "Birleştirme kuyruğunda. Sırası geldiğinde GitHub onu birleştirir."
 
+msgid "In the mode “watches” it sets the order and says why, but starts nothing itself."
+msgstr "In the mode “watches” it sets the order and says why, but starts nothing itself."
+
 msgid "In the Paradev desktop app, open <0>Settings → Appearance → Theme</0>."
 msgstr "Paradev masaüstü uygulamasında <0>Ayarlar → Görünüm → Tema</0> bölümünü açın."
 
@@ -11556,6 +11586,9 @@ msgstr "Sırada"
 msgctxt "plan status"
 msgid "In the queue"
 msgstr "Kuyrukta"
+
+msgid "in this order"
+msgstr "in this order"
 
 msgid "in this period"
 msgstr "bu dönemde"
@@ -11987,6 +12020,9 @@ msgstr "Geri getirilemez."
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "\"{profileName}\" profilinizdeki çerezleri uygulama içi tarayıcıya kopyalar. Ajanlar böylece oturum açtığınız sitelerde işlem yapabilir."
 
+msgid "It has version {found} and this build reads version {expected}. The planner stands still until the two match; the order below is from before."
+msgstr "It has version {found} and this build reads version {expected}. The planner stands still until the two match; the order below is from before."
+
 msgid "It is already linked to an organization you are not a member of. Ask its owner to invite you."
 msgstr "Zaten üyesi olmadığınız bir kuruluşa bağlı. Sahibinden sizi davet etmesini isteyin."
 
@@ -12011,6 +12047,15 @@ msgstr "Yeni bir çalıştırma olmadan birleştirilebilir"
 msgid "It must join again and pass its checks to merge."
 msgstr "Birleştirilmesi için yeniden katılması ve kontrollerini geçmesi gerekir."
 
+msgid "It reads {names}. Running now still shows what this project does."
+msgstr "It reads {names}. Running now still shows what this project does."
+
+msgid "It reads no project on this Mac. Running now still shows what this project does."
+msgstr "It reads no project on this Mac. Running now still shows what this project does."
+
+msgid "It sets the order and says why, but starts nothing."
+msgstr "It sets the order and says why, but starts nothing."
+
 msgid "It takes a few minutes, and you can keep Orca installed while you try it."
 msgstr "Birkaç dakika sürer ve denerken Orca'yı kurulu bırakabilirsiniz."
 
@@ -12019,6 +12064,9 @@ msgstr "Birkaç dakika sürer ve denerken T3 Code'u kurulu bırakabilirsiniz."
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Birkaç dakika sürer. Conductor Cloud mu kullanıyorsunuz? <0>Bulut rehberiyle</0> başlayın."
+
+msgid "It then sets no order and explains nothing. The rest of this screen works as usual; what starts is up to the voorman or you."
+msgstr "It then sets no order and explains nothing. The rest of this screen works as usual; what starts is up to the voorman or you."
 
 msgid "It will open once the connection is back."
 msgstr "Bağlantı geri geldiğinde açılacak."
@@ -12044,6 +12092,9 @@ msgstr "Yorumları ve geçmişi de silinir."
 msgid "Its connected accounts were disconnected."
 msgstr "Bağlı hesapların bağlantısı kesildi."
 
+msgid "Its dependencies are not known"
+msgstr "Its dependencies are not known"
+
 msgid "its file list is missing"
 msgstr "dosya listesi eksik"
 
@@ -12058,6 +12109,9 @@ msgstr "Notları burada henüz okunamıyor."
 
 msgid "Its own branch and copy of the files"
 msgstr "Kendi dalı ve dosyaların kendi kopyası"
+
+msgid "Its plan does not list the files it changes, so it may clash with running work"
+msgstr "Its plan does not list the files it changes, so it may clash with running work"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "Eklentileri eşitleme bitince görünür."
@@ -12301,9 +12355,6 @@ msgstr "Her ayın son günü saat {time}"
 
 msgid "Last finished"
 msgstr "Son tamamlanan"
-
-msgid "Last good round {lastOk}"
-msgstr "Son başarılı tur {lastOk}"
 
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
@@ -12659,6 +12710,9 @@ msgstr "Bana atanmış tüm görevleri listele"
 
 msgid "List members of your active organization."
 msgstr "Etkin kuruluşunuzun üyelerini listeleyin."
+
+msgid "List the files in the phase file, or start it yourself from its plan"
+msgstr "List the files in the phase file, or start it yourself from its plan"
 
 msgid "List the machines you have access to run workspaces on."
 msgstr "Çalışma alanı çalıştırma erişiminiz olan makineleri listeleyin."
@@ -13030,6 +13084,9 @@ msgstr "Geliştirme sunucusu gibi uzun süre çalışan komutlar. Her çalışma
 
 msgid "Look"
 msgstr "Bak"
+
+msgid "Look again now"
+msgstr "Look again now"
 
 msgid "Look at it"
 msgstr "Göz at"
@@ -14101,8 +14158,8 @@ msgstr "Yeni kabuk"
 msgid "New stars"
 msgstr "Yeni yıldızlar"
 
-msgid "new starts paused"
-msgstr "yeni başlatmalar duraklatıldı"
+msgid "New starts are paused."
+msgstr "New starts are paused."
 
 msgid "new tab"
 msgstr "yeni sekme"
@@ -14170,6 +14227,9 @@ msgstr "Sonraki"
 msgctxt "plan group"
 msgid "Next"
 msgstr "Sırada"
+
+msgid "Next · {count}"
+msgstr "Next · {count}"
 
 msgid "Next (Enter)"
 msgstr "Sonraki (Enter)"
@@ -14692,9 +14752,6 @@ msgstr "{organizationName} içinde eşleşen kimse yok. Yeni birini davet etmek 
 msgid "No open issues."
 msgstr "Açık issue yok."
 
-msgid "No open phases: the projects the planner reads have nothing left to do."
-msgstr "Açık aşama yok: planlayıcının okuduğu projelerde yapılacak bir şey kalmadı."
-
 msgid "No open plans found in plans/ of this project."
 msgstr "Bu projenin plans/ klasöründe açık plan bulunamadı."
 
@@ -14867,11 +14924,11 @@ msgstr "İnceleme yok"
 msgid "No role fits me. Should I still reach out?"
 msgstr "Bana uyan bir pozisyon yok. Yine de iletişime geçmeli miyim?"
 
-msgid "No round finished yet"
-msgstr "Henüz tamamlanan tur yok"
-
 msgid "No route to test again: the queue cannot do it here, and the voorman is not there."
 msgstr "Yeniden test etmenin yolu yok: kuyruk burada yapamıyor ve voorman yok."
+
+msgid "No row offers a start until it answers again."
+msgstr "No row offers a start until it answers again."
 
 msgid "No runs yet"
 msgstr "Henüz çalıştırma yok"
@@ -14888,8 +14945,17 @@ msgstr "Artık oturum yok."
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "Bu planın çalışan bir oturumu yok ve voorman burada değil."
 
+msgid "No session works and no check runs."
+msgstr "No session works and no check runs."
+
+msgid "No session works and no check runs. Below is what can start first."
+msgstr "No session works and no check runs. Below is what can start first."
+
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "Bu plan üzerinde çalışan oturum yok ve voorman burada değil. Önce bir oturum başlatın."
+
+msgid "No session works, and nothing can start now either. Below is why."
+msgstr "No session works, and nothing can start now either. Below is why."
 
 msgid "No session yet."
 msgstr "Henüz oturum yok."
@@ -14920,6 +14986,9 @@ msgstr "Yığın çerçevesi yok"
 
 msgid "No stars in this range."
 msgstr "Bu aralıkta yıldız yok."
+
+msgid "no start: the order is uncertain"
+msgstr "no start: the order is uncertain"
 
 msgid "No step finished"
 msgstr "Tamamlanan adım yok"
@@ -15077,6 +15146,9 @@ msgstr "Tabloya henüz kimse katılmadı."
 msgid "Nobody here by that name."
 msgstr "Bu isimde kimse yok."
 
+msgid "Nobody is known to own the running work"
+msgstr "Nobody is known to own the running work"
+
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "Testin başlayıp başlamadığını kimse bilmiyor. Yeniden denemeden önce Kontroller'e bak."
 
@@ -15184,6 +15256,9 @@ msgstr "Kurulu değil · sohbetlerinizi ve görevlerinizi çalıştırır"
 
 msgid "Not installed. Add it in Plugins first."
 msgstr "Yüklü değil. Önce Eklentiler'den ekleyin."
+
+msgid "not known"
+msgstr "not known"
 
 msgid "not linked to a phase"
 msgstr "bir aşamaya bağlı değil"
@@ -15301,6 +15376,9 @@ msgstr "Burada henüz bir şey yok."
 
 msgid "Nothing here."
 msgstr "Burada bir şey yok."
+
+msgid "Nothing is ready."
+msgstr "Nothing is ready."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Hiçbir şey çalışmıyor. Bunu arşivleyip yeni bir tane oluşturun."
@@ -15546,9 +15624,6 @@ msgstr "seçili depolardan biri"
 
 msgid "One paragraph"
 msgstr "Tek paragraf"
-
-msgid "one place kept for finishing"
-msgstr "bitirme için bir yer ayrıldı"
 
 msgid "One plugin, every coding agent: Claude Code, Codex, Cursor, OpenCode and more. Install once, use it on your machines and in the cloud."
 msgstr "Tek eklenti, her kodlama ajanı: Claude Code, Codex, Cursor, OpenCode ve daha fazlası. Bir kez kurun, makinelerinizde ve bulutta kullanın."
@@ -16336,6 +16411,9 @@ msgstr "Orkestrasyon sohbeti"
 msgid "Orchestration guide"
 msgstr "Orkestrasyon rehberi"
 
+msgid "order of {orderOf}"
+msgstr "order of {orderOf}"
+
 msgid "Ordering"
 msgstr "Sıralama"
 
@@ -16905,9 +16983,6 @@ msgstr "Duraklat"
 msgid "Pause automation"
 msgstr "Otomasyonu duraklat"
 
-msgid "Pause new starts"
-msgstr "Yeni başlatmaları duraklat"
-
 msgid "Pause plan"
 msgstr "Planı duraklat"
 
@@ -17063,6 +17138,12 @@ msgstr "Aşama {0}: sizi bekliyor"
 #. placeholder {0}: nowPhase.n
 msgid "Phase {0}: working now"
 msgstr "Aşama {0}: şu anda çalışıyor"
+
+msgid "phase {n}"
+msgstr "phase {n}"
+
+msgid "phase {n} · {plan}"
+msgstr "phase {n} · {plan}"
 
 msgid "Phase {n}: {reason}"
 msgstr "Aşama {n}: {reason}"
@@ -17257,8 +17338,24 @@ msgctxt "project state"
 msgid "Planned"
 msgstr "Planlandı"
 
+msgctxt "the tab with what runs now and what comes next"
 msgid "Planner"
-msgstr "Planlayıcı"
+msgstr "Planner"
+
+msgid "planner has not looked yet"
+msgstr "planner has not looked yet"
+
+msgid "planner looked at {at}"
+msgstr "planner looked at {at}"
+
+msgid "Planner stands still"
+msgstr "Planner stands still"
+
+msgid "Planner watches"
+msgstr "Planner watches"
+
+msgid "planner.json cannot be read, so the app leaves it as it is."
+msgstr "planner.json cannot be read, so the app leaves it as it is."
 
 msgid "Planning the tooltip refactor"
 msgstr "Tooltip yeniden düzenlemesi planlanıyor"
@@ -17597,6 +17694,9 @@ msgstr "Yazdır"
 
 msgid "Priority"
 msgstr "Öncelik"
+
+msgid "priority from you"
+msgstr "priority from you"
 
 msgid "Priority support"
 msgstr "Öncelikli destek"
@@ -17983,10 +18083,6 @@ msgstr "Sorular, geri bildirim, destek veya başka herhangi bir şey. Bir not g�
 msgid "Queue"
 msgstr "Kuyruğa al"
 
-msgctxt "planner group of phases waiting their turn"
-msgid "Queue"
-msgstr "Sıra"
-
 msgid "Queue a message · {SEND_NOW_KEYS} to send now"
 msgstr "Mesajı sıraya ekle · Şimdi göndermek için {SEND_NOW_KEYS}"
 
@@ -18278,9 +18374,6 @@ msgstr "Kaynak kodu ve her pull request'i okuyun."
 msgid "Read your browsing history"
 msgstr "Tarama geçmişinizi okuma"
 
-msgid "Read-only"
-msgstr "Salt okunur"
-
 msgctxt "shell intent"
 msgid "Reading"
 msgstr "Okunuyor"
@@ -18381,9 +18474,6 @@ msgstr "Akıl yürütme"
 
 msgid "Reassess"
 msgstr "Yeniden değerlendir"
-
-msgid "Reassess now"
-msgstr "Şimdi yeniden değerlendir"
 
 msgid "Reassign"
 msgstr "Yeniden ata"
@@ -19178,6 +19268,9 @@ msgstr "Terminal daemon'u yeniden başlatılsın mı?"
 msgid "Restart terminals"
 msgstr "Terminalleri yeniden başlat"
 
+msgid "Restart the planner"
+msgstr "Restart the planner"
+
 msgid "Restart workspace"
 msgstr "Çalışma alanını yeniden başlat"
 
@@ -19734,6 +19827,9 @@ msgstr "{0} içinde çalışıyor"
 
 msgid "Running now"
 msgstr "Şimdi çalıştırılıyor"
+
+msgid "Running now · {count}"
+msgstr "Running now · {count}"
 
 msgid "Running, started by hand"
 msgstr "Çalışıyor, elle başlatıldı"
@@ -20685,6 +20781,9 @@ msgstr "Grup rengini ayarla"
 msgid "Set icon to {0}"
 msgstr "Simgeyi şuna ayarla: {0}"
 
+msgid "Set its status in the project"
+msgstr "Set its status in the project"
+
 msgid "Set project…"
 msgstr "Projeyi ayarla…"
 
@@ -21065,6 +21164,9 @@ msgstr "Bu ajan için durum göster ve bildirim gönder."
 
 msgid "Show text"
 msgstr "Metni göster"
+
+msgid "Show the {sharedCount}"
+msgstr "Show the {sharedCount}"
 
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "Odağı taşımadan sağ kenar çubuğunda sonraki sekmeyi göster"
@@ -21544,6 +21646,9 @@ msgstr "Başka bir şey mi? Kendi yanıtınızı yazın"
 msgid "Something for the voorman?"
 msgstr "Voorman için bir şey mi?"
 
+msgid "something is wrong with the planner"
+msgstr "something is wrong with the planner"
+
 msgid "Something went wrong"
 msgstr "Bir şeyler ters gitti"
 
@@ -21889,6 +21994,9 @@ msgstr "başladı"
 
 msgid "Started"
 msgstr "Başladı"
+
+msgid "started by hand"
+msgstr "started by hand"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22818,6 +22926,9 @@ msgstr "Ajan becerilerini ve araçlarını kullanır. Kayıt Linear'a düşer."
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Sayfayı izleyen ajan her yorumu okur. Sayfayı günceller ve konuda yanıt verir."
 
+msgid "The app gets no answer from the host service."
+msgstr "The app gets no answer from the host service."
+
 msgid "The app gets no answer from the host."
 msgstr "Uygulama ana makineden yanıt alamıyor."
 
@@ -22909,17 +23020,14 @@ msgstr "Bağlantı kapatıldı"
 msgid "The connection was lost."
 msgstr "Bağlantı koptu."
 
-msgid "The coordinator has not run yet"
-msgstr "Koordinatör henüz çalışmadı"
-
-msgid "The coordinator is not running; last heartbeat {at}"
-msgstr "Koordinatör çalışmıyor; son nabız {at}"
-
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "Geçerli istem, seçilen sürümle değiştirilecek. Bunu geri alabilmeniz için geçmişe yeni bir \"Geri yüklendi\" kaydı eklenecek."
 
 msgid "The daemon couldn't hand off your live sessions to the new binary. Reason:"
 msgstr "Daemon, canlı oturumlarınızı yeni ikili dosyaya devredemedi. Nedeni:"
+
+msgid "The data of this project is from {measured}."
+msgstr "The data of this project is from {measured}."
 
 msgid "The desktop app runs on macOS and Linux today. Drop your email and we'll let you know the moment the Windows build ships."
 msgstr "Paradev'i Windows ve Linux'a getiriyoruz. E-postanızı bırakın, hazır olduğu anda haber verelim."
@@ -22956,6 +23064,9 @@ msgstr "İndirilen dosya {vendor} tarafından imzalanmamış, bu yüzden Paradev
 
 msgid "The download looked wrong, so Paradev didn't install it. Try again."
 msgstr "İndirilen dosya hatalı göründüğü için Paradev onu yüklemedi. Yeniden deneyin."
+
+msgid "The emergency stop is on."
+msgstr "The emergency stop is on."
 
 msgid "The endpoint must use https."
 msgstr "Uç nokta https kullanmalıdır."
@@ -23081,6 +23192,9 @@ msgstr "İş tanımı değişir. Mühendisler zevk sahibi daktilocular olmayı b
 msgid "The key goes straight to 1Password. The session only gets an op:// reference."
 msgstr "Anahtar doğrudan 1Password'a gider. Oturum yalnızca bir op:// referansı alır."
 
+msgid "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
+msgstr "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
+
 msgid "The latest updates, improvements, and new features in Paradev."
 msgstr "Paradev'deki en son güncellemeler, iyileştirmeler ve yeni özellikler."
 
@@ -23120,6 +23234,12 @@ msgstr "ana issue kapalı"
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "Birleştirilen ajan PR'larının çoğu yalnızca inceleme gerektirir, hiç insan düzenlemesi olmaz."
 
+msgid "The mode could not be changed. Try again."
+msgstr "The mode could not be changed. Try again."
+
+msgid "The mode is set by an environment variable; the app cannot change it."
+msgstr "The mode is set by an environment variable; the app cannot change it."
+
 msgid "The model declined to continue"
 msgstr "Model devam etmeyi reddetti"
 
@@ -23152,6 +23272,12 @@ msgstr "Claude Code, Codex ve her ajan için açık kaynak çalışma alanı. Ye
 
 msgid "The open-source workspace for Claude Code, Codex, OpenCode, and any agent, locally or in the cloud. Run tasks in parallel on separate branches, and review everything in one place."
 msgstr "Claude Code, Codex, OpenCode ve herhangi bir ajan için yerelde veya bulutta açık kaynak çalışma alanı. Görevleri ayrı dallarda paralel çalıştırın ve her şeyi tek bir yerden inceleyin."
+
+msgid "The order and the reasons come with a newer host service. Running now works without it."
+msgstr "The order and the reasons come with a newer host service. Running now works without it."
+
+msgid "The order under Next may be old. Running now is right: that comes straight from the sessions and the checks."
+msgstr "The order under Next may be old. Running now is right: that comes straight from the sessions and the checks."
 
 msgid "The organization reached its usage limit."
 msgstr "Kuruluş kullanım sınırına ulaştı."
@@ -23202,17 +23328,56 @@ msgstr "Paradev host hizmeti beklenmedik şekilde durdu ({cause}) ve otomatik ol
 msgid "serverError.plugins.pluginSourcePathOutside"
 msgstr "Yol deponun içinde kalmalı"
 
+msgid "The plan does not list the files of the phase"
+msgstr "The plan does not list the files of the phase"
+
 msgid "the plan has its two sessions"
 msgstr "planın iki oturumu zaten var"
+
+msgid "The plan is not approved"
+msgstr "The plan is not approved"
 
 msgid "The plan's workspace is in dev, not in main yet."
 msgstr "Planın çalışma alanı dev'de, henüz main'de değil."
 
-msgid "The planner board could not be read from this host."
-msgstr "Planlayıcı panosu bu host'tan okunamadı."
+msgid "the planner"
+msgstr "the planner"
 
-msgid "The planner database has version {found}; this build needs {expected}"
-msgstr "Planlayıcı veritabanının sürümü {found}; bu build {expected} gerektiriyor"
+msgid "The planner could not be read."
+msgstr "The planner could not be read."
+
+msgid "The planner does not read this project."
+msgstr "The planner does not read this project."
+
+msgid "The planner does nothing."
+msgstr "The planner does nothing."
+
+msgid "The planner has done nothing since {since}."
+msgstr "The planner has done nothing since {since}."
+
+msgid "The planner has no data of this project."
+msgstr "The planner has no data of this project."
+
+msgid "The planner holds back everything that has yet to start. Sessions that work already finish their step."
+msgstr "The planner holds back everything that has yet to start. Sessions that work already finish their step."
+
+msgid "The planner is off"
+msgstr "The planner is off"
+
+msgid "The planner is read…"
+msgstr "The planner is read…"
+
+msgid "The planner reads a project by running its script, and it runs only a version you trusted. Until then it reads nothing here and sets no order. docs/planner.md says how to trust it."
+msgstr "The planner reads a project by running its script, and it runs only a version you trusted. Until then it reads nothing here and sets no order. docs/planner.md says how to trust it."
+
+msgid "The planner still sets the order, but marks nothing as ready to start."
+msgstr "The planner still sets the order, but marks nothing as ready to start."
+
+msgid "The planner waits for the one repair and queues no repair for each of them."
+msgstr "The planner waits for the one repair and queues no repair for each of them."
+
+msgid "The planner's database is from another version."
+msgstr "The planner's database is from another version."
 
 msgid "The plugin change did not finish in {seconds} seconds."
 msgstr "Eklenti değişikliği {seconds} saniye içinde tamamlanmadı."
@@ -23223,8 +23388,23 @@ msgstr "Havuz her ay sıfırlanır."
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Birincil depo, ortamın depolarından biri olmalıdır"
 
+msgid "The project could not tell the planner everything: {what} ({count}). Nothing waits for it."
+msgstr "The project could not tell the planner everything: {what} ({count}). Nothing waits for it."
+
+msgid "The project could not tell the planner everything: {what}. Nothing waits for it."
+msgstr "The project could not tell the planner everything: {what}. Nothing waits for it."
+
+msgid "The project knows no status of it"
+msgstr "The project knows no status of it"
+
 msgid "The project lists no check computers."
 msgstr "Proje hiçbir kontrol bilgisayarı listelemiyor."
+
+msgid "The project says it runs, but no session is on it"
+msgstr "The project says it runs, but no session is on it"
+
+msgid "The project says it runs, but no session works on it"
+msgstr "The project says it runs, but no session works on it"
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "Projenin checkout'u olduğu gibi: dosyalar ve dal paylaşılır"
@@ -23300,6 +23480,9 @@ msgstr "Sunucu bulunamadı"
 msgid "The session asks you something"
 msgstr "Oturum sana bir şey soruyor"
 
+msgid "The session is alive, but has said nothing for a while"
+msgstr "The session is alive, but has said nothing for a while"
+
 msgid "The session is quiet"
 msgstr "Oturum sessiz"
 
@@ -23317,6 +23500,9 @@ msgstr "Seçtiğiniz oturum durdu. Metniniz duruyor; kimin alacağını seçin."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Oturum açma bağlantısı eksikti. Lütfen yeniden deneyin."
+
+msgid "The simulation is set in planner.json only."
+msgstr "The simulation is set in planner.json only."
 
 msgid "The site's certificate authority is not trusted"
 msgstr "Sitenin sertifika yetkilisine güvenilmiyor"
@@ -23432,6 +23618,9 @@ msgstr "Voorman şu an bu planda hiçbir şey başlatmıyor"
 msgid "the week budget is used up"
 msgstr "haftalık bütçe bitti"
 
+msgid "The weekly use of Claude is not known, so the planner counts with {most} places."
+msgstr "The weekly use of Claude is not known, so the planner counts with {most} places."
+
 msgid "The work is on branch {name} and not in dev yet."
 msgstr "Çalışma {name} dalında ve henüz dev'de değil."
 
@@ -23497,6 +23686,9 @@ msgstr "Bu klasörlerde hâlâ dosyalarınız var, ancak yeni Paradev'e kendili�
 
 msgid "These ports are still in use"
 msgstr "Bu portlar hâlâ kullanımda"
+
+msgid "They fail on the same step, so the planner queues no repair for each of them."
+msgstr "They fail on the same step, so the planner queues no repair for each of them."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "Zaten sahip olduğunuz abonelikler ve anahtarlarla çalışırlar."
@@ -23693,9 +23885,6 @@ msgstr "Bu GitHub kurulumu zaten başka bir Paradev kuruluşuna bağlı. Oradaki
 msgid "This host"
 msgstr "Bu host"
 
-msgid "This host has no planner yet. It comes with a newer host service."
-msgstr "Bu host'ta henüz planlayıcı yok. Planlayıcı yalnızca daha yeni bir host service ile gelir."
-
 msgid "This host has not reported a version yet."
 msgstr "Bu ana makine henüz bir sürüm bildirmedi."
 
@@ -23707,6 +23896,12 @@ msgstr "Bu ana bilgisayar bir kontrolü yeniden başlatmak için çok eski. Üze
 
 msgid "This host needs an update"
 msgstr "Bu host'un güncellenmesi gerekiyor"
+
+msgid "This host service cannot switch the mode yet. It comes with a newer host service."
+msgstr "This host service cannot switch the mode yet. It comes with a newer host service."
+
+msgid "This host service has no planner yet."
+msgstr "This host service has no planner yet."
 
 msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
 msgstr "Bu host hizmeti kontrol kuyruğunu göstermek için çok eski. Çalıştığı bilgisayardaki Paradev uygulamasını güncelleyin."
@@ -23728,6 +23923,9 @@ msgstr "Bu normalden uzun sürüyor. Oturum zaten hazır olabilir. Yeniden yükl
 
 msgid "This is taking longer than usual. The workspace may already be ready. Reloading can pick it up."
 msgstr "Bu normalden uzun sürüyor. Çalışma alanı zaten hazır olabilir. Yeniden yüklemek onu getirebilir."
+
+msgid "This is the planner as it was at {lookedAt}. No row offers a start until it answers again."
+msgstr "This is the planner as it was at {lookedAt}. No row offers a start until it answers again."
 
 msgid "This issue link is invalid."
 msgstr "Bu issue bağlantısı geçersiz."
@@ -24413,9 +24611,6 @@ msgstr "Tünel kuruldu"
 msgid "Turn around"
 msgstr "Geri çevir"
 
-msgid "Turn emergency stop off"
-msgstr "Acil durdurmayı kapat"
-
 msgid "Turn Fast mode on or off"
 msgstr "Hızlı modu aç veya kapat"
 
@@ -24424,6 +24619,9 @@ msgstr "Göreve dönüştür"
 
 msgid "Turn it back on in Settings → General."
 msgstr "Ayarlar → Genel bölümünden yeniden açabilirsiniz."
+
+msgid "Turn it off"
+msgstr "Turn it off"
 
 msgid "Turn off"
 msgstr "Kapat"
@@ -24443,6 +24641,9 @@ msgstr "Tasarım'ı açın ve sayfada değiştirmek istediğiniz bölüme tıkla
 msgid "Turn on device code sign-in for Codex."
 msgstr "Codex için cihaz koduyla girişi açın."
 
+msgid "Turn on: watches"
+msgstr "Turn on: watches"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Slack konuşmalarını göreve dönüştürün, çalışma alanınızdan ajan çalıştırın ve takım arkadaşlarınızı işin başladığı yerde haberdar edin."
 
@@ -24451,6 +24652,9 @@ msgstr "Acil durdurmayı kapat"
 
 msgid "turn the onboarding findings into a page"
 msgstr "onboarding bulgularını bir sayfaya dönüştür"
+
+msgid "Turn the planner off"
+msgstr "Turn the planner off"
 
 msgid "turned around"
 msgstr "geri çevrildi"
@@ -25529,9 +25733,6 @@ msgstr "Bekliyor: bu Mac meşgul ({memory}% boş bellek, yük {load})"
 msgid "Waits: this plan already has {most} live sessions"
 msgstr "Bekliyor: bu planda zaten {most} canlı oturum var"
 
-msgid "Waits: which files this phase changes is not known"
-msgstr "Bekliyor: bu aşamanın hangi dosyaları değiştirdiği bilinmiyor"
-
 msgid "Waits: you paused this plan"
 msgstr "Bekliyor: bu plan duraklatıldı"
 
@@ -25553,17 +25754,11 @@ msgstr "Uyarı"
 msgid "Warning occurred."
 msgstr "Bir uyarı oluştu."
 
-msgid "Warnings"
-msgstr "Uyarılar"
-
 msgid "Watch a design review go from comment to new version."
 msgstr "Bir tasarım incelemesinin yorumdan yeni sürüme nasıl geçtiğini izleyin."
 
 msgid "Watch the Paradev Automations video on YouTube"
 msgstr "YouTube'da Paradev Otomasyonlar videosunu izleyin"
-
-msgid "Watchdog alarm since {since}: {missed} rounds without a heartbeat"
-msgstr "{since} tarihinden beri watchdog alarmı: nabızsız {missed} tur"
 
 msgid "Wayfinding and disclosure"
 msgstr "Yönlendirme ve açma-kapama"
@@ -25831,6 +26026,9 @@ msgstr "Neler yayınladık"
 msgid "What would you like to know?"
 msgstr "Ne öğrenmek istersiniz?"
 
+msgid "What you can do: {todo}"
+msgstr "What you can do: {todo}"
+
 msgid "What you get"
 msgstr "Neler elde edersiniz"
 
@@ -25970,9 +26168,6 @@ msgstr "Önceliği geri çek"
 msgid "Withdraw questions"
 msgstr "Soruları geri çek"
 
-msgid "Without a building session"
-msgstr "Çalışan oturum yok"
-
 msgid "Without a plan"
 msgstr "Plansız"
 
@@ -25985,8 +26180,14 @@ msgstr "Yazı logosu, siyah"
 msgid "Wordmark, white"
 msgstr "Yazı logosu, beyaz"
 
+msgid "Work exists, but no session is on it"
+msgstr "Work exists, but no session is on it"
+
 msgid "Work from tickets"
 msgstr "Biletlerden çalışma"
+
+msgid "Work on this phase exists already, but no session is on it"
+msgstr "Work on this phase exists already, but no session is on it"
 
 msgid "Work the action items from a call"
 msgstr "Bir görüşmenin aksiyon maddelerini yürütün"
@@ -26250,9 +26451,6 @@ msgstr "Evet"
 msgid "Yes, demote me"
 msgstr "Evet, rolümü düşür"
 
-msgid "Yes, hand out work again"
-msgstr "Evet, işi tekrar dağıt"
-
 msgid "Yes, on paid plans."
 msgstr "Evet, ücretli planlarda."
 
@@ -26261,9 +26459,6 @@ msgstr "Evet, veya mevcut checkout"
 
 msgid "Yes, resumes Claude Code sessions"
 msgstr "Evet, Claude Code oturumlarını sürdürür"
-
-msgid "Yes, stop handing out work"
-msgstr "Evet, işi dağıtmayı durdur"
 
 msgid "Yes, under the MIT License. You can fork the code and build it yourself, so you're never locked in."
 msgstr "Evet, MIT Lisansı altında. Kodu fork'layıp kendiniz derleyebilirsiniz, bu yüzden hiçbir zaman bağımlı kalmazsınız."
@@ -26413,6 +26608,9 @@ msgstr "Bu üyeyi kaldırma izniniz yok"
 msgid "You don't own or administer an organization yet. Create one, then open this link again."
 msgstr "Henüz sahibi veya yöneticisi olduğunuz bir kuruluş yok. Bir tane oluşturun, ardından bu bağlantıyı yeniden açın."
 
+msgid "You have not trusted this version of the project's planning script."
+msgstr "You have not trusted this version of the project's planning script."
+
 msgid "You have unsaved environment variables. Are you sure you want to close?"
 msgstr "Kaydedilmemiş ortam değişkenleriniz var. Kapatmak istediğinizden emin misiniz?"
 
@@ -26428,11 +26626,17 @@ msgstr "Entegrasyonları kullanmak için bir kuruluşun parçası olmanız gerek
 msgid "You need to do nothing until then."
 msgstr "O zamana kadar bir şey yapman gerekmiyor."
 
+msgid "You paused the plan"
+msgstr "You paused the plan"
+
 msgid "You put it in the voorman's queue. He starts it when there is room."
 msgstr "Voorman'ın kuyruğuna koydunuz. Yer açılınca başlatır."
 
 msgid "You should be a member of at least one team"
 msgstr "En az bir takımın üyesi olmalısınız"
+
+msgid "You start it; the planner starts nothing in this mode"
+msgstr "You start it; the planner starts nothing in this mode"
 
 #. placeholder {0}: Math.floor(seconds / 60)
 #. placeholder {1}: seconds % 60

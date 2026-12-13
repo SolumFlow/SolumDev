@@ -1300,6 +1300,9 @@ msgstr "{label} usa inicio de sesión manual"
 msgid "{label} quota used: {summary}. Open usage settings"
 msgstr "Cuota usada de {label}: {summary}. Abrir ajustes de uso"
 
+msgid "{later, plural, one {# later phase of these plans comes up after them.} other {# later phases of these plans come up after them.}}"
+msgstr "{later, plural, one {# later phase of these plans comes up after them.} other {# later phases of these plans come up after them.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1475,12 +1478,6 @@ msgstr "{name} quiere más acceso"
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} escribe estas notas por sí mismo, a partir de lo que se le dice. Para cambiar una, díselo en el chat."
 
-msgid "{name}: {code}"
-msgstr "{name}: {code}"
-
-msgid "{name}: {code}, measured at {at}"
-msgstr "{name}: {code}, medido a las {at}"
-
 msgid "{name}: {error}"
 msgstr "{name}: {error}"
 
@@ -1551,6 +1548,9 @@ msgstr "{passing}/{total} comprobaciones"
 msgid "{passingChecks}/{0} checks passing"
 msgstr "{passingChecks}/{0} comprobaciones superadas"
 
+msgid "{pending, plural, one {# choice of yours waits for the next round} other {# choices of yours wait for the next round}}"
+msgstr "{pending, plural, one {# choice of yours waits for the next round} other {# choices of yours wait for the next round}}"
+
 msgid "{pending} of {total} check running"
 msgstr "{pending} de {total} comprobación en ejecución"
 
@@ -1559,6 +1559,9 @@ msgstr "{pending} de {total} comprobaciones en ejecución"
 
 msgid "{percent} used"
 msgstr "{percent} usado"
+
+msgid "{plan} · also phase {others}"
+msgstr "{plan} · also phase {others}"
 
 #. placeholder {0}: phase.current
 msgid "{plan} · phase {0}"
@@ -1687,6 +1690,12 @@ msgstr "{selectedCount} seleccionadas"
 msgid "{share}% human"
 msgstr "{share}% humano"
 
+msgid "{sharedCount} pull requests are red for the same cause."
+msgstr "{sharedCount} pull requests are red for the same cause."
+
+msgid "{sharedCount} red pull requests wait for one repair"
+msgstr "{sharedCount} red pull requests wait for one repair"
+
 msgid "{shown} of {total}"
 msgstr "{shown} de {total}"
 
@@ -1709,6 +1718,9 @@ msgstr "{starCount} estrellas y subiendo"
 
 msgid "{start} – {end}"
 msgstr "{start} – {end}"
+
+msgid "{startable, plural, one {# phase can start.} other {# phases can start.}}"
+msgstr "{startable, plural, one {# phase can start.} other {# phases can start.}}"
 
 msgid "{started, plural, one {Started # automation} other {Started # automations}}"
 msgstr "{started, plural, one {# automatización iniciada} other {# automatizaciones iniciadas}}"
@@ -1782,8 +1794,8 @@ msgstr "{uploading, plural, one {Subiendo # archivo…} other {Subiendo # archiv
 msgid "{used} of {limit} environments"
 msgstr "{used} de {limit} entornos"
 
-msgid "{used} of {most} places used · {free} free"
-msgstr "{used} de {most} plazas usadas · {free} libres"
+msgid "{used} of {most} places taken"
+msgstr "{used} of {most} places taken"
 
 msgid "{used} of {size} tokens"
 msgstr "{used} de {size} tokens"
@@ -2804,6 +2816,9 @@ msgstr "Después"
 msgid "After delay (3s)"
 msgstr "Después de un retraso (3s)"
 
+msgid "after phase {earlier}"
+msgstr "after phase {earlier}"
+
 msgid "After that"
 msgstr "Después"
 
@@ -3786,6 +3801,9 @@ msgstr "En reposo"
 msgid "Aspect Ratio"
 msgstr "Relación de aspecto"
 
+msgid "Assess again now"
+msgstr "Assess again now"
+
 msgid "Assign"
 msgstr "Asignar"
 
@@ -3806,6 +3824,9 @@ msgstr "Asistido"
 
 msgid "at"
 msgstr "at"
+
+msgid "At {percent}% weekly use of Claude, {most} sessions may build or repair at the same time."
+msgstr "At {percent}% weekly use of Claude, {most} sessions may build or repair at the same time."
 
 msgid "At a glance"
 msgstr "De un vistazo"
@@ -4616,6 +4637,9 @@ msgstr "¿Mi equipo puede compartir espacios de trabajo?"
 msgid "Can only be done after the release"
 msgstr "Solo se puede hacer después de la versión"
 
+msgid "can start"
+msgstr "can start"
+
 msgid "Can the headline say what happens after sign-up?"
 msgstr "¿Puede el título decir qué pasa después del registro?"
 
@@ -5115,9 +5139,6 @@ msgstr "Comprobaciones omitidas"
 
 msgid "Checks unavailable"
 msgstr "Comprobaciones no disponibles"
-
-msgid "Choices waiting for the next round: {waiting}"
-msgstr "Decisiones esperando la próxima ronda: {waiting}"
 
 msgid "Choose a {pluginLabel} account"
 msgstr "Elige una cuenta de {pluginLabel}"
@@ -6302,6 +6323,9 @@ msgstr "Continuar en el navegador"
 
 msgid "Continue in your browser"
 msgstr "Continúa en tu navegador"
+
+msgid "Continue it, or correct its status in the project"
+msgstr "Continue it, or correct its status in the project"
 
 msgid "Continue plan {title} ({key}) from phase {n}: {phaseTitle}. Follow the rules of the repo; questions go to the voorman."
 msgstr "Continúa el plan {title} ({key}) desde la fase {n}: {phaseTitle}. Sigue las reglas del repositorio; las preguntas van al voorman."
@@ -8558,6 +8582,9 @@ msgstr "Documentación"
 msgid "Does it run on Windows?"
 msgstr "¿Funciona en Windows?"
 
+msgid "Does not come up by itself · {total}"
+msgstr "Does not come up by itself · {total}"
+
 msgid "doing his round"
 msgstr "haciendo su ronda"
 
@@ -9008,12 +9035,6 @@ msgstr "Soporte por correo"
 msgid "Embedded browser improvements"
 msgstr "Mejoras del navegador integrado"
 
-msgid "Emergency stop"
-msgstr "Parada de emergencia"
-
-msgid "Emergency stop is on: nothing new is handed out"
-msgstr "La parada de emergencia está activada: no se asigna nada nuevo"
-
 msgid "Emoji"
 msgstr "Emoji"
 
@@ -9185,6 +9206,9 @@ msgstr "Cada minuto"
 msgid "Every objective is carrying its weight for the next rung. Measured over the trailing 30 days."
 msgstr "Todos los objetivos aportan lo suyo para el siguiente escalón. Medido en los últimos 30 días."
 
+msgid "Every open phase runs already or waits on you. A new phase of a plan shows up here."
+msgstr "Every open phase runs already or waits on you. A new phase of a plan shows up here."
+
 msgid "Every open pull request through #{prNumber} joins the merge queue for {base}, in order. GitHub merges them when their turn comes and their checks pass."
 msgstr "Cada pull request abierta hasta #{prNumber} entra en orden en la cola de fusión de {base}. GitHub las fusiona cuando llega su turno y pasan sus comprobaciones."
 
@@ -9266,6 +9290,9 @@ msgstr "Todo lo que has publicado se elimina, no se oculta. Puedes volver a unir
 msgid "Evidence"
 msgstr "Evidencia"
 
+msgid "Example data: none of this is real work."
+msgstr "Example data: none of this is real work."
+
 msgid "Executable"
 msgstr "Ejecutable"
 
@@ -9277,9 +9304,6 @@ msgstr "Ruta del repo existente en {hostName}"
 
 msgid "Existing task"
 msgstr "Tarea existente"
-
-msgid "Existing work is resumed instead of a new start"
-msgstr "Se reanuda el trabajo existente en lugar de un nuevo inicio"
 
 msgid "existing work is to be resumed"
 msgstr "hay trabajo existente que retomar"
@@ -9357,6 +9381,9 @@ msgstr "Explicar cómo funciona este repositorio…"
 
 msgid "Explain to me how this repository works"
 msgstr "Explícame cómo funciona este repositorio"
+
+msgid "Explanation of {title}, {where}"
+msgstr "Explanation of {title}, {where}"
 
 msgid "Explanation: {text}"
 msgstr "Explicación: {text}"
@@ -11543,6 +11570,9 @@ msgstr "En la cola de fusión"
 msgid "In the merge queue. GitHub merges it when its turn comes."
 msgstr "En la cola de fusión. GitHub la fusiona cuando llega su turno."
 
+msgid "In the mode “watches” it sets the order and says why, but starts nothing itself."
+msgstr "In the mode “watches” it sets the order and says why, but starts nothing itself."
+
 msgid "In the Paradev desktop app, open <0>Settings → Appearance → Theme</0>."
 msgstr "En la app de escritorio de Paradev, abre <0>Configuración → Apariencia → Tema</0>."
 
@@ -11556,6 +11586,9 @@ msgstr "En la cola"
 msgctxt "plan status"
 msgid "In the queue"
 msgstr "En la cola"
+
+msgid "in this order"
+msgstr "in this order"
 
 msgid "in this period"
 msgstr "en este periodo"
@@ -11987,6 +12020,9 @@ msgstr "No se podrá recuperar."
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "Copia las cookies de tu perfil \"{profileName}\" al navegador de la app. Así los agentes pueden actuar en los sitios donde tienes la sesión iniciada."
 
+msgid "It has version {found} and this build reads version {expected}. The planner stands still until the two match; the order below is from before."
+msgstr "It has version {found} and this build reads version {expected}. The planner stands still until the two match; the order below is from before."
+
 msgid "It is already linked to an organization you are not a member of. Ask its owner to invite you."
 msgstr "Ya está vinculada a una organización de la que no eres miembro. Pide a su propietario que te invite."
 
@@ -12011,6 +12047,15 @@ msgstr "Puede fusionarse sin una nueva ejecución"
 msgid "It must join again and pass its checks to merge."
 msgstr "Para fusionarse debe volver a entrar y pasar sus comprobaciones."
 
+msgid "It reads {names}. Running now still shows what this project does."
+msgstr "It reads {names}. Running now still shows what this project does."
+
+msgid "It reads no project on this Mac. Running now still shows what this project does."
+msgstr "It reads no project on this Mac. Running now still shows what this project does."
+
+msgid "It sets the order and says why, but starts nothing."
+msgstr "It sets the order and says why, but starts nothing."
+
 msgid "It takes a few minutes, and you can keep Orca installed while you try it."
 msgstr "Lleva unos minutos, y puedes dejar Orca instalado mientras lo pruebas."
 
@@ -12019,6 +12064,9 @@ msgstr "Lleva unos minutos, y puedes dejar T3 Code instalado mientras lo pruebas
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Lleva unos minutos. ¿Usas Conductor Cloud? Empieza por la <0>guía de la nube</0>."
+
+msgid "It then sets no order and explains nothing. The rest of this screen works as usual; what starts is up to the voorman or you."
+msgstr "It then sets no order and explains nothing. The rest of this screen works as usual; what starts is up to the voorman or you."
 
 msgid "It will open once the connection is back."
 msgstr "Se abrirá cuando vuelva la conexión."
@@ -12044,6 +12092,9 @@ msgstr "Sus comentarios e historial también se eliminan."
 msgid "Its connected accounts were disconnected."
 msgstr "Sus cuentas conectadas se han desconectado."
 
+msgid "Its dependencies are not known"
+msgstr "Its dependencies are not known"
+
 msgid "its file list is missing"
 msgstr "falta su lista de archivos"
 
@@ -12058,6 +12109,9 @@ msgstr "Sus notas aún no se pueden leer aquí."
 
 msgid "Its own branch and copy of the files"
 msgstr "Su propia rama y su propia copia de los archivos"
+
+msgid "Its plan does not list the files it changes, so it may clash with running work"
+msgstr "Its plan does not list the files it changes, so it may clash with running work"
 
 msgid "Its plugins appear when the sync finishes."
 msgstr "Sus plugins aparecen cuando termina la sincronización."
@@ -12301,9 +12355,6 @@ msgstr "El último día de cada mes a las {time}"
 
 msgid "Last finished"
 msgstr "Última terminada"
-
-msgid "Last good round {lastOk}"
-msgstr "Última ronda correcta {lastOk}"
 
 #. placeholder {0}: formatRelativeTime(roundAt, now)
 msgid "Last round {0}"
@@ -12659,6 +12710,9 @@ msgstr "Lista todas las tareas asignadas a mí"
 
 msgid "List members of your active organization."
 msgstr "Listar los miembros de tu organización activa."
+
+msgid "List the files in the phase file, or start it yourself from its plan"
+msgstr "List the files in the phase file, or start it yourself from its plan"
 
 msgid "List the machines you have access to run workspaces on."
 msgstr "Listar las máquinas en las que tienes acceso para ejecutar espacios de trabajo."
@@ -13030,6 +13084,9 @@ msgstr "Comandos de larga duración, como un servidor de desarrollo. Cada espaci
 
 msgid "Look"
 msgstr "Ver"
+
+msgid "Look again now"
+msgstr "Look again now"
 
 msgid "Look at it"
 msgstr "Échale un vistazo"
@@ -14101,8 +14158,8 @@ msgstr "Nueva shell"
 msgid "New stars"
 msgstr "Estrellas nuevas"
 
-msgid "new starts paused"
-msgstr "nuevos inicios en pausa"
+msgid "New starts are paused."
+msgstr "New starts are paused."
 
 msgid "new tab"
 msgstr "pestaña nueva"
@@ -14170,6 +14227,9 @@ msgstr "Siguiente"
 msgctxt "plan group"
 msgid "Next"
 msgstr "A continuación"
+
+msgid "Next · {count}"
+msgstr "Next · {count}"
 
 msgid "Next (Enter)"
 msgstr "Siguiente (Enter)"
@@ -14692,9 +14752,6 @@ msgstr "Nadie en {organizationName} coincide. Escribe un correo completo para in
 msgid "No open issues."
 msgstr "No hay issues abiertos."
 
-msgid "No open phases: the projects the planner reads have nothing left to do."
-msgstr "No hay fases abiertas: a los proyectos que lee el planificador no les queda nada por hacer."
-
 msgid "No open plans found in plans/ of this project."
 msgstr "No se encontraron planes abiertos en plans/ de este proyecto."
 
@@ -14867,11 +14924,11 @@ msgstr "Sin revisiones"
 msgid "No role fits me. Should I still reach out?"
 msgstr "Ningún puesto encaja conmigo. ¿Debería escribirles igualmente?"
 
-msgid "No round finished yet"
-msgstr "Aún no se ha completado ninguna ronda"
-
 msgid "No route to test again: the queue cannot do it here, and the voorman is not there."
 msgstr "No hay forma de volver a probar: la cola no puede hacerlo aquí y el voorman no está."
+
+msgid "No row offers a start until it answers again."
+msgstr "No row offers a start until it answers again."
 
 msgid "No runs yet"
 msgstr "Aún no hay ejecuciones"
@@ -14888,8 +14945,17 @@ msgstr "Ya no hay sesión."
 msgid "No session of this plan runs, and the voorman is not there."
 msgstr "No hay ninguna sesión de este plan en marcha y el voorman no está."
 
+msgid "No session works and no check runs."
+msgstr "No session works and no check runs."
+
+msgid "No session works and no check runs. Below is what can start first."
+msgstr "No session works and no check runs. Below is what can start first."
+
 msgid "No session works on this plan and the voorman is not there. Start one first."
 msgstr "Ninguna sesión trabaja en este plan y el voorman no está. Inicia una primero."
+
+msgid "No session works, and nothing can start now either. Below is why."
+msgstr "No session works, and nothing can start now either. Below is why."
 
 msgid "No session yet."
 msgstr "Todavía ninguna sesión."
@@ -14920,6 +14986,9 @@ msgstr "Sin marcos de pila"
 
 msgid "No stars in this range."
 msgstr "No hay estrellas en este intervalo."
+
+msgid "no start: the order is uncertain"
+msgstr "no start: the order is uncertain"
 
 msgid "No step finished"
 msgstr "Ningún paso terminado"
@@ -15077,6 +15146,9 @@ msgstr "Todavía nadie se ha unido a la clasificación."
 msgid "Nobody here by that name."
 msgstr "Aquí no hay nadie con ese nombre."
 
+msgid "Nobody is known to own the running work"
+msgstr "Nobody is known to own the running work"
+
 msgid "Nobody knows if the test started. Look in Checks before you try again."
 msgstr "Nadie sabe si la prueba empezó. Mira en Comprobaciones antes de volver a intentarlo."
 
@@ -15184,6 +15256,9 @@ msgstr "No instalado · ejecuta tus chats y tareas"
 
 msgid "Not installed. Add it in Plugins first."
 msgstr "No instalado. Añádelo primero en Plugins."
+
+msgid "not known"
+msgstr "not known"
 
 msgid "not linked to a phase"
 msgstr "no vinculada a ninguna fase"
@@ -15301,6 +15376,9 @@ msgstr "Aquí todavía no hay nada."
 
 msgid "Nothing here."
 msgstr "Aquí no hay nada."
+
+msgid "Nothing is ready."
+msgstr "Nothing is ready."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "No hay nada en ejecución. Archívalo y crea uno nuevo."
@@ -15546,9 +15624,6 @@ msgstr "uno de los repositorios seleccionados"
 
 msgid "One paragraph"
 msgstr "Un párrafo"
-
-msgid "one place kept for finishing"
-msgstr "una plaza reservada para terminar"
 
 msgid "One plugin, every coding agent: Claude Code, Codex, Cursor, OpenCode and more. Install once, use it on your machines and in the cloud."
 msgstr "Un plugin, todos los agentes de programación: Claude Code, Codex, Cursor, OpenCode y más. Instálalo una vez y úsalo en tus máquinas y en la nube."
@@ -16336,6 +16411,9 @@ msgstr "Chat de orquestación"
 msgid "Orchestration guide"
 msgstr "Guía de orquestación"
 
+msgid "order of {orderOf}"
+msgstr "order of {orderOf}"
+
 msgid "Ordering"
 msgstr "Orden"
 
@@ -16905,9 +16983,6 @@ msgstr "Pausar"
 msgid "Pause automation"
 msgstr "Pausar la automatización"
 
-msgid "Pause new starts"
-msgstr "Pausar nuevos inicios"
-
 msgid "Pause plan"
 msgstr "Pausar plan"
 
@@ -17063,6 +17138,12 @@ msgstr "Fase {0}: te espera"
 #. placeholder {0}: nowPhase.n
 msgid "Phase {0}: working now"
 msgstr "Fase {0}: trabajando ahora"
+
+msgid "phase {n}"
+msgstr "phase {n}"
+
+msgid "phase {n} · {plan}"
+msgstr "phase {n} · {plan}"
 
 msgid "Phase {n}: {reason}"
 msgstr "Fase {n}: {reason}"
@@ -17257,8 +17338,24 @@ msgctxt "project state"
 msgid "Planned"
 msgstr "Planificado"
 
+msgctxt "the tab with what runs now and what comes next"
 msgid "Planner"
-msgstr "Planificador"
+msgstr "Planner"
+
+msgid "planner has not looked yet"
+msgstr "planner has not looked yet"
+
+msgid "planner looked at {at}"
+msgstr "planner looked at {at}"
+
+msgid "Planner stands still"
+msgstr "Planner stands still"
+
+msgid "Planner watches"
+msgstr "Planner watches"
+
+msgid "planner.json cannot be read, so the app leaves it as it is."
+msgstr "planner.json cannot be read, so the app leaves it as it is."
 
 msgid "Planning the tooltip refactor"
 msgstr "Planificando la refactorización de los tooltips"
@@ -17597,6 +17694,9 @@ msgstr "Imprimir"
 
 msgid "Priority"
 msgstr "Prioridad"
+
+msgid "priority from you"
+msgstr "priority from you"
 
 msgid "Priority support"
 msgstr "Soporte prioritario"
@@ -17983,10 +18083,6 @@ msgstr "Preguntas, comentarios, soporte o cualquier otra cosa. Envíanos una not
 msgid "Queue"
 msgstr "Poner en cola"
 
-msgctxt "planner group of phases waiting their turn"
-msgid "Queue"
-msgstr "Cola"
-
 msgid "Queue a message · {SEND_NOW_KEYS} to send now"
 msgstr "Pon un mensaje en cola · {SEND_NOW_KEYS} para enviarlo ahora"
 
@@ -18278,9 +18374,6 @@ msgstr "Lee el código fuente y cada pull request."
 msgid "Read your browsing history"
 msgstr "Leer tu historial de navegación"
 
-msgid "Read-only"
-msgstr "Solo lectura"
-
 msgctxt "shell intent"
 msgid "Reading"
 msgstr "Leyendo"
@@ -18381,9 +18474,6 @@ msgstr "Razonamiento"
 
 msgid "Reassess"
 msgstr "Reevaluar"
-
-msgid "Reassess now"
-msgstr "Reevaluar ahora"
 
 msgid "Reassign"
 msgstr "Reasignar"
@@ -19178,6 +19268,9 @@ msgstr "¿Reiniciar el daemon de terminal?"
 msgid "Restart terminals"
 msgstr "Reiniciar las terminales"
 
+msgid "Restart the planner"
+msgstr "Restart the planner"
+
 msgid "Restart workspace"
 msgstr "Reiniciar espacio de trabajo"
 
@@ -19734,6 +19827,9 @@ msgstr "en curso en {0}"
 
 msgid "Running now"
 msgstr "Ejecutando ahora"
+
+msgid "Running now · {count}"
+msgstr "Running now · {count}"
 
 msgid "Running, started by hand"
 msgstr "En ejecución, iniciado manualmente"
@@ -20685,6 +20781,9 @@ msgstr "Definir el color del grupo"
 msgid "Set icon to {0}"
 msgstr "Establecer el icono en {0}"
 
+msgid "Set its status in the project"
+msgstr "Set its status in the project"
+
 msgid "Set project…"
 msgstr "Asignar proyecto…"
 
@@ -21065,6 +21164,9 @@ msgstr "Muestra el estado y envía notificaciones para este agente."
 
 msgid "Show text"
 msgstr "Mostrar texto"
+
+msgid "Show the {sharedCount}"
+msgstr "Show the {sharedCount}"
 
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "Mostrar la pestaña siguiente de la barra lateral derecha sin mover el foco"
@@ -21544,6 +21646,9 @@ msgstr "¿Algo más? Escribe tu propia respuesta"
 msgid "Something for the voorman?"
 msgstr "¿Algo para el voorman?"
 
+msgid "something is wrong with the planner"
+msgstr "something is wrong with the planner"
+
 msgid "Something went wrong"
 msgstr "Algo salió mal"
 
@@ -21889,6 +21994,9 @@ msgstr "empezada"
 
 msgid "Started"
 msgstr "Iniciada"
+
+msgid "started by hand"
+msgstr "started by hand"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22818,6 +22926,9 @@ msgstr "El agente usa sus skills y herramientas. El issue aparece en Linear."
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "El agente que sigue la página lee cada comentario. Actualiza la página y responde en el hilo."
 
+msgid "The app gets no answer from the host service."
+msgstr "The app gets no answer from the host service."
+
 msgid "The app gets no answer from the host."
 msgstr "La app no recibe respuesta del host."
 
@@ -22909,17 +23020,14 @@ msgstr "Se cerró la conexión"
 msgid "The connection was lost."
 msgstr "Se perdió la conexión."
 
-msgid "The coordinator has not run yet"
-msgstr "El coordinador aún no se ha ejecutado"
-
-msgid "The coordinator is not running; last heartbeat {at}"
-msgstr "El coordinador no se está ejecutando; último latido {at}"
-
 msgid "The current prompt will be replaced with the selected version. A new \"Restored\" entry will be added to history so you can undo this."
 msgstr "El prompt actual se reemplazará por la versión seleccionada. Se añadirá una nueva entrada \"Restaurada\" al historial para que puedas deshacerlo."
 
 msgid "The daemon couldn't hand off your live sessions to the new binary. Reason:"
 msgstr "El daemon no pudo traspasar tus sesiones activas al binario nuevo. Motivo:"
+
+msgid "The data of this project is from {measured}."
+msgstr "The data of this project is from {measured}."
 
 msgid "The desktop app runs on macOS and Linux today. Drop your email and we'll let you know the moment the Windows build ships."
 msgstr "Estamos llevando Paradev a Windows y Linux. Déjanos tu correo y te avisaremos en cuanto esté listo."
@@ -22956,6 +23064,9 @@ msgstr "La descarga no está firmada por {vendor}, así que Paradev no la instal
 
 msgid "The download looked wrong, so Paradev didn't install it. Try again."
 msgstr "La descarga parecía incorrecta, así que Paradev no la instaló. Vuelve a intentarlo."
+
+msgid "The emergency stop is on."
+msgstr "The emergency stop is on."
 
 msgid "The endpoint must use https."
 msgstr "El endpoint debe usar https."
@@ -23081,6 +23192,9 @@ msgstr "La descripción del puesto cambia. Los ingenieros dejan de ser mecanógr
 msgid "The key goes straight to 1Password. The session only gets an op:// reference."
 msgstr "La clave va directamente a 1Password. La sesión solo recibe una referencia op://."
 
+msgid "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
+msgstr "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
+
 msgid "The latest updates, improvements, and new features in Paradev."
 msgstr "Las últimas novedades, mejoras y funciones nuevas de Paradev."
 
@@ -23120,6 +23234,12 @@ msgstr "el issue principal está cerrado"
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "La mayoría de las pull requests de agentes fusionadas solo necesitan revisión, sin ninguna edición humana."
 
+msgid "The mode could not be changed. Try again."
+msgstr "The mode could not be changed. Try again."
+
+msgid "The mode is set by an environment variable; the app cannot change it."
+msgstr "The mode is set by an environment variable; the app cannot change it."
+
 msgid "The model declined to continue"
 msgstr "El modelo se negó a continuar"
 
@@ -23152,6 +23272,12 @@ msgstr "El espacio de trabajo de código abierto para Claude Code, Codex y cualq
 
 msgid "The open-source workspace for Claude Code, Codex, OpenCode, and any agent, locally or in the cloud. Run tasks in parallel on separate branches, and review everything in one place."
 msgstr "El espacio de trabajo de código abierto para Claude Code, Codex, OpenCode y cualquier agente, en local o en la nube. Ejecuta tareas en paralelo en ramas separadas y revísalo todo en un solo lugar."
+
+msgid "The order and the reasons come with a newer host service. Running now works without it."
+msgstr "The order and the reasons come with a newer host service. Running now works without it."
+
+msgid "The order under Next may be old. Running now is right: that comes straight from the sessions and the checks."
+msgstr "The order under Next may be old. Running now is right: that comes straight from the sessions and the checks."
 
 msgid "The organization reached its usage limit."
 msgstr "La organización alcanzó su límite de uso."
@@ -23202,17 +23328,56 @@ msgstr "El servicio del host de Paradev se detuvo de forma inesperada ({cause}) 
 msgid "serverError.plugins.pluginSourcePathOutside"
 msgstr "La ruta debe quedar dentro del repositorio"
 
+msgid "The plan does not list the files of the phase"
+msgstr "The plan does not list the files of the phase"
+
 msgid "the plan has its two sessions"
 msgstr "el plan ya tiene sus dos sesiones"
+
+msgid "The plan is not approved"
+msgstr "The plan is not approved"
 
 msgid "The plan's workspace is in dev, not in main yet."
 msgstr "El espacio de trabajo del plan está en dev, todavía no en main."
 
-msgid "The planner board could not be read from this host."
-msgstr "No se pudo leer el panel del planificador desde este host."
+msgid "the planner"
+msgstr "the planner"
 
-msgid "The planner database has version {found}; this build needs {expected}"
-msgstr "La base de datos del planificador tiene la versión {found}; esta compilación necesita {expected}"
+msgid "The planner could not be read."
+msgstr "The planner could not be read."
+
+msgid "The planner does not read this project."
+msgstr "The planner does not read this project."
+
+msgid "The planner does nothing."
+msgstr "The planner does nothing."
+
+msgid "The planner has done nothing since {since}."
+msgstr "The planner has done nothing since {since}."
+
+msgid "The planner has no data of this project."
+msgstr "The planner has no data of this project."
+
+msgid "The planner holds back everything that has yet to start. Sessions that work already finish their step."
+msgstr "The planner holds back everything that has yet to start. Sessions that work already finish their step."
+
+msgid "The planner is off"
+msgstr "The planner is off"
+
+msgid "The planner is read…"
+msgstr "The planner is read…"
+
+msgid "The planner reads a project by running its script, and it runs only a version you trusted. Until then it reads nothing here and sets no order. docs/planner.md says how to trust it."
+msgstr "The planner reads a project by running its script, and it runs only a version you trusted. Until then it reads nothing here and sets no order. docs/planner.md says how to trust it."
+
+msgid "The planner still sets the order, but marks nothing as ready to start."
+msgstr "The planner still sets the order, but marks nothing as ready to start."
+
+msgid "The planner waits for the one repair and queues no repair for each of them."
+msgstr "The planner waits for the one repair and queues no repair for each of them."
+
+msgid "The planner's database is from another version."
+msgstr "The planner's database is from another version."
 
 msgid "The plugin change did not finish in {seconds} seconds."
 msgstr "El cambio del plugin no terminó en {seconds} segundos."
@@ -23223,8 +23388,23 @@ msgstr "El fondo se reinicia cada mes."
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "El repositorio principal debe ser uno de los repositorios del entorno"
 
+msgid "The project could not tell the planner everything: {what} ({count}). Nothing waits for it."
+msgstr "The project could not tell the planner everything: {what} ({count}). Nothing waits for it."
+
+msgid "The project could not tell the planner everything: {what}. Nothing waits for it."
+msgstr "The project could not tell the planner everything: {what}. Nothing waits for it."
+
+msgid "The project knows no status of it"
+msgstr "The project knows no status of it"
+
 msgid "The project lists no check computers."
 msgstr "El proyecto no indica equipos de comprobación."
+
+msgid "The project says it runs, but no session is on it"
+msgstr "The project says it runs, but no session is on it"
+
+msgid "The project says it runs, but no session works on it"
+msgstr "The project says it runs, but no session works on it"
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "El checkout del proyecto tal cual: los archivos y la rama se comparten"
@@ -23300,6 +23480,9 @@ msgstr "No se encontró el servidor"
 msgid "The session asks you something"
 msgstr "La sesión te pregunta algo"
 
+msgid "The session is alive, but has said nothing for a while"
+msgstr "The session is alive, but has said nothing for a while"
+
 msgid "The session is quiet"
 msgstr "La sesión está en silencio"
 
@@ -23317,6 +23500,9 @@ msgstr "La sesión que elegiste se detuvo. Tu texto se queda; elige quién lo re
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "El enlace de inicio de sesión estaba incompleto. Inténtalo de nuevo."
+
+msgid "The simulation is set in planner.json only."
+msgstr "The simulation is set in planner.json only."
 
 msgid "The site's certificate authority is not trusted"
 msgstr "La autoridad de certificación del sitio no es de confianza"
@@ -23432,6 +23618,9 @@ msgstr "El voorman no inicia nada en este plan ahora"
 msgid "the week budget is used up"
 msgstr "el presupuesto semanal está agotado"
 
+msgid "The weekly use of Claude is not known, so the planner counts with {most} places."
+msgstr "The weekly use of Claude is not known, so the planner counts with {most} places."
+
 msgid "The work is on branch {name} and not in dev yet."
 msgstr "El trabajo está en la rama {name} y todavía no en dev."
 
@@ -23497,6 +23686,9 @@ msgstr "Estas carpetas aún tienen tus archivos, pero no se pasaron solas al nue
 
 msgid "These ports are still in use"
 msgstr "Estos puertos siguen en uso"
+
+msgid "They fail on the same step, so the planner queues no repair for each of them."
+msgstr "They fail on the same step, so the planner queues no repair for each of them."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "Funcionan con las suscripciones y claves que ya tienes."
@@ -23693,9 +23885,6 @@ msgstr "Esta instalación de GitHub ya está conectada a otra organización de P
 msgid "This host"
 msgstr "Este host"
 
-msgid "This host has no planner yet. It comes with a newer host service."
-msgstr "Este host todavía no tiene planificador. Viene con una host service más reciente."
-
 msgid "This host has not reported a version yet."
 msgstr "Este host aún no ha informado de una versión."
 
@@ -23707,6 +23896,12 @@ msgstr "Este host es demasiado antiguo para volver a iniciar una comprobación. 
 
 msgid "This host needs an update"
 msgstr "Este host necesita una actualización"
+
+msgid "This host service cannot switch the mode yet. It comes with a newer host service."
+msgstr "This host service cannot switch the mode yet. It comes with a newer host service."
+
+msgid "This host service has no planner yet."
+msgstr "This host service has no planner yet."
 
 msgid "This host service is too old to show a check queue. Update the Paradev app on the computer that runs it."
 msgstr "Este servicio de host es demasiado antiguo para mostrar una cola de comprobaciones. Actualiza la app de Paradev en el equipo que lo ejecuta."
@@ -23728,6 +23923,9 @@ msgstr "Está tardando más de lo normal. Puede que la sesión ya esté lista: a
 
 msgid "This is taking longer than usual. The workspace may already be ready. Reloading can pick it up."
 msgstr "Está tardando más de lo normal. Puede que el espacio de trabajo ya esté listo: al recargar puede aparecer."
+
+msgid "This is the planner as it was at {lookedAt}. No row offers a start until it answers again."
+msgstr "This is the planner as it was at {lookedAt}. No row offers a start until it answers again."
 
 msgid "This issue link is invalid."
 msgstr "Este enlace de issue no es válido."
@@ -24413,9 +24611,6 @@ msgstr "Túnel establecido"
 msgid "Turn around"
 msgstr "Revertir"
 
-msgid "Turn emergency stop off"
-msgstr "Desactivar la parada de emergencia"
-
 msgid "Turn Fast mode on or off"
 msgstr "Activar o desactivar el modo rápido"
 
@@ -24424,6 +24619,9 @@ msgstr "Convertir en tarea"
 
 msgid "Turn it back on in Settings → General."
 msgstr "Puedes volver a activarlo en Configuración → General."
+
+msgid "Turn it off"
+msgstr "Turn it off"
 
 msgid "Turn off"
 msgstr "Desactivar"
@@ -24443,6 +24641,9 @@ msgstr "Activa Diseño y haz clic en la parte de la página que quieras cambiar.
 msgid "Turn on device code sign-in for Codex."
 msgstr "Activa el inicio de sesión con código de dispositivo para Codex."
 
+msgid "Turn on: watches"
+msgstr "Turn on: watches"
+
 msgid "Turn Slack conversations into tasks, run agents from your workspace, and keep teammates in the loop where work starts."
 msgstr "Convertir conversaciones de Slack en tareas, ejecutar agentes desde el espacio de trabajo y mantener al equipo al tanto allí donde empieza el trabajo."
 
@@ -24451,6 +24652,9 @@ msgstr "Desactivar la parada de emergencia"
 
 msgid "turn the onboarding findings into a page"
 msgstr "convierte los hallazgos del onboarding en una página"
+
+msgid "Turn the planner off"
+msgstr "Turn the planner off"
 
 msgid "turned around"
 msgstr "revertida"
@@ -25529,9 +25733,6 @@ msgstr "Espera: este Mac está ocupado ({memory} % de memoria libre, carga {load
 msgid "Waits: this plan already has {most} live sessions"
 msgstr "Espera: este plan ya tiene {most} sesiones activas"
 
-msgid "Waits: which files this phase changes is not known"
-msgstr "Espera: no se sabe qué archivos cambia esta fase"
-
 msgid "Waits: you paused this plan"
 msgstr "Espera: has pausado este plan"
 
@@ -25553,17 +25754,11 @@ msgstr "Advertencia"
 msgid "Warning occurred."
 msgstr "Se produjo una advertencia."
 
-msgid "Warnings"
-msgstr "Advertencias"
-
 msgid "Watch a design review go from comment to new version."
 msgstr "Mira cómo una revisión de diseño pasa de un comentario a una nueva versión."
 
 msgid "Watch the Paradev Automations video on YouTube"
 msgstr "Mira el vídeo de Paradev Automations en YouTube"
-
-msgid "Watchdog alarm since {since}: {missed} rounds without a heartbeat"
-msgstr "Alarma del watchdog desde {since}: {missed} rondas sin latido"
 
 msgid "Wayfinding and disclosure"
 msgstr "Orientación y despliegue de contenido"
@@ -25831,6 +26026,9 @@ msgstr "Lo que hemos lanzado"
 msgid "What would you like to know?"
 msgstr "¿Qué te gustaría saber?"
 
+msgid "What you can do: {todo}"
+msgstr "What you can do: {todo}"
+
 msgid "What you get"
 msgstr "Lo que obtienes"
 
@@ -25970,9 +26168,6 @@ msgstr "Retirar prioridad"
 msgid "Withdraw questions"
 msgstr "Retirar preguntas"
 
-msgid "Without a building session"
-msgstr "Sin sesión trabajando"
-
 msgid "Without a plan"
 msgstr "Sin plan"
 
@@ -25985,8 +26180,14 @@ msgstr "Logotipo, negro"
 msgid "Wordmark, white"
 msgstr "Logotipo, blanco"
 
+msgid "Work exists, but no session is on it"
+msgstr "Work exists, but no session is on it"
+
 msgid "Work from tickets"
 msgstr "Trabajar desde los tickets"
+
+msgid "Work on this phase exists already, but no session is on it"
+msgstr "Work on this phase exists already, but no session is on it"
 
 msgid "Work the action items from a call"
 msgstr "Trabajar las tareas pendientes de una llamada"
@@ -26250,9 +26451,6 @@ msgstr "Sí"
 msgid "Yes, demote me"
 msgstr "Sí, bajar mi rol"
 
-msgid "Yes, hand out work again"
-msgstr "Sí, volver a repartir trabajo"
-
 msgid "Yes, on paid plans."
 msgstr "Sí, en los planes de pago."
 
@@ -26261,9 +26459,6 @@ msgstr "Sí, o el checkout actual"
 
 msgid "Yes, resumes Claude Code sessions"
 msgstr "Sí, retoma sesiones de Claude Code"
-
-msgid "Yes, stop handing out work"
-msgstr "Sí, dejar de repartir trabajo"
 
 msgid "Yes, under the MIT License. You can fork the code and build it yourself, so you're never locked in."
 msgstr "Sí, con licencia MIT. Puedes hacer un fork del código y compilarlo tú mismo, así que nunca quedas atado."
@@ -26413,6 +26608,9 @@ msgstr "No tienes permiso para quitar a este miembro"
 msgid "You don't own or administer an organization yet. Create one, then open this link again."
 msgstr "Todavía no eres propietario ni administrador de ninguna organización. Crea una y vuelve a abrir este enlace."
 
+msgid "You have not trusted this version of the project's planning script."
+msgstr "You have not trusted this version of the project's planning script."
+
 msgid "You have unsaved environment variables. Are you sure you want to close?"
 msgstr "Tienes variables de entorno sin guardar. ¿Seguro que quieres cerrar?"
 
@@ -26428,11 +26626,17 @@ msgstr "Tienes que formar parte de una organización para usar integraciones."
 msgid "You need to do nothing until then."
 msgstr "Hasta entonces no tienes que hacer nada."
 
+msgid "You paused the plan"
+msgstr "You paused the plan"
+
 msgid "You put it in the voorman's queue. He starts it when there is room."
 msgstr "Lo pusiste en la cola del voorman. Lo empieza cuando haya sitio."
 
 msgid "You should be a member of at least one team"
 msgstr "Debes ser miembro de al menos un equipo"
+
+msgid "You start it; the planner starts nothing in this mode"
+msgstr "You start it; the planner starts nothing in this mode"
 
 #. placeholder {0}: Math.floor(seconds / 60)
 #. placeholder {1}: seconds % 60
