@@ -82,6 +82,14 @@ export function PlannerPhaseRow({
 			prioritized={data.controls.priorities.some(
 				(priority) => priority.key === phase.key,
 			)}
+			caution={
+				phase.filesUnchecked
+					? t({
+							message:
+								"Files unknown: the planner cannot see whether this collides with work in progress",
+						})
+					: null
+			}
 			action={action}
 			open={open}
 			onToggle={onToggle}

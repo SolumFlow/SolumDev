@@ -15,6 +15,8 @@ interface PlannerQueueRowProps {
 	/** Why the row stands here, in one sentence. */
 	why?: string | null;
 	prioritized?: boolean;
+	/** What the planner could not check before it offered the row. */
+	caution?: string | null;
 	/** The one thing the user can do on this row, or a chip that says what it waits for. */
 	action?: ReactNode;
 	open: boolean;
@@ -32,6 +34,7 @@ export function PlannerQueueRow({
 	onOpenPlan,
 	why,
 	prioritized = false,
+	caution = null,
 	action,
 	open,
 	onToggle,
@@ -91,6 +94,11 @@ export function PlannerQueueRow({
 								</ToneChip>
 							)}
 						</div>
+					)}
+					{caution && (
+						<span className="mt-1 block text-xs text-orange-800 [overflow-wrap:anywhere] dark:text-orange-300">
+							{caution}
+						</span>
 					)}
 				</div>
 				<div className="flex flex-wrap items-center justify-end gap-1.5">
