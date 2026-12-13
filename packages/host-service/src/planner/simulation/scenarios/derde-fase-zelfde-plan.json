@@ -1,0 +1,77 @@
+{
+	"name": "derde-fase-zelfde-plan",
+	"kind": "rounds",
+	"expectation": "Two live sessions in one plan, so the third phase waits with plan-limit-two-live",
+	"start": "2026-12-13T12:00:00Z",
+	"steps": [
+		{
+			"label": "F1 and F2 run, F3 is ready",
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001",
+					"plans": [
+						{
+							"id": "P",
+							"status": "In Progress",
+							"phases": [
+								{
+									"id": "F1",
+									"status": "In Progress",
+									"dependsOn": [],
+									"files": ["a.ts"],
+									"pr": null,
+									"work": "none"
+								},
+								{
+									"id": "F2",
+									"status": "In Progress",
+									"dependsOn": [],
+									"files": ["b.ts"],
+									"pr": null,
+									"work": "none"
+								},
+								{
+									"id": "F3",
+									"status": "Todo",
+									"dependsOn": [],
+									"files": ["c.ts"],
+									"pr": null,
+									"work": "none"
+								}
+							]
+						}
+					],
+					"sessions": [
+						{
+							"planId": "P",
+							"phaseId": "F1",
+							"state": "working",
+							"lastProgressAt": null,
+							"owner": "auto",
+							"alive": true
+						},
+						{
+							"planId": "P",
+							"phaseId": "F2",
+							"state": "working",
+							"lastProgressAt": null,
+							"owner": "auto",
+							"alive": true
+						}
+					],
+					"legacy": null
+				}
+			},
+			"expect": {
+				"phases": {
+					"sim-crm-test/P/F3": {
+						"decision": "wait",
+						"reason": "plan-limit-two-live"
+					}
+				},
+				"proposals": [],
+				"registered": 0
+			}
+		}
+	]
+}

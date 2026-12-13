@@ -1,0 +1,67 @@
+{
+	"name": "handmatig-en-automatisch",
+	"kind": "rounds",
+	"expectation": "A manual and an automatic start give one reservation and one assignment, also with a host restart in between",
+	"start": "2026-12-13T12:00:00Z",
+	"steps": [
+		{
+			"label": "automatic start of F3, manual start of F3 in a second project",
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001"
+				},
+				"sim-b": {
+					"$base": "demo-001",
+					"sessions": [
+						{
+							"planId": "P",
+							"phaseId": "F3",
+							"state": "working",
+							"lastProgressAt": null,
+							"owner": "manual",
+							"alive": true
+						}
+					]
+				}
+			},
+			"expect": {
+				"reserved": ["registered sim-crm-test/P/F3"],
+				"live": ["sim-b/P/F3 manual active", "sim-crm-test/P/F3 auto active"]
+			}
+		},
+		{
+			"label": "a manual session also opens F3 in the first project",
+			"advanceMinutes": 2,
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001",
+					"sessions": [
+						{
+							"planId": "P",
+							"phaseId": "F3",
+							"state": "working",
+							"lastProgressAt": null,
+							"owner": "manual",
+							"alive": true
+						}
+					]
+				}
+			},
+			"expect": {
+				"live": ["sim-b/P/F3 manual active", "sim-crm-test/P/F3 auto active"],
+				"registered": 1
+			}
+		},
+		{
+			"label": "after a host restart",
+			"restart": true,
+			"expect": {
+				"live": ["sim-b/P/F3 manual active", "sim-crm-test/P/F3 auto active"],
+				"registered": 1,
+				"assignmentsPerProject": {
+					"sim-crm-test": 1
+				}
+			}
+		}
+	]
+}

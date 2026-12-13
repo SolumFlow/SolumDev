@@ -1,0 +1,85 @@
+{
+	"name": "weektabel",
+	"kind": "weekly-table",
+	"expectation": "Every limit gives the right most and the right allowed work",
+	"cases": [
+		{
+			"percent": 10,
+			"table": "default",
+			"most": 5,
+			"allowed": "normal"
+		},
+		{
+			"percent": 59.9,
+			"table": "default",
+			"most": 5,
+			"allowed": "normal"
+		},
+		{
+			"percent": 60,
+			"table": "default",
+			"most": 3,
+			"allowed": "normal"
+		},
+		{
+			"percent": 97.9,
+			"table": "default",
+			"most": 3,
+			"allowed": "normal"
+		},
+		{
+			"percent": 98,
+			"table": "default",
+			"most": 2,
+			"allowed": "repair-and-small"
+		},
+		{
+			"percent": 99,
+			"table": "default",
+			"most": 1,
+			"allowed": "repair-only"
+		},
+		{
+			"percent": 100,
+			"table": "default",
+			"most": 0,
+			"allowed": "none"
+		},
+		{
+			"percent": null,
+			"table": "default",
+			"most": 2,
+			"allowed": "normal"
+		},
+		{
+			"percent": 59,
+			"table": "assignment",
+			"most": 5,
+			"allowed": "normal"
+		},
+		{
+			"percent": 79,
+			"table": "assignment",
+			"most": 3,
+			"allowed": "normal"
+		},
+		{
+			"percent": 85,
+			"table": "assignment",
+			"most": 2,
+			"allowed": "repair-and-small"
+		},
+		{
+			"percent": 92,
+			"table": "assignment",
+			"most": 1,
+			"allowed": "repair-only"
+		},
+		{
+			"percent": 96,
+			"table": "assignment",
+			"most": 0,
+			"allowed": "none"
+		}
+	]
+}

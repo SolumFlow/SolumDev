@@ -1,0 +1,69 @@
+{
+	"name": "onzekere-reservering",
+	"kind": "rounds",
+	"expectation": "The phase stays taken; after the time limit needs-review; release with confirmation",
+	"start": "2026-12-13T12:00:00Z",
+	"steps": [
+		{
+			"label": "F3 is handed out",
+			"projects": {
+				"sim-crm-test": {
+					"$base": "demo-001"
+				}
+			},
+			"expect": {
+				"reserved": ["registered sim-crm-test/P/F3"]
+			}
+		},
+		{
+			"label": "the executor stops answering",
+			"advanceMinutes": 2,
+			"executorUnreachable": true,
+			"expect": {
+				"phases": {
+					"sim-crm-test/P/F3": {
+						"decision": "wait",
+						"reason": "owner-unknown"
+					}
+				},
+				"live": ["sim-crm-test/P/F3 auto uncertain"],
+				"proposals": []
+			}
+		},
+		{
+			"label": "31 minutes later",
+			"advanceMinutes": 31,
+			"executorUnreachable": true,
+			"expect": {
+				"phases": {
+					"sim-crm-test/P/F3": {
+						"decision": "needs-review",
+						"reason": "owner-unknown"
+					}
+				},
+				"live": ["sim-crm-test/P/F3 auto uncertain"],
+				"proposals": []
+			}
+		},
+		{
+			"label": "you release it with confirmation, the executor answers again",
+			"advanceMinutes": 2,
+			"commands": [
+				{
+					"kind": "reservation-release",
+					"phaseKey": "sim-crm-test/P/F3",
+					"confirmed": true
+				}
+			],
+			"expect": {
+				"phases": {
+					"sim-crm-test/P/F3": {
+						"decision": "start"
+					}
+				},
+				"reserved": ["registered sim-crm-test/P/F3"],
+				"live": ["sim-crm-test/P/F3 auto active"]
+			}
+		}
+	]
+}
