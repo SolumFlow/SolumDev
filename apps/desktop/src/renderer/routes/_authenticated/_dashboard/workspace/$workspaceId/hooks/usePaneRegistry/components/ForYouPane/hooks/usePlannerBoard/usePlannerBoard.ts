@@ -3,7 +3,7 @@ import { errorMessage } from "@superset/i18n/errors";
 import { toast } from "@superset/ui/sonner";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server";
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 
@@ -24,17 +24,41 @@ export type PlannerBoardState =
 	| { kind: "loading" }
 	| { kind: "error"; message: string }
 	| { kind: "unsupported" }
-	| { kind: "ready"; data: PlannerBoardData };
+	| {
+			kind: "ready";
+			data: PlannerBoardData;
+			/** The last read failed; the data is the board as it was before. */
+			unreachable?: boolean;
+	  };
+
+export type SwitchablePlannerMode = Inputs["setMode"]["mode"];
+
+/** Why the mode stayed as it was; `unsupported` is a host from before the switch. */
+export type PlannerModeAnswer =
+	| "changed"
+	| "unchanged"
+	| "pinned-by-environment"
+	| "simulation"
+	| "config-unreadable"
+	| "no-planner"
+	| "unsupported"
+	| "failed";
 
 export interface PlannerBoardControls {
 	/** Resolves false when the choice did not get through. */
 	command: (command: PlannerCommandInput) => Promise<boolean>;
 	emergencyStop: (on: boolean) => Promise<boolean>;
 	markRead: (id: string) => Promise<boolean>;
+	setMode: (mode: SwitchablePlannerMode) => Promise<PlannerModeAnswer>;
+	/** Off and on again: a planner that went silent starts a new coordinator. */
+	restart: () => Promise<PlannerModeAnswer>;
 	retry: () => void;
 }
 
 const UNSUPPORTED = Symbol("unsupported");
+
+const routeMissing = (error: unknown) =>
+	/No procedure found|NOT_FOUND|404/.test(String(error));
 
 /** The host's planner board; a host from before the planner says so instead of failing. */
 export function usePlannerBoard(): {
@@ -54,8 +78,7 @@ export function usePlannerBoard(): {
 					activeHostUrl,
 				).planner.board.query();
 			} catch (error) {
-				if (/No procedure found|NOT_FOUND|404/.test(String(error)))
-					return UNSUPPORTED;
+				if (routeMissing(error)) return UNSUPPORTED;
 				throw error;
 			}
 		},
@@ -90,6 +113,19 @@ export function usePlannerBoard(): {
 	const client = activeHostUrl
 		? getHostServiceClientByUrl(activeHostUrl)
 		: null;
+	const setMode = async (
+		mode: SwitchablePlannerMode,
+	): Promise<PlannerModeAnswer> => {
+		if (!client) return "failed";
+		try {
+			const answer = await client.planner.setMode.mutate({ mode });
+			await refresh();
+			if ("refused" in answer) return answer.refused;
+			return answer.changed ? "changed" : "unchanged";
+		} catch (error) {
+			return routeMissing(error) ? "unsupported" : "failed";
+		}
+	};
 	const controls: PlannerBoardControls = {
 		command: (command) =>
 			client
@@ -114,17 +150,27 @@ export function usePlannerBoard(): {
 			client
 				? run(() => client.planner.markRead.mutate({ id }))
 				: Promise.resolve(false),
+		setMode,
+		restart: async () => {
+			const stopped = await setMode("off");
+			return stopped === "changed" || stopped === "unchanged"
+				? setMode("read-only")
+				: stopped;
+		},
 		retry: () => void board.refetch(),
 	};
 
-	const data = board.data;
-	const state: PlannerBoardState =
-		data === UNSUPPORTED
-			? { kind: "unsupported" }
-			: data
-				? { kind: "ready", data }
-				: board.isError
-					? { kind: "error", message: errorMessage(board.error) }
-					: { kind: "loading" };
+	const { data, isError, error } = board;
+	const state = useMemo<PlannerBoardState>(
+		() =>
+			data === UNSUPPORTED
+				? { kind: "unsupported" }
+				: data
+					? { kind: "ready", data, unreachable: isError }
+					: isError
+						? { kind: "error", message: errorMessage(error) }
+						: { kind: "loading" },
+		[data, isError, error],
+	);
 	return { state, controls };
 }

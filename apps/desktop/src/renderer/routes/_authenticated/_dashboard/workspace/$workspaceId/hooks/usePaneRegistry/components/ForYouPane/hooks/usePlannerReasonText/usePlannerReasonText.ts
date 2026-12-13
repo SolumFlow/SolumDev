@@ -133,13 +133,18 @@ export function usePlannerReasonText() {
 			return t({ message: `Waits: ${source} could not be read (${problem})` });
 		},
 		"files-unknown": () =>
-			t({ message: "Waits: which files this phase changes is not known" }),
+			t({
+				message:
+					"Its plan does not list the files it changes, so it may clash with running work",
+			}),
 		"emergency-stop": () => t({ message: "Held by the emergency stop" }),
 		"new-starts-paused": () => t({ message: "Held: new starts are paused" }),
 		"owner-unknown": () =>
 			t({ message: "Waits: nobody is known to own the running work" }),
 		"existing-work-unlinked": () =>
-			t({ message: "Existing work is resumed instead of a new start" }),
+			t({
+				message: "Work on this phase exists already, but no session is on it",
+			}),
 		"pr-open": (p) => {
 			const pr = text(p, "pr");
 			return t({ message: `Pull request #${pr} is open` });
@@ -160,6 +165,30 @@ export function usePlannerReasonText() {
 			return t({ message: `Every condition for phase ${phase} holds` });
 		},
 		"no-candidate": () => t({ message: "Nothing can start" }),
+	};
+
+	const groups: Partial<Record<ReasonCode, string>> = {
+		"files-unknown": t({
+			message: "The plan does not list the files of the phase",
+		}),
+		"status-unknown": t({ message: "The project knows no status of it" }),
+		"plan-paused": t({ message: "You paused the plan" }),
+		"plan-not-approved": t({ message: "The plan is not approved" }),
+		"owner-unknown": t({
+			message: "Nobody is known to own the running work",
+		}),
+		"existing-work-unlinked": t({
+			message: "Work exists, but no session is on it",
+		}),
+		"depends-unknown": t({ message: "Its dependencies are not known" }),
+	};
+
+	const advice: Partial<Record<ReasonCode, string>> = {
+		"files-unknown": t({
+			message:
+				"List the files in the phase file, or start it yourself from its plan",
+		}),
+		"status-unknown": t({ message: "Set its status in the project" }),
 	};
 
 	const nextActions: Record<NextAction, string | null> = {
@@ -222,7 +251,13 @@ export function usePlannerReasonText() {
 
 	return {
 		reason: (reason: PlannerReason) => reasons[reason.code](reason.params),
+		/** The heading over the phases that stand still for the same reason. */
+		group: (reason: PlannerReason) =>
+			groups[reason.code] ?? reasons[reason.code](reason.params),
 		nextAction: (action: NextAction) => nextActions[action],
+		/** What the user can do about phases that stand still for this reason. */
+		advice: (phase: Pick<PlannerPhase, "reason" | "nextAction">) =>
+			advice[phase.reason.code] ?? nextActions[phase.nextAction],
 		decision: (decision: Decision) => decisions[decision],
 		verdict: (verdict: Verdict) => verdicts[verdict],
 		notification,

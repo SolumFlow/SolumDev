@@ -1,4 +1,5 @@
 import type { PlannerBoardState } from "../../../../hooks/usePlannerBoard";
+import { plannerProjectsOf } from "../../../../utils/plannerLists";
 
 export type SharedCauseDiagnosis =
 	| "started"
@@ -26,7 +27,8 @@ const diagnosisOf = (value: string): SharedCauseDiagnosis =>
 
 /**
  * The open incidents of the planner that hold two or more red pull requests of
- * this project. A simulation has example incidents only, so it gives none.
+ * the pane's project, which the planner knows under its own name. A simulation
+ * has example incidents only, so it gives none.
  */
 export function sharedCausesOf(
 	board: PlannerBoardState,
@@ -34,8 +36,9 @@ export function sharedCausesOf(
 	red: ReadonlySet<number>,
 ): SharedCause[] {
 	if (board.kind !== "ready" || board.data.simulation || !projectId) return [];
+	const projects = plannerProjectsOf(board.data, projectId);
 	return board.data.incidents.flatMap((incident) => {
-		if (incident.state !== "open" || incident.projectId !== projectId)
+		if (incident.state !== "open" || !projects.has(incident.projectId))
 			return [];
 		const numbers = incident.numbers
 			.filter((number) => red.has(number))

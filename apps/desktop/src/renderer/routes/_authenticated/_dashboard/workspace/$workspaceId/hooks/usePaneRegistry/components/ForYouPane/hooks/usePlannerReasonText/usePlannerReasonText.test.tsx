@@ -21,6 +21,18 @@ describe("planner reason text", () => {
 		}
 	});
 
+	test("every reason has a heading for the phases that stand still for it", () => {
+		const { result } = renderHook(() => usePlannerReasonText());
+		for (const code of REASON_CODES) {
+			expect(result.current.group({ code, params: {} }).length).toBeGreaterThan(
+				0,
+			);
+		}
+		expect(result.current.group({ code: "plan-paused", params: {} })).not.toBe(
+			result.current.reason({ code: "plan-paused", params: {} }),
+		);
+	});
+
 	test("parameters land in the text, and every next action has an entry", () => {
 		const { result } = renderHook(() => usePlannerReasonText());
 		expect(
