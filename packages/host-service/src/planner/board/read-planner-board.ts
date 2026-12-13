@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import type { PlannerConfig, PlannerMode } from "../config/planner-config";
 import type { CapacityVerdict } from "../decide/capacity-from-weekly-usage";
 import type {
+	DecisionSubject,
 	MachineVerdict,
 	PhaseDecision,
 	SlotSummary,
@@ -42,9 +43,12 @@ type BoardDecision = Pick<
 	| "group"
 	| "order"
 	| "category"
+	| "about"
 >;
 
-const pickDecision = (decision: PhaseDecision): BoardDecision => ({
+const pickDecision = (
+	decision: PhaseDecision,
+): Omit<BoardDecision, "about"> & { about: DecisionSubject | null } => ({
 	key: decision.key,
 	projectId: decision.projectId,
 	planId: decision.planId,
@@ -60,6 +64,7 @@ const pickDecision = (decision: PhaseDecision): BoardDecision => ({
 	group: decision.group,
 	order: decision.order,
 	category: decision.category,
+	about: decision.about ?? null,
 });
 
 async function readAlarm(path: string): Promise<WatchdogAlarm | null> {
@@ -120,6 +125,7 @@ export async function readPlannerBoard(source: BoardSource, now: number) {
 			pendingCommands: 0,
 			projects: [],
 			phases: [],
+			finished: 0,
 			reservations: [],
 			incidents: [],
 			checks: [],
@@ -136,6 +142,8 @@ export async function readPlannerBoard(source: BoardSource, now: number) {
 	} | null;
 	const controls = readControls(db);
 	const running = lease !== null && lease.expiresAt > now;
+	const decisions = readDecisions(db);
+	const open = decisions.filter((stored) => stored.current.group !== "done");
 	return {
 		...base,
 		schema: { found, expected: PLANNER_SCHEMA_VERSION, fit: schemaFit(found) },
@@ -168,7 +176,9 @@ export async function readPlannerBoard(source: BoardSource, now: number) {
 		},
 		pendingCommands: pendingCommands(db).length,
 		projects: readProjectStatuses(db),
-		phases: readDecisions(db).map((stored) => ({
+		/** A project has far more finished phases than open ones; the board counts those. */
+		finished: decisions.length - open.length,
+		phases: open.map((stored) => ({
 			...pickDecision(stored.current),
 			previous: stored.previous
 				? { decision: stored.previous.decision, reason: stored.previous.reason }
