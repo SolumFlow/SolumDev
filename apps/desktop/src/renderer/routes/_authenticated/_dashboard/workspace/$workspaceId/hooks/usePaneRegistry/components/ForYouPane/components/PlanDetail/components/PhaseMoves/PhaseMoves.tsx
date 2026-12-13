@@ -3,17 +3,10 @@ import { Button } from "@superset/ui/button";
 import type { TabLook } from "../../../../../SessionsPane/components/SessionTabChip";
 import type { SessionActions } from "../../../../../SessionsPane/hooks/useSessionActions";
 import type { SessionRow } from "../../../../../SessionsPane/utils/deriveSessionRows";
-import type { ModelPhase } from "../../../../utils/buildForYouModel";
-import type { PhaseMove, PhaseMoveKind } from "../../../../utils/phaseMove";
+import type { PhaseMoveKind } from "../../../../utils/phaseMove";
+import type { PhaseMoveItem } from "../../../../utils/phaseMoveItems";
 import { ForYouCard } from "../../../ForYouCard";
-import { PhaseMoveRow } from "./components/PhaseMoveRow";
-
-export interface PhaseMoveItem {
-	phase: ModelPhase;
-	move: PhaseMove;
-	/** The sessions on this phase, open or closed. */
-	rows: SessionRow[];
-}
+import { PhaseMoveRow } from "../../../PhaseMoveRow";
 
 interface PhaseMovesProps {
 	/** Every phase of the plan, in file order. */

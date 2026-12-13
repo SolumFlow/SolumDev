@@ -16,20 +16,17 @@ import { usePhaseMoveText } from "../../../../hooks/usePhaseMoveText";
 import type { PlanCommands } from "../../../../hooks/usePlanCommands";
 import type { VoormanBoard } from "../../../../hooks/useVoormanBoard";
 import { usePullRequestActions } from "../../../../providers/PullRequestActionsProvider";
-import {
-	movingPhases,
-	PHASE_MOVE_TONE,
-	phaseMove,
-} from "../../../../utils/phaseMove";
+import { movingPhases, PHASE_MOVE_TONE } from "../../../../utils/phaseMove";
+import { phaseMoveItemsOf } from "../../../../utils/phaseMoveItems";
 import { planMessageSuggestions } from "../../../../utils/planMessage";
 import { ForYouCard } from "../../../ForYouCard";
+import { phaseRowId } from "../../../PhaseMoveRow";
 import { PlanLocationChip } from "../../../PlanLocationChip";
 import { PlanStatusChip } from "../../../PlanStatusChip";
 import type { PlanTableEntry } from "../../../PlanTable";
 import { PullRequestLine } from "../../../PullRequestLine";
 import { PhaseMap } from "../PhaseMap";
-import { type PhaseMoveItem, PhaseMoves } from "../PhaseMoves";
-import { phaseRowId } from "../PhaseMoves/components/PhaseMoveRow";
+import { PhaseMoves } from "../PhaseMoves";
 import { PlanMessageBox } from "../PlanMessageBox";
 import { PlanStatusBar } from "../PlanStatusBar";
 import { VoormanVerdict } from "../VoormanVerdict";
@@ -70,32 +67,10 @@ export function PlanDetailBody({
 	const lookOf = (row: SessionRow) =>
 		tabLook(row.workspaceId, row.agentTerminalId);
 
-	const items = useMemo<PhaseMoveItem[]>(() => {
-		const rowsOfPhase = (n: number) => {
-			const workspaceId = model.plan.phases.find((phase) => phase.n === n)
-				?.session?.workspaceId;
-			return status.rows.filter((row) => {
-				if (row.workspaceId === workspaceId) return true;
-				const activity =
-					row.activity && !row.activity.unreadable ? row.activity : null;
-				return activity?.phase?.current === n;
-			});
-		};
-		return model.phases.map((phase) => {
-			const rows = phase.status.progress === "done" ? [] : rowsOfPhase(phase.n);
-			return {
-				phase,
-				rows,
-				move: phaseMove({
-					phase,
-					working: rows.some((row) => row.agentStatus === "working"),
-					hasSession: rows.some((row) => !!row.agentTerminalId),
-					repairOf: (pr) => prActions?.stateOf(pr) ?? null,
-					mergeOf: (pr) => prActions?.mergeOf(pr) ?? null,
-				}),
-			};
-		});
-	}, [model, status.rows, prActions]);
+	const items = useMemo(
+		() => phaseMoveItemsOf(model, status.rows, prActions),
+		[model, status.rows, prActions],
+	);
 	const moving = movingPhases(items);
 
 	const total = model.phases.length;

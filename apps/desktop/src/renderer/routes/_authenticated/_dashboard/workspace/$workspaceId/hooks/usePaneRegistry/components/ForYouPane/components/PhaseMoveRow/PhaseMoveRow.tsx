@@ -13,16 +13,16 @@ import {
 import {
 	SessionTabChip,
 	type TabLook,
-} from "../../../../../../../SessionsPane/components/SessionTabChip";
-import type { SessionActions } from "../../../../../../../SessionsPane/hooks/useSessionActions";
-import type { SessionRow } from "../../../../../../../SessionsPane/utils/deriveSessionRows";
-import { toneChipClass } from "../../../../../../../SessionsPane/utils/sessionTone";
-import { usePhaseStatusText } from "../../../../../../hooks/usePhaseStatusText";
-import { usePullRequestActions } from "../../../../../../providers/PullRequestActionsProvider";
-import { PHASE_MOVE_TONE } from "../../../../../../utils/phaseMove";
-import { MergeControls } from "../../../../../PullRequestLine/components/MergeControls";
-import { RepairControls } from "../../../../../PullRequestLine/components/RepairControls";
-import type { PhaseMoveItem } from "../../PhaseMoves";
+} from "../../../SessionsPane/components/SessionTabChip";
+import type { SessionActions } from "../../../SessionsPane/hooks/useSessionActions";
+import type { SessionRow } from "../../../SessionsPane/utils/deriveSessionRows";
+import { toneChipClass } from "../../../SessionsPane/utils/sessionTone";
+import { usePhaseStatusText } from "../../hooks/usePhaseStatusText";
+import { usePullRequestActions } from "../../providers/PullRequestActionsProvider";
+import { PHASE_MOVE_TONE } from "../../utils/phaseMove";
+import type { PhaseMoveItem } from "../../utils/phaseMoveItems";
+import { MergeControls } from "../PullRequestLine/components/MergeControls";
+import { RepairControls } from "../PullRequestLine/components/RepairControls";
 import { PhaseMoveDetails } from "./components/PhaseMoveDetails";
 
 /** The element a click on a phase number scrolls to. */
@@ -39,6 +39,8 @@ interface PhaseMoveRowProps {
 	actions: SessionActions;
 	lookOf: (row: SessionRow) => TabLook | null;
 	onShowQueue?: () => void;
+	/** The plan of the phase, in a list that holds more than one plan. */
+	plan?: { title: string; onOpen: () => void };
 }
 
 const liveRow = (row: SessionRow) => !!row.agentTerminalId;
@@ -53,6 +55,7 @@ export function PhaseMoveRow({
 	actions,
 	lookOf,
 	onShowQueue,
+	plan,
 }: PhaseMoveRowProps) {
 	const { t } = useLingui();
 	const text = usePhaseStatusText();
@@ -142,7 +145,7 @@ export function PhaseMoveRow({
 
 	return (
 		<div
-			id={phaseRowId(phase.n)}
+			id={plan ? undefined : phaseRowId(phase.n)}
 			tabIndex={-1}
 			className="border-b border-border outline-none last:border-b-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
 		>
@@ -163,6 +166,15 @@ export function PhaseMoveRow({
 					>
 						{phase.title}
 					</button>
+					{plan && (
+						<button
+							type="button"
+							onClick={plan.onOpen}
+							className="block max-w-full truncate rounded-sm text-left text-xs text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+						>
+							{plan.title}
+						</button>
+					)}
 					<div className="mt-1.5 flex flex-wrap items-center gap-[7px]">
 						<span
 							className={toneChipClass(
