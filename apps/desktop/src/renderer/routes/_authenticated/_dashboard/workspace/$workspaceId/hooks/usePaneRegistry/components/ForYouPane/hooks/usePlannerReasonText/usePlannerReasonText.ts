@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import type { SnapshotProblemCode } from "@superset/host-service/planner-reasons";
 import { formatClockTime } from "@superset/i18n/format";
 import type {
 	PlannerBoardData,
@@ -21,6 +22,29 @@ const text = (params: Record<string, unknown>, name: string): string => {
 /** The words for the planner's codes; the host sends codes with parameters, never text. */
 export function usePlannerReasonText() {
 	const { t } = useLingui();
+
+	const problems: Record<SnapshotProblemCode, string> = {
+		"unsupported-version": t({
+			message: "a snapshot version this build cannot read",
+		}),
+		"invalid-schema": t({
+			message: "a snapshot that does not follow the contract",
+		}),
+		"source-unknown": t({ message: "a source with an unknown state" }),
+		"source-failed": t({ message: "a source that could not be read" }),
+		stale: t({ message: "a measurement that is too old" }),
+		"measured-in-future": t({ message: "a measurement time in the future" }),
+		"untrusted-version": t({
+			message: "a producer version you have not trusted",
+		}),
+		"producer-missing": t({ message: "no producer script in the project" }),
+		"producer-failed": t({ message: "a producer that stopped with an error" }),
+		timeout: t({ message: "a producer that took too long" }),
+		"output-too-large": t({ message: "producer output that is too large" }),
+		"not-json": t({ message: "producer output that is not JSON" }),
+	};
+	const problemText = (code: string): string =>
+		problems[code as SnapshotProblemCode] ?? code;
 
 	const reasons: Record<ReasonCode, (params: Params) => string> = {
 		ready: () => t({ message: "Ready to start: nothing blocks it" }),
@@ -86,7 +110,7 @@ export function usePlannerReasonText() {
 		},
 		"source-missing": (p) => {
 			const source = text(p, "source");
-			const problem = text(p, "problem");
+			const problem = problemText(text(p, "problem"));
 			return t({ message: `Waits: ${source} could not be read (${problem})` });
 		},
 		"files-unknown": () =>
@@ -183,6 +207,8 @@ export function usePlannerReasonText() {
 		decision: (decision: Decision) => decisions[decision],
 		verdict: (verdict: Verdict) => verdicts[verdict],
 		notification,
+		problem: problemText,
+		problemCodes: Object.keys(problems) as SnapshotProblemCode[],
 		codes: Object.keys(reasons) as ReasonCode[],
 	};
 }

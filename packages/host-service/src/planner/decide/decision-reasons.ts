@@ -70,3 +70,24 @@ export type PhaseGroup = (typeof PHASE_GROUPS)[number];
 export function reason(code: ReasonCode, params: ReasonParams = {}): Reason {
 	return { code, params };
 }
+
+export const SNAPSHOT_PROBLEMS = [
+	"unsupported-version",
+	"invalid-schema",
+	"source-unknown",
+	"source-failed",
+	"stale",
+	"measured-in-future",
+] as const;
+/** Why a project reader returned nothing to parse. Each blocks only its own project. */
+export const READER_PROBLEMS = [
+	"untrusted-version",
+	"producer-missing",
+	"producer-failed",
+	"timeout",
+	"output-too-large",
+	"not-json",
+] as const;
+export type SnapshotProblemCode =
+	| (typeof SNAPSHOT_PROBLEMS)[number]
+	| (typeof READER_PROBLEMS)[number];

@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { formatClockTime } from "@superset/i18n/format";
 import type { PlannerBoardData } from "../../../../hooks/usePlannerBoard";
+import { usePlannerReasonText } from "../../../../hooks/usePlannerReasonText";
 import { ToneChip } from "../../../ToneChip";
 
 interface PlannerStripProps {
@@ -10,6 +11,7 @@ interface PlannerStripProps {
 /** Places, freshness and the mode in one line, with a warning for each reason not to trust it. */
 export function PlannerStrip({ data }: PlannerStripProps) {
 	const { t } = useLingui();
+	const words = usePlannerReasonText();
 	const slots = data.rounds.slots;
 	const lastOk = data.rounds.lastOkAt
 		? formatClockTime(data.rounds.lastOkAt)
@@ -44,7 +46,7 @@ export function PlannerStrip({ data }: PlannerStripProps) {
 		if (!problem) continue;
 		const name = project.projectId;
 		const at = project.measuredAt ? formatClockTime(project.measuredAt) : null;
-		const code = problem.code;
+		const code = words.problem(problem.code);
 		warnings.push({
 			key: `source-${name}`,
 			text: at
@@ -112,6 +114,7 @@ export function PlannerStrip({ data }: PlannerStripProps) {
 						<li key={warning.key}>
 							<ToneChip
 								tone="bad"
+								wrap
 								className="h-auto min-h-[22px] whitespace-normal py-0.5"
 							>
 								{warning.text}

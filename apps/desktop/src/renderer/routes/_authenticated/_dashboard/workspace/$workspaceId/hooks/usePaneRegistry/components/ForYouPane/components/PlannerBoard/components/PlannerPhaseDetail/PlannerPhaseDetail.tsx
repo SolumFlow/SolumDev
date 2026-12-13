@@ -19,9 +19,9 @@ interface PlannerPhaseDetailProps {
 
 function Line({ label, children }: { label: ReactNode; children: ReactNode }) {
 	return (
-		<div className="grid grid-cols-[minmax(7rem,auto)_1fr] gap-x-3">
+		<div className="grid grid-cols-[minmax(7rem,auto)_minmax(0,1fr)] gap-x-3">
 			<dt className="text-muted-foreground">{label}</dt>
-			<dd className="m-0 min-w-0 break-words">{children}</dd>
+			<dd className="m-0 min-w-0 [overflow-wrap:anywhere]">{children}</dd>
 		</div>
 	);
 }
