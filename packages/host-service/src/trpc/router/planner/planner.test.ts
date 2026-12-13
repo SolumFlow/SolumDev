@@ -161,6 +161,26 @@ describe("planner router", () => {
 		await close(sim);
 	});
 
+	test("the board sends the open phases and counts the finished ones", async () => {
+		const { sim, caller } = await hostWithPlanner();
+		const finished = structuredClone(demo);
+		const first = finished.plans[0]?.phases[0];
+		if (first) first.status = "Done";
+		sim.reader.set(
+			"sim-crm-test",
+			{ ...finished, projectId: "sim-crm-test" },
+			{ restamp: true },
+		);
+		await sim.coordinator.requestRound();
+		const board = await caller.board();
+		expect(board.phases.some((phase) => phase.group === "done")).toBe(false);
+		expect([board.finished, board.phases.length]).toEqual([1, 2]);
+		expect(
+			board.phases.every((phase) => (phase.about?.phaseNumber ?? 0) > 0),
+		).toBe(true);
+		await close(sim);
+	});
+
 	test("a change of mode tells the app only when the mode changed", async () => {
 		const asked: string[] = [];
 		const { sim, caller, broadcasts } = await hostWithPlanner(
