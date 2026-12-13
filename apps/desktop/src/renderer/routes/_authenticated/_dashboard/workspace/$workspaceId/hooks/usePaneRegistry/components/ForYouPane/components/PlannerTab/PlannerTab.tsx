@@ -11,7 +11,11 @@ import type {
 	PlannerCommandInput,
 } from "../../hooks/usePlannerBoard";
 import { plannerProjectsOf, startsNow } from "../../utils/plannerLists";
-import type { PlannerOverview, PlannerRow } from "../../utils/plannerOverview";
+import {
+	offersPlanStart,
+	type PlannerOverview,
+	type PlannerRow,
+} from "../../utils/plannerOverview";
 import { PlannerConditionNotice } from "./components/PlannerConditionNotice";
 import { PlannerFooter } from "./components/PlannerFooter";
 import { PlannerIncidents } from "./components/PlannerIncidents";
@@ -87,7 +91,11 @@ export function PlannerTab({
 			items={overview.now}
 			rounds={lists?.data.rounds ?? null}
 			below={
-				!lists ? "off" : lists.startable > 0 ? "can-start" : "cannot-start"
+				!lists
+					? "off"
+					: lists.startable > 0 && !lists.hold
+						? "can-start"
+						: "cannot-start"
 			}
 			now={now}
 			actions={actions}
@@ -120,36 +128,42 @@ export function PlannerTab({
 	const silent = condition?.kind === "silent";
 	const lookedAt = data.rounds.lastOkAt ?? data.rounds.lastAt;
 	const orderOf = lookedAt ? formatClockTime(lookedAt) : null;
-	const lead = lists.queue.find((row) => startsNow(row.phase));
-	const row = (item: PlannerRow, position?: number) => (
-		<PlannerPhaseRow
-			key={item.phase.key}
-			row={item}
-			data={data}
-			position={position}
-			grouped={position === undefined}
-			action={
-				<PlannerRowAction
-					row={item}
-					hold={hold}
-					lead={item === lead}
-					grouped={position === undefined}
-					busy={busy}
-					onCommand={(command) => void send(command)}
-					commands={commands}
-					actions={actions}
-					now={now}
-				/>
-			}
-			open={openRow === item.phase.key}
-			onToggle={() =>
-				setOpenRow(openRow === item.phase.key ? null : item.phase.key)
-			}
-			busy={busy}
-			onCommand={(command) => void send(command)}
-			onOpenPlan={onOpenPlan}
-		/>
+	const lead = lists.queue.find(
+		(item) => startsNow(item.phase) && offersPlanStart(item),
 	);
+	const row = (item: PlannerRow, position?: number) => {
+		const planKey = item.entry?.model.plan.key;
+		return (
+			<PlannerPhaseRow
+				key={item.phase.key}
+				row={item}
+				data={data}
+				position={position}
+				grouped={position === undefined}
+				action={
+					<PlannerRowAction
+						row={item}
+						hold={hold}
+						lead={item === lead}
+						grouped={position === undefined}
+						busy={busy}
+						onCommand={(command) => void send(command)}
+						commands={commands}
+						actions={actions}
+						now={now}
+						onOpenPlan={planKey ? () => onOpenPlan(planKey) : undefined}
+					/>
+				}
+				open={openRow === item.phase.key}
+				onToggle={() =>
+					setOpenRow(openRow === item.phase.key ? null : item.phase.key)
+				}
+				busy={busy}
+				onCommand={(command) => void send(command)}
+				onOpenPlan={onOpenPlan}
+			/>
+		);
+	};
 
 	return (
 		<div className="flex flex-col gap-3.5">

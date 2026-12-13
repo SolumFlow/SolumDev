@@ -19,10 +19,11 @@ import {
 import type {
 	PlannerBoardData,
 	PlannerBoardState,
+	PlannerPhase,
 } from "../../hooks/usePlannerBoard";
 import { buildForYouModel, type PlanInput } from "../buildForYouModel";
 import { planStatus } from "../planStatus";
-import { plannerOverviewOf } from "./plannerOverview";
+import { offersPlanStart, plannerOverviewOf } from "./plannerOverview";
 
 const entriesOf = (plans: PlanInput[], rows = SESSION_ROWS): PlanTableEntry[] =>
 	buildForYouModel(plans, [], [CALENDAR_QUESTIONS]).plans.map((plan) => ({
@@ -99,6 +100,56 @@ describe("plannerOverviewOf", () => {
 		expect(lists?.queue.map(phaseOf)).not.toContain(
 			"261209-invoice-reminders/F4",
 		);
+	});
+
+	test("while the plan list has not loaded, no row says the app sees no session", () => {
+		const { lists } = plannerOverviewOf({
+			board: ready(READ_ONLY_BOARD),
+			projectId: HOST_PROJECT,
+			entries: [],
+			entriesLoaded: false,
+			pullRequests: null,
+		});
+		expect(lists?.unattended.map((group) => group.code)).not.toContain(
+			"no-session",
+		);
+		expect(lists?.queue.map(phaseOf)).toContain("261209-invoice-reminders/F4");
+	});
+
+	test("a plan the app does not list is the planner's word, not a missing session", () => {
+		const { lists } = overview(
+			ready(READ_ONLY_BOARD),
+			entriesOf([SEARCH_PLAN], []),
+		);
+		const invoice = lists?.queue.find(
+			(row) => phaseOf(row) === "261209-invoice-reminders/F4",
+		);
+		expect(invoice?.seen).toBe("planner");
+	});
+
+	test("of two phases of one plan that can start, only its first open phase offers the plan's start", () => {
+		const both: PlannerPhase[] = READ_ONLY_BOARD.phases.map((item) =>
+			item.key === `${PROJECT}/261201-search-index/F2`
+				? {
+						...item,
+						decision: "start",
+						reason: { code: "ready", params: { category: "normal" } },
+						order: 2,
+					}
+				: item,
+		);
+		const { lists } = overview(
+			ready({ ...READ_ONLY_BOARD, phases: both } as PlannerBoardData),
+		);
+		const search = (lists?.queue ?? []).filter(
+			(row) => row.phase.planId === "261201-search-index",
+		);
+		expect(
+			search.map((row) => [row.phase.phaseId, offersPlanStart(row)]),
+		).toEqual([
+			["F1", true],
+			["F2", false],
+		]);
 	});
 
 	test("the queue is in the planner's order, with one waiting phase for each plan", () => {

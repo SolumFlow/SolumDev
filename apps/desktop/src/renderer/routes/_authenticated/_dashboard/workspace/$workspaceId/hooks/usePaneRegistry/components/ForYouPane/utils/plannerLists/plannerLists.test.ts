@@ -146,6 +146,8 @@ const board = (over: Partial<PlannerBoardData> = {}) =>
 		watchdog: null,
 		schema: { found: 2, expected: 2, fit: "ok" },
 		coordinator: { running: true, heartbeatAt: NOW },
+		problem: null,
+		rounds: { lastAt: NOW, lastOkAt: NOW, fresh: true },
 		controls: {
 			emergencyStop: false,
 			newStartsPaused: false,
@@ -221,6 +223,32 @@ describe("plannerConditionOf", () => {
 			missedRounds: null,
 		});
 		expect(holdsStarts(silent)).toBe(true);
+	});
+
+	test("an order from before the running planner's own round holds the starts back, also when a project has a problem", () => {
+		const behind = plannerConditionOf(
+			{
+				...withProblems([{ code: "untrusted-version", blocks: ["start"] }]),
+				rounds: { lastAt: NOW, lastOkAt: NOW - 9, fresh: false },
+			} as unknown as PlannerBoardData,
+			SHOP,
+		);
+		expect(behind).toEqual({
+			kind: "behind",
+			lastOkAt: NOW - 9,
+			problem: null,
+		});
+		expect(holdsStarts(behind)).toBe(true);
+	});
+
+	test("a host from before the board said whether its order is fresh is taken at its word", () => {
+		const older = {
+			...board(),
+			rounds: { lastAt: NOW, lastOkAt: NOW },
+			hostProjects: undefined,
+		} as unknown as PlannerBoardData;
+		expect(plannerConditionOf(older, SHOP)).toBeNull();
+		expect([...plannerProjectsOf(older, "host-1")]).toEqual([]);
 	});
 
 	test("a version nobody trusted is named before old data", () => {

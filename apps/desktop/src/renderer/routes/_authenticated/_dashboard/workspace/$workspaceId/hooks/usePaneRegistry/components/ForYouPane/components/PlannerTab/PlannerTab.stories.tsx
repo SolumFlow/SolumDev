@@ -22,6 +22,7 @@ import { planStatus } from "../../utils/planStatus";
 import type { PlanTableEntry } from "../PlanTable";
 import {
 	ALL_DONE_BOARD,
+	BEHIND_BOARD,
 	EMERGENCY_STOP_BOARD,
 	HOST_PROJECT,
 	OFF_BOARD,
@@ -29,6 +30,7 @@ import {
 	READ_ONLY_BOARD,
 	SILENT_BOARD,
 	SIMULATION_BOARD,
+	STARTS_PAUSED_BOARD,
 	UNTRUSTED_BOARD,
 	WITH_NOTE_BOARD,
 } from "./fixtures";
@@ -155,7 +157,9 @@ export const SessionWentQuiet: Story = {
 				"The session is alive, but has said nothing for a while",
 			),
 		).toBeVisible();
-		await expect(canvas.getByRole("button", { name: "Open" })).toBeVisible();
+		await expect(
+			canvas.getByRole("button", { name: /^Open the terminal of / }),
+		).toBeVisible();
 	},
 };
 
@@ -262,6 +266,39 @@ export const EmergencyStopStillOn: Story = {
 			canvas.getByRole("button", { name: "Turn the emergency stop off" }),
 		);
 		await expect(args.controls.emergencyStop).toHaveBeenCalledWith(false);
+	},
+};
+
+export const StartsPaused: Story = {
+	args: at(ready(STARTS_PAUSED_BOARD)),
+	play: async ({ canvasElement, args }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.getByText("New starts are paused.")).toBeVisible();
+		await expect(
+			canvas.queryByRole("button", { name: /Start now/ }),
+		).toBeNull();
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Resume new starts" }),
+		);
+		await expect(args.controls.command).toHaveBeenCalledWith({
+			kind: "new-starts-resume",
+		});
+	},
+};
+
+export const NoFreshOrderYet: Story = {
+	args: at(ready(BEHIND_BOARD)),
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByText("The planner has no fresh order yet."),
+		).toBeVisible();
+		await expect(
+			canvas.queryByRole("button", { name: /Start now/ }),
+		).toBeNull();
+		await expect(
+			canvas.getByText("no start: the order is uncertain"),
+		).toBeVisible();
 	},
 };
 

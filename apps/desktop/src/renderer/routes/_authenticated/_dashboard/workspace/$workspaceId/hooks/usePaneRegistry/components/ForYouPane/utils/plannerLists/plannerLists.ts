@@ -18,7 +18,7 @@ export function plannerProjectsOf(
 ): Set<string> {
 	if (board.simulation) return new Set(board.projectIds);
 	return new Set(
-		Object.entries(board.hostProjects)
+		Object.entries(board.hostProjects ?? {})
 			.filter(([, hostProjectId]) => hostProjectId === projectId)
 			.map(([plannerProjectId]) => plannerProjectId),
 	);
@@ -134,6 +134,7 @@ export function plannerLists(
 export type PlannerCondition =
 	| { kind: "silent"; since: number | null; missedRounds: number | null }
 	| { kind: "schema"; found: number | null; expected: number }
+	| { kind: "behind"; lastOkAt: number | null; problem: string | null }
 	| { kind: "untrusted"; projectId: string }
 	| {
 			kind: "old-data";
@@ -166,6 +167,13 @@ export function plannerConditionOf(
 			kind: "schema",
 			found: board.schema.found,
 			expected: board.schema.expected,
+		};
+	}
+	if (board.rounds.fresh === false) {
+		return {
+			kind: "behind",
+			lastOkAt: board.rounds.lastOkAt,
+			problem: board.problem,
 		};
 	}
 	const blocking = board.projects
