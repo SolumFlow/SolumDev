@@ -1,6 +1,6 @@
 import { and, desc, eq } from "drizzle-orm";
 import type { HostDb } from "../../../db";
-import { projects, pullRequests, workspaces } from "../../../db/schema";
+import { pullRequests, workspaces } from "../../../db/schema";
 import type { HostServiceContext } from "../../../types";
 
 export interface BranchPullRequest {
@@ -99,6 +99,11 @@ export function githubLookup(
 	};
 }
 
+export interface GithubRepoName {
+	owner: string;
+	name: string;
+}
+
 /**
  * Finds the pull request of each branch: first what the host already knows,
  * then GitHub, whose answer (also "none") is kept for five minutes.
@@ -109,26 +114,20 @@ export function createBranchLinker(now: () => number = Date.now) {
 		db: HostDb;
 		projectId: string;
 		branches: readonly string[];
+		repo: GithubRepoName | null;
 		lookup: GithubLookup | null;
 	}): Promise<Record<string, BranchLink>> {
-		const project = args.db
-			.select({ owner: projects.repoOwner, name: projects.repoName })
-			.from(projects)
-			.where(eq(projects.id, args.projectId))
-			.get();
-		const owner = project?.owner;
-		const repo = project?.name;
-		const lookup = args.lookup;
+		const { repo, lookup } = args;
 		const linkOne = async (branch: string): Promise<BranchLink> => {
 			const known = findKnownBranchLink(args.db, args.projectId, branch);
-			if (known.pullRequest || !lookup || !owner || !repo) return known;
-			const key = `${args.projectId}:${bareBranch(branch)}`;
+			if (known.pullRequest || !lookup || !repo) return known;
+			const key = `${repo.owner}/${repo.name}:${bareBranch(branch)}`;
 			const cached = cache.get(key);
 			if (cached && now() - cached.at < GITHUB_CACHE_MS) {
 				return { ...known, pullRequest: cached.pr };
 			}
 			try {
-				const pr = await lookup(owner, repo, bareBranch(branch));
+				const pr = await lookup(repo.owner, repo.name, bareBranch(branch));
 				cache.set(key, { at: now(), pr });
 				return { ...known, pullRequest: pr };
 			} catch {

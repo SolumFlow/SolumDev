@@ -6,6 +6,7 @@ import { getToolEnvironment } from "../../../terminal/clean-shell-env";
 import type { HostServiceContext } from "../../../types";
 import { protectedProcedure, queryProcedure, router } from "../../index";
 import { resolveCommonGitDir } from "../session-actions/resolve-common-git-dir";
+import { resolveGithubRepo } from "../workspace-creation/shared/project-helpers";
 import {
 	type CheckQueueConfigRead,
 	readCheckQueueConfig,
@@ -279,6 +280,7 @@ export const checkQueueRouter = router({
 				db: ctx.db,
 				projectId: input.projectId,
 				branches: branchesOf(reading.snapshot),
+				repo: await resolveGithubRepo(ctx, input.projectId).catch(() => null),
 				lookup: githubLookup(ctx),
 			});
 			const queue = await projectQueue(ctx, input.projectId);

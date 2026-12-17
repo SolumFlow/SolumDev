@@ -11,6 +11,7 @@ import {
 	planLinksPath,
 	readPlanLinks,
 } from "../session-progress/plan-links-file";
+import { resolveGithubRepo } from "../workspace-creation/shared/project-helpers";
 import { attachPullRequestDetails } from "./attach-pull-request-details";
 import { attachPullRequests, type ProgressPlan } from "./merge-plan-sources";
 import type { PlanProgress } from "./read-plan-progress";
@@ -130,8 +131,16 @@ export const planProgressRouter = router({
 			ctx.statusFileWatcher?.touch(input.projectId);
 			return cachedPlanProgress(ctx, input.projectId)
 				.then((progress) => withPlanLinks(ctx, input.projectId, progress))
-				.then((progress) =>
-					attachPullRequestDetails(ctx.db, input.projectId, progress),
-				);
+				.then(async (progress) => {
+					const repo = await resolveGithubRepo(ctx, input.projectId).catch(
+						() => null,
+					);
+					return attachPullRequestDetails(
+						ctx.db,
+						input.projectId,
+						repo ? `${repo.owner}/${repo.name}` : null,
+						progress,
+					);
+				});
 		}),
 });

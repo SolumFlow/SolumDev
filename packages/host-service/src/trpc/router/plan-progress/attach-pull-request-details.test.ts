@@ -3,6 +3,7 @@ import {
 	createTestDb,
 	PR_NUMBER,
 	PROJECT_ID,
+	REPO,
 	seedLinkedPullRequest,
 	UNLINKED_PR_NUMBER,
 } from "../pull-requests/shared/test-db";
@@ -47,7 +48,7 @@ test("one PR for two phases is one PR, and a title two plans share links nothing
 test("a linked PR gets the host's data; a plan workspace's own PR is only a suggestion", () => {
 	const db = createTestDb();
 	seedLinkedPullRequest(db);
-	const result = attachPullRequestDetails(db, PROJECT_ID, {
+	const result = attachPullRequestDetails(db, PROJECT_ID, "Octocat/Hello", {
 		asOf: null,
 		plans: [
 			{
@@ -78,4 +79,37 @@ test("a linked PR gets the host's data; a plan workspace's own PR is only a sugg
 		[UNLINKED_PR_NUMBER, true, [13], true],
 		[PR_NUMBER, false, [], true],
 	]);
+});
+
+test("a PR linked to another repository, or to a named repository while the remote is unknown, gets no data", () => {
+	const db = createTestDb();
+	seedLinkedPullRequest(db);
+	const progress = {
+		asOf: null,
+		plans: [
+			{
+				...plan("plate", "Plate"),
+				pullRequests: [
+					{ number: UNLINKED_PR_NUMBER, repo: "someone/fork", phases: [1] },
+					{ number: PR_NUMBER, repo: null, phases: [2] },
+				],
+			},
+		],
+	};
+	const live = `${REPO.owner}/${REPO.name}`;
+	const known = attachPullRequestDetails(db, PROJECT_ID, live, progress);
+	expect(
+		known.plans[0]?.pullRequests.map((item) => [
+			item.number,
+			item.repo,
+			item.detail !== null,
+		]),
+	).toEqual([
+		[UNLINKED_PR_NUMBER, "someone/fork", false],
+		[PR_NUMBER, live, true],
+	]);
+	const unknown = attachPullRequestDetails(db, PROJECT_ID, null, progress);
+	expect(
+		unknown.plans[0]?.pullRequests.map((item) => item.detail !== null),
+	).toEqual([false, true]);
 });

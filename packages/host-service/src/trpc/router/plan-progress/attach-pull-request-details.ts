@@ -32,10 +32,6 @@ export type PlanWithPullRequests = Omit<ProgressPlan, "pullRequests"> & {
 
 type PullRequestRow = typeof pullRequests.$inferSelect;
 
-function repoOf(row: PullRequestRow): string {
-	return `${row.repoOwner}/${row.repoName}`.toLowerCase();
-}
-
 function detailOf(row: PullRequestRow): NonNullable<PlanPullRequest["detail"]> {
 	return {
 		title: row.title,
@@ -52,12 +48,18 @@ function detailOf(row: PullRequestRow): NonNullable<PlanPullRequest["detail"]> {
 	};
 }
 
-/** Adds the host's PR data to each plan's PRs, and the PRs of its own workspaces as suggestions. */
+/**
+ * Adds the host's PR data to each plan's PRs, and the PRs of its own workspaces
+ * as suggestions. `liveRepo` is the `owner/name` the project's git remote points
+ * at now; a PR linked to another repository gets no data of this project.
+ */
 export function attachPullRequestDetails(
 	db: HostDb,
 	projectId: string,
+	liveRepo: string | null,
 	progress: PlanProgress,
 ): Omit<PlanProgress, "plans"> & { plans: PlanWithPullRequests[] } {
+	const repo = liveRepo?.toLowerCase() ?? null;
 	const rows = db
 		.select()
 		.from(pullRequests)
@@ -88,11 +90,9 @@ export function attachPullRequestDetails(
 	);
 	const byId = new Map(rows.map((row) => [row.id, row]));
 	const find = (ref: PlanPullRequestRef) =>
-		rows.find(
-			(row) =>
-				row.prNumber === ref.number &&
-				(ref.repo === null || repoOf(row) === ref.repo),
-		) ?? null;
+		ref.repo === null || ref.repo === repo
+			? (rows.find((row) => row.prNumber === ref.number) ?? null)
+			: null;
 	return {
 		...progress,
 		plans: progress.plans.map((plan) => {
@@ -100,7 +100,7 @@ export function attachPullRequestDetails(
 				const row = find(ref);
 				return {
 					...ref,
-					repo: ref.repo ?? (row ? repoOf(row) : null),
+					repo: ref.repo ?? (row ? repo : null),
 					confirmed: true,
 					detail: row ? detailOf(row) : null,
 				};
@@ -111,12 +111,12 @@ export function attachPullRequestDetails(
 				const row = byId.get(prOfWorkspace.get(workspace.workspaceId) ?? "");
 				if (!row) continue;
 				const known = [...linked, ...suggested].some(
-					(item) => item.number === row.prNumber && item.repo === repoOf(row),
+					(item) => item.number === row.prNumber && item.repo === repo,
 				);
 				if (known) continue;
 				suggested.push({
 					number: row.prNumber,
-					repo: repoOf(row),
+					repo,
 					phases: [],
 					confirmed: false,
 					detail: detailOf(row),

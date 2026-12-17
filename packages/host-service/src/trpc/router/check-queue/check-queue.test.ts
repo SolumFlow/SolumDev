@@ -281,7 +281,7 @@ test("the log command quotes what it passes to the shell", async () => {
 	).rejects.toThrow();
 });
 
-test("a branch the host does not know is asked of GitHub once per five minutes", async () => {
+test("a branch the host does not know is asked of the live GitHub remote once per five minutes", async () => {
 	const { db, projectId } = await setup(false);
 	let now = 0;
 	const asked: string[] = [];
@@ -302,6 +302,7 @@ test("a branch the host does not know is asked of GitHub once per five minutes",
 			db,
 			projectId,
 			branches: ["refs/heads/example/remote", "example/none"],
+			repo: { owner: "moved-owner", name: "renamed-repo" },
 			lookup,
 		});
 	const first = await link();
@@ -310,8 +311,8 @@ test("a branch the host does not know is asked of GitHub once per five minutes",
 	now += 4 * 60_000;
 	await link();
 	expect(asked).toEqual([
-		"owner/repo:example/remote",
-		"owner/repo:example/none",
+		"moved-owner/renamed-repo:example/remote",
+		"moved-owner/renamed-repo:example/none",
 	]);
 	now += 2 * 60_000;
 	await link();
@@ -321,6 +322,7 @@ test("a branch the host does not know is asked of GitHub once per five minutes",
 		db,
 		projectId,
 		branches: ["example/remote"],
+		repo: { owner: "owner", name: "repo" },
 		lookup: async () => {
 			throw new Error("offline");
 		},
@@ -329,6 +331,16 @@ test("a branch the host does not know is asked of GitHub once per five minutes",
 		pullRequest: null,
 		workspace: null,
 	});
+
+	const withoutRemote = await createBranchLinker()({
+		db,
+		projectId,
+		branches: ["example/remote"],
+		repo: null,
+		lookup,
+	});
+	expect(withoutRemote["example/remote"]?.pullRequest).toBeNull();
+	expect(asked).toHaveLength(4);
 });
 
 test("a retest runs once per revision and task, and only for a failed check on its own revision or branch head", async () => {
