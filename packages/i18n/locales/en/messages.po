@@ -153,6 +153,14 @@ msgstr "{0, plural, one {# comment} other {# comments}}"
 msgid "{0, plural, one {# Commit} other {# Commits}}"
 msgstr "{0, plural, one {# Commit} other {# Commits}}"
 
+#. placeholder {0}: model.closedActions.length
+msgid "{0, plural, one {# done} other {# done}}"
+msgstr "{0, plural, one {# done} other {# done}}"
+
+#. placeholder {0}: pr.history.length
+msgid "{0, plural, one {# earlier result} other {# earlier results}}"
+msgstr "{0, plural, one {# earlier result} other {# earlier results}}"
+
 #. placeholder {0}: summary.updated
 msgid "{0, plural, one {# existing theme updated} other {# existing themes updated}}"
 msgstr "{0, plural, one {# existing theme updated} other {# existing themes updated}}"
@@ -177,6 +185,10 @@ msgstr "{0, plural, one {# file} other {# files}}"
 msgid "{0, plural, one {# File} other {# Files}}"
 msgstr "{0, plural, one {# File} other {# Files}}"
 
+#. placeholder {0}: group.entries.length
+msgid "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+msgstr "{0, plural, one {# finished plan, hidden} other {# finished plans, hidden}}"
+
 #. placeholder {0}: projects.length
 msgid "{0, plural, one {# hidden project} other {# hidden projects}}"
 msgstr "{0, plural, one {# hidden project} other {# hidden projects}}"
@@ -197,6 +209,10 @@ msgstr "{0, plural, one {# label} other {# labels}}"
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# login} other {# logins}}"
 
+#. placeholder {0}: action.minutes
+msgid "{0, plural, one {# minute} other {# minutes}}"
+msgstr "{0, plural, one {# minute} other {# minutes}}"
+
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {# passed} other {# passed}}"
@@ -211,6 +227,10 @@ msgstr "{0, plural, one {# pending} other {# pending}}"
 msgid "{0, plural, one {# person} other {# people}}"
 msgstr "{0, plural, one {# person} other {# people}}"
 
+#. placeholder {0}: greenNumbers.length
+msgid "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
+msgstr "{0, plural, one {# PR is green and ready to merge:} other {# PRs are green and ready to merge:}}"
+
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# project selected.} other {# projects selected.}}"
 msgstr "{0, plural, one {# project selected.} other {# projects selected.}}"
@@ -222,6 +242,10 @@ msgstr "{0, plural, one {# project} other {# projects}}"
 #. placeholder {0}: stack.layers.length
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, one {# pull request} other {# pull requests}}"
+
+#. placeholder {0}: waitingOn.count
+msgid "{0, plural, one {# question} other {# questions}}"
+msgstr "{0, plural, one {# question} other {# questions}}"
 
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
@@ -260,6 +284,14 @@ msgstr "{0, plural, one {# running agent: show details} other {# running agents:
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {# session running} other {# sessions running}}"
 
+#. placeholder {0}: load.workingSessions
+msgid "{0, plural, one {# session working} other {# sessions working}}"
+msgstr "{0, plural, one {# session working} other {# sessions working}}"
+
+#. placeholder {0}: group.rows.length
+msgid "{0, plural, one {# session} other {# sessions}}"
+msgstr "{0, plural, one {# session} other {# sessions}}"
+
 #. placeholder {0}: summary.skipped
 msgid "{0, plural, one {# skipped} other {# skipped}}"
 msgstr "{0, plural, one {# skipped} other {# skipped}}"
@@ -284,9 +316,21 @@ msgstr "{0, plural, one {# terminal closed} other {# terminals closed}}"
 msgid "{0, plural, one {# terminal running} other {# terminals running}}"
 msgstr "{0, plural, one {# terminal running} other {# terminals running}}"
 
+#. placeholder {0}: next.count
+msgid "{0, plural, one {# thing for you} other {# things for you}}"
+msgstr "{0, plural, one {# thing for you} other {# things for you}}"
+
+#. placeholder {0}: row.worktree.uncommitted
+msgid "{0, plural, one {# uncommitted file} other {# uncommitted files}}"
+msgstr "{0, plural, one {# uncommitted file} other {# uncommitted files}}"
+
 #. placeholder {0}: row.lines
 msgid "{0, plural, one {# unmodified line} other {# unmodified lines}}"
 msgstr "{0, plural, one {# unmodified line} other {# unmodified lines}}"
+
+#. placeholder {0}: row.worktree.unpushed
+msgid "{0, plural, one {# unpushed commit} other {# unpushed commits}}"
+msgstr "{0, plural, one {# unpushed commit} other {# unpushed commits}}"
 
 #. placeholder {0}: archived.length
 msgid "{0, plural, one {# workspace archived} other {# workspaces archived}}"
@@ -374,6 +418,16 @@ msgstr "{0, plural, one {Paused # automation.} other {Paused # automations.}}"
 #. placeholder {0}: cleanup.automations
 msgid "{0, plural, one {Pauses # automation} other {Pauses # automations}}"
 msgstr "{0, plural, one {Pauses # automation} other {Pauses # automations}}"
+
+#. placeholder {0}: pr.phases.length
+#. placeholder {1}: formatList(pr.phases.map(String))
+#. placeholder {2}: formatList(pr.phases.map(String))
+msgid "{0, plural, one {phase {1}} other {phases {2}}}"
+msgstr "{0, plural, one {phase {1}} other {phases {2}}}"
+
+#. placeholder {0}: pr.phases.length
+msgid "{0, plural, one {phase {list}} other {phases {list}}}"
+msgstr "{0, plural, one {phase {list}} other {phases {list}}}"
 
 #. placeholder {0}: shown ?? 0
 msgid "{0, plural, one {Restart # running agent?} other {Restart # running agents?}}"
@@ -488,6 +542,18 @@ msgstr "{0} ending in {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{0} files already exist in {where}. Do you want to replace them?"
 
+#. placeholder {0}: gigabytes(metrics.diskFreeBytes)
+msgid "{0} free"
+msgstr "{0} free"
+
+#. placeholder {0}: target.name
+msgid "{0} has no running agent any more"
+msgstr "{0} has no running agent any more"
+
+#. placeholder {0}: sessionCount - visibleCount
+msgid "{0} idle sessions hidden"
+msgstr "{0} idle sessions hidden"
+
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
 msgstr "{0} installed"
@@ -504,6 +570,14 @@ msgstr "{0} is already used for tasks in this organization."
 #. placeholder {0}: BRAND.INTRO_NAME
 msgid "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
 msgstr "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
+
+#. placeholder {0}: model.plan.title
+msgid "{0} is in the voorman's queue"
+msgstr "{0} is in the voorman's queue"
+
+#. placeholder {0}: model.plan.title
+msgid "{0} is marked as done"
+msgstr "{0} is marked as done"
 
 #. placeholder {0}: params?.repoFullName
 msgid "{0} is not a repository the GitHub App is installed on"
@@ -540,6 +614,12 @@ msgstr "{0} is set up on this machine, but not on your account"
 msgid "{0} is working on it"
 msgstr "{0} is working on it"
 
+#. placeholder {0}: formatPercent(load.machine.freeMemoryPercent / 100, { maximumFractionDigits: 0 })
+#. placeholder {1}: formatNumber(load.machine.loadAverage15m, { maximumFractionDigits: 1 })
+#. placeholder {2}: formatNumber(load.machine.cpuCoreCount)
+msgid "{0} memory free, load {1} on {2} cores"
+msgstr "{0} memory free, load {1} on {2} cores"
+
 #. placeholder {0}: matches.length - VISIBLE_LIMIT
 msgid "{0} more. Refine your search"
 msgstr "{0} more. Refine your search"
@@ -560,10 +640,20 @@ msgstr "{0} of {1} checks failed"
 msgid "{0} of {1} checks running"
 msgstr "{0} of {1} checks running"
 
+#. placeholder {0}: model.doneCount
+#. placeholder {1}: model.phases.length
+msgid "{0} of {1} done"
+msgstr "{0} of {1} done"
+
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
 msgid "{0} of {1} GB"
 msgstr "{0} of {1} GB"
+
+#. placeholder {0}: slots.free
+#. placeholder {1}: slots.total
+msgid "{0} of {1} places free"
+msgstr "{0} of {1} places free"
 
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
@@ -582,6 +672,10 @@ msgstr "{0} options"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} projects"
+
+#. placeholder {0}: failure.task ?? failure.name
+msgid "{0} red"
+msgstr "{0} red"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -841,6 +935,9 @@ msgstr "{archivableCount, plural, one {Archive # Workspace} other {Archive # Wor
 msgid "{behindCount, plural, one {Behind main by # commit, needs rebase} other {Behind main by # commits, needs rebase}}"
 msgstr "{behindCount, plural, one {Behind main by # commit, needs rebase} other {Behind main by # commits, needs rebase}}"
 
+msgid "{blocks, plural, one {holds back # phase} other {holds back # phases}}"
+msgstr "{blocks, plural, one {holds back # phase} other {holds back # phases}}"
+
 msgid "{branchPosition} of {totalBranches}"
 msgstr "{branchPosition} of {totalBranches}"
 
@@ -913,6 +1010,12 @@ msgstr "{count, plural, one {# file} other {# files}}"
 
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {# more item} other {# more items}}"
+
+msgid "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
+msgstr "{count, plural, one {# PR came into dev:} other {# PRs came into dev:}}"
+
+msgid "{count, plural, one {# question} other {# questions}}"
+msgstr "{count, plural, one {# question} other {# questions}}"
 
 msgid "{count, plural, one {# repository the Paradev GitHub app can see} other {# repositories the Paradev GitHub app can see}}"
 msgstr "{count, plural, one {# repository the Paradev GitHub app can see} other {# repositories the Paradev GitHub app can see}}"
@@ -1085,6 +1188,19 @@ msgstr "{displayName} is turned off. Turn it on so the agent can use it."
 msgid "{distance} ago"
 msgstr "{distance} ago"
 
+msgid "{done} done · {notStarted} not started"
+msgstr "{done} done · {notStarted} not started"
+
+#. placeholder {0}: phases.length
+msgid "{done} of {0} phases done"
+msgstr "{done} of {0} phases done"
+
+msgid "{done} of {total} done"
+msgstr "{done} of {total} done"
+
+msgid "{done} of {total} phases done"
+msgstr "{done} of {total} phases done"
+
 msgid "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 msgstr "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 
@@ -1240,6 +1356,9 @@ msgstr "{met} of {0} objectives carrying for {nextLabel} — {laggingLabels} fur
 msgid "{minimumContrast}:1 contrast"
 msgstr "{minimumContrast}:1 contrast"
 
+msgid "{minutes, plural, one {# minute} other {# minutes}}"
+msgstr "{minutes, plural, one {# minute} other {# minutes}}"
+
 msgid "{minutes}m"
 msgstr "{minutes}m"
 
@@ -1248,6 +1367,9 @@ msgstr "{minutes}m {rest}s"
 
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "{myFailedCount} of your automations failed their last run"
+
+msgid "{n}. {title} · {label}"
+msgstr "{n}. {title} · {label}"
 
 msgid "{name} {version} is too old for chat"
 msgstr "{name} {version} is too old for chat"
@@ -1276,6 +1398,12 @@ msgstr "{name} finished"
 msgid "{name} group, {count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{name} group, {count, plural, one {# workspace} other {# workspaces}}"
 
+msgid "{name} has not answered since {since}."
+msgstr "{name} has not answered since {since}."
+
+msgid "{name} has only {free} of {total} disk free."
+msgstr "{name} has only {free} of {total} disk free."
+
 msgid "{name} is at position {position} of {total}."
 msgstr "{name} is at position {position} of {total}."
 
@@ -1287,12 +1415,18 @@ msgstr "{name} is built in and cannot be removed"
 msgid "serverError.plugins.marketplaceReserved"
 msgstr "{name} is built in and cannot be replaced"
 
+msgid "{name} is in dev; clean up the workspace"
+msgstr "{name} is in dev; clean up the workspace"
+
 msgid "{name} is installed"
 msgstr "{name} is installed"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceNotAdded"
 msgstr "{name} is not added"
+
+msgid "{name} is not in dev yet"
+msgstr "{name} is not in dev yet"
 
 msgid "{name} is over the {MAX_ATTACHMENT_MB} MB limit"
 msgstr "{name} is over the {MAX_ATTACHMENT_MB} MB limit"
@@ -1315,8 +1449,20 @@ msgstr "{name} is working"
 msgid "{name} isn't installed yet"
 msgstr "{name} isn't installed yet"
 
+msgid "{name} leaves the line. The session that asked for it goes on without it and does not queue it again. This cannot be undone."
+msgstr "{name} leaves the line. The session that asked for it goes on without it and does not queue it again. This cannot be undone."
+
+msgid "{name} passed"
+msgstr "{name} passed"
+
 msgid "{name} plugin"
 msgstr "{name} plugin"
+
+msgid "{name} started phase {n}"
+msgstr "{name} started phase {n}"
+
+msgid "{name} started phase {n} · {phaseName}"
+msgstr "{name} started phase {n} · {phaseName}"
 
 msgid "{name} started working"
 msgstr "{name} started working"
@@ -1335,6 +1481,9 @@ msgstr "{name} was put back."
 
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
+
+msgid "{name}: {error}"
+msgstr "{name}: {error}"
 
 msgid "{name}: {hours} hours ({gbHours} GB-hours) per seat"
 msgstr "{name}: {hours} hours ({gbHours} GB-hours) per seat"
@@ -1365,6 +1514,9 @@ msgstr "{offline, plural, one {Can't archive # workspace: its host is offline.} 
 
 msgid "{openCount} open"
 msgstr "{openCount} open"
+
+msgid "{openPrs, plural, one {# open PR} other {# open PRs}}"
+msgstr "{openPrs, plural, one {# open PR} other {# open PRs}}"
 
 msgid "{openTaskCount, plural, one {# task} other {# tasks}}"
 msgstr "{openTaskCount, plural, one {# task} other {# tasks}}"
@@ -1417,6 +1569,15 @@ msgstr "{percent} used"
 
 msgid "{period} days"
 msgstr "{period} days"
+
+#. placeholder {0}: phase.current
+msgid "{plan} · phase {0}"
+msgstr "{plan} · phase {0}"
+
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "{plan} · phase {0} · {1}"
+msgstr "{plan} · phase {0} · {1}"
 
 msgid "{planLabel} · Joined {joined}"
 msgstr "{planLabel} · Joined {joined}"
@@ -1482,6 +1643,9 @@ msgstr "{pullRequests} · targets {base}"
 msgid "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 msgstr "{queued, plural, one {# message waiting in the queue} other {# messages waiting in the queue}}"
 
+msgid "{queued} in the queue"
+msgstr "{queued} in the queue"
+
 msgid "{reachedLimit, plural, one {Limit of # environment reached} other {Limit of # environments reached}}"
 msgstr "{reachedLimit, plural, one {Limit of # environment reached} other {Limit of # environments reached}}"
 
@@ -1499,6 +1663,12 @@ msgstr "{reason}"
 msgid "{received} of {total}"
 msgstr "{received} of {total}"
 
+msgid "{red} red"
+msgstr "{red} red"
+
+msgid "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
+msgstr "{redCount, plural, one {# PR is red.} other {# PRs are red.}}"
+
 msgid "{remaining} tokens left"
 msgstr "{remaining} tokens left"
 
@@ -1507,6 +1677,9 @@ msgstr "{restarted, plural, one {Restarted # agent.} other {Restarted # agents.}
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
+
+msgid "{running, plural, one {# check running} other {# checks running}}"
+msgstr "{running, plural, one {# check running} other {# checks running}}"
 
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
@@ -1566,6 +1739,9 @@ msgstr "{start} – {end}"
 msgid "{started, plural, one {Started # automation} other {Started # automations}}"
 msgstr "{started, plural, one {Started # automation} other {Started # automations}}"
 
+msgid "{step} · quiet for {elapsed}"
+msgstr "{step} · quiet for {elapsed}"
+
 msgid "{subagentCount, plural, one {# subagent running} other {# subagents running}}"
 msgstr "{subagentCount, plural, one {# subagent running} other {# subagents running}}"
 
@@ -1590,8 +1766,17 @@ msgstr "{toolName} interrupted"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} aren't set up yet. You can set them up later in Settings."
 
+msgid "{total, plural, one {# thing for you} other {# things for you}}"
+msgstr "{total, plural, one {# thing for you} other {# things for you}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {The check passed} other {All # checks passed}}"
+
+msgid "{total} answers go to the session in one message"
+msgstr "{total} answers go to the session in one message"
+
+msgid "{total} open questions"
+msgstr "{total} open questions"
 
 msgid "{totalCount, plural, one {GitHub issue} other {GitHub issues}}"
 msgstr "{totalCount, plural, one {GitHub issue} other {GitHub issues}}"
@@ -1610,6 +1795,9 @@ msgstr "{totalWorkspaceCount, plural, one {# workspace} other {# workspaces}}"
 
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
+
+msgid "{undoCount, plural, one {# choice turned around} other {# choices turned around}}"
+msgstr "{undoCount, plural, one {# choice turned around} other {# choices turned around}}"
 
 msgid "{updatedLabel} restored to defaults"
 msgstr "{updatedLabel} restored to defaults"
@@ -1647,12 +1835,21 @@ msgstr "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgid "{waiting} Waiting"
 msgstr "{waiting} Waiting"
 
+msgid "{waiting} waiting on you"
+msgstr "{waiting} waiting on you"
+
+msgid "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
+msgstr "{waitingCount, plural, one {# thing waits on you.} other {# things wait on you.}}"
+
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} limit {percent} used"
 
 #. placeholder {0}: members.length
 msgid "{withAccounts} of {0}"
 msgstr "{withAccounts} of {0}"
+
+msgid "{working, plural, one {# session working} other {# sessions working}}"
+msgstr "{working, plural, one {# session working} other {# sessions working}}"
 
 msgid "{workspaceName}: host is unavailable"
 msgstr "{workspaceName}: host is unavailable"
@@ -1766,6 +1963,9 @@ msgstr "<0>{displayName}</0> is requesting access to your Paradev account"
 msgid "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 msgstr "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 
+msgid "<0>{sessionName}</0> has stopped, so the answers did not arrive."
+msgstr "<0>{sessionName}</0> has stopped, so the answers did not arrive."
+
 #. placeholder {0}: formatNumber(rank)
 #. placeholder {1}: formatNumber(total)
 msgid "<0>#{0}</0> <1>of {1} on the leaderboard</1>"
@@ -1773,6 +1973,9 @@ msgstr "<0>#{0}</0> <1>of {1} on the leaderboard</1>"
 
 msgid "<0>F3</0> · you are here"
 msgstr "<0>F3</0> · you are here"
+
+msgid "<0>Needs from you:</0> {needs}"
+msgstr "<0>Needs from you:</0> {needs}"
 
 msgid "<0>Nerd Fonts</0> are recommended."
 msgstr "<0>Nerd Fonts</0> are recommended."
@@ -1824,6 +2027,10 @@ msgstr "1 file is over {limit} and was not added"
 
 msgid "1 hr"
 msgstr "1 hr"
+
+#. placeholder {0}: question?.options.length ?? 4
+msgid "1 to {0} to choose · Enter recommended"
+msgstr "1 to {0} to choose · Enter recommended"
 
 msgid "1 user"
 msgstr "1 user"
@@ -1928,6 +2135,12 @@ msgstr "A chat can't switch to another provider partway through. Start a fresh {
 msgid "A chat interface for Claude Code, Codex, OpenCode, and Pi. Picks up your Claude Code sessions."
 msgstr "A chat interface for Claude Code, Codex, OpenCode, and Pi. Picks up your Claude Code sessions."
 
+msgid "A check of this plan runs, or waits in the queue of the check server."
+msgstr "A check of this plan runs, or waits in the queue of the check server."
+
+msgid "A check that says running has not reported for hours. The run is probably over, but nobody wrote the result. Ask the session to fetch the result."
+msgstr "A check that says running has not reported for hours. The run is probably over, but nobody wrote the result. Ask the session to fetch the result."
+
 msgid "A cloud automation needs an environment or a cloud workspace"
 msgstr "A cloud automation needs an environment or a cloud workspace"
 
@@ -2022,6 +2235,9 @@ msgstr "A rebuilt chat surface for driving agents: richer tool output, smoother 
 msgid "A repository is not connected to this organization, or the repositories come from different GitHub installations"
 msgstr "A repository is not connected to this organization, or the repositories come from different GitHub installations"
 
+msgid "a required check did not run"
+msgstr "a required check did not run"
+
 msgid "A routine can run at most once an hour."
 msgstr "A routine can run at most once an hour."
 
@@ -2036,6 +2252,19 @@ msgstr "A running box restarts. Files and uncommitted changes are kept. The proj
 
 msgid "A selection of integrations curated by our team."
 msgstr "A selection of integrations curated by our team."
+
+msgid "a session"
+msgstr "a session"
+
+msgid "A session asks you something, or an action of this plan waits on you."
+msgstr "A session asks you something, or an action of this plan waits on you."
+
+#. placeholder {0}: route.name
+msgid "A session starts in {0}"
+msgstr "A session starts in {0}"
+
+msgid "A session works on this plan right now."
+msgstr "A session works on this plan right now."
 
 msgid "A task key is 1 to 5 letters or numbers and starts with a letter."
 msgstr "A task key is 1 to 5 letters or numbers and starts with a letter."
@@ -2052,17 +2281,33 @@ msgstr "Aa"
 msgid "About"
 msgstr "About"
 
+#. placeholder {0}: formatElapsed(now, endsAt)
+msgid "about {0} left"
+msgstr "about {0} left"
+
 msgid "About {displayName}"
 msgstr "About {displayName}"
 
+msgid "About check {name}: "
+msgstr "About check {name}: "
+
 msgid "About Paradev"
 msgstr "About Paradev"
+
+msgid "About plan {name}: "
+msgstr "About plan {name}: "
+
+msgid "About PR {name}: "
+msgstr "About PR {name}: "
 
 msgid "About three weeks from first call to offer, ending with a paid work trial. Every step is with a founder, and you hear back within 48 hours."
 msgstr "About three weeks from first call to offer, ending with a paid work trial. Every step is with a founder, and you hear back within 48 hours."
 
 msgid "About you"
 msgstr "About you"
+
+msgid "Above the voorman's limit: {text}"
+msgstr "Above the voorman's limit: {text}"
 
 msgid "Absolutely. Paradev doesn't proxy any API calls. You use your own API keys directly with whatever AI providers you choose. This means you have full control over costs and usage."
 msgstr "Absolutely. Paradev doesn't proxy any API calls. You use your own API keys directly with whatever AI providers you choose. This means you have full control over costs and usage."
@@ -2140,6 +2385,9 @@ msgstr "Achievements"
 msgid "Acme Inc."
 msgstr "Acme Inc."
 
+msgid "Action"
+msgstr "Action"
+
 msgid "Actions"
 msgstr "Actions"
 
@@ -2175,6 +2423,9 @@ msgstr "Active organization required to create an API key"
 
 msgid "Active sessions"
 msgstr "Active sessions"
+
+msgid "Activities"
+msgstr "Activities"
 
 msgid "Activity"
 msgstr "Activity"
@@ -2225,6 +2476,9 @@ msgstr "Add a filter"
 
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
+
+msgid "Add a note"
+msgstr "Add a note"
 
 msgid "Add a project to see GitHub issues."
 msgstr "Add a project to see GitHub issues."
@@ -2540,6 +2794,9 @@ msgstr "After 7 days"
 msgid "After delay (3s)"
 msgstr "After delay (3s)"
 
+msgid "After that"
+msgstr "After that"
+
 msgid "Against base"
 msgstr "Against base"
 
@@ -2760,6 +3017,13 @@ msgstr "All features, side by side"
 msgid "All files exceed the maximum size."
 msgstr "All files exceed the maximum size."
 
+msgid "all green"
+msgstr "all green"
+
+#. placeholder {0}: formatClockTime(nextAt)
+msgid "all green · the voorman merges it in his round of ± {0}"
+msgstr "all green · the voorman merges it in his round of ± {0}"
+
 msgid "All hosts"
 msgstr "All hosts"
 
@@ -2802,6 +3066,15 @@ msgstr "All open terminal sessions will be killed and any running host-services 
 msgid "All pages"
 msgstr "All pages"
 
+msgid "All phases"
+msgstr "All phases"
+
+msgid "All phases · {count}"
+msgstr "All phases · {count}"
+
+msgid "all plans"
+msgstr "all plans"
+
 msgid "All plans"
 msgstr "All plans"
 
@@ -2828,6 +3101,9 @@ msgstr "All reviews"
 
 msgid "All runs"
 msgstr "All runs"
+
+msgid "All sessions"
+msgstr "All sessions"
 
 msgid "All sessions preserved across the upgrade."
 msgstr "All sessions preserved across the upgrade."
@@ -2886,6 +3162,9 @@ msgstr "Allow my cloud workspaces to reach this host"
 msgid "Allow remote access to this device via relay"
 msgstr "Allow remote access to this device via relay"
 
+msgid "Allow the check queue commands?"
+msgstr "Allow the check queue commands?"
+
 msgid "Allow this action?"
 msgstr "Allow this action?"
 
@@ -2912,6 +3191,9 @@ msgstr "Already has {MAX_ADDED} added Devs"
 
 msgid "Already have an account? <0>Sign in</0>"
 msgstr "Already have an account? <0>Sign in</0>"
+
+msgid "already in progress"
+msgstr "already in progress"
 
 msgid "Already in tasks"
 msgstr "Already in tasks"
@@ -2988,8 +3270,15 @@ msgstr "An OpenAI API key."
 msgid "An update is ready to install."
 msgstr "An update is ready to install."
 
+#. placeholder {0}: row.worktree.uncommitted - row.worktree.files.length
+msgid "and {0} more"
+msgstr "and {0} more"
+
 msgid "Android app"
 msgstr "Android app"
+
+msgid "Animals & Nature"
+msgstr "Animals & Nature"
 
 msgid "Animate the active terminal cursor."
 msgstr "Animate the active terminal cursor."
@@ -3027,8 +3316,17 @@ msgstr "another Dev"
 msgid "another device"
 msgstr "another device"
 
+msgid "another reason"
+msgstr "another reason"
+
 msgid "Another row already uses this name."
 msgstr "Another row already uses this name."
+
+msgid "Answer"
+msgstr "Answer"
+
+msgid "Answer all recommended"
+msgstr "Answer all recommended"
 
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Answer any questions in the terminal below, such as a password."
@@ -3399,6 +3697,15 @@ msgstr "Artifact"
 msgid "As last reported. The host must be online to update."
 msgstr "As last reported. The host must be online to update."
 
+#. placeholder {0}: asOf.ref
+msgid "as on {0}"
+msgstr "as on {0}"
+
+#. placeholder {0}: asOf.ref
+#. placeholder {1}: formatClockTime(asOf.fetchedAt)
+msgid "as on {0} at {1}"
+msgstr "as on {0} at {1}"
+
 msgid "ascending"
 msgstr "ascending"
 
@@ -3436,6 +3743,9 @@ msgstr "Ask the AI about these lines…"
 msgid "Ask the AI…"
 msgstr "Ask the AI…"
 
+msgid "Ask the voorman"
+msgstr "Ask the voorman"
+
 msgid "Ask to make changes"
 msgstr "Ask to make changes"
 
@@ -3444,6 +3754,10 @@ msgstr "Ask to make changes, @mention files, run /commands"
 
 msgid "Ask what your agents are up to, or tell one what to do next."
 msgstr "Ask what your agents are up to, or tell one what to do next."
+
+#. placeholder {0}: formatRelativeTime(lastRequest.requestedAt, now)
+msgid "Asked {0}; he looks in his next round"
+msgstr "Asked {0}; he looks in his next round"
 
 msgid "Asked <0>{name}</0>"
 msgstr "Asked <0>{name}</0>"
@@ -3466,6 +3780,9 @@ msgstr "Asking you"
 
 msgid "Asks before edits and commands"
 msgstr "Asks before edits and commands"
+
+msgid "asks for input"
+msgstr "asks for input"
 
 msgid "Asks only for risky actions"
 msgstr "Asks only for risky actions"
@@ -3790,6 +4107,9 @@ msgstr "Back to pages"
 msgid "Back to the leaderboard"
 msgstr "Back to the leaderboard"
 
+msgid "Back to the questions"
+msgstr "Back to the questions"
+
 msgid "Backed by"
 msgstr "Backed by"
 
@@ -3844,6 +4164,9 @@ msgstr "Before the first cloud run, install the Paradev GitHub App and add an ac
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "Before the first cloud run, install the Paradev GitHub App."
 
+msgid "Before the voorman merges"
+msgstr "Before the voorman merges"
+
 msgid "Behind base"
 msgstr "Behind base"
 
@@ -3852,6 +4175,15 @@ msgstr "Behind main by ? commits, needs rebase"
 
 msgid "Being built right now."
 msgstr "Being built right now."
+
+msgid "Being merged"
+msgstr "Being merged"
+
+msgid "Being repaired"
+msgstr "Being repaired"
+
+msgid "Below is what each one needs."
+msgstr "Below is what each one needs."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Beyond: F5 is not a near-term claim"
@@ -3977,6 +4309,12 @@ msgstr "Branch"
 #. placeholder {1}: params?.remote
 msgid "Branch \"{0}\" is not on this device or on {1}. Only pushed commits can be restored."
 msgstr "Branch \"{0}\" is not on this device or on {1}. Only pushed commits can be restored."
+
+msgid "Branch {name} is in dev, not in main yet."
+msgstr "Branch {name} is in dev, not in main yet."
+
+msgid "Branch {name} is in main."
+msgstr "Branch {name} is in main."
 
 msgid "Branch behavior for new workspaces on this device. Projects can override the prefix individually."
 msgstr "Branch behavior for new workspaces on this device. Projects can override the prefix individually."
@@ -4154,6 +4492,9 @@ msgstr "Bundled with the Paradev app on this device."
 msgid "Bundled with the Paradev app on this device. Updates with the app."
 msgstr "Bundled with the Paradev app on this device. Updates with the app."
 
+msgid "busy"
+msgstr "busy"
+
 msgid "Button — sizes"
 msgstr "Button — sizes"
 
@@ -4197,6 +4538,9 @@ msgstr "by {author} · submitted by {submittedBy} · added {addedOn}"
 msgid "By authorizing, you allow this application to access your data according to its terms of service and privacy policy."
 msgstr "By authorizing, you allow this application to access your data according to its terms of service and privacy policy."
 
+msgid "By branch"
+msgstr "By branch"
+
 msgid "By clicking continue, you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr "By clicking continue, you agree to our <0>Terms of Service</0> and <1>Privacy Policy</1>."
 
@@ -4205,6 +4549,9 @@ msgstr "By day"
 
 msgid "By person"
 msgstr "By person"
+
+msgid "By plan"
+msgstr "By plan"
 
 msgid "By signing in, you agree to our\n"
 "<0>Terms of Service</0> and <1>Privacy Policy</1>"
@@ -4216,6 +4563,9 @@ msgstr "By signing in, you agree to our <0>Terms of Service</0> and <1>Privacy P
 
 msgid "by spend"
 msgstr "by spend"
+
+msgid "By status"
+msgstr "By status"
 
 msgid "by tokens"
 msgstr "by tokens"
@@ -4289,6 +4639,9 @@ msgstr "Can merge without conflicts"
 msgid "Can my team share workspaces?"
 msgstr "Can my team share workspaces?"
 
+msgid "Can only be done after the release"
+msgstr "Can only be done after the release"
+
 msgid "Can the headline say what happens after sign-up?"
 msgstr "Can the headline say what happens after sign-up?"
 
@@ -4340,6 +4693,9 @@ msgstr "Can't undo: this turn's snapshots are missing."
 msgid "Cancel"
 msgstr "Cancel"
 
+msgid "Cancel check"
+msgstr "Cancel check"
+
 msgid "Cancel download"
 msgstr "Cancel download"
 
@@ -4361,6 +4717,9 @@ msgstr "Cancel reply"
 msgid "Cancel the automatic resume"
 msgstr "Cancel the automatic resume"
 
+msgid "Cancel this check?"
+msgstr "Cancel this check?"
+
 msgid "Canceled"
 msgstr "Canceled"
 
@@ -4370,6 +4729,9 @@ msgstr "Canceled"
 
 msgid "Canceling..."
 msgstr "Canceling..."
+
+msgid "cancelled"
+msgstr "cancelled"
 
 msgid "Cancelled"
 msgstr "Cancelled"
@@ -4420,6 +4782,10 @@ msgstr "Carousel"
 msgid "Category"
 msgstr "Category"
 
+#. placeholder {0}: failure.cause
+msgid "cause: {0}"
+msgstr "cause: {0}"
+
 msgid "Caution"
 msgstr "Caution"
 
@@ -4434,6 +4800,12 @@ msgstr "Certificate Error"
 
 msgid "Chain of Thought"
 msgstr "Chain of Thought"
+
+msgid "Change"
+msgstr "Change"
+
+msgid "Change answers"
+msgstr "Change answers"
 
 msgid "Change avatar"
 msgstr "Change avatar"
@@ -4522,6 +4894,9 @@ msgstr "Changes load when the workspace wakes up"
 msgid "Changes open target"
 msgstr "Changes open target"
 
+msgid "changes requested"
+msgstr "changes requested"
+
 msgid "Changes requested"
 msgstr "Changes requested"
 
@@ -4608,8 +4983,23 @@ msgstr "Chats"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 
+msgid "check"
+msgstr "check"
+
+msgid "Check"
+msgstr "Check"
+
+msgid "Check {checkName} failed in {name}"
+msgstr "Check {checkName} failed in {name}"
+
+msgid "Check {checkName} passed in {name}"
+msgstr "Check {checkName} passed in {name}"
+
 msgid "Check again"
 msgstr "Check again"
+
+msgid "Check failed"
+msgstr "Check failed"
 
 msgid "Check for Update"
 msgstr "Check for Update"
@@ -4632,6 +5022,9 @@ msgstr "Check on agents and review their work from iPhone, iPad, or Android."
 msgid "Check on running agents and read what they changed from your iPhone, iPad, or Android phone."
 msgstr "Check on running agents and read what they changed from your iPhone, iPad, or Android phone."
 
+msgid "check outstanding"
+msgstr "check outstanding"
+
 msgid "Check plans and balances"
 msgstr "Check plans and balances"
 
@@ -4640,6 +5033,18 @@ msgstr "Check resources"
 
 msgid "Check Resources"
 msgstr "Check Resources"
+
+msgid "check running"
+msgstr "check running"
+
+msgid "Check running"
+msgstr "Check running"
+
+msgid "check waits in the queue"
+msgstr "check waits in the queue"
+
+msgid "Check without word"
+msgstr "Check without word"
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Check your access under Settings > Security on that device."
@@ -4728,14 +5133,24 @@ msgstr "Checkpoint saved to {name}"
 msgid "Checks"
 msgstr "Checks"
 
+msgctxt "the tab with the check queue"
+msgid "Checks"
+msgstr "Checks"
+
 msgid "Checks completed"
 msgstr "Checks completed"
+
+msgid "checks failed"
+msgstr "checks failed"
 
 msgid "Checks failed"
 msgstr "Checks failed"
 
 msgid "Checks failing"
 msgstr "Checks failing"
+
+msgid "checks passed"
+msgstr "checks passed"
 
 msgid "Checks passed"
 msgstr "Checks passed"
@@ -4818,6 +5233,12 @@ msgstr "Choose when Paradev pings you."
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "Choose where agents started from comments, design mode, and Pages open."
 
+msgid "Choose who gets it"
+msgstr "Choose who gets it"
+
+msgid "Choose your default skin tone"
+msgstr "Choose your default skin tone"
+
 msgid "CI failed"
 msgstr "CI failed"
 
@@ -4851,8 +5272,14 @@ msgstr "Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi,
 msgid "Claude is now running in workspace component-showcase."
 msgstr "Claude is now running in workspace component-showcase."
 
+msgid "Clean up"
+msgstr "Clean up"
+
 msgid "Clean up stale TODOs…"
 msgstr "Clean up stale TODOs…"
+
+msgid "Clean up the workspace"
+msgstr "Clean up the workspace"
 
 msgid "Clear"
 msgstr "Clear"
@@ -4950,6 +5377,9 @@ msgstr "click"
 
 msgid "Click <0>Import Theme</0> and select the downloaded file."
 msgstr "Click <0>Import Theme</0> and select the downloaded file."
+
+msgid "click a number"
+msgstr "click a number"
 
 msgid "Click an element."
 msgstr "Click an element."
@@ -5129,6 +5559,9 @@ msgstr "Close Workspace"
 msgid "Close your laptop"
 msgstr "Close your laptop"
 
+msgid "closed"
+msgstr "closed"
+
 msgid "Closed"
 msgstr "Closed"
 
@@ -5140,9 +5573,15 @@ msgctxt "Paradev tool"
 msgid "Closed chat session"
 msgstr "Closed chat session"
 
+msgid "closed now, opens {range} your time · measured once a minute"
+msgstr "closed now, opens {range} your time · measured once a minute"
+
 msgctxt "Paradev tool"
 msgid "Closed terminal"
 msgstr "Closed terminal"
+
+msgid "closed without merge"
+msgstr "closed without merge"
 
 msgctxt "Paradev tool"
 msgid "Closing chat session"
@@ -5372,6 +5811,9 @@ msgstr "Combine sequences such as => and !==."
 msgid "Come build it with us."
 msgstr "Come build it with us."
 
+msgid "Comes in his next round"
+msgstr "Comes in his next round"
+
 msgid "Comes with Apple's Command Line Tools."
 msgstr "Comes with Apple's Command Line Tools."
 
@@ -5398,6 +5840,10 @@ msgstr "Command..."
 
 msgid "Commands"
 msgstr "Commands"
+
+#. placeholder {0}: model.plan.title
+msgid "Commands for {0}"
+msgstr "Commands for {0}"
 
 msgid "Commands only"
 msgstr "Commands only"
@@ -5595,6 +6041,10 @@ msgstr "Confirm before quitting"
 
 msgid "Confirm switch"
 msgstr "Confirm switch"
+
+#. placeholder {0}: verdict.conflict
+msgid "Conflict: {0}"
+msgstr "Conflict: {0}"
 
 msgctxt "pull request status"
 msgid "Conflicts"
@@ -5879,6 +6329,10 @@ msgstr "Context window: {percent} used"
 msgid "Continue"
 msgstr "Continue"
 
+msgctxt "a stalled plan"
+msgid "Continue"
+msgstr "Continue"
+
 msgctxt "automation session mode"
 msgid "Continue"
 msgstr "Continue"
@@ -5888,6 +6342,12 @@ msgstr "Continue in browser"
 
 msgid "Continue in your browser"
 msgstr "Continue in your browser"
+
+msgid "Continue plan {title} ({key}) from phase {n}: {phaseTitle}. Follow the rules of the repo; questions go to the voorman."
+msgstr "Continue plan {title} ({key}) from phase {n}: {phaseTitle}. Follow the rules of the repo; questions go to the voorman."
+
+msgid "Continue plan {title} ({key}). Follow the rules of the repo; questions go to the voorman."
+msgstr "Continue plan {title} ({key}). Follow the rules of the repo; questions go to the voorman."
 
 msgid "Continue this chat on another login"
 msgstr "Continue this chat on another login"
@@ -5918,8 +6378,14 @@ msgstr "Continue with GitHub"
 msgid "Continue with Google"
 msgstr "Continue with Google"
 
+msgid "Continue with phase {n}"
+msgstr "Continue with phase {n}"
+
 msgid "Continued"
 msgstr "Continued"
+
+msgid "Continuing"
+msgstr "Continuing"
 
 msgid "Continuing an agent session requires a pinned workspace"
 msgstr "Continuing an agent session requires a pinned workspace"
@@ -5993,6 +6459,9 @@ msgstr "Copy agent session ID"
 
 msgid "Copy all"
 msgstr "Copy all"
+
+msgid "Copy answers"
+msgstr "Copy answers"
 
 msgid "Copy as CSV"
 msgstr "Copy as CSV"
@@ -6813,9 +7282,6 @@ msgstr "Couldn't save the change"
 msgid "Couldn't save your choice. Try again."
 msgstr "Couldn't save your choice. Try again."
 
-msgid "Couldn't save your choice. Try again."
-msgstr "Couldn't save your choice. Try again."
-
 msgid "Couldn't save. Edit or click away to retry"
 msgstr "Couldn't save. Edit or click away to retry"
 
@@ -7400,6 +7866,9 @@ msgstr "Data & APIs"
 msgid "Data display"
 msgstr "Data display"
 
+msgid "data is missing"
+msgstr "data is missing"
+
 msgid "Date"
 msgstr "Date"
 
@@ -7773,6 +8242,10 @@ msgstr "Deleting..."
 msgid "Deleting…"
 msgstr "Deleting…"
 
+#. placeholder {0}: target.name
+msgid "Delivery unknown: the host did not answer. Look in {0} before you send again."
+msgstr "Delivery unknown: the host did not answer. Look in {0} before you send again."
+
 msgid "Demote yourself?"
 msgstr "Demote yourself?"
 
@@ -7857,14 +8330,32 @@ msgstr "Details"
 msgid "Details are not available here, but the link still opens."
 msgstr "Details are not available here, but the link still opens."
 
+#. placeholder {0}: row.name
+msgid "Details of {0}"
+msgstr "Details of {0}"
+
+#. placeholder {0}: phase.n
+msgid "Details of phase {0}"
+msgstr "Details of phase {0}"
+
 msgid "Details, or @ an issue or pull request"
 msgstr "Details, or @ an issue or pull request"
 
 msgid "Detect your physical location"
 msgstr "Detect your physical location"
 
+msgctxt "where the work of a plan is"
+msgid "dev"
+msgstr "dev"
+
 msgid "Dev"
 msgstr "Dev"
+
+msgid "dev is red at {commit}."
+msgstr "dev is red at {commit}."
+
+msgid "dev is red."
+msgstr "dev is red."
 
 msgid "Dev sign in"
 msgstr "Dev sign in"
@@ -8080,6 +8571,9 @@ msgstr "Discover and connect to development servers on your network."
 msgid "Discovery index"
 msgstr "Discovery index"
 
+msgid "Disk"
+msgstr "Disk"
+
 msgid "Disk per workspace"
 msgstr "Disk per workspace"
 
@@ -8166,6 +8660,9 @@ msgstr "Documentation"
 msgid "Does it run on Windows?"
 msgstr "Does it run on Windows?"
 
+msgid "doing his round"
+msgstr "doing his round"
+
 msgid "Don't allow"
 msgstr "Don't allow"
 
@@ -8200,6 +8697,19 @@ msgstr "Done — the bordered chip style used by the presets bar is now the defa
 
 msgid "Done (isShimmering=false)"
 msgstr "Done (isShimmering=false)"
+
+#. placeholder {0}: formatClockTime(endsAt)
+msgid "done ~{0}"
+msgstr "done ~{0}"
+
+msgid "Done, not cleaned up"
+msgstr "Done, not cleaned up"
+
+msgid "Done: plan.md says completed, done or cancelled, every phase is done, or you marked it. A workspace of the plan is still there."
+msgstr "Done: plan.md says completed, done or cancelled, every phase is done, or you marked it. A workspace of the plan is still there."
+
+msgid "Done: plan.md says completed, done or cancelled, every phase is done, or you marked it. No workspace is left."
+msgstr "Done: plan.md says completed, done or cancelled, every phase is done, or you marked it. No workspace is left."
 
 msgid "Download"
 msgstr "Download"
@@ -8303,6 +8813,9 @@ msgstr "Downloads"
 
 msgid "DPA"
 msgstr "DPA"
+
+msgid "draft"
+msgstr "draft"
 
 msgid "Draft"
 msgstr "Draft"
@@ -8440,6 +8953,9 @@ msgstr "Each surface has its own typography. Changes appear immediately in the l
 
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
+
+msgid "Earlier reports"
+msgstr "Earlier reports"
 
 msgid "Early 2024"
 msgstr "Early 2024"
@@ -8784,6 +9300,9 @@ msgstr "Every paid plan includes Paradev Mobile, automations and cloud workspace
 msgid "Every publish is a version"
 msgstr "Every publish is a version"
 
+msgid "Every session can go on without you."
+msgstr "Every session can go on without you."
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "Every star on <0>{repoSlug}</0>, plotted since launch."
 
@@ -8864,6 +9383,9 @@ msgstr "Existing repo path on {hostName}"
 
 msgid "Existing task"
 msgstr "Existing task"
+
+msgid "existing work is to be resumed"
+msgstr "existing work is to be resumed"
 
 msgid "Existing worktrees under the old path will be orphaned. You can re-import them from the worktrees flow."
 msgstr "Existing worktrees under the old path will be orphaned. You can re-import them from the worktrees flow."
@@ -8947,6 +9469,9 @@ msgctxt "Paradev tool"
 msgid "Explaining agent state"
 msgstr "Explaining agent state"
 
+msgid "Explanation: {text}"
+msgstr "Explanation: {text}"
+
 msgid "Explore"
 msgstr "Explore"
 
@@ -9025,6 +9550,9 @@ msgstr "Failed"
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "Failed"
+
+msgid "Failed · waiting on you"
+msgstr "Failed · waiting on you"
 
 msgid "Failed runs <0>· 7d</0>"
 msgstr "Failed runs <0>· 7d</0>"
@@ -9510,6 +10038,9 @@ msgstr "Feedback"
 msgid "Feedback rate limiting is not configured"
 msgstr "Feedback rate limiting is not configured"
 
+msgid "Fetch result"
+msgstr "Fetch result"
+
 msgid "Fetching latest changes"
 msgstr "Fetching latest changes"
 
@@ -9699,11 +10230,17 @@ msgstr "Finish signing in to {account} in your browser. The agent picks up by it
 msgid "Finish signing in to {agentLabel} in your browser"
 msgstr "Finish signing in to {agentLabel} in your browser"
 
+msgid "Finish the wrap-up"
+msgstr "Finish the wrap-up"
+
 msgid "Finished"
 msgstr "Finished"
 
 msgid "Finished · unread"
 msgstr "Finished · unread"
+
+msgid "Finished without an error"
+msgstr "Finished without an error"
 
 msgid "Finishing the move…"
 msgstr "Finishing the move…"
@@ -9761,6 +10298,9 @@ msgstr "FK"
 
 msgid "Flag"
 msgstr "Flag"
+
+msgid "Flags"
+msgstr "Flags"
 
 msgid "Flame"
 msgstr "Flame"
@@ -9845,6 +10385,9 @@ msgstr "Font size"
 
 msgid "Font weight"
 msgstr "Font weight"
+
+msgid "Food & Drink"
+msgstr "Food & Drink"
 
 msgid "For a project, open the importer to link it."
 msgstr "For a project, open the importer to link it."
@@ -9939,6 +10482,13 @@ msgstr "Foreground"
 msgid "Foreign Key"
 msgstr "Foreign Key"
 
+msgid "Foreman doubts:"
+msgstr "Foreman doubts:"
+
+#. placeholder {0}: question.why
+msgid "Foreman doubts: {0}"
+msgstr "Foreman doubts: {0}"
+
 msgid "Forget {domain}"
 msgstr "Forget {domain}"
 
@@ -10006,6 +10556,9 @@ msgstr "Free for one user. Pro from {proPrice}/user/mo"
 msgid "Free for one user. Pro is {proPrice} per user per month and adds automations and the mobile app. Team is {teamPrice}. Paid plans can access cloud workspaces. See pricing for included usage and metered extras."
 msgstr "Free for one user. Pro is {proPrice} per user per month and adds automations and the mobile app. Team is {teamPrice}. Paid plans can access cloud workspaces. See pricing for included usage and metered extras."
 
+msgid "Frequently Used"
+msgstr "Frequently Used"
+
 msgid "Frequently<0/>asked questions"
 msgstr "Frequently<0/>asked questions"
 
@@ -10039,6 +10592,9 @@ msgstr "From snapshots of the worktree before and after this turn. Another chat 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 
+msgid "From Tim, about plan {title} ({key}): {words}"
+msgstr "From Tim, about plan {title} ({key}): {words}"
+
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "Front matter hidden. Switch to Markdown to edit it"
 
@@ -10059,6 +10615,9 @@ msgstr "Full changelog →"
 
 msgid "Full Disk Access"
 msgstr "Full Disk Access"
+
+msgid "Full log"
+msgstr "Full log"
 
 msgid "Full name"
 msgstr "Full name"
@@ -10175,6 +10734,9 @@ msgstr "Getting a sign-in code from GitHub…"
 
 msgid "Getting the device ready"
 msgstr "Getting the device ready"
+
+msgid "Getting Work Done"
+msgstr "Getting Work Done"
 
 msgctxt "Paradev tool"
 msgid "Getting workspace link"
@@ -10321,6 +10883,12 @@ msgstr "Go forward to the next page in history"
 msgid "Go home"
 msgstr "Go home"
 
+msgid "Go on"
+msgstr "Go on"
+
+msgid "Go on with the next step of your plan."
+msgstr "Go on with the next step of your plan."
+
 msgid "Go through the first-run steps again. Your projects and settings stay as they are."
 msgstr "Go through the first-run steps again. Your projects and settings stay as they are."
 
@@ -10344,6 +10912,13 @@ msgstr "Go to Slack integration settings"
 
 msgid "Go to workspace"
 msgstr "Go to workspace"
+
+#. placeholder {0}: route.name
+msgid "Goes to the session in {0}."
+msgstr "Goes to the session in {0}."
+
+msgid "Goes to the voorman."
+msgstr "Goes to the voorman."
 
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
@@ -10373,6 +10948,9 @@ msgstr "Green"
 msgctxt "tab color"
 msgid "Green"
 msgstr "Green"
+
+msgid "green, ready to merge"
+msgstr "green, ready to merge"
 
 msgid "Green/Red (Deuteranopia)"
 msgstr "Green/Red (Deuteranopia)"
@@ -10464,6 +11042,13 @@ msgstr "Has uncommitted changes and unpushed commits"
 msgid "Has unpushed commits"
 msgstr "Has unpushed commits"
 
+msgid "Have it fixed"
+msgstr "Have it fixed"
+
+#. placeholder {0}: repair.count
+msgid "Have the red PRs fixed ({0})"
+msgstr "Have the red PRs fixed ({0})"
+
 msgid "Head-to-Head Comparisons"
 msgstr "Head-to-Head Comparisons"
 
@@ -10521,6 +11106,10 @@ msgstr "Hide details"
 
 msgid "Hide Details"
 msgstr "Hide Details"
+
+#. placeholder {0}: row.name
+msgid "Hide details of {0}"
+msgstr "Hide details of {0}"
 
 msgid "Hide emails"
 msgstr "Hide emails"
@@ -10831,6 +11420,9 @@ msgstr "IDE"
 msgid "Identity"
 msgstr "Identity"
 
+msgid "idle"
+msgstr "idle"
+
 msgid "Idle"
 msgstr "Idle"
 
@@ -11027,6 +11619,15 @@ msgstr "In an existing project, click the plus button, select Cloud and enter a 
 msgid "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 msgstr "In Apple's window, click Install. It takes a few minutes, and this page updates when it's done."
 
+msgid "in dev"
+msgstr "in dev"
+
+msgid "In dev · acceptance open"
+msgstr "In dev · acceptance open"
+
+msgid "In dev, acceptance open"
+msgstr "In dev, acceptance open"
+
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 
@@ -11053,6 +11654,9 @@ msgstr "In progress"
 msgid "In Progress"
 msgstr "In Progress"
 
+msgid "in review"
+msgstr "in review"
+
 msgid "In review"
 msgstr "In review"
 
@@ -11062,6 +11666,9 @@ msgstr "In the {appName} desktop app, open Settings → Remote Access and turn o
 msgid "in the last 30 days"
 msgstr "in the last 30 days"
 
+msgid "in the merge queue"
+msgstr "in the merge queue"
+
 msgid "In the merge queue"
 msgstr "In the merge queue"
 
@@ -11070,6 +11677,17 @@ msgstr "In the merge queue. GitHub merges it when its turn comes."
 
 msgid "In the Paradev desktop app, open <0>Settings → Appearance → Theme</0>."
 msgstr "In the Paradev desktop app, open <0>Settings → Appearance → Theme</0>."
+
+msgid "in the queue"
+msgstr "in the queue"
+
+msgctxt "phase"
+msgid "In the queue"
+msgstr "In the queue"
+
+msgctxt "plan status"
+msgid "In the queue"
+msgstr "In the queue"
 
 msgid "in this period"
 msgstr "in this period"
@@ -11498,6 +12116,9 @@ msgstr "Issue URL must match {repoMismatch}."
 msgid "Issue…"
 msgstr "Issue…"
 
+msgid "It can be done now"
+msgstr "It can be done now"
+
 msgid "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 msgstr "It can start workspaces and coding agents with your access, also when someone else asks it in a group."
 
@@ -11527,6 +12148,9 @@ msgstr "It may be asleep"
 
 msgid "It may have been deleted, or it belongs to another organization."
 msgstr "It may have been deleted, or it belongs to another organization."
+
+msgid "It may merge without a new run"
+msgstr "It may merge without a new run"
 
 msgid "It must join again and pass its checks to merge."
 msgstr "It must join again and pass its checks to merge."
@@ -11563,6 +12187,9 @@ msgstr "Its comments and history go with it."
 
 msgid "Its connected accounts were disconnected."
 msgstr "Its connected accounts were disconnected."
+
+msgid "its file list is missing"
+msgstr "its file list is missing"
 
 msgid "Its instructions"
 msgstr "Its instructions"
@@ -11660,6 +12287,9 @@ msgstr "Jump to user message {position}"
 msgid "Just ask"
 msgstr "Just ask"
 
+msgid "Just happened"
+msgstr "Just happened"
+
 msgid "Just me"
 msgstr "Just me"
 
@@ -11668,6 +12298,9 @@ msgstr "just now"
 
 msgid "Kbd"
 msgstr "Kbd"
+
+msgid "Keep"
+msgstr "Keep"
 
 msgid "Keep {planLabel}"
 msgstr "Keep {planLabel}"
@@ -11683,6 +12316,9 @@ msgstr "Keep docs fresh"
 
 msgid "Keep editing"
 msgstr "Keep editing"
+
+msgid "Keep it"
+msgstr "Keep it"
 
 msgid "Keep paused"
 msgstr "Keep paused"
@@ -11807,6 +12443,21 @@ msgstr "Last day of each month"
 msgid "Last day of each month at {time}"
 msgstr "Last day of each month at {time}"
 
+msgid "Last finished"
+msgstr "Last finished"
+
+#. placeholder {0}: formatRelativeTime(roundAt, now)
+msgid "Last round {0}"
+msgstr "Last round {0}"
+
+#. placeholder {0}: formatRelativeTime(roundAt, now)
+#. placeholder {1}: formatRelativeTime(nextAt, now)
+msgid "Last round {0} · next {1}"
+msgstr "Last round {0} · next {1}"
+
+msgid "Last round {last}"
+msgstr "Last round {last}"
+
 msgid "Last run"
 msgstr "Last run"
 
@@ -11819,8 +12470,16 @@ msgstr "Last run (time)"
 msgid "Last seen"
 msgstr "Last seen"
 
+#. placeholder {0}: formatRelativeTime(lastSeen, now)
+msgid "last seen {0}"
+msgstr "last seen {0}"
+
 msgid "Last seen {lastSeen}"
 msgstr "Last seen {lastSeen}"
+
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
+msgid "last step {0}"
+msgstr "last step {0}"
 
 msgid "Last updated"
 msgstr "Last updated"
@@ -11837,11 +12496,18 @@ msgstr "Last updated: {lastUpdated}"
 msgid "Last used"
 msgstr "Last used"
 
+#. placeholder {0}: formatCompactRelativeTime(row.lastAgentEventAt, now)
+msgid "last word {0}"
+msgstr "last word {0}"
+
 msgid "Late 2026"
 msgstr "Late 2026"
 
 msgid "Latency"
 msgstr "Latency"
+
+msgid "Later"
+msgstr "Later"
 
 msgid "Later messages are removed."
 msgstr "Later messages are removed."
@@ -11979,6 +12645,9 @@ msgstr "Let an agent use your {browserName} logins?"
 
 msgid "Let it act in Paradev as you"
 msgstr "Let it act in Paradev as you"
+
+msgid "Let it be repaired"
+msgstr "Let it be repaired"
 
 msgid "Let the agent drive."
 msgstr "Let the agent drive."
@@ -12343,6 +13012,10 @@ msgstr "live"
 msgid "Live"
 msgstr "Live"
 
+#. placeholder {0}: formatRelativeTime(Math.min(live.lastChangeAt, now), now)
+msgid "live · last report {0}"
+msgstr "live · last report {0}"
+
 msgid "Live · local machine · every 2 s"
 msgstr "Live · local machine · every 2 s"
 
@@ -12510,6 +13183,9 @@ msgstr "Location"
 msgid "Location & checkout"
 msgstr "Location & checkout"
 
+msgid "Log"
+msgstr "Log"
+
 msgid "Log levels"
 msgstr "Log levels"
 
@@ -12552,6 +13228,23 @@ msgstr "Long-hover shortcut-only tooltip; its chip style is now the TooltipConte
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 
+msgid "Look at it"
+msgstr "Look at it"
+
+msgid "Look at plan {title} ({key}). What is it waiting for? Get it moving, and tell Tim only what he must do himself."
+msgstr "Look at plan {title} ({key}). What is it waiting for? Get it moving, and tell Tim only what he must do himself."
+
+#. placeholder {0}: row.name
+#. placeholder {1}: row.branch
+#. placeholder {2}: activity.needs
+msgid "Look at session {0} on branch {1}. It says it needs: {2}. Can you take care of it?"
+msgstr "Look at session {0} on branch {1}. It says it needs: {2}. Can you take care of it?"
+
+#. placeholder {0}: row.name
+#. placeholder {1}: row.branch
+msgid "Look at session {0} on branch {1}. What does it need to go on, and can you take care of it?"
+msgstr "Look at session {0} on branch {1}. What does it need to go on, and can you take care of it?"
+
 msgid "Looking at {what}"
 msgstr "Looking at {what}"
 
@@ -12566,6 +13259,9 @@ msgstr "Looking for installed browsers…"
 
 msgid "Looking for pages"
 msgstr "Looking for pages"
+
+msgid "Looking for the check queue…"
+msgstr "Looking for the check queue…"
 
 msgid "Looking up a workspace"
 msgstr "Looking up a workspace"
@@ -12604,6 +13300,10 @@ msgstr "macOS, Windows, Linux"
 msgid "Magenta"
 msgstr "Magenta"
 
+msgctxt "where the work of a plan is"
+msgid "main"
+msgstr "main"
+
 msgid "Main"
 msgstr "Main"
 
@@ -12630,6 +13330,13 @@ msgstr "make this the main action on the page"
 
 msgid "Makes the Run button launch this terminal script for matching projects."
 msgstr "Makes the Run button launch this terminal script for matching projects."
+
+#. placeholder {0}: route.name
+msgid "Makes workspace {0} and starts a session there."
+msgstr "Makes workspace {0} and starts a session there."
+
+msgid "Making workspace {name}…"
+msgstr "Making workspace {name}…"
 
 msgid "Malware or phishing"
 msgstr "Malware or phishing"
@@ -12703,6 +13410,9 @@ msgstr "Manual"
 msgid "Manual order"
 msgstr "Manual order"
 
+msgid "Mark as done"
+msgstr "Mark as done"
+
 msgid "Mark as not viewed"
 msgstr "Mark as not viewed"
 
@@ -12765,6 +13475,10 @@ msgstr "Maximum reasoning effort"
 
 msgid "Maximum size is 256 KB."
 msgstr "Maximum size is 256 KB."
+
+#. placeholder {0}: formatList( (model.plan.suggestedSessions ?? []).map((item) => item.name), )
+msgid "Maybe also on this plan: {0}. Its status file names no known plan, so it gets nothing from here until it names this one."
+msgstr "Maybe also on this plan: {0}. Its status file names no known plan, so it gets nothing from here until it names this one."
 
 msgid "MCP"
 msgstr "MCP"
@@ -12859,12 +13573,23 @@ msgstr "Menus"
 msgid "Merge"
 msgstr "Merge"
 
+#. placeholder {0}: formatList(merge.numbers.map((n) => `#${n}`))
+msgid "Merge {0} now, in this order?"
+msgstr "Merge {0} now, in this order?"
+
 #. placeholder {0}: data.number
 msgid "Merge #{0}?"
 msgstr "Merge #{0}?"
 
+msgid "Merge #{number} now?"
+msgstr "Merge #{number} now?"
+
 msgid "Merge #{prNumber}?"
 msgstr "Merge #{prNumber}?"
+
+#. placeholder {0}: formatRelativeTime(progress.at, now)
+msgid "Merge asked {0}"
+msgstr "Merge asked {0}"
 
 msgid "Merge commit"
 msgstr "Merge commit"
@@ -12894,8 +13619,15 @@ msgstr "Merge status pending"
 msgid "Merge status unknown"
 msgstr "Merge status unknown"
 
+#. placeholder {0}: merge.numbers.length
+msgid "Merge the green PRs ({0})"
+msgstr "Merge the green PRs ({0})"
+
 msgid "Mergeable with failing checks"
 msgstr "Mergeable with failing checks"
+
+msgid "merged"
+msgstr "merged"
 
 msgid "Merged"
 msgstr "Merged"
@@ -12908,8 +13640,15 @@ msgstr "Merged"
 msgid "Merged by {0}"
 msgstr "Merged by {0}"
 
+#. placeholder {0}: report.sections.merged.length
+msgid "Merged to dev · {0}"
+msgstr "Merged to dev · {0}"
+
 msgid "Merged, but couldn't refresh PR state. Try again in a moment"
 msgstr "Merged, but couldn't refresh PR state. Try again in a moment"
+
+msgid "Merging cannot be done here yet."
+msgstr "Merging cannot be done here yet."
 
 msgid "Merging PR..."
 msgstr "Merging PR..."
@@ -12935,6 +13674,9 @@ msgstr "Message {title}"
 msgid "Message {title}, or @{groupDevName} to ask its Dev"
 msgstr "Message {title}, or @{groupDevName} to ask its Dev"
 
+msgid "Message about this plan"
+msgstr "Message about this plan"
+
 msgid "Message details"
 msgstr "Message details"
 
@@ -12943,6 +13685,10 @@ msgstr "Message in channel"
 
 msgid "Message not found"
 msgstr "Message not found"
+
+#. placeholder {0}: row.name
+msgid "Message to {0}"
+msgstr "Message to {0}"
 
 msgid "Message..."
 msgstr "Message..."
@@ -13159,6 +13905,9 @@ msgstr "More than one Linear account is connected. Disconnect Linear, then conne
 msgid "More ways to create"
 msgstr "More ways to create"
 
+msgid "Morning report from"
+msgstr "Morning report from"
+
 msgid "most developers"
 msgstr "most developers"
 
@@ -13179,6 +13928,9 @@ msgstr "Move {name} to background"
 
 msgid "Move cloud work"
 msgstr "Move cloud work"
+
+msgid "Move down"
+msgstr "Move down"
 
 msgid "Move focus between the main tabs and the right sidebar, and open the sidebar if it is closed"
 msgstr "Move focus between the main tabs and the right sidebar, and open the sidebar if it is closed"
@@ -13221,6 +13973,12 @@ msgstr "Move to Right Side"
 
 msgid "Move to Tab"
 msgstr "Move to Tab"
+
+msgid "Move to the front"
+msgstr "Move to the front"
+
+msgid "Move up"
+msgstr "Move up"
 
 msgid "Move your agents."
 msgstr "Move your agents."
@@ -13315,6 +14073,9 @@ msgstr "Name, email, or team"
 msgid "Nameless Foreman"
 msgstr "Nameless Foreman"
 
+msgid "names no plan"
+msgstr "names no plan"
+
 msgid "Names, emails, or teams"
 msgstr "Names, emails, or teams"
 
@@ -13366,11 +14127,17 @@ msgstr "Needs Action"
 msgid "Needs attention"
 msgstr "Needs attention"
 
+msgid "Needs from you:"
+msgstr "Needs from you:"
+
 msgid "Needs input"
 msgstr "Needs input"
 
 msgid "Needs me"
 msgstr "Needs me"
+
+msgid "needs permission"
+msgstr "needs permission"
 
 msgid "Needs retry"
 msgstr "Needs retry"
@@ -13399,6 +14166,9 @@ msgstr "Network Changed"
 
 msgid "Never"
 msgstr "Never"
+
+msgid "new"
+msgstr "new"
 
 msgctxt "changed file badge"
 msgid "new"
@@ -13606,6 +14376,14 @@ msgstr "Next question"
 msgid "Next Right Sidebar Tab"
 msgstr "Next Right Sidebar Tab"
 
+#. placeholder {0}: formatClockTime(round.nextAt)
+msgid "next round ± {0}"
+msgstr "next round ± {0}"
+
+#. placeholder {0}: formatClockTime(nextRoundAt)
+msgid "Next round of the voorman: ± {0}"
+msgstr "Next round of the voorman: ± {0}"
+
 #. placeholder {0}: formatDateTimeInTimezone( new Date(automation.nextRunAt), automation.timezone ?? "UTC", )
 msgid "Next run {0}"
 msgstr "Next run {0}"
@@ -13631,8 +14409,32 @@ msgstr "Next-generation chat"
 msgid "Next:"
 msgstr "Next:"
 
+msgid "Next: {name} works on it"
+msgstr "Next: {name} works on it"
+
 msgid "Next: {nextLabel}"
 msgstr "Next: {nextLabel}"
+
+msgid "Next: the session fixes PR #{pr}"
+msgstr "Next: the session fixes PR #{pr}"
+
+msgid "Next: the voorman has PR #{pr} fixed"
+msgstr "Next: the voorman has PR #{pr} fixed"
+
+msgid "Next: the voorman merges"
+msgstr "Next: the voorman merges"
+
+msgid "Next: the voorman merges PR #{pr}"
+msgstr "Next: the voorman merges PR #{pr}"
+
+msgid "Next: you accept the phase in dev"
+msgstr "Next: you accept the phase in dev"
+
+msgid "Next: you answer the session's question"
+msgstr "Next: you answer the session's question"
+
+msgid "Next: you do “{title}”"
+msgstr "Next: you do “{title}”"
 
 msgid "Nice approach"
 msgstr "Nice approach"
@@ -13642,6 +14444,9 @@ msgstr "Nice, open a PR when ready."
 
 msgid "Nightly audit"
 msgstr "Nightly audit"
+
+msgid "no"
+msgstr "no"
 
 msgid "No"
 msgstr "No"
@@ -13702,6 +14507,9 @@ msgstr "No agents yet"
 msgid "No agents yet."
 msgstr "No agents yet."
 
+msgid "No answer since {lastAnswer}. {reason}"
+msgstr "No answer since {lastAnswer}. {reason}"
+
 msgid "No API keys yet."
 msgstr "No API keys yet."
 
@@ -13754,8 +14562,14 @@ msgstr "No changes to display."
 msgid "No chats found"
 msgstr "No chats found"
 
+msgid "no check result yet"
+msgstr "no check result yet"
+
 msgid "No checks"
 msgstr "No checks"
+
+msgid "No checks have run yet."
+msgstr "No checks have run yet."
 
 msgid "No checks reported"
 msgstr "No checks reported"
@@ -13956,6 +14770,9 @@ msgstr "No labels found."
 msgid "No lead"
 msgstr "No lead"
 
+msgid "No link in the terminal yet"
+msgstr "No link in the terminal yet"
+
 msgid "No listening agents"
 msgstr "No listening agents"
 
@@ -13976,6 +14793,9 @@ msgstr "no logins"
 
 msgid "No longer in source"
 msgstr "No longer in source"
+
+msgid "No longer needed"
+msgstr "No longer needed"
 
 msgid "No match"
 msgstr "No match"
@@ -14043,6 +14863,9 @@ msgstr "No one in {organizationName} matches. Type a full email to invite someon
 msgid "No open issues."
 msgstr "No open issues."
 
+msgid "No open plans found in plans/ of this project."
+msgstr "No open plans found in plans/ of this project."
+
 msgid "No open pull requests."
 msgstr "No open pull requests."
 
@@ -14087,6 +14910,9 @@ msgstr "No people found."
 
 msgid "No person recorded"
 msgstr "No person recorded"
+
+msgid "No phase of this plan has started yet."
+msgstr "No phase of this plan has started yet."
 
 msgid "No plugins available yet."
 msgstr "No plugins available yet."
@@ -14173,6 +14999,9 @@ msgstr "No pull requests found."
 msgid "No release notes at {url}"
 msgstr "No release notes at {url}"
 
+msgid "No report yet."
+msgstr "No report yet."
+
 msgid "No repositories found."
 msgstr "No repositories found."
 
@@ -14206,11 +15035,32 @@ msgstr "No reviews"
 msgid "No role fits me. Should I still reach out?"
 msgstr "No role fits me. Should I still reach out?"
 
+msgid "No route to test again: the queue cannot do it here, and the voorman is not there."
+msgstr "No route to test again: the queue cannot do it here, and the voorman is not there."
+
 msgid "No runs yet"
 msgstr "No runs yet"
 
 msgid "No screenshots yet"
 msgstr "No screenshots yet"
+
+msgid "No session any more."
+msgstr "No session any more."
+
+msgid "No session of this plan runs, and the voorman is not there."
+msgstr "No session of this plan runs, and the voorman is not there."
+
+msgid "No session repairs it yet."
+msgstr "No session repairs it yet."
+
+msgid "No session works on this plan and the voorman is not there. Start one first."
+msgstr "No session works on this plan and the voorman is not there. Start one first."
+
+msgid "No session yet."
+msgstr "No session yet."
+
+msgid "No sessions in this project."
+msgstr "No sessions in this project."
 
 msgid "No sessions running"
 msgstr "No sessions running"
@@ -14232,6 +15082,9 @@ msgstr "No stack frames"
 
 msgid "No stars in this range."
 msgstr "No stars in this range."
+
+msgid "No step finished"
+msgstr "No step finished"
 
 msgid "No Stripe customer found"
 msgstr "No Stripe customer found"
@@ -14287,6 +15140,9 @@ msgstr "No token found. Try again."
 msgid "No triggers"
 msgstr "No triggers"
 
+msgid "No uncommitted changes."
+msgstr "No uncommitted changes."
+
 msgid "No Updates"
 msgstr "No Updates"
 
@@ -14316,6 +15172,30 @@ msgstr "No versions yet"
 
 msgid "No versions yet."
 msgstr "No versions yet."
+
+msgid "no word"
+msgstr "no word"
+
+msgid "no word for {elapsed}"
+msgstr "no word for {elapsed}"
+
+msgid "No word for {elapsed} and no workspace"
+msgstr "No word for {elapsed} and no workspace"
+
+msgid "No word for {elapsed}; the workspace has no session"
+msgstr "No word for {elapsed}; the workspace has no session"
+
+msgid "No word yet and no workspace"
+msgstr "No word yet and no workspace"
+
+msgid "No word yet; the workspace has no session"
+msgstr "No word yet; the workspace has no session"
+
+msgid "No workspace of its own is left, and the voorman is not there."
+msgstr "No workspace of its own is left, and the voorman is not there."
+
+msgid "No workspace of this project is open to run it in."
+msgstr "No workspace of this project is open to run it in."
 
 msgid "No workspace run command configured"
 msgstr "No workspace run command configured"
@@ -14362,11 +15242,17 @@ msgstr "Nobody has joined the board yet."
 msgid "Nobody here by that name."
 msgstr "Nobody here by that name."
 
+msgid "Nobody knows if the test started. Look in Checks before you try again."
+msgstr "Nobody knows if the test started. Look in Checks before you try again."
+
 msgid "Nobody on your team has shared automations yet."
 msgstr "Nobody on your team has shared automations yet."
 
 msgid "Nobody reviews differently because of it."
 msgstr "Nobody reviews differently because of it."
+
+msgid "Nobody works on it right now, but the plan or its sessions had word in the last two days."
+msgstr "Nobody works on it right now, but the plan or its sessions had word in the last two days."
 
 msgid "None"
 msgstr "None"
@@ -14449,8 +15335,18 @@ msgstr "Not installed · runs your chats and tasks"
 msgid "Not installed. Add it in Plugins first."
 msgstr "Not installed. Add it in Plugins first."
 
+msgid "not linked to a phase"
+msgstr "not linked to a phase"
+
 msgid "Not loaded"
 msgstr "Not loaded"
+
+msgid "Not merged"
+msgstr "Not merged"
+
+#. placeholder {0}: progress.answer
+msgid "Not merged: {0}"
+msgstr "Not merged: {0}"
 
 msgid "Not now"
 msgstr "Not now"
@@ -14461,8 +15357,17 @@ msgstr "Not on the leaderboard. Opt in first."
 msgid "Not on this version"
 msgstr "Not on this version"
 
+msgid "not on Todo"
+msgstr "not on Todo"
+
 msgid "Not passed to workspaces"
 msgstr "Not passed to workspaces"
+
+msgid "not reachable"
+msgstr "not reachable"
+
+msgid "not read yet"
+msgstr "not read yet"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
@@ -14479,6 +15384,9 @@ msgstr "Not reviewed by you"
 
 msgid "Not sent"
 msgstr "Not sent"
+
+msgid "Not sent: the host on this Mac is too old to check who gets the message. Update the app."
+msgstr "Not sent: the host on this Mac is too old to check who gets the message. Update the app."
 
 msgid "not set up"
 msgstr "not set up"
@@ -14498,6 +15406,12 @@ msgstr "Not signed in · needed for private repos and pull requests"
 msgid "not sorted"
 msgstr "not sorted"
 
+msgid "not started"
+msgstr "not started"
+
+msgid "Not started"
+msgstr "Not started"
+
 msgid "Not synced yet"
 msgstr "Not synced yet"
 
@@ -14505,11 +15419,20 @@ msgctxt "agent status"
 msgid "Not updating"
 msgstr "Not updating"
 
+msgid "not yet: {reason}"
+msgstr "not yet: {reason}"
+
 msgid "Not yet. It runs on macOS and Linux. Windows users can join the waitlist from the download button."
 msgstr "Not yet. It runs on macOS and Linux. Windows users can join the waitlist from the download button."
 
 msgid "Note"
 msgstr "Note"
+
+msgid "Note for the session"
+msgstr "Note for the session"
+
+msgid "Note for the session (optional)"
+msgstr "Note for the session (optional)"
 
 msgid "Notes"
 msgstr "Notes"
@@ -14532,14 +15455,23 @@ msgstr "Nothing is running. Archive it and create a new one."
 msgid "Nothing lives at {pathname}."
 msgstr "Nothing lives at {pathname}."
 
+msgid "Nothing moves now."
+msgstr "Nothing moves now."
+
 msgid "Nothing needs a retry"
 msgstr "Nothing needs a retry"
 
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 
+msgid "Nothing runs or waits here."
+msgstr "Nothing runs or waits here."
+
 msgid "Nothing to connect: it works on its own."
 msgstr "Nothing to connect: it works on its own."
+
+msgid "Nothing to do for this plan now."
+msgstr "Nothing to do for this plan now."
 
 msgid "Nothing to do in this chat yet."
 msgstr "Nothing to do in this chat yet."
@@ -14549,6 +15481,15 @@ msgstr "Nothing to do. Add a task from any chat's plus menu."
 
 msgid "Nothing to open yet. Send a message first."
 msgstr "Nothing to open yet. Send a message first."
+
+msgid "Nothing to report."
+msgstr "Nothing to report."
+
+msgid "Nothing waits on you"
+msgstr "Nothing waits on you"
+
+msgid "Nothing waits on you in this plan."
+msgstr "Nothing waits on you in this plan."
 
 msgid "Nothing was missed"
 msgstr "Nothing was missed"
@@ -14598,6 +15539,9 @@ msgstr "Numbered list"
 
 msgid "OAuth by default, API keys for CI"
 msgstr "OAuth by default, API keys for CI"
+
+msgid "Objects"
+msgstr "Objects"
 
 #. placeholder {0}: formatNumber(participants)
 msgid "of {0}"
@@ -14684,6 +15628,9 @@ msgstr "on review request"
 msgid "on the board"
 msgstr "on the board"
 
+msgid "On the test server"
+msgstr "On the test server"
+
 msgid "On this pace"
 msgstr "On this pace"
 
@@ -14764,6 +15711,9 @@ msgstr "Online Now"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Only {organizationName} admins can invite new people"
+
+msgid "only {range} your time"
+msgstr "only {range} your time"
 
 msgid "Only an organization owner can change the plan."
 msgstr "Only an organization owner can change the plan."
@@ -14900,6 +15850,9 @@ msgstr "Only the thread's author or the page's owner can delete it"
 msgid "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 msgstr "Only want it out of your sidebar? Hide it instead. Nobody else is affected."
 
+msgid "Only what moves"
+msgstr "Only what moves"
+
 msgid "Only you"
 msgstr "Only you"
 
@@ -14915,6 +15868,10 @@ msgstr "Only you can use this connection. Teammates connect their own {name} acc
 msgid "Only you. Teammates forward their own."
 msgstr "Only you. Teammates forward their own."
 
+msgid "open"
+msgstr "open"
+
+msgctxt "phase not started"
 msgid "open"
 msgstr "open"
 
@@ -15023,6 +15980,9 @@ msgstr "Open ChatGPT settings"
 
 msgid "Open ChatGPT to sign in"
 msgstr "Open ChatGPT to sign in"
+
+msgid "Open checks"
+msgstr "Open checks"
 
 msgid "Open Claude Code, Codex, OpenCode, and Pi sessions as chats"
 msgstr "Open Claude Code, Codex, OpenCode, and Pi sessions as chats"
@@ -15213,6 +16173,10 @@ msgid "Open Link in Default Browser"
 msgstr "Open Link in Default Browser"
 
 #. placeholder {0}: port.port
+msgid "Open localhost:{0}"
+msgstr "Open localhost:{0}"
+
+#. placeholder {0}: port.port
 msgid "Open localhost:{0} in external browser"
 msgstr "Open localhost:{0} in external browser"
 
@@ -15237,6 +16201,9 @@ msgstr "Open Page in Default Browser"
 msgid "Open pages and reply to comments from the Paradev app on iPhone, iPad, and Android."
 msgstr "Open pages and reply to comments from the Paradev app on iPhone, iPad, and Android."
 
+msgid "Open plan"
+msgstr "Open plan"
+
 msgid "Open PR"
 msgstr "Open PR"
 
@@ -15252,6 +16219,10 @@ msgstr "Open project"
 
 msgid "Open Projects"
 msgstr "Open Projects"
+
+#. placeholder {0}: openPullRequests.length
+msgid "Open PRs · {0}"
+msgstr "Open PRs · {0}"
 
 msgid "Open pull request"
 msgstr "Open pull request"
@@ -15303,6 +16274,9 @@ msgstr "Open source.<0/>Secure by design."
 
 msgid "Open System Settings"
 msgstr "Open System Settings"
+
+msgid "Open terminal"
+msgstr "Open terminal"
 
 msgid "Open Terminal"
 msgstr "Open Terminal"
@@ -15360,6 +16334,9 @@ msgstr "Open the new workspace to see each chat. A chat that didn't move is stil
 
 msgid "Open the original workspace"
 msgstr "Open the original workspace"
+
+msgid "Open the PR"
+msgstr "Open the PR"
 
 msgid "Open the resource usage view in the command palette"
 msgstr "Open the resource usage view in the command palette"
@@ -15621,6 +16598,9 @@ msgstr "Out of scope"
 msgid "Outcome in, software out. Humans specify intent, constraints, and budget. The factory schedules itself, ships continuously, monitors what it shipped, and rolls itself back. Most changes merge with no human in the loop, and the incident rate does not rise."
 msgstr "Outcome in, software out. Humans specify intent, constraints, and budget. The factory schedules itself, ships continuously, monitors what it shipped, and rolls itself back. Most changes merge with no human in the loop, and the incident rate does not rise."
 
+msgid "outcome unknown"
+msgstr "outcome unknown"
+
 msgid "Outdated"
 msgstr "Outdated"
 
@@ -15656,6 +16636,13 @@ msgstr "Overview"
 
 msgid "Overwrite file"
 msgstr "Overwrite file"
+
+msgid "Own answer"
+msgstr "Own answer"
+
+msgctxt "where the work of a plan is"
+msgid "own branch"
+msgstr "own branch"
 
 #. placeholder {0}: ownerName ?? t({ message: "a teammate", })
 msgid "Owned by {0}. Only they can edit this automation."
@@ -16018,6 +17005,9 @@ msgstr "Partner, Transpose Platform"
 msgid "Pass the schedule inside triggers as a schedule trigger, not as rrule beside them"
 msgstr "Pass the schedule inside triggers as a schedule trigger, not as rrule beside them"
 
+msgid "passed"
+msgstr "passed"
+
 msgid "Passed"
 msgstr "Passed"
 
@@ -16041,6 +17031,9 @@ msgstr "Paste an API key instead"
 
 msgid "Paste attachment"
 msgstr "Paste attachment"
+
+msgid "Paste the key"
+msgstr "Paste the key"
 
 msgid "Paste this into Paradev CLI:"
 msgstr "Paste this into Paradev CLI:"
@@ -16075,6 +17068,10 @@ msgstr "Pause the animation"
 msgid "Pause the nightly cleanup automation"
 msgstr "Pause the nightly cleanup automation"
 
+msgid "Paused"
+msgstr "Paused"
+
+msgctxt "plan status"
 msgid "Paused"
 msgstr "Paused"
 
@@ -16186,6 +17183,58 @@ msgstr "Personal to you"
 
 msgid "Phantom Forklift"
 msgstr "Phantom Forklift"
+
+msgid "Phase"
+msgstr "Phase"
+
+#. placeholder {0}: phase.current
+msgid "phase {0}"
+msgstr "phase {0}"
+
+#. placeholder {0}: phase.current
+#. placeholder {1}: phase.name
+msgid "phase {0} · {1}"
+msgstr "phase {0} · {1}"
+
+#. placeholder {0}: phase.n
+#. placeholder {1}: phase.title
+msgid "Phase {0} · {1}"
+msgstr "Phase {0} · {1}"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check failed"
+msgstr "Phase {0}: check failed"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: check running"
+msgstr "Phase {0}: check running"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting for merge"
+msgstr "Phase {0}: waiting for merge"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: waiting on you"
+msgstr "Phase {0}: waiting on you"
+
+#. placeholder {0}: nowPhase.n
+msgid "Phase {0}: working now"
+msgstr "Phase {0}: working now"
+
+msgid "Phase {n}: {reason}"
+msgstr "Phase {n}: {reason}"
+
+msgid "Phase {n}: {title}, {label}"
+msgstr "Phase {n}: {title}, {label}"
+
+msgid "phase {phase}"
+msgstr "phase {phase}"
+
+msgid "phase {phase} · {time}"
+msgstr "phase {phase} · {time}"
+
+msgid "Phases"
+msgstr "Phases"
 
 msgid "Phone"
 msgstr "Phone"
@@ -16308,6 +17357,13 @@ msgstr "Pinned"
 msgid "PK"
 msgstr "PK"
 
+#. placeholder {0}: check.position
+msgid "place {0}"
+msgstr "place {0}"
+
+msgid "place {position} in the queue"
+msgstr "place {position} in the queue"
+
 msgid "Plain text"
 msgstr "Plain text"
 
@@ -16321,6 +17377,15 @@ msgstr "Plan"
 msgctxt "Name of an agent chat view in the app mockup"
 msgid "Plan"
 msgstr "Plan"
+
+msgid "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
+msgstr "Plan {title} ({key}) is done. Check that workspace {workspace} is in dev and clean, then clean it up with your usual five checks. If one fails, tell Tim why."
+
+msgid "Plan {title}: phase {n} done"
+msgstr "Plan {title}: phase {n} done"
+
+msgid "Plan it with the voorman"
+msgstr "Plan it with the voorman"
 
 msgid "Plan restored"
 msgstr "Plan restored"
@@ -16483,6 +17548,10 @@ msgstr "PR"
 msgid "PR {position} of {size} · targets {base}"
 msgstr "PR {position} of {size} · targets {base}"
 
+#. placeholder {0}: pr.number
+msgid "PR #{0}"
+msgstr "PR #{0}"
+
 #. placeholder {0}: workspace.pr.prNumber
 #. placeholder {1}: workspace.pr.state
 msgid "PR #{0} ({1})"
@@ -16491,6 +17560,9 @@ msgstr "PR #{0} ({1})"
 #. placeholder {0}: created.number
 msgid "PR #{0} created"
 msgstr "PR #{0} created"
+
+msgid "PR #{number}"
+msgstr "PR #{number}"
 
 msgid "PR Closed"
 msgstr "PR Closed"
@@ -16518,6 +17590,9 @@ msgstr "PR URL"
 
 msgid "PR URL must match {repoMismatch}."
 msgstr "PR URL must match {repoMismatch}."
+
+msgid "PR without check"
+msgstr "PR without check"
 
 msgid "Prediction progress"
 msgstr "Prediction progress"
@@ -16956,6 +18031,9 @@ msgstr "Pull Requests"
 msgid "Pull requests above it will remain open and GitHub will retarget them."
 msgstr "Pull requests above it will remain open and GitHub will retarget them."
 
+msgid "Pull requests without a phase"
+msgstr "Pull requests without a phase"
+
 msgid "Pull requests, comments and pushes from Paradev are made as you."
 msgstr "Pull requests, comments and pushes from Paradev are made as you."
 
@@ -16986,12 +18064,21 @@ msgstr "Pushed"
 msgid "Pushing..."
 msgstr "Pushing..."
 
+msgid "Put plan {title} ({key}) in the queue and start it as soon as there is room."
+msgstr "Put plan {title} ({key}) in the queue and start it as soon as there is room."
+
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
+
+msgid "Put the phases that do not wait on the check to work in parallel now"
+msgstr "Put the phases that do not wait on the check to work in parallel now"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
 msgstr "Put workspace to sleep"
+
+msgid "Puts it in the voorman's queue; he takes it on his next round."
+msgstr "Puts it in the voorman's queue; he takes it on his next round."
 
 msgctxt "Paradev tool"
 msgid "Putting workspace to sleep"
@@ -17006,8 +18093,31 @@ msgstr "Query events and feature flags"
 msgid "Question"
 msgstr "Question"
 
+#. placeholder {0}: state.index + 1
+msgid "Question {0} of {total}"
+msgstr "Question {0} of {total}"
+
+#. placeholder {0}: index + 1
+#. placeholder {1}: item.header
+msgid "Question {0}: {1}"
+msgstr "Question {0}: {1}"
+
+#. placeholder {0}: index + 1
+#. placeholder {1}: item.header
+msgid "Question {0}: {1}, answered"
+msgstr "Question {0}: {1}, answered"
+
+msgid "Question from {name}"
+msgstr "Question from {name}"
+
 msgid "Questions"
 msgstr "Questions"
+
+msgid "Questions from {sessionName}"
+msgstr "Questions from {sessionName}"
+
+msgid "Questions withdrawn"
+msgstr "Questions withdrawn"
 
 msgid "Questions, feedback, support, or anything else. Send a note and we'll route it to the right person."
 msgstr "Questions, feedback, support, or anything else. Send a note and we'll route it to the right person."
@@ -17048,6 +18158,9 @@ msgstr "Queued"
 msgid "Queued · {position}"
 msgstr "Queued · {position}"
 
+msgid "queued for {elapsed}"
+msgstr "queued for {elapsed}"
+
 msgid "Queued messages"
 msgstr "Queued messages"
 
@@ -17073,8 +18186,27 @@ msgstr "Quick Open File"
 msgid "Quickly create a workspace in the current project"
 msgstr "Quickly create a workspace in the current project"
 
+msgid "quiet"
+msgstr "quiet"
+
 msgid "Quiet"
 msgstr "Quiet"
+
+msgctxt "phase"
+msgid "Quiet"
+msgstr "Quiet"
+
+#. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
+msgid "quiet for {0}"
+msgstr "quiet for {0}"
+
+#. placeholder {0}: formatElapsed(Date.parse(activity.updatedAt), now)
+msgid "Quiet for {0}"
+msgstr "Quiet for {0}"
+
+#. placeholder {0}: formatClockTime(at)
+msgid "quiet since {0}"
+msgstr "quiet since {0}"
 
 msgid "Quit"
 msgstr "Quit"
@@ -17146,6 +18278,9 @@ msgstr "Reach this Mac from anywhere via the Paradev relay, or spin up cloud wor
 
 msgid "Reached"
 msgstr "Reached"
+
+msgid "React"
+msgstr "React"
 
 msgid "React layer of the shared pane/workspace layout engine"
 msgstr "React layer of the shared pane/workspace layout engine"
@@ -17346,6 +18481,9 @@ msgstr "Reading terminal"
 msgid "Reading the page"
 msgstr "Reading the page"
 
+msgid "Reading the queue…"
+msgstr "Reading the queue…"
+
 msgid "Reading usage…"
 msgstr "Reading usage…"
 
@@ -17380,12 +18518,21 @@ msgstr "Ready in"
 msgid "Ready on every machine you sign into and in every cloud workspace."
 msgstr "Ready on every machine you sign into and in every cloud workspace."
 
+msgid "ready to merge"
+msgstr "ready to merge"
+
+msgid "Ready to merge"
+msgstr "Ready to merge"
+
 msgctxt "stack verdict"
 msgid "Ready to merge"
 msgstr "Ready to merge"
 
 msgid "Ready to Merge"
 msgstr "Ready to Merge"
+
+msgid "Ready to send"
+msgstr "Ready to send"
 
 msgid "Ready to try Paradev?"
 msgstr "Ready to try Paradev?"
@@ -17395,6 +18542,9 @@ msgstr "Reapply all commits"
 
 msgid "Reasoning"
 msgstr "Reasoning"
+
+msgid "Reassess"
+msgstr "Reassess"
 
 msgid "Reassign"
 msgstr "Reassign"
@@ -17452,6 +18602,9 @@ msgstr "Recents"
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Recharts container + tooltip themed via --chart-1…5 tokens"
 
+msgid "Recommended"
+msgstr "Recommended"
+
 msgid "Recommended size 256×256."
 msgstr "Recommended size 256×256."
 
@@ -17487,6 +18640,9 @@ msgstr "Reconnecting… your conversation is kept."
 
 msgid "Recording"
 msgstr "Recording"
+
+msgid "red"
+msgstr "red"
 
 msgid "Red"
 msgstr "Red"
@@ -17941,6 +19097,16 @@ msgstr "Reopening…"
 msgid "reorder agents"
 msgstr "reorder agents"
 
+#. placeholder {0}: formatRelativeTime(repair.at, now)
+msgid "Repair asked {0}; the voorman starts a session."
+msgstr "Repair asked {0}; the voorman starts a session."
+
+msgid "Repair needs the voorman, and he is not there."
+msgstr "Repair needs the voorman, and he is not there."
+
+msgid "Repaired, test again"
+msgstr "Repaired, test again"
+
 msgid "Replace"
 msgstr "Replace"
 
@@ -18003,6 +19169,10 @@ msgstr "repo"
 msgid "Report"
 msgstr "Report"
 
+msgctxt "the tab with the morning report"
+msgid "Report"
+msgstr "Report"
+
 msgid "Report Issue"
 msgstr "Report Issue"
 
@@ -18011,6 +19181,9 @@ msgstr "Report not found"
 
 msgid "Report this page"
 msgstr "Report this page"
+
+msgid "Reported"
+msgstr "Reported"
 
 msgid "Reporting is briefly unavailable. Try again shortly."
 msgstr "Reporting is briefly unavailable. Try again shortly."
@@ -18482,6 +19655,9 @@ msgstr "Review agent work with Pages"
 msgid "Review and CI queues eat the gains agents create."
 msgstr "Review and CI queues eat the gains agents create."
 
+msgid "Review and send"
+msgstr "Review and send"
+
 msgid "Review becomes the bottleneck"
 msgstr "Review becomes the bottleneck"
 
@@ -18689,6 +19865,9 @@ msgstr "Run history"
 msgid "Run History"
 msgstr "Run History"
 
+msgid "Run in terminal"
+msgstr "Run in terminal"
+
 msgid "Run in Workspace"
 msgstr "Run in Workspace"
 
@@ -18775,6 +19954,9 @@ msgstr "Running"
 msgid "Running \"{name}\" now"
 msgstr "Running \"{name}\" now"
 
+msgid "running {elapsed}"
+msgstr "running {elapsed}"
+
 msgid "Running agents on this profile lose access."
 msgstr "Running agents on this profile lose access."
 
@@ -18785,11 +19967,22 @@ msgstr "Running automation"
 msgid "Running bun test…"
 msgstr "Running bun test…"
 
+msgid "running for {elapsed}"
+msgstr "running for {elapsed}"
+
+#. placeholder {0}: phase.sessionName
+msgid "running in {0}"
+msgstr "running in {0}"
+
 msgid "Running now"
 msgstr "Running now"
 
 msgid "Running…"
 msgstr "Running…"
+
+#. placeholder {0}: formatList(computer.can)
+msgid "runs {0}"
+msgstr "runs {0}"
 
 msgid "Runs a local command on your machine"
 msgstr "Runs a local command on your machine"
@@ -18802,6 +19995,9 @@ msgstr "Runs as a bash script in each new cloud workspace before agents start."
 
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "Runs as a bash script when the environment builds. New workspaces start from the result."
+
+msgid "Runs in a new terminal tab in {workspaceName}. One line after it reports the outcome here."
+msgstr "Runs in a new terminal tab in {workspaceName}. One line after it reports the outcome here."
 
 msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
 msgstr "Runs inside the Paradev app on that device, so updating it means updating the app there."
@@ -18878,6 +20074,9 @@ msgstr "Save environment"
 msgid "Save failed: {message}"
 msgstr "Save failed: {message}"
 
+msgid "Save in 1Password"
+msgstr "Save in 1Password"
+
 msgid "Save preferences"
 msgstr "Save preferences"
 
@@ -18921,6 +20120,9 @@ msgstr "Saved environment"
 
 msgid "Saved from a workspace"
 msgstr "Saved from a workspace"
+
+msgid "Saved in 1Password as"
+msgstr "Saved in 1Password as"
 
 msgctxt "Paradev tool"
 msgid "Saved page storage"
@@ -19062,6 +20264,9 @@ msgstr "Search across file contents and across all your workspaces at once."
 msgid "Search all chats…"
 msgstr "Search all chats…"
 
+msgid "Search all emoji"
+msgstr "Search all emoji"
+
 msgid "Search and open files in the current workspace"
 msgstr "Search and open files in the current workspace"
 
@@ -19187,6 +20392,9 @@ msgstr "Search pull requests…"
 
 msgid "Search repositories..."
 msgstr "Search repositories..."
+
+msgid "Search results"
+msgstr "Search results"
 
 msgid "Search reviewers…"
 msgstr "Search reviewers…"
@@ -19598,6 +20806,10 @@ msgctxt "Paradev tool"
 msgid "Sending feedback"
 msgstr "Sending feedback"
 
+#. placeholder {0}: entry.message
+msgid "Sending to {sessionName} failed: {0}"
+msgstr "Sending to {sessionName} failed: {0}"
+
 msgctxt "Paradev tool"
 msgid "Sending to chat session"
 msgstr "Sending to chat session"
@@ -19634,6 +20846,9 @@ msgstr "Sensitive values are encrypted and cannot be revealed in the UI after sa
 msgid "Sent"
 msgstr "Sent"
 
+msgid "Sent {at}"
+msgstr "Sent {at}"
+
 msgctxt "Paradev tool"
 msgid "Sent feedback"
 msgstr "Sent feedback"
@@ -19641,6 +20856,14 @@ msgstr "Sent feedback"
 #. placeholder {0}: grantee.email
 msgid "Sent the invite to {0} again"
 msgstr "Sent the invite to {0} again"
+
+#. placeholder {0}: target.name
+msgid "Sent to {0}"
+msgstr "Sent to {0}"
+
+#. placeholder {0}: entry.answers.length
+msgid "Sent to {sessionName}: {0} answers. The session continues."
+msgstr "Sent to {sessionName}: {0} answers. The session continues."
 
 msgid "Sent to agent"
 msgstr "Sent to agent"
@@ -19725,6 +20948,9 @@ msgstr "Sessions · top {0} by cost"
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
 msgstr "Set automation prompt"
+
+msgid "Set back to open"
+msgstr "Set back to open"
 
 #. placeholder {0}: color.name
 msgid "Set color to {0}"
@@ -19860,6 +21086,9 @@ msgstr "Setup stopped. The reason is in the output below."
 msgid "Several GitHub accounts are connected. Choose the one to disconnect in the web app, or update the CLI."
 msgstr "Several GitHub accounts are connected. Choose the one to disconnect in the web app, or update the CLI."
 
+msgid "Several sessions work on this plan. Write to one of them below."
+msgstr "Several sessions work on this plan. Write to one of them below."
+
 msgid "Sexual content"
 msgstr "Sexual content"
 
@@ -19939,6 +21168,9 @@ msgstr "Shared with your organization"
 msgctxt "Paradev tool"
 msgid "Shared workspace"
 msgstr "Shared workspace"
+
+msgid "shares files with running work"
+msgstr "shares files with running work"
 
 msgctxt "Paradev tool"
 msgid "Sharing workspace"
@@ -20026,6 +21258,10 @@ msgstr "Show details"
 msgid "Show Details"
 msgstr "Show Details"
 
+#. placeholder {0}: row.name
+msgid "Show details of {0}"
+msgstr "Show details of {0}"
+
 msgid "Show detected ports as a dropdown in the top bar instead of a chip under each workspace in the sidebar."
 msgstr "Show detected ports as a dropdown in the top bar instead of a chip under each workspace in the sidebar."
 
@@ -20053,8 +21289,14 @@ msgstr "Show fewer files"
 msgid "Show file tree"
 msgstr "Show file tree"
 
+msgid "Show files"
+msgstr "Show files"
+
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "Show how much quota each model provider has used, at the bottom of the sidebar"
+
+msgid "Show idle sessions"
+msgstr "Show idle sessions"
 
 msgid "Show in bar"
 msgstr "Show in bar"
@@ -20131,17 +21373,26 @@ msgstr "Show status and send notifications for this agent."
 msgid "Show text"
 msgstr "Show text"
 
+msgid "Show the cards"
+msgstr "Show the cards"
+
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "Show the next tab in the right sidebar without moving focus"
 
 msgid "Show the previous tab in the right sidebar without moving focus"
 msgstr "Show the previous tab in the right sidebar without moving focus"
 
+msgid "Show the queue"
+msgstr "Show the queue"
+
 msgid "Show the sidebar button that links to Mobile, Cloud, the CLI and Self-hosted."
 msgstr "Show the sidebar button that links to Mobile, Cloud, the CLI and Self-hosted."
 
 msgid "Show the triggering payload"
 msgstr "Show the triggering payload"
+
+msgid "Show them"
+msgstr "Show them"
 
 msgid "Show translation"
 msgstr "Show translation"
@@ -20447,6 +21698,9 @@ msgstr "Skills ship with the Paradev plugin and are kept up to date automaticall
 msgid "Skills that teach agents to use Paradev."
 msgstr "Skills that teach agents to use Paradev."
 
+msgid "Skin Tone"
+msgstr "Skin Tone"
+
 msgid "Skip"
 msgstr "Skip"
 
@@ -20511,6 +21765,9 @@ msgstr "Small, Medium, or Large, up to 8 vCPU and 16 GB. Usage scales with memor
 #. Footer call to action. Use the natural idiom for clearing a work backlog fast, not a literal translation of “smash”.
 msgid "Smash your backlog."
 msgstr "Smash your backlog."
+
+msgid "Smileys & People"
+msgstr "Smileys & People"
 
 msgid "Smoother onboarding"
 msgstr "Smoother onboarding"
@@ -20600,6 +21857,9 @@ msgstr "Something else? Add it here"
 
 msgid "Something else? Type your own answer"
 msgstr "Something else? Type your own answer"
+
+msgid "Something for the voorman?"
+msgstr "Something for the voorman?"
 
 msgid "Something went wrong"
 msgstr "Something went wrong"
@@ -20794,6 +22054,10 @@ msgstr "Stage file"
 msgid "Staged"
 msgstr "Staged"
 
+msgctxt "plan status"
+msgid "Stalled"
+msgstr "Stalled"
+
 msgid "Standard action strip for pane headers"
 msgstr "Standard action strip for pane headers"
 
@@ -20849,6 +22113,10 @@ msgstr "Start"
 #. placeholder {0}: dev.name
 msgid "Start {0} now"
 msgstr "Start {0} now"
+
+#. placeholder {0}: formatClockTime(startsAt)
+msgid "start ~{0}"
+msgstr "start ~{0}"
 
 msgid "Start a conversation to see messages here"
 msgstr "Start a conversation to see messages here"
@@ -20910,6 +22178,9 @@ msgstr "Start from a template"
 msgid "Start new session"
 msgstr "Start new session"
 
+msgid "Start now"
+msgstr "Start now"
+
 msgid "Start or stop the workspace run command"
 msgstr "Start or stop the workspace run command"
 
@@ -20918,6 +22189,9 @@ msgstr "Start script"
 
 msgid "Start voice mode"
 msgstr "Start voice mode"
+
+msgid "Start voorman"
+msgstr "Start voorman"
 
 msgid "Start with the work."
 msgstr "Start with the work."
@@ -20997,6 +22271,14 @@ msgstr "starts {date}"
 msgid "Starts a fresh session in this workspace"
 msgstr "Starts a fresh session in this workspace"
 
+#. placeholder {0}: route.name
+msgid "Starts a session in {0} that cleans up."
+msgstr "Starts a session in {0} that cleans up."
+
+#. placeholder {0}: route.name
+msgid "Starts a session in {0}."
+msgstr "Starts a session in {0}."
+
 msgid "Starts at {label} when it next wakes"
 msgstr "Starts at {label} when it next wakes"
 
@@ -21036,6 +22318,9 @@ msgstr "Steer sends a follow-up into the turn in progress. Queue holds it until 
 
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "Steer the running turn; ⌘↩ to queue"
+
+msgid "Step"
+msgstr "Step"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Steps 3 and 4 repeat until the page is right."
@@ -21112,6 +22397,10 @@ msgstr "Stopped moving {name}"
 msgctxt "Paradev tool"
 msgid "Stopped page watch"
 msgstr "Stopped page watch"
+
+#. placeholder {0}: runResult.exitCode
+msgid "Stopped with error {0}"
+msgstr "Stopped with error {0}"
 
 msgid "Stopped."
 msgstr "Stopped."
@@ -21256,6 +22545,9 @@ msgstr "Support the project with a GitHub star"
 msgid "Supported agents"
 msgstr "Supported agents"
 
+msgid "Sure? The session hears nothing of it."
+msgstr "Sure? The session hears nothing of it."
+
 msgid "Suspended"
 msgstr "Suspended"
 
@@ -21380,6 +22672,9 @@ msgstr "Switching…"
 msgid "Symbol, light"
 msgstr "Symbol, light"
 
+msgid "Symbols"
+msgstr "Symbols"
+
 msgid "Sync"
 msgstr "Sync"
 
@@ -21480,6 +22775,9 @@ msgstr "Take control"
 
 msgid "Take me home"
 msgstr "Take me home"
+
+msgid "Take out of the queue"
+msgstr "Take out of the queue"
 
 msgid "Take screenshot"
 msgstr "Take screenshot"
@@ -21627,6 +22925,9 @@ msgstr "terminal"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "terminal {n}"
+msgstr "terminal {n}"
+
 msgid "Terminal agent launch configuration"
 msgstr "Terminal agent launch configuration"
 
@@ -21692,6 +22993,20 @@ msgstr "Terms"
 
 msgid "Terms of Service"
 msgstr "Terms of Service"
+
+msgid "Test again"
+msgstr "Test again"
+
+#. placeholder {0}: formatRelativeTime(retestProgress.at, now)
+msgid "Test asked {0}; it shows in the queue soon."
+msgstr "Test asked {0}; it shows in the queue soon."
+
+#. placeholder {0}: formatRelativeTime(retestProgress.at, now)
+msgid "Test asked of the voorman {0}."
+msgstr "Test asked of the voorman {0}."
+
+msgid "Test current version ({short})"
+msgstr "Test current version ({short})"
 
 msgid "test the signup flow on my dev server"
 msgstr "test the signup flow on my dev server"
@@ -21829,6 +23144,9 @@ msgstr "The agent stopped responding"
 msgid "The agent stopped while resuming the conversation."
 msgstr "The agent stopped while resuming the conversation."
 
+msgid "the agent stopped with an error"
+msgstr "the agent stopped with an error"
+
 msgid "The agent this automation was set to run no longer exists on its host. The host's agents may have been reset or removed. Re-select an agent in the automation's settings."
 msgstr "The agent this automation was set to run no longer exists on its host. The host's agents may have been reset or removed. Re-select an agent in the automation's settings."
 
@@ -21874,6 +23192,25 @@ msgstr "The chat gets a reminder then"
 msgid "The chat stays as it is. Files edited since this turn, by anyone, are left alone and listed."
 msgstr "The chat stays as it is. Files edited since this turn, by anyone, are left alone and listed."
 
+#. placeholder {0}: check.name
+msgid "The check {0} has said running for {quietFor} without word. Fetch its result and write the new state."
+msgstr "The check {0} has said running for {quietFor} without word. Fetch its result and write the new state."
+
+msgid "The check did not start again"
+msgstr "The check did not start again"
+
+msgid "The check queue of the main checkout cannot be used: {reason}"
+msgstr "The check queue of the main checkout cannot be used: {reason}"
+
+msgid "The check was not cancelled"
+msgstr "The check was not cancelled"
+
+msgid "The check was not moved"
+msgstr "The check was not moved"
+
+msgid "The checks file is not readable."
+msgstr "The checks file is not readable."
+
 msgid "the cloud"
 msgstr "the cloud"
 
@@ -21891,6 +23228,9 @@ msgstr "The commands Paradev runs to set up, run and archive this project's work
 
 msgid "The company raised an $11.5M seed round led by Union Square Ventures, with Y Combinator and Paul Graham. TechCrunch named it one of the standout startups from YC Demo Day."
 msgstr "The company raised an $11.5M seed round led by Union Square Ventures, with Y Combinator and Paul Graham. TechCrunch named it one of the standout startups from YC Demo Day."
+
+msgid "the computer is busy"
+msgstr "the computer is busy"
 
 msgid "The connection timed out"
 msgstr "The connection timed out"
@@ -22019,6 +23359,9 @@ msgstr "The host came back on {0}, not {targetVersion}."
 msgid "The host did not come back within fifteen minutes."
 msgstr "The host did not come back within fifteen minutes."
 
+msgid "The host has not said yet which sessions run. Wait a moment."
+msgstr "The host has not said yet which sessions run. Wait a moment."
+
 msgid "The host hasn't answered."
 msgstr "The host hasn't answered."
 
@@ -22033,6 +23376,15 @@ msgstr "The host is online. Pick it when you create a workspace."
 
 msgid "The host reported a failed update."
 msgstr "The host reported a failed update."
+
+msgid "The host service did not give the plans. Actions and questions still show."
+msgstr "The host service did not give the plans. Actions and questions still show."
+
+msgid "The host service does not answer"
+msgstr "The host service does not answer"
+
+msgid "The host service does not answer, so plan, checks and worktree are missing. Agent status and ports stay live."
+msgstr "The host service does not answer, so plan, checks and worktree are missing. Agent status and ports stay live."
 
 msgid "The host service on this computer is not running."
 msgstr "The host service on this computer is not running."
@@ -22054,6 +23406,9 @@ msgstr "The install stopped responding."
 
 msgid "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
 msgstr "The job description shifts. Engineers stop being typists with taste and become dispatchers with taste: decomposing work, routing it to fleets, arbitrating conflicts between agents that both touched the same module."
+
+msgid "The key goes straight to 1Password. The session only gets an op:// reference."
+msgstr "The key goes straight to 1Password. The session only gets an op:// reference."
 
 msgid "The latest updates, improvements, and new features in Paradev. Updated weekly. For detailed release notes, see <0>GitHub Releases<1/></0>"
 msgstr "The latest updates, improvements, and new features in Paradev. Updated weekly. For detailed release notes, see <0>GitHub Releases<1/></0>"
@@ -22084,6 +23439,9 @@ msgstr "The local host service isn't running, so nothing on this device can serv
 
 msgid "The local host service just came up. Reconnecting to it now."
 msgstr "The local host service just came up. Reconnecting to it now."
+
+msgid "the main issue is closed"
+msgstr "the main issue is closed"
 
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "The majority of merged agent PRs need review only, with zero human edits."
@@ -22179,6 +23537,12 @@ msgstr "The Paradev host service stopped unexpectedly ({cause}) and could not be
 msgid "serverError.plugins.pluginSourcePathOutside"
 msgstr "The path must stay inside the repository"
 
+msgid "the plan has its two sessions"
+msgstr "the plan has its two sessions"
+
+msgid "The plan's workspace is in dev, not in main yet."
+msgstr "The plan's workspace is in dev, not in main yet."
+
 msgid "The plugin change did not finish in {seconds} seconds."
 msgstr "The plugin change did not finish in {seconds} seconds."
 
@@ -22188,6 +23552,9 @@ msgstr "The pool resets every month."
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "The primary repository must be one of the environment's repositories"
 
+msgid "The project lists no check computers."
+msgstr "The project lists no check computers."
+
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "The project's checkout as it is: files and branch are shared"
 
@@ -22195,20 +23562,35 @@ msgstr "The project's checkout as it is: files and branch are shared"
 msgid "The provider answered {0}."
 msgstr "The provider answered {0}."
 
+msgid "The queue could not be read: {problem}"
+msgstr "The queue could not be read: {problem}"
+
+msgid "The queue could not be read: {problem}. This is how it looked at {lastRead}."
+msgstr "The queue could not be read: {problem}. This is how it looked at {lastRead}."
+
 msgid "The recovery period has ended. Contact support@paradev.com."
 msgstr "The recovery period has ended. Contact support@paradev.com."
 
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "The remote branch has diverged. Pull before continuing."
 
+msgid "The reporting session no longer runs; the answer waits for the next one."
+msgstr "The reporting session no longer runs; the answer waits for the next one."
+
 msgid "The request failed."
 msgstr "The request failed."
+
+msgid "The required checks are green on the head"
+msgstr "The required checks are green on the head"
 
 msgid "The response: agents review agents, and humans sample instead of reading everything. Trust is earned statistically, not per diff."
 msgstr "The response: agents review agents, and humans sample instead of reading everything. Trust is earned statistically, not per diff."
 
 msgid "The rest was left out: this turn did more than is kept."
 msgstr "The rest was left out: this turn did more than is kept."
+
+msgid "The review covers the head"
+msgstr "The review covers the head"
 
 msgid "The rubric"
 msgstr "The rubric"
@@ -22235,6 +23617,24 @@ msgstr "The self-driving software factory"
 msgid "The server could not be found"
 msgstr "The server could not be found"
 
+msgid "The session asks you something"
+msgstr "The session asks you something"
+
+msgid "The session is quiet"
+msgstr "The session is quiet"
+
+msgid "The session is quiet for {elapsed}"
+msgstr "The session is quiet for {elapsed}"
+
+msgid "The session that asked is no longer running. The voorman picks it up."
+msgstr "The session that asked is no longer running. The voorman picks it up."
+
+msgid "The session that wrote this report no longer runs. Your answer stays with the report until a session picks it up."
+msgstr "The session that wrote this report no longer runs. Your answer stays with the report until a session picks it up."
+
+msgid "The session you chose stopped. Your text stays; choose who gets it."
+msgstr "The session you chose stopped. Your text stays; choose who gets it."
+
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "The sign-in link was incomplete. Please try again."
 
@@ -22256,6 +23656,9 @@ msgstr "The stacked pull requests above it leave the queue too. Each must join a
 msgid "The starting point a cloud workspace boots from. Variables set here reach every sandbox started from it."
 msgstr "The starting point a cloud workspace boots from. Variables set here reach every sandbox started from it."
 
+msgid "The status file of this session is not readable."
+msgstr "The status file of this session is not readable."
+
 msgid "the target host"
 msgstr "the target host"
 
@@ -22267,6 +23670,13 @@ msgstr "The team invitation has either expired or doesn't exist. Request a new l
 
 msgid "The template for new workspaces could not be made; the current build was kept"
 msgstr "The template for new workspaces could not be made; the current build was kept"
+
+#. placeholder {0}: retestProgress.message
+msgid "The test did not start: {0}"
+msgstr "The test did not start: {0}"
+
+msgid "The test did not start."
+msgstr "The test did not start."
 
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "The title shows everywhere this page is listed and in its link preview."
@@ -22288,6 +23698,53 @@ msgstr "The user wants the tooltip to show only the shortcut.\n"
 "2. Drop the label, keep the `HotkeyLabel` keycaps.\n"
 "3. Verify the Kbd styling stays visible on the chip background."
 
+msgid "The voorman did not do it"
+msgstr "The voorman did not do it"
+
+#. placeholder {0}: repair.answer
+msgid "The voorman did not start a repair: {0}"
+msgstr "The voorman did not start a repair: {0}"
+
+msgid "The voorman did not start a repair."
+msgstr "The voorman did not start a repair."
+
+#. placeholder {0}: retestProgress.answer
+msgid "The voorman did not test again: {0}"
+msgstr "The voorman did not test again: {0}"
+
+msgid "The voorman did not test again."
+msgstr "The voorman did not test again."
+
+msgid "The voorman divides phases over sessions and merges green PRs. Why he starts nothing for a plan, you see in that plan."
+msgstr "The voorman divides phases over sessions and merges green PRs. Why he starts nothing for a plan, you see in that plan."
+
+msgid "The voorman has not written a round yet"
+msgstr "The voorman has not written a round yet"
+
+msgid "The voorman is on it"
+msgstr "The voorman is on it"
+
+msgid "The voorman is starting"
+msgstr "The voorman is starting"
+
+msgid "The voorman may take phase {next} next"
+msgstr "The voorman may take phase {next} next"
+
+msgid "The voorman reassessed the plan"
+msgstr "The voorman reassessed the plan"
+
+msgid "The voorman starts no session of his own from 5 working sessions, 15% free memory or a load of 1.5 per core. Starting it yourself still works."
+msgstr "The voorman starts no session of his own from 5 working sessions, 15% free memory or a load of 1.5 per core. Starting it yourself still works."
+
+msgid "The voorman starts nothing in this plan now"
+msgstr "The voorman starts nothing in this plan now"
+
+msgid "the week budget is used up"
+msgstr "the week budget is used up"
+
+msgid "The work is on branch {name} and not in dev yet."
+msgstr "The work is on branch {name} and not in dev yet."
+
 msgid "The workspace could not be created."
 msgstr "The workspace could not be created."
 
@@ -22308,6 +23765,9 @@ msgstr "The workspace may still have been created. This screen opens it if it ap
 
 msgid "The workspace started while it was being saved. Try again."
 msgstr "The workspace started while it was being saved. Try again."
+
+msgid "The workspace that asked for this is gone. Choose where it runs."
+msgstr "The workspace that asked for this is gone. Choose where it runs."
 
 msgid "The workspace this automation is pinned to no longer exists on its host. Pin a different one in the automation's settings."
 msgstr "The workspace this automation is pinned to no longer exists on its host. Pin a different one in the automation's settings."
@@ -22350,6 +23810,9 @@ msgstr "These ports are still in use"
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "They run on the subscriptions and keys you already have."
+
+msgid "Things for you: {total}"
+msgstr "Things for you: {total}"
 
 msgid "Thinking"
 msgstr "Thinking"
@@ -22554,6 +24017,9 @@ msgstr "This host has not reported a version yet."
 msgid "This host is behind the app you are using. Workspaces still open, but newer features may fail on it."
 msgstr "This host is behind the app you are using. Workspaces still open, but newer features may fail on it."
 
+msgid "This host is too old to start a check again. Update the Paradev app on it."
+msgstr "This host is too old to start a check again. Update the Paradev app on it."
+
 msgid "This host needs an update"
 msgstr "This host needs an update"
 
@@ -22677,6 +24143,9 @@ msgstr "This permanently removes the saved environment for everyone with access 
 msgid "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 msgstr "This plan allows up to {limit} members and your organization has {members}. Remove members or choose Team."
 
+msgid "This plan has no phase files."
+msgstr "This plan has no phase files."
+
 msgid "This port is still in use"
 msgstr "This port is still in use"
 
@@ -22685,6 +24154,9 @@ msgstr "This preview is too large to show."
 
 msgid "This profile is busy right now"
 msgstr "This profile is busy right now"
+
+msgid "This project has no check queue. A project names its read command in check-queue.json in its .paradev or .superset folder."
+msgstr "This project has no check queue. A project names its read command in check-queue.json in its .paradev or .superset folder."
 
 msgid "This project is no longer available on your devices."
 msgstr "This project is no longer available on your devices."
@@ -22736,6 +24208,9 @@ msgstr "This schedule isn't valid."
 
 msgid "This screen doesn't exist"
 msgstr "This screen doesn't exist"
+
+msgid "This session has not reported a plan."
+msgstr "This session has not reported a plan."
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
@@ -22849,6 +24324,9 @@ msgstr "This window updates when you approve."
 msgid "This workspace"
 msgstr "This workspace"
 
+msgid "This workspace does not belong to a project."
+msgstr "This workspace does not belong to a project."
+
 msgid "This workspace has no chat yet. Open the workspace to see its terminals."
 msgstr "This workspace has no chat yet. Open the workspace to see its terminals."
 
@@ -22906,6 +24384,9 @@ msgstr "Ticket to production under one day, median"
 msgid "Tier"
 msgstr "Tier"
 
+msgid "Tim marked plan {title} ({key}) as done. Set plan.md and every phase to completed, and close its task."
+msgstr "Tim marked plan {title} ({key}) as done. Set plan.md and every phase to completed, and close its task."
+
 msgid "Time"
 msgstr "Time"
 
@@ -22924,6 +24405,10 @@ msgstr "Title"
 msgid "To"
 msgstr "To"
 
+msgctxt "message recipient"
+msgid "To"
+msgstr "To"
+
 msgid "to {name}"
 msgstr "to {name}"
 
@@ -22939,6 +24424,9 @@ msgstr "To resume an agent conversation, run this in its folder:"
 
 msgid "To resume another agent conversation, run this in its folder:"
 msgstr "To resume another agent conversation, run this in its folder:"
+
+msgid "To show its queue, the project runs these commands from its main checkout, with your own keys. They run every few seconds while this tab is open. When a command changes, you are asked again."
+msgstr "To show its queue, the project runs these commands from its main checkout, with your own keys. They run every few seconds while this tab is open. When a command changes, you are asked again."
 
 msgid "Toast (Sonner)"
 msgstr "Toast (Sonner)"
@@ -23168,6 +24656,9 @@ msgstr "Transcribing…"
 msgid "Translated"
 msgstr "Translated"
 
+msgid "Travel & Places"
+msgstr "Travel & Places"
+
 msgid "Tree view"
 msgstr "Tree view"
 
@@ -23252,6 +24743,9 @@ msgstr "Tufte"
 msgid "Tunnel established"
 msgstr "Tunnel established"
 
+msgid "Turn around"
+msgstr "Turn around"
+
 msgid "Turn Fast mode on or off"
 msgstr "Turn Fast mode on or off"
 
@@ -23279,6 +24773,9 @@ msgstr "Turn Slack conversations into tasks, run agents from your workspace, and
 msgid "turn the onboarding findings into a page"
 msgstr "turn the onboarding findings into a page"
 
+msgid "turned around"
+msgstr "turned around"
+
 msgid "Turned off because its files changed"
 msgstr "Turned off because its files changed"
 
@@ -23291,6 +24788,9 @@ msgstr "Turning on {displayName}"
 msgctxt "compare page type"
 msgid "Tutorial"
 msgstr "Tutorial"
+
+msgid "Two days without word from a session or the plan files, and nobody works on it now."
+msgstr "Two days without word from a session or the plan files, and nobody works on it now."
 
 msgid "Two Hands"
 msgstr "Two Hands"
@@ -23447,6 +24947,10 @@ msgstr "Uninstall failed"
 msgid "Unique"
 msgstr "Unique"
 
+msgid "unknown"
+msgstr "unknown"
+
+msgctxt "where the work of a plan is"
 msgid "unknown"
 msgstr "unknown"
 
@@ -23849,6 +25353,9 @@ msgstr "Usage unavailable."
 msgid "Usage: /{name} {hint}"
 msgstr "Usage: /{name} {hint}"
 
+msgid "Use"
+msgstr "Use"
+
 #. placeholder {0}: search.trim()
 msgid "Use “{0}”"
 msgstr "Use “{0}”"
@@ -24000,6 +25507,9 @@ msgstr "Value"
 
 msgid "Variables"
 msgstr "Variables"
+
+msgid "Vault"
+msgstr "Vault"
 
 msgid "Vercel AI Gateway rejected this key."
 msgstr "Vercel AI Gateway rejected this key."
@@ -24177,6 +25687,15 @@ msgstr "VoiceOver"
 msgid "Volume"
 msgstr "Volume"
 
+msgid "voorman"
+msgstr "voorman"
+
+msgid "Voorman"
+msgstr "Voorman"
+
+msgid "Voorman's choices"
+msgstr "Voorman's choices"
+
 msgid "VS Code"
 msgstr "VS Code"
 
@@ -24195,6 +25714,9 @@ msgstr "Waited for terminal output"
 msgid "Waiting {0}% of the last minute"
 msgstr "Waiting {0}% of the last minute"
 
+msgid "waiting {elapsed}"
+msgstr "waiting {elapsed}"
+
 #. placeholder {0}: names.a
 #. placeholder {1}: names.b
 msgid "waiting for {0} and {1}…"
@@ -24205,6 +25727,9 @@ msgstr "Waiting for {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Waiting for {name}…"
+
+msgid "Waiting for a check"
+msgstr "Waiting for a check"
 
 msgid "Waiting for a free slot…"
 msgstr "Waiting for a free slot…"
@@ -24227,6 +25752,9 @@ msgstr "Waiting for GitHub…"
 
 msgid "Waiting for it to connect…"
 msgstr "Waiting for it to connect…"
+
+msgid "waiting for merge"
+msgstr "waiting for merge"
 
 msgid "Waiting for Review"
 msgstr "Waiting for Review"
@@ -24255,6 +25783,54 @@ msgstr "Waiting for your input"
 
 msgid "Waiting on background work"
 msgstr "Waiting on background work"
+
+msgid "waiting on you"
+msgstr "waiting on you"
+
+msgid "Waiting on you"
+msgstr "Waiting on you"
+
+#. placeholder {0}: waiting.length
+msgid "Waiting on you · {0}"
+msgstr "Waiting on you · {0}"
+
+msgid "Waiting on you · {waiting}"
+msgstr "Waiting on you · {waiting}"
+
+msgid "Waits for “{title}”"
+msgstr "Waits for “{title}”"
+
+msgid "waits for a check"
+msgstr "waits for a check"
+
+msgid "waits for a merge"
+msgstr "waits for a merge"
+
+msgid "waits for another phase"
+msgstr "waits for another phase"
+
+msgid "Waits for merge"
+msgstr "Waits for merge"
+
+#. placeholder {0}: verdict.firstReason
+msgid "Waits for merge · not yet: {0}"
+msgstr "Waits for merge · not yet: {0}"
+
+msgid "Waits for phase {phase}"
+msgstr "Waits for phase {phase}"
+
+msgid "Waits for the check of PR #{pr}"
+msgstr "Waits for the check of PR #{pr}"
+
+msgid "Waits for the review of PR #{pr}"
+msgstr "Waits for the review of PR #{pr}"
+
+#. placeholder {0}: action.waitsFor
+msgid "Waits for: {0}"
+msgstr "Waits for: {0}"
+
+msgid "Waits for: {waitsFor}"
+msgstr "Waits for: {waitsFor}"
 
 msgid "Waking up…"
 msgstr "Waking up…"
@@ -24443,17 +26019,26 @@ msgstr "What early users say"
 msgid "What general access allows"
 msgstr "What general access allows"
 
+msgid "What happened"
+msgstr "What happened"
+
 msgid "What happens to my Conductor Cloud data?"
 msgstr "What happens to my Conductor Cloud data?"
 
 msgid "What has to become true"
 msgstr "What has to become true"
 
+msgid "What holds this plan back?"
+msgstr "What holds this plan back?"
+
 msgid "What if my Mac is offline when a trigger fires?"
 msgstr "What if my Mac is offline when a trigger fires?"
 
 msgid "What is a workspace?"
 msgstr "What is a workspace?"
+
+msgid "What is needed"
+msgstr "What is needed"
 
 msgid "What is Paradev Enterprise?"
 msgstr "What is Paradev Enterprise?"
@@ -24482,6 +26067,9 @@ msgstr "What it has written down to remember."
 msgid "What it is for and how to work. It follows these in every chat."
 msgstr "What it is for and how to work. It follows these in every chat."
 
+msgid "What moves · {count}"
+msgstr "What moves · {count}"
+
 msgid "What needs doing"
 msgstr "What needs doing"
 
@@ -24506,11 +26094,21 @@ msgstr "What should we build next?"
 msgid "What teams automate"
 msgstr "What teams automate"
 
+msgid "What the voorman checks"
+msgstr "What the voorman checks"
+
 msgid "What these were written against is no longer on the page, so they have no pin."
 msgstr "What these were written against is no longer on the page, so they have no pin."
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
+
+msgid "What was red · {redLabel}"
+msgstr "What was red · {redLabel}"
+
+#. placeholder {0}: formatClockTime(redAt)
+msgid "What was red · {redLabel}, {0}"
+msgstr "What was red · {redLabel}, {0}"
 
 msgid "What we believe"
 msgstr "What we believe"
@@ -24569,6 +26167,9 @@ msgstr "Where does my code run?"
 msgid "Where it goes"
 msgstr "Where it goes"
 
+msgid "Where it runs"
+msgstr "Where it runs"
+
 msgid "Where serious teams are"
 msgstr "Where serious teams are"
 
@@ -24605,11 +26206,17 @@ msgstr "Which plugins' MCP servers cloud agents can use in this environment."
 msgid "Who can open it"
 msgstr "Who can open it"
 
+msgid "Who gets the message"
+msgstr "Who gets the message"
+
 msgid "Who uses Claude Code, Codex and pdev, on whose account, and who is blocked."
 msgstr "Who uses Claude Code, Codex and pdev, on whose account, and who is blocked."
 
 msgid "Whole Task"
 msgstr "Whole Task"
+
+msgid "Why other phases wait"
+msgstr "Why other phases wait"
 
 msgid "Width"
 msgstr "Width"
@@ -24645,6 +26252,15 @@ msgstr "with or without attachments"
 msgid "With the Paradev mobile app, I can address production issues from anywhere."
 msgstr "With the Paradev mobile app, I can address production issues from anywhere."
 
+msgid "Withdraw"
+msgstr "Withdraw"
+
+msgid "Withdraw questions"
+msgstr "Withdraw questions"
+
+msgid "Without a plan"
+msgstr "Without a plan"
+
 msgid "Wordmark, black"
 msgstr "Wordmark, black"
 
@@ -24677,6 +26293,9 @@ msgstr "Workflow run completed…"
 msgid "Workflow Tutorials"
 msgstr "Workflow Tutorials"
 
+msgid "working"
+msgstr "working"
+
 msgid "Working"
 msgstr "Working"
 
@@ -24691,6 +26310,9 @@ msgstr "Working for {0}m {1}s"
 
 msgid "Working for {seconds}s"
 msgstr "Working for {seconds}s"
+
+msgid "Working now"
+msgstr "Working now"
 
 msgid "Working…"
 msgstr "Working…"
@@ -24715,6 +26337,10 @@ msgstr "workspace"
 
 msgid "Workspace"
 msgstr "Workspace"
+
+#. placeholder {0}: model.plan.title
+msgid "Workspace {name} is ready; a session works on {0}"
+msgstr "Workspace {name} is ready; a session works on {0}"
 
 msgid "Workspace accent-color picker"
 msgstr "Workspace accent-color picker"
@@ -24824,6 +26450,9 @@ msgstr "Worktree out of sync"
 msgid "Worktree per task"
 msgstr "Worktree per task"
 
+msgid "Worktree state unknown."
+msgstr "Worktree state unknown."
+
 msgid "Worktrees"
 msgstr "Worktrees"
 
@@ -24902,6 +26531,9 @@ msgstr "Yellow"
 msgctxt "tab color"
 msgid "Yellow"
 msgstr "Yellow"
+
+msgid "yes"
+msgstr "yes"
 
 msgid "Yes"
 msgstr "Yes"
@@ -25081,6 +26713,9 @@ msgstr "You need to be part of an organization to connect accounts."
 msgid "You need to be part of an organization to use integrations."
 msgstr "You need to be part of an organization to use integrations."
 
+msgid "You put it in the voorman's queue. He starts it when there is room."
+msgstr "You put it in the voorman's queue. He starts it when there is room."
+
 msgid "You should be a member of at least one team"
 msgstr "You should be a member of at least one team"
 
@@ -25097,6 +26732,9 @@ msgstr "You stopped this response"
 
 msgid "You stopped this response at a tool call"
 msgstr "You stopped this response at a tool call"
+
+msgid "you: review"
+msgstr "you: review"
 
 #. placeholder {0}: preview.rank
 #. placeholder {1}: preview.total
@@ -25174,6 +26812,9 @@ msgstr "Your agent subscriptions and keys"
 
 msgid "Your answer"
 msgstr "Your answer"
+
+msgid "Your answers"
+msgstr "Your answers"
 
 msgid "Your AWS Marketplace subscription is active"
 msgstr "Your AWS Marketplace subscription is active"
