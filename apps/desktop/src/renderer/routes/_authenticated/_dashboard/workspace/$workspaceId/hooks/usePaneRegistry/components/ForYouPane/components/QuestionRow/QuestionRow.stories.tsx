@@ -35,6 +35,7 @@ const meta = {
 		open: true,
 		onToggle: fn(),
 		onSend: fn(),
+		onOpenLink: fn(),
 		onDismiss: async () => {},
 		onSaveDraft: fn(),
 		onPark: fn(async () => {}),
@@ -68,6 +69,39 @@ export const LongTextWithFourExplainedAnswers: Story = {
 			}),
 		).toBeVisible();
 		await expect(answers.getAllByRole("button")).toHaveLength(5);
+	},
+};
+
+export const WithALinkToTheMockUp: Story = {
+	args: {
+		set: {
+			...CALENDAR_QUESTIONS,
+			questions: [
+				{
+					header: "Mock-up",
+					question: "Is this layout of the shared calendar good to build?",
+					why: "It replaces the list from https://github.com/acme/calendar/pull/12.",
+					link: {
+						label: "Open the mock-up",
+						url: "https://calendar.example.com/mock-up",
+					},
+					options: [{ label: "Build it" }, { label: "Not yet" }],
+				},
+			],
+		},
+	},
+	play: async ({ canvasElement, args }) => {
+		const canvas = within(canvasElement);
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Open the mock-up" }),
+		);
+		await expect(args.onOpenLink).toHaveBeenCalledWith(
+			expect.objectContaining({ url: "https://calendar.example.com/mock-up" }),
+		);
+		await expect(
+			canvas.getByRole("button", { name: "Open github.com" }),
+		).toBeVisible();
+		await expect(args.onSend).not.toHaveBeenCalled();
 	},
 };
 

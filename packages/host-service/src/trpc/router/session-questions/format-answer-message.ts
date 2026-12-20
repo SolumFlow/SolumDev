@@ -34,6 +34,9 @@ export function formatAnswerMessageForVoorman(
 		"",
 		`${index + 1}. ${question.header}: ${question.question}`,
 		...(question.why ? [`   Why it was asked: ${question.why}`] : []),
+		...(question.link
+			? [`   Link: ${question.link.label}, ${question.link.url}`]
+			: []),
 		...(question.after ? [`   After the answer: ${question.after}`] : []),
 		`   Answer of the user: ${answers[index]?.trim() ?? ""}`,
 	]);

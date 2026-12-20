@@ -1,4 +1,5 @@
 import { type ReactNode, useCallback, useMemo } from "react";
+import { electronTrpc } from "renderer/lib/electron-trpc";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import type { OverviewPaneState, OverviewView } from "../../../../types";
@@ -16,6 +17,7 @@ import { MorningReport } from "./components/MorningReport";
 import { PlanDetail } from "./components/PlanDetail";
 import type { PlanTableEntry } from "./components/PlanTable";
 import { QuestionRow } from "./components/QuestionRow";
+import { SelectableText } from "./components/SelectableText";
 import { WaitingMeta } from "./components/WaitingMeta";
 import { useCheckQueue } from "./hooks/useCheckQueue";
 import { useOverviewData } from "./hooks/useOverviewData";
@@ -37,6 +39,8 @@ interface ForYouPaneProps {
 	/** The view of a pane that never chose one: an older Sessions tab opens on sessions. */
 	defaultView: OverviewView;
 	onStateChange: (state: OverviewPaneState) => void;
+	/** Opens a page in a tab of this workspace. */
+	onOpenPage: (slug: string) => void;
 }
 
 /** What waits on the user in this project, then its plans or its sessions. */
@@ -45,7 +49,9 @@ export function ForYouPane({
 	state,
 	defaultView,
 	onStateChange,
+	onOpenPage,
 }: ForYouPaneProps) {
+	const { mutate: openUrl } = electronTrpc.external.openUrl.useMutation();
 	const { questions, sessions, forYou, marks, live } =
 		useOverviewData(workspaceId);
 	const { model, now } = forYou;
@@ -184,13 +190,16 @@ export function ForYouPane({
 					open={row?.open ?? true}
 					onToggle={row?.onToggle}
 					onSend={(answers) => questions.answer(set, answers)}
+					onOpenLink={({ slug, url }) =>
+						slug ? onOpenPage(slug) : openUrl(url)
+					}
 					onDismiss={() => questions.withdraw(set.id)}
 					onSaveDraft={(answers) => questions.saveDraft(set.id, answers)}
 					onPark={(parked) => questions.park(set.id, parked)}
 				/>
 			);
 		},
-		[questions, rowById, forYou.workspaceNames],
+		[questions, rowById, forYou.workspaceNames, onOpenPage, openUrl],
 	);
 	const renderPlanAction = useCallback(
 		(action: ForYouAction) =>
@@ -363,7 +372,7 @@ export function ForYouPane({
 	};
 
 	return (
-		<div className="@container h-full min-w-0 flex-1 overflow-y-auto">
+		<SelectableText className="@container h-full min-w-0 flex-1 overflow-y-auto">
 			<div className="mx-auto flex max-w-[1180px] flex-col gap-6 p-5 text-[13px]">
 				{selected ? (
 					<PlanDetail
@@ -422,6 +431,6 @@ export function ForYouPane({
 					</OverviewPullRequestActions>
 				)}
 			</div>
-		</div>
+		</SelectableText>
 	);
 }

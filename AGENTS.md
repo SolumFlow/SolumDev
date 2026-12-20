@@ -170,7 +170,8 @@ Pass `--json` for parsable output; it's on by default under agent environments.
 
 To ask the user a decision without blocking on the terminal, pipe up to four multiple-choice
 questions as JSON into `paradev questions ask` (run it without input to see an example),
-then end your turn. The user answers in the desktop app, and all answers arrive in your terminal
+then end your turn. Give a question about a mock-up, a page or a pull request a `link` (a label and
+an https URL): the question then shows a button that opens it. The user answers in the desktop app, and all answers arrive in your terminal
 as one new message. `paradev questions cancel ID` withdraws questions you no longer need.
 
 For something only the user can do (publish, add a key, try it on a phone), pipe one action as JSON

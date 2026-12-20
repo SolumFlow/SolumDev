@@ -84,6 +84,16 @@ describe("openPagePaneInStore", () => {
 		expect(opened?.data).toEqual({ slug: "report-a3f9k2" } as PaneViewerData);
 	});
 
+	it("goes back to a page that is already open in a tab", () => {
+		const store = storeWith([{ slug: "report-a3f9k2" }]);
+
+		openPagePaneInStore(store, { slug: "report-a3f9k2" }, "tab");
+
+		const state = store.getState();
+		expect(state.tabs).toHaveLength(2);
+		expect(state.activeTabId).toBe("page-tab-0");
+	});
+
 	it("focuses an existing pane with the same page id", () => {
 		const store = storeWith([
 			{ pageId: "page-1", slug: "report-a3f9k2", title: "Report" },

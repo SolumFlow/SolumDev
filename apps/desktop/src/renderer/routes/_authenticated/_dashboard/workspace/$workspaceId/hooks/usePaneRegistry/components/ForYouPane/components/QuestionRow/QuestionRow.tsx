@@ -5,6 +5,7 @@ import { Button } from "@superset/ui/button";
 import { Input } from "@superset/ui/input";
 import { toast } from "@superset/ui/sonner";
 import { type KeyboardEvent, type ReactNode, useState } from "react";
+import { env } from "renderer/env.renderer";
 import {
 	isParked,
 	type SessionQuestionSet,
@@ -18,8 +19,10 @@ import {
 } from "../../../QuestionCard";
 import { WaitingRow } from "../WaitingRow";
 import { AnswerOption } from "./components/AnswerOption";
+import { QuestionLinks } from "./components/QuestionLinks";
 import { useQuestionDraft } from "./hooks/useQuestionDraft";
 import { firstSentence } from "./utils/firstSentence";
+import { type QuestionLink, questionLinks } from "./utils/questionLinks";
 
 interface QuestionRowProps {
 	set: SessionQuestionSet;
@@ -33,6 +36,8 @@ interface QuestionRowProps {
 	/** Absent in a plan, where the row stays open. */
 	onToggle?: () => void;
 	onSend: (answers: string[]) => void;
+	/** Opens what a question is about, such as the page of a mock-up. */
+	onOpenLink: (link: QuestionLink) => void;
 	/** Withdraws the questions without a word to the session. */
 	onDismiss?: () => Promise<void>;
 	/** Keeps the answers chosen so far for after a restart. */
@@ -53,6 +58,7 @@ export function QuestionRow({
 	open,
 	onToggle,
 	onSend,
+	onOpenLink,
 	onDismiss,
 	onSaveDraft,
 	onPark,
@@ -235,6 +241,10 @@ export function QuestionRow({
 							{why}
 						</p>
 					)}
+					<QuestionLinks
+						links={questionLinks(question, env.NEXT_PUBLIC_WEB_URL)}
+						onOpen={onOpenLink}
+					/>
 					<fieldset className="m-0 flex max-w-[76ch] min-w-0 flex-col gap-1.5 border-0 p-0">
 						<legend className="sr-only">
 							<Trans>Answers</Trans>

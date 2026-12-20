@@ -3,6 +3,7 @@ import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { z } from "zod";
 import { agentStartSchema } from "../../../terminal-agents/recorded-agent-start";
+import { httpsUrl } from "../../../utils/https-url";
 
 export const QUESTIONS_FILE = "paradev/questions.json";
 export const MAX_QUESTIONS_FILE_BYTES = 256 * 1024;
@@ -23,6 +24,10 @@ export const questionSchema = z
 		need: z.string().trim().max(300).optional(),
 		/** What happens after the answer. */
 		after: z.string().trim().max(300).optional(),
+		/** What the user has to look at first, such as the page of a mock-up. */
+		link: z
+			.object({ label: z.string().trim().min(1).max(80), url: httpsUrl })
+			.optional(),
 		options: z.array(questionOptionSchema).min(2).max(4),
 	})
 	.refine(

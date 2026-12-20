@@ -126,6 +126,7 @@ const meta = {
 				open={row.open}
 				onToggle={row.onToggle}
 				onSend={() => {}}
+				onOpenLink={() => {}}
 			/>
 		),
 		voormanRound: {

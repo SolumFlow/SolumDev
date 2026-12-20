@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { agentStartSchema } from "../../../terminal-agents/recorded-agent-start";
-import { createdBySchema, httpsUrl } from "../session-actions/actions-file";
+import { httpsUrl } from "../../../utils/https-url";
+import { createdBySchema } from "../session-actions/actions-file";
 
 const MAX_LINES = 50;
 const line = (max: number) => z.string().trim().min(1).max(max);

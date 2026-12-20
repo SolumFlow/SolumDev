@@ -9,6 +9,13 @@ export type PageLinkFinder = (text: string) => PageLink[];
 const URL_PATTERN = /https?:\/\/[^\s\p{Cc}<>"'`()[\]{}\\|^]+/gu;
 const TRAILING_PUNCTUATION = /[.,;:!?*_~]+$/;
 
+/** Every web address in a text, without the punctuation that ends a sentence. */
+export function urlsInText(text: string): string[] {
+	return [...text.matchAll(URL_PATTERN)].map(([url]) =>
+		url.replace(TRAILING_PUNCTUATION, ""),
+	);
+}
+
 function pageUrlPrefixes(webUrl: string): string[] {
 	try {
 		return withOwnDomainTwins([new URL(webUrl).origin]).map(
@@ -28,9 +35,8 @@ export function pageLinkFinder(webUrl: string): PageLinkFinder {
 	return (text) => {
 		if (!prefixes.some((prefix) => text.includes(prefix))) return [];
 		const links = new Map<string, PageLink>();
-		for (const [candidate] of text.matchAll(URL_PATTERN)) {
-			if (!prefixes.some((prefix) => candidate.startsWith(prefix))) continue;
-			const url = candidate.replace(TRAILING_PUNCTUATION, "");
+		for (const url of urlsInText(text)) {
+			if (!prefixes.some((prefix) => url.startsWith(prefix))) continue;
 			const slug = parseSupersetPageUrl(url, webUrl);
 			if (slug && !links.has(slug)) links.set(slug, { slug, url });
 		}

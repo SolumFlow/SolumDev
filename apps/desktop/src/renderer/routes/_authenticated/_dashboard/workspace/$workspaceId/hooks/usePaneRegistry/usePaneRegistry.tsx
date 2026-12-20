@@ -871,6 +871,9 @@ export function usePaneRegistry({
 							onStateChange={(state) =>
 								ctx.actions.updateData({ ...state, kind: "sessions" })
 							}
+							onOpenPage={(slug) =>
+								openPagePaneInStore(ctx.store, { slug }, "tab")
+							}
 						/>
 					),
 				},
@@ -884,6 +887,9 @@ export function usePaneRegistry({
 							defaultView="planner"
 							onStateChange={(state) =>
 								ctx.actions.updateData({ ...state, kind: "for-you" })
+							}
+							onOpenPage={(slug) =>
+								openPagePaneInStore(ctx.store, { slug }, "tab")
 							}
 						/>
 					),

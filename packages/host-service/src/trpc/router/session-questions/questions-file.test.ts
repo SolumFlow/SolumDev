@@ -61,6 +61,17 @@ test("rejects more than four options and two recommended options", () => {
 	expect(questionSchema.safeParse(question).success).toBe(true);
 });
 
+test("takes a link to what the question is about, https only", () => {
+	const link = { label: "Mock-up", url: "https://app.example.com/page/a" };
+	expect(questionSchema.parse({ ...question, link }).link).toEqual(link);
+	expect(
+		questionSchema.safeParse({
+			...question,
+			link: { ...link, url: "file:///mock-up.html" },
+		}).success,
+	).toBe(false);
+});
+
 test("puts the recommended option first", () => {
 	expect(recommendedFirst(question).options.map((o) => o.label)).toEqual([
 		"50 rules",

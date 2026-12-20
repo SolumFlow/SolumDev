@@ -11,19 +11,13 @@ import {
 import { dirname, join } from "node:path";
 import { z } from "zod";
 import { agentStartSchema } from "../../../terminal-agents/recorded-agent-start";
+import { httpsUrl } from "../../../utils/https-url";
 import { reportedPlanSchema } from "../session-questions/questions-file";
 
 export const ACTIONS_FILE = "paradev/actions.json";
 export const MAX_ACTIONS_FILE_BYTES = 256 * 1024;
 export const CLOSED_ACTION_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 export const STALE_LOCK_MS = 30_000;
-
-export const httpsUrl = z
-	.string()
-	.trim()
-	.max(2000)
-	.url()
-	.refine((url) => url.startsWith("https://"), "Only https links");
 
 /** What a session sends with `paradev actions add`. */
 export const actionInputSchema = z.object({

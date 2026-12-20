@@ -7,7 +7,7 @@ import { resolveHostClient } from "../../../lib/resolve-host-client";
 import { callQuestions } from "../shared";
 
 const EXAMPLE =
-	'{"questions":[{"header":"Limit","question":"How many rules?","why":"Each rule costs time per mail","need":"A limit for the rules","after":"The session sets the limit and goes on","options":[{"label":"50","description":"Well above current use","recommended":true},{"label":"100"}]}]}';
+	'{"questions":[{"header":"Limit","question":"How many rules?","why":"Each rule costs time per mail","need":"A limit for the rules","after":"The session sets the limit and goes on","link":{"label":"Mock-up","url":"https://…"},"options":[{"label":"50","description":"Well above current use","recommended":true},{"label":"100"}]}]}';
 
 async function readQuestions(file?: string | null): Promise<unknown> {
 	const text = file ? await readFile(file, "utf8") : await readStdin();
@@ -38,7 +38,7 @@ async function readQuestions(file?: string | null): Promise<unknown> {
 
 export default command({
 	description:
-		"Ask the user up to 4 multiple-choice questions in the desktop app. Reads JSON from stdin or --file. The answers arrive in the asking terminal as one new message, so end your turn after asking",
+		"Ask the user up to 4 multiple-choice questions in the desktop app. Reads JSON from stdin or --file. Give a question about a mock-up, page or pull request its `link`, so the user can open it from the question. The answers arrive in the asking terminal as one new message, so end your turn after asking",
 	options: {
 		file: string().desc(
 			"Read the questions JSON from this file instead of stdin",
