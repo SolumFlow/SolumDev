@@ -65,6 +65,8 @@ export interface HostServiceContext {
 	planner?: import("./planner/coordinator/start-planner").PlannerHandle;
 	/** Sends the choices about proposals that wait on this host. */
 	choiceSender?: import("./proposals/choice-sender").ChoiceSender;
+	/** Reads the Linear issues that ask about a proposal. */
+	linkedActions?: import("./proposals/linked-actions").LinkedActionReader;
 }
 
 export interface BrowserBridgeConfig {

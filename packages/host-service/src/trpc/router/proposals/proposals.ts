@@ -2,6 +2,7 @@ import { resolveAppHomeDir } from "@superset/agent-setup/paths";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { RETRY_MS } from "../../../proposals/choice-sender";
+import type { LinkedActions } from "../../../proposals/linked-actions";
 import {
 	type OpenProposals,
 	openProposals,
@@ -40,21 +41,42 @@ function changed(ctx: HostServiceContext): void {
 }
 
 export const proposalsRouter = router({
-	/** `list` is null when no source is connected in this mode. */
-	list: queryProcedure.query(
-		async ({
-			ctx,
-		}): Promise<
-			Omit<OpenProposals, "service"> & { list: ProposalList | null }
-		> => {
-			const { mode, problem, service } = await open(ctx);
-			if (!service) return { mode, problem, list: null };
-			const list = await service.list();
-			const next = await service.nextAttemptAt(RETRY_MS);
-			if (next !== null) ctx.choiceSender?.wake(next);
-			return { mode, problem, list };
-		},
-	),
+	/**
+	 * `list` is null when no source is connected in this mode. `linked` holds the
+	 * Linear issues instead, as long as the user decides there.
+	 */
+	list: queryProcedure
+		.input(
+			z
+				.object({
+					/** Reads Linear again, however short ago the last time was. */
+					fresh: z.boolean().optional(),
+				})
+				.optional(),
+		)
+		.query(
+			async ({
+				ctx,
+				input,
+			}): Promise<
+				Pick<OpenProposals, "mode" | "problem"> & {
+					list: ProposalList | null;
+					linked: LinkedActions | null;
+				}
+			> => {
+				const { mode, problem, service, linearLabel } = await open(ctx);
+				if (!service) {
+					const linked = linearLabel
+						? ((await ctx.linkedActions?.read(linearLabel, input)) ?? null)
+						: null;
+					return { mode, problem, list: null, linked };
+				}
+				const list = await service.list();
+				const next = await service.nextAttemptAt(RETRY_MS);
+				if (next !== null) ctx.choiceSender?.wake(next);
+				return { mode, problem, list, linked: null };
+			},
+		),
 
 	/**
 	 * Stores the user's choice and offers it to the source. It starts no
@@ -107,6 +129,7 @@ export const proposalsRouter = router({
 	clearAccount: protectedProcedure.mutation(async ({ ctx }) => {
 		const { service } = await open(ctx);
 		await service?.clear();
+		ctx.linkedActions?.clear();
 		changed(ctx);
 		return { cleared: service !== null };
 	}),

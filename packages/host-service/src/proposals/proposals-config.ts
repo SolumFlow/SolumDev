@@ -11,7 +11,17 @@ export const PROPOSALS_MODES = [
 ] as const;
 export type ProposalsMode = (typeof PROPOSALS_MODES)[number];
 
-const configSchema = z.object({ mode: z.enum(PROPOSALS_MODES) });
+const configSchema = z.object({
+	mode: z.enum(PROPOSALS_MODES),
+	/** Which Linear issues ask about a proposal, for `read-only`. */
+	linear: z.object({ label: z.string().trim().min(1).max(100) }).optional(),
+});
+
+export interface ProposalsConfig {
+	mode: ProposalsMode;
+	linearLabel: string | null;
+	problem: "config-invalid" | null;
+}
 
 /** Each organization runs its own host service, so each has its own folder. */
 export function organizationDir(
@@ -22,13 +32,17 @@ export function organizationDir(
 }
 
 /** A broken file keeps proposals off rather than guessing. */
-export async function loadProposalsMode(
+export async function loadProposalsConfig(
 	dir: string,
-): Promise<{ mode: ProposalsMode; problem: "config-invalid" | null }> {
+): Promise<ProposalsConfig> {
 	const read = await readAccountFile(join(dir, "proposals.json"), configSchema);
-	if (read.kind === "ok") return { mode: read.value.mode, problem: null };
+	if (read.kind === "ok") {
+		const { mode, linear } = read.value;
+		return { mode, linearLabel: linear?.label ?? null, problem: null };
+	}
 	return {
 		mode: "off",
+		linearLabel: null,
 		problem: read.kind === "broken" ? "config-invalid" : null,
 	};
 }

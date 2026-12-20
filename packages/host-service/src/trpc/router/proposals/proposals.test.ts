@@ -23,7 +23,15 @@ async function setup(config: string | null) {
 	}
 	const changed: string[] = [];
 	const wakes: number[] = [];
+	const reads: unknown[] = [];
+	const linked = { problem: null, readAt: 1, items: [] };
 	const ctx = {
+		linkedActions: {
+			read: async (...read: unknown[]) => {
+				reads.push(read);
+				return linked;
+			},
+		},
 		choiceSender: { wake: (at: number) => wakes.push(at), stop: () => {} },
 		isAuthenticated: true,
 		organizationId,
@@ -35,7 +43,9 @@ async function setup(config: string | null) {
 	return {
 		caller: proposalsRouter.createCaller(ctx),
 		changed,
+		linked,
 		organizationId,
+		reads,
 		wakes,
 	};
 }
@@ -59,10 +69,27 @@ test("without a file, with a broken one and without a source nothing can be deci
 	}
 
 	expect(answers).toEqual([
-		{ mode: "off", problem: null, list: null },
-		{ mode: "off", problem: "config-invalid", list: null },
-		{ mode: "write", problem: "source-unavailable", list: null },
+		{ mode: "off", problem: null, list: null, linked: null },
+		{ mode: "off", problem: "config-invalid", list: null, linked: null },
+		{ mode: "write", problem: "source-unavailable", list: null, linked: null },
 	]);
+});
+
+test("while Linear leads, its issues are listed and nothing can be decided", async () => {
+	const { caller, linked, reads } = await setup(
+		'{"mode":"read-only","linear":{"label":"shop-questions"}}',
+	);
+
+	expect(await caller.list({ fresh: true })).toEqual({
+		mode: "read-only",
+		problem: null,
+		list: null,
+		linked,
+	} as never);
+	expect(reads).toEqual([["shop-questions", { fresh: true }]]);
+	await expect(caller.decide({ command: plan() })).rejects.toMatchObject({
+		code: "PRECONDITION_FAILED",
+	});
 });
 
 /** The context has no runtime, database or terminal: touching one would throw. */

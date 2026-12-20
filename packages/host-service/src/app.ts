@@ -41,6 +41,7 @@ import {
 	purgeExpiredProjects,
 } from "./projects/project-deletion";
 import { startChoiceSender } from "./proposals/choice-sender";
+import { LinkedActionReader } from "./proposals/linked-actions";
 import { openProposals } from "./proposals/open-proposals";
 import type { ApiAuthProvider } from "./providers/auth";
 import type { HostAuthProvider } from "./providers/host-auth";
@@ -308,6 +309,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 						console.warn(`[host-service:planner] ${message}`, detail ?? ""),
 				});
 
+	const linkedActions = new LinkedActionReader(api, config.organizationId);
 	const choiceSender = startChoiceSender({
 		open: async () =>
 			(await openProposals(resolveAppHomeDir(), config.organizationId)).service,
@@ -687,6 +689,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 					statusFileWatcher: statusFiles.watcher,
 					planner: planner ?? undefined,
 					choiceSender,
+					linkedActions,
 				} as Record<string, unknown>;
 			},
 		}),
