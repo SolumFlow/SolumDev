@@ -5,6 +5,7 @@ export {
 	type ProposalChoice,
 	type ProposalsAnswer,
 	type ProposalsState,
+	type RoundSummary,
 	useProposals,
 	type WaitingChoice,
 } from "./useProposals";

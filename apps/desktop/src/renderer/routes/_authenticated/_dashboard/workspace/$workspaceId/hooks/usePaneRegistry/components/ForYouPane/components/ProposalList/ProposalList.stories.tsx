@@ -319,6 +319,7 @@ export const NoConnectionYet: Story = {
 			mode: "read-only",
 			problem: "source-unavailable",
 			linked: null,
+			round: null,
 			list: null,
 		}),
 	},

@@ -19,6 +19,7 @@ type Command = inferRouterInputs<AppRouter>["proposals"]["decide"]["command"];
 
 export type ProposalsAnswer = ProposalsOutput["list"];
 export type LinkedActions = NonNullable<ProposalsAnswer["linked"]>;
+export type RoundSummary = NonNullable<ProposalsAnswer["round"]>;
 export type ListedProposal = NonNullable<
 	ProposalsAnswer["list"]
 >["proposals"][number];

@@ -34,6 +34,7 @@ const meta = {
 	component: LinkedActionList,
 	args: {
 		linked: READ,
+		round: null,
 		now: PROPOSALS_NOW,
 		onOpenUrl: fn(),
 		onRetry: fn(),

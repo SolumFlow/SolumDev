@@ -3,13 +3,18 @@ import { formatClockTime, formatRelativeTime } from "@superset/i18n/format";
 import { Button } from "@superset/ui/button";
 import { useState } from "react";
 import { CommentBody } from "renderer/components/CommentBody";
-import type { LinkedActions } from "../../../../hooks/useProposals";
+import type {
+	LinkedActions,
+	RoundSummary,
+} from "../../../../hooks/useProposals";
 import { ForYouCard } from "../../../ForYouCard";
 import { WaitingRow } from "../../../WaitingRow";
+import { LastRound } from "../LastRound";
 import { ProposalBanner } from "../ProposalBanner";
 
 interface LinkedActionListProps {
 	linked: LinkedActions;
+	round: RoundSummary | null;
 	now: number;
 	onOpenUrl: (url: string) => void;
 	onRetry: () => void;
@@ -18,6 +23,7 @@ interface LinkedActionListProps {
 /** The questions about proposals that wait in Linear: read here, answered there. */
 export function LinkedActionList({
 	linked: { items, problem, readAt },
+	round,
 	now,
 	onOpenUrl,
 	onRetry,
@@ -106,6 +112,11 @@ export function LinkedActionList({
 							</Button>
 						</WaitingRow>
 					))}
+					{round && (
+						<footer className="flex px-4 py-2 text-xs text-muted-foreground">
+							<LastRound round={round} openCount={items.length} />
+						</footer>
+					)}
 				</ForYouCard>
 			)}
 		</section>

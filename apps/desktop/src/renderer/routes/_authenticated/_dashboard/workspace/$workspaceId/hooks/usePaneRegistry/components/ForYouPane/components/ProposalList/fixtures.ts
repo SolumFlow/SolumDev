@@ -132,6 +132,7 @@ export function proposalsAnswer(
 		mode,
 		problem: null,
 		linked: null,
+		round: null,
 		list: {
 			accountId: "team-northlight",
 			reachable: true,

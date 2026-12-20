@@ -12,6 +12,7 @@ import { ForYouCard } from "../ForYouCard";
 import { ProposalCard, proposalCardId } from "../ProposalCard";
 import { ChoiceNoticeBanner } from "./components/ChoiceNoticeBanner";
 import { DecidedProposalRow } from "./components/DecidedProposalRow";
+import { LastRound } from "./components/LastRound";
 import { LinkedActionList } from "./components/LinkedActionList";
 import { ProposalBanner } from "./components/ProposalBanner";
 import { splitProposals } from "./utils/splitProposals";
@@ -76,6 +77,7 @@ export function ProposalList({
 		return (
 			<LinkedActionList
 				linked={answer.linked}
+				round={answer.round}
 				now={now}
 				onOpenUrl={onOpenUrl}
 				onRetry={() => void proposals.retry()}
@@ -116,6 +118,7 @@ export function ProposalList({
 				minute: "2-digit",
 			})
 		: null;
+	const sourceMissing = answer.round?.sources.some((source) => !source.read);
 	const readAt = list.readAt === null ? null : formatClockTime(list.readAt);
 
 	return (
@@ -204,7 +207,7 @@ export function ProposalList({
 								<Trans>No proposals this time</Trans>
 							)}
 						</b>
-						{decided.length === 0 && list.reachable && (
+						{decided.length === 0 && list.reachable && !sourceMissing && (
 							<span className="text-muted-foreground">
 								<Trans>
 									The last round found nothing that is worth your time.
@@ -254,9 +257,13 @@ export function ProposalList({
 						</ul>
 					</>
 				)}
-				{(round || list.dropped > 0) && (
+				{(answer.round || round || list.dropped > 0) && (
 					<footer className="flex flex-wrap gap-x-3 gap-y-1 px-4 py-2 text-xs text-muted-foreground">
-						{round && <span>{t({ message: `Last round: ${round}` })}</span>}
+						{answer.round ? (
+							<LastRound round={answer.round} openCount={open.length} />
+						) : (
+							round && <span>{t({ message: `Last round: ${round}` })}</span>
+						)}
 						{list.dropped > 0 && (
 							<span>
 								{t({
