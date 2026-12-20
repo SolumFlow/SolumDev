@@ -9,9 +9,9 @@ export const DECISIONS = ["plan", "later", "decline", "discuss"] as const;
 export const decisionSchema = z.enum(DECISIONS);
 export type Decision = z.infer<typeof decisionSchema>;
 
-const dateSchema = z.string().date();
+export const dateSchema = z.string().date();
 const momentSchema = z.string().datetime({ offset: true });
-const text = (max: number) => z.string().trim().min(1).max(max);
+export const text = (max: number) => z.string().trim().min(1).max(max);
 
 const evidenceSchema = z
 	.object({
@@ -31,7 +31,7 @@ const evidenceSchema = z
 			: { kind: evidence.kind, visible: false, label: null, url: null },
 	);
 
-const questionSchema = z
+export const questionSchema = z
 	.object({
 		text: text(500),
 		options: z

@@ -15,8 +15,13 @@ import type {
 	ProposalList,
 	ProposalService,
 } from "../../../proposals/proposal-service";
+import {
+	type RoundSummary,
+	summarizeRounds,
+} from "../../../proposals/round-summary";
 import type { HostServiceContext } from "../../../types";
 import { protectedProcedure, queryProcedure, router } from "../../index";
+import { researchRoundsRouter } from "./research-rounds-router";
 
 function open(ctx: HostServiceContext): Promise<OpenProposals> {
 	return openProposals(resolveAppHomeDir(), ctx.organizationId);
@@ -41,9 +46,12 @@ function changed(ctx: HostServiceContext): void {
 }
 
 export const proposalsRouter = router({
+	rounds: researchRoundsRouter,
+
 	/**
 	 * `list` is null when no source is connected in this mode. `linked` holds the
-	 * Linear issues instead, as long as the user decides there.
+	 * Linear issues instead, as long as the user decides there. `round` is the
+	 * last finished research round.
 	 */
 	list: queryProcedure
 		.input(
@@ -62,19 +70,30 @@ export const proposalsRouter = router({
 				Pick<OpenProposals, "mode" | "problem"> & {
 					list: ProposalList | null;
 					linked: LinkedActions | null;
+					round: RoundSummary | null;
 				}
 			> => {
-				const { mode, problem, service, linearLabel } = await open(ctx);
+				const { mode, problem, service, linearLabel, rounds } = await open(ctx);
+				const finished = mode === "off" ? [] : await rounds.finished();
 				if (!service) {
 					const linked = linearLabel
 						? ((await ctx.linkedActions?.read(linearLabel, input)) ?? null)
 						: null;
-					return { mode, problem, list: null, linked };
+					return {
+						mode,
+						problem,
+						list: null,
+						linked,
+						round: summarizeRounds(finished, null),
+					};
 				}
 				const list = await service.list();
 				const next = await service.nextAttemptAt(RETRY_MS);
 				if (next !== null) ctx.choiceSender?.wake(next);
-				return { mode, problem, list, linked: null };
+				const round = list.allowed
+					? summarizeRounds(finished, list.proposals)
+					: null;
+				return { mode, problem, list, linked: null, round };
 			},
 		),
 
@@ -127,8 +146,9 @@ export const proposalsRouter = router({
 
 	/** Wipes the local copy on sign-out or another account; the source keeps its own. */
 	clearAccount: protectedProcedure.mutation(async ({ ctx }) => {
-		const { service } = await open(ctx);
+		const { service, rounds } = await open(ctx);
 		await service?.clear();
+		await rounds.clear();
 		ctx.linkedActions?.clear();
 		changed(ctx);
 		return { cleared: service !== null };
