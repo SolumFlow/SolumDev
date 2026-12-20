@@ -188,7 +188,7 @@ export function PlannerConditionNotice({
 							"The planner reads a project by running its script, and it runs only a version you trusted. Until then it reads nothing here and sets no order. To trust it, run this in a terminal of this app, in packages/host-service of a Paradev checkout. It shows the version and writes nothing until you type yes.",
 					})}
 					<code className="mt-1.5 block select-all rounded bg-muted px-2 py-1 text-[12px] text-foreground [overflow-wrap:anywhere]">
-						bun run planner:trust {project} --repo &lt;{folder}&gt;
+						{`bun run planner:trust ${project} --repo <${folder}>`}
 					</code>
 				</PlannerConditionBanner>
 			);
