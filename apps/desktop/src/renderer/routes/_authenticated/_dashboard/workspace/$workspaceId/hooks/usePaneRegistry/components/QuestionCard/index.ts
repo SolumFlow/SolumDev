@@ -10,5 +10,6 @@ export {
 	initialCardState,
 	isComplete,
 	isSummary,
+	type QuestionCardState,
 	recommendedLabel,
 } from "./utils/questionCardState";
