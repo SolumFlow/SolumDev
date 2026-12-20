@@ -24,7 +24,7 @@ beforeEach(() => {
 afterEach(() => {
 	removePtyDaemonManifest(TEST_ORG);
 	fs.rmSync(TEST_HOME, { recursive: true, force: true });
-	process.env.SUPERSET_HOME_DIR = undefined;
+	delete process.env.SUPERSET_HOME_DIR;
 });
 
 function baseManifest(): PtyDaemonManifest {
