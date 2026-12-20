@@ -63,6 +63,8 @@ export interface HostServiceContext {
 	statusFileWatcher?: { touch(projectId: string): void };
 	/** The planner of this host; its mode is `off` unless planner.json or PLANNER_MODE says otherwise. */
 	planner?: import("./planner/coordinator/start-planner").PlannerHandle;
+	/** Sends the choices about proposals that wait on this host. */
+	choiceSender?: import("./proposals/choice-sender").ChoiceSender;
 }
 
 export interface BrowserBridgeConfig {

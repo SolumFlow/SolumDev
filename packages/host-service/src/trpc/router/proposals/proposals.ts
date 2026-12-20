@@ -1,0 +1,113 @@
+import { resolveAppHomeDir } from "@superset/agent-setup/paths";
+import { TRPCError } from "@trpc/server";
+import { z } from "zod";
+import { RETRY_MS } from "../../../proposals/choice-sender";
+import {
+	type OpenProposals,
+	openProposals,
+} from "../../../proposals/open-proposals";
+import {
+	decisionCommandSchema,
+	safeIdSchema,
+} from "../../../proposals/proposal-schema";
+import type {
+	ProposalList,
+	ProposalService,
+} from "../../../proposals/proposal-service";
+import type { HostServiceContext } from "../../../types";
+import { protectedProcedure, queryProcedure, router } from "../../index";
+
+function open(ctx: HostServiceContext): Promise<OpenProposals> {
+	return openProposals(resolveAppHomeDir(), ctx.organizationId);
+}
+
+async function writable(ctx: HostServiceContext): Promise<ProposalService> {
+	const { service } = await open(ctx);
+	if (!service) {
+		throw new TRPCError({
+			code: "PRECONDITION_FAILED",
+			message: "Proposals cannot be decided on in this mode",
+		});
+	}
+	return service;
+}
+
+function changed(ctx: HostServiceContext): void {
+	ctx.eventBus.broadcastProposalsChanged({
+		organizationId: ctx.organizationId,
+		occurredAt: Date.now(),
+	});
+}
+
+export const proposalsRouter = router({
+	/** `list` is null when no source is connected in this mode. */
+	list: queryProcedure.query(
+		async ({
+			ctx,
+		}): Promise<
+			Omit<OpenProposals, "service"> & { list: ProposalList | null }
+		> => {
+			const { mode, problem, service } = await open(ctx);
+			if (!service) return { mode, problem, list: null };
+			const list = await service.list();
+			const next = await service.nextAttemptAt(RETRY_MS);
+			if (next !== null) ctx.choiceSender?.wake(next);
+			return { mode, problem, list };
+		},
+	),
+
+	/**
+	 * Stores the user's choice and offers it to the source. It starts no
+	 * session and no build: a confirmed `plan` is an order at the source.
+	 */
+	decide: protectedProcedure
+		.input(
+			z.object({
+				command: decisionCommandSchema,
+				/** False keeps the choice here for a few seconds, so it can be undone. */
+				send: z.boolean().optional(),
+			}),
+		)
+		.mutation(async ({ ctx, input }) => {
+			const service = await writable(ctx);
+			const result = await service.decide(input.command, { send: input.send });
+			if (result.kind === "pending" && result.pending.heldUntil !== null) {
+				ctx.choiceSender?.wake(result.pending.heldUntil);
+			}
+			changed(ctx);
+			return result;
+		}),
+
+	/** False when the choice may already have reached the source. */
+	withdrawPending: protectedProcedure
+		.input(z.object({ proposalId: safeIdSchema }))
+		.mutation(async ({ ctx, input }) => {
+			const service = await writable(ctx);
+			const withdrawn = await service.withdrawPending(input.proposalId);
+			changed(ctx);
+			return { withdrawn };
+		}),
+
+	retryPending: protectedProcedure.mutation(async ({ ctx }) => {
+		const service = await writable(ctx);
+		const results = await service.retryPending();
+		if (results.length > 0) changed(ctx);
+		return { results };
+	}),
+
+	/** Takes away the notice about waiting choices that could not be read. */
+	acknowledgeLostChoices: protectedProcedure.mutation(async ({ ctx }) => {
+		const service = await writable(ctx);
+		await service.acknowledgeLostChoices();
+		changed(ctx);
+		return { acknowledged: true as const };
+	}),
+
+	/** Wipes the local copy on sign-out or another account; the source keeps its own. */
+	clearAccount: protectedProcedure.mutation(async ({ ctx }) => {
+		const { service } = await open(ctx);
+		await service?.clear();
+		changed(ctx);
+		return { cleared: service !== null };
+	}),
+});

@@ -40,6 +40,8 @@ import {
 	PROJECT_PURGE_INTERVAL_MS,
 	purgeExpiredProjects,
 } from "./projects/project-deletion";
+import { startChoiceSender } from "./proposals/choice-sender";
+import { openProposals } from "./proposals/open-proposals";
 import type { ApiAuthProvider } from "./providers/auth";
 import type { HostAuthProvider } from "./providers/host-auth";
 import { AgentJobRunner } from "./runtime/agent-jobs";
@@ -305,6 +307,16 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 					log: (message, detail) =>
 						console.warn(`[host-service:planner] ${message}`, detail ?? ""),
 				});
+
+	const choiceSender = startChoiceSender({
+		open: async () =>
+			(await openProposals(resolveAppHomeDir(), config.organizationId)).service,
+		onSent: () =>
+			eventBus.broadcastProposalsChanged({
+				organizationId: config.organizationId,
+				occurredAt: Date.now(),
+			}),
+	});
 
 	const pageWatch = new PageWatchManager({
 		api: {
@@ -674,6 +686,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 					isLocalCaller: c.req.header(SUPERSET_RELAYED_HEADER) === undefined,
 					statusFileWatcher: statusFiles.watcher,
 					planner: planner ?? undefined,
+					choiceSender,
 				} as Record<string, unknown>;
 			},
 		}),
@@ -683,6 +696,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 	const dispose = async (): Promise<void> => {
 		stopChatSync?.();
 		agentJobs.stopAll();
+		choiceSender.stop();
 		if (projectPurgeTimer) clearInterval(projectPurgeTimer);
 		if (attachmentSweepTimer) clearInterval(attachmentSweepTimer);
 		if (archiveCleanupTimer) clearInterval(archiveCleanupTimer);

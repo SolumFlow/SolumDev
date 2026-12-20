@@ -23,6 +23,7 @@ import { planProgressRouter } from "./plan-progress";
 import { plannerRouter } from "./planner";
 import { portsRouter } from "./ports";
 import { projectRouter } from "./project";
+import { proposalsRouter } from "./proposals";
 import { pullRequestsRouter } from "./pull-requests";
 import { sandboxRouter } from "./sandbox";
 import { sessionActionsRouter } from "./session-actions";
@@ -55,6 +56,7 @@ export const appRouter = router({
 	planner: plannerRouter,
 	sessionQuestions: sessionQuestionsRouter,
 	sessionActions: sessionActionsRouter,
+	proposals: proposalsRouter,
 	planProgress: planProgressRouter,
 	planMarks: planMarksRouter,
 	checkQueue: checkQueueRouter,

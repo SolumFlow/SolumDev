@@ -308,6 +308,13 @@ export interface PlannerChangedMessage {
 	occurredAt: number;
 }
 
+/** A proposal or the user's choice about it changed; refetch `proposals.list`. */
+export interface ProposalsChangedMessage {
+	type: "proposals:changed";
+	organizationId: string;
+	occurredAt: number;
+}
+
 export type ServerMessage =
 	| FsEventsMessage
 	| GitChangedMessage
@@ -328,6 +335,7 @@ export type ServerMessage =
 	| SessionStatusChangedMessage
 	| PlanProgressChangedMessage
 	| PlannerChangedMessage
+	| ProposalsChangedMessage
 	| EventBusErrorMessage
 	| EventBusPongMessage;
 

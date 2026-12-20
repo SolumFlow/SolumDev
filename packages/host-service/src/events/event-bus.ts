@@ -335,6 +335,15 @@ export class EventBus {
 		this.broadcast({ type: "actions:changed", ...message });
 	}
 
+	broadcastProposalsChanged(
+		message: Omit<
+			Extract<ServerMessage, { type: "proposals:changed" }>,
+			"type"
+		>,
+	): void {
+		this.broadcast({ type: "proposals:changed", ...message });
+	}
+
 	broadcastPlanMarksChanged(
 		message: Omit<
 			Extract<ServerMessage, { type: "plan-marks:changed" }>,
