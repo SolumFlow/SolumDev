@@ -112,6 +112,8 @@ export function waitingChoice(
 ): WaitingChoice {
 	return {
 		commandId: "00000000-0000-4000-8000-000000000001",
+		expectedRevision: 1,
+		generation: 1,
 		answer: null,
 		reason: null,
 		revisitAt: null,

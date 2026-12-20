@@ -25,30 +25,31 @@ export function noticesBetween(
 	before: readonly ListedProposal[],
 	after: readonly ListedProposal[],
 ): ChoiceNotice[] {
-	return before.flatMap((old): ChoiceNotice[] => {
-		if (!old.pending) return [];
-		const { proposalId, title } = old.proposal;
+	return before.flatMap(({ proposal: old, pending }): ChoiceNotice[] => {
+		if (!pending) return [];
+		const { proposalId, title } = old;
 		const now = after.find((one) => one.proposal.proposalId === proposalId);
 		if (!now) return [{ proposalId, title, kind: "gone" }];
-		const { proposal } = now;
-		if (now.pending || proposal.decisionCommandId === old.pending.commandId) {
+		const { proposal, state } = now;
+		if (now.pending || proposal.decisionCommandId === pending.commandId) {
 			return [];
 		}
+		// Compare with the choice, not with `old`: that may already hold the change.
 		if (
-			proposal.decision &&
-			proposal.decisionCommandId !== old.proposal.decisionCommandId
+			state !== "open" &&
+			(state !== "discuss" || pending.decision === "discuss")
 		) {
 			return [{ proposalId, title, kind: "already-decided", proposal }];
 		}
 		if (
-			proposal.revision !== old.proposal.revision ||
-			proposal.generation !== old.proposal.generation
+			proposal.revision !== pending.expectedRevision ||
+			proposal.generation !== pending.generation
 		) {
 			return [{ proposalId, title, kind: "changed" }];
 		}
-		return old.proposal.canDecide && !proposal.canDecide
-			? [{ proposalId, title, kind: "not-allowed" }]
-			: [];
+		return proposal.canDecide
+			? []
+			: [{ proposalId, title, kind: "not-allowed" }];
 	});
 }
 

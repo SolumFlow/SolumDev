@@ -29,6 +29,9 @@ export const CHOICE_HOLD_MS = 8_000;
 
 export interface WaitingChoice {
 	commandId: string;
+	/** The version the user chose on. */
+	expectedRevision: number;
+	generation: number;
 	decision: DecisionCommand["decision"];
 	answer: string | null;
 	reason: string | null;
@@ -80,6 +83,8 @@ function waitingChoice(pending: PendingDecision): WaitingChoice {
 	const { command } = pending;
 	return {
 		commandId: command.commandId,
+		expectedRevision: command.expectedRevision,
+		generation: command.generation,
 		decision: command.decision,
 		answer: command.answer ?? null,
 		reason: command.reason ?? null,
