@@ -3615,6 +3615,169 @@
 				}
 			]
 		},
+		"proposals": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"proposals list": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"proposals round": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"proposals round claim": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "holder",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "minutes",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "time-zone",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "type",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"proposals round finish": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "claim",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "usage",
+					"aliases": [],
+					"type": "number",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"proposals round heartbeat": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "claim",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "minutes",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				}
+			],
+			"args": []
+		},
+		"proposals round record": {
+			"runnable": true,
+			"options": [
+				{
+					"name": "claim",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "host",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "key",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "report-id",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "report-url",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "report-version",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "research",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "task-id",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
 		"questions": {
 			"runnable": false,
 			"options": [],

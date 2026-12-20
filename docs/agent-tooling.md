@@ -151,6 +151,34 @@ produces, and the fallback never runs.
 superset schema 2>/dev/null | jq -re '.commands[] | select(.path==["terminals"]) | .commands[].path[1]' || superset terminals --help
 ```
 
+## Research rounds
+
+`paradev proposals round` keeps the books of a research round that runs unattended. The host starts
+nothing: the session that holds the round does the work and records each step.
+
+```bash
+paradev proposals round claim --time-zone Europe/Brussels
+paradev proposals list
+paradev proposals round record --claim CLAIM_ID --research report.json
+paradev proposals round record --claim CLAIM_ID --report-id REPORT_ID
+paradev proposals round record --claim CLAIM_ID --key RECOGNITION_KEY --task-id TASK_ID
+paradev proposals round finish --claim CLAIM_ID
+```
+
+- There is one round per account, week and type on a host. `claim` answers `claimed`, `running` or
+  `finished`; a session stops on the last two. `next` names the first step that is missing, so a
+  claim after a crash goes on there, with the report that was already recorded.
+- A claim ends after two hours without a sign. `round heartbeat` makes it longer. A session whose
+  claim was taken over gets an error on every write.
+- The answer to `--research` says which proposals to offer. An idea that is open, parked, planned or
+  declined stays out, whatever its title: the recognition key decides. `reopens` with new evidence
+  brings a declined idea back.
+- The host cannot see what a session wrote elsewhere. Look for a report or task with the report key
+  before you make one.
+
+The report's fields are in `packages/host-service/src/proposals/research-report.ts`. Only a finished
+round shows in the For you tab.
+
 ## ACP chat sessions
 
 Use `superset sessions` for conversations, `superset agents` for the existing agent launch commands,
