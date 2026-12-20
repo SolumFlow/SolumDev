@@ -1,5 +1,3 @@
-import { FEATURE_FLAGS } from "@superset/shared/constants";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 import { useMemo } from "react";
 import { useCloudUsageEnabled } from "renderer/hooks/useCloudUsageEnabled";
 import { useIsOrganizationAdmin } from "renderer/hooks/useIsOrganizationAdmin";
