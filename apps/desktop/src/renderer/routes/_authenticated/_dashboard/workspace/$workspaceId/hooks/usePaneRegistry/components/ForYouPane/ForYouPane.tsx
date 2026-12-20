@@ -16,6 +16,7 @@ import { ForYouView } from "./components/ForYouView";
 import { MorningReport } from "./components/MorningReport";
 import { PlanDetail } from "./components/PlanDetail";
 import type { PlanTableEntry } from "./components/PlanTable";
+import { ProposalList, splitProposals } from "./components/ProposalList";
 import { QuestionRow } from "./components/QuestionRow";
 import { SelectableText } from "./components/SelectableText";
 import { WaitingMeta } from "./components/WaitingMeta";
@@ -23,6 +24,7 @@ import { useCheckQueue } from "./hooks/useCheckQueue";
 import { useOverviewData } from "./hooks/useOverviewData";
 import { usePlanCommands } from "./hooks/usePlanCommands";
 import { usePlannerBoard } from "./hooks/usePlannerBoard";
+import { useProposals } from "./hooks/useProposals";
 import { useRecentChanges } from "./hooks/useRecentChanges";
 import { useSessionReports } from "./hooks/useSessionReports";
 import { useVoormanBoard } from "./hooks/useVoormanBoard";
@@ -57,6 +59,7 @@ export function ForYouPane({
 	const { model, now } = forYou;
 	const voorman = useVoormanBoard(forYou.projectId);
 	const planner = usePlannerBoard();
+	const proposals = useProposals();
 	const { rows } = sessions;
 	const actions = useSessionActions();
 	const agents = useLiveAgents();
@@ -337,11 +340,15 @@ export function ForYouPane({
 						nextRoundAt={voormanRound?.nextAt ?? null}
 						onShowChecks={() => onStateChange({ ...state, view: "checks" })}
 						onOpenPlan={(key) => openPlan(key)}
-						onShowWaiting={() =>
-							document
-								.getElementById("for-you-first")
-								?.scrollIntoView({ behavior: "smooth", block: "start" })
-						}
+						onShowWaiting={() => {
+							if (state.waitingFilter)
+								onStateChange({ ...state, waitingFilter: undefined });
+							requestAnimationFrame(() =>
+								document
+									.getElementById("for-you-first")
+									?.scrollIntoView({ behavior: "smooth", block: "start" }),
+							);
+						}}
 						onMarkRead={sessionReports.markRead}
 						onReply={sessionReports.reply}
 					/>
@@ -427,6 +434,23 @@ export function ForYouPane({
 							checkWarnings={checkQueue.warnings}
 							report={report}
 							planner={{ board: planner.state, controls: planner.controls }}
+							proposals={
+								proposals
+									? {
+											count: splitProposals(
+												proposals.answer.list?.proposals ?? [],
+												now,
+											).open.length,
+											content: (
+												<ProposalList
+													proposals={proposals}
+													now={now}
+													onOpenUrl={(url) => openUrl(url)}
+												/>
+											),
+										}
+									: undefined
+							}
 						/>
 					</OverviewPullRequestActions>
 				)}

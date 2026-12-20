@@ -17,8 +17,8 @@ import {
 	isSummary,
 	questionCardId,
 } from "../../../QuestionCard";
+import { AnswerOption } from "../AnswerOption";
 import { WaitingRow } from "../WaitingRow";
-import { AnswerOption } from "./components/AnswerOption";
 import { QuestionLinks } from "./components/QuestionLinks";
 import { useQuestionDraft } from "./hooks/useQuestionDraft";
 import { firstSentence } from "./utils/firstSentence";

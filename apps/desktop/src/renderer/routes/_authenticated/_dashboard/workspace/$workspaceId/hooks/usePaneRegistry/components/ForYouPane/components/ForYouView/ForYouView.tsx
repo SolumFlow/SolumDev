@@ -28,6 +28,8 @@ import { RecentChanges } from "../RecentChanges";
 import { SessionTable } from "../SessionTable";
 import { VoormanStrip } from "../VoormanStrip";
 import { HostSilentBanner } from "./components/HostSilentBanner";
+import { WaitingFilter } from "./components/WaitingFilter";
+import { useQuestionOverFilter } from "./hooks/useQuestionOverFilter";
 
 export interface ForYouViewProps {
 	projectName: string | null;
@@ -75,6 +77,8 @@ export interface ForYouViewProps {
 	report?: { unread: boolean; content: ReactNode };
 	/** The host's planner board and the choices the user can send it. */
 	planner: { board: PlannerBoardState; controls: PlannerBoardControls };
+	/** Proposals to decide on, behind a filter; absent when the host has none to show. */
+	proposals?: { count: number; content: ReactNode };
 }
 
 /** The For you tab: what waits on the user once, then what runs and comes next, plans or sessions. */
@@ -106,7 +110,13 @@ export function ForYouView({
 	checkWarnings,
 	report,
 	planner,
+	proposals,
 }: ForYouViewProps) {
+	const showProposals =
+		proposals !== undefined && state.waitingFilter === "proposals";
+	useQuestionOverFilter(showProposals, () =>
+		onStateChange({ waitingFilter: undefined }),
+	);
 	const voorman =
 		rows.find(
 			(row) =>
@@ -153,18 +163,33 @@ export function ForYouView({
 					onReconnect={live?.reconnect}
 				/>
 			)}
-			<FirstThis
-				model={model}
-				workspaceNames={workspaceNames}
-				renderAction={renderAction}
-				renderQuestions={renderQuestions}
-				renderSessionChip={renderSessionChip}
-				onOpenPlan={onOpenPlan}
-				onWithdraw={onWithdraw}
-				onRetry={onRetryAnswers}
-				checkWarnings={checkWarnings}
-				onOpenChecks={() => onStateChange({ view: "checks" })}
-			/>
+			{proposals && (
+				<WaitingFilter
+					showing={showProposals ? "proposals" : "waiting"}
+					waitingCount={model.first.length}
+					proposalCount={proposals.count}
+					onShow={(showing) =>
+						onStateChange({
+							waitingFilter: showing === "proposals" ? showing : undefined,
+						})
+					}
+				/>
+			)}
+			{showProposals && proposals.content}
+			<div hidden={showProposals}>
+				<FirstThis
+					model={model}
+					workspaceNames={workspaceNames}
+					renderAction={renderAction}
+					renderQuestions={renderQuestions}
+					renderSessionChip={renderSessionChip}
+					onOpenPlan={onOpenPlan}
+					onWithdraw={onWithdraw}
+					onRetry={onRetryAnswers}
+					checkWarnings={checkWarnings}
+					onOpenChecks={() => onStateChange({ view: "checks" })}
+				/>
+			</div>
 			{voorman && (
 				<VoormanStrip
 					row={voorman}

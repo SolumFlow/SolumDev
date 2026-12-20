@@ -1,0 +1,1 @@
+export { DecidedProposalRow } from "./DecidedProposalRow";

@@ -1,0 +1,1 @@
+export { splitProposals } from "./splitProposals";

@@ -15,11 +15,13 @@ interface WaitingRowProps {
 	failed?: boolean;
 	/** A ring instead of a dot: it cannot be done yet. */
 	later?: boolean;
+	/** Blue instead of orange: nothing waits for it. */
+	tone?: "info";
 	open: boolean;
 	/** Absent for a row that stays open, such as in a plan. */
 	onToggle?: () => void;
 	/** Where it comes from: tab, plan, phase and time. */
-	meta: ReactNode;
+	meta?: ReactNode;
 	/** The quiet action next to `meta`, such as "No longer needed". */
 	footAction?: ReactNode;
 	label?: string;
@@ -43,6 +45,7 @@ export function WaitingRow({
 	chip,
 	failed = false,
 	later = false,
+	tone,
 	open,
 	onToggle,
 	meta,
@@ -62,7 +65,9 @@ export function WaitingRow({
 						? "border border-muted-foreground"
 						: failed
 							? "bg-red-600"
-							: "bg-orange-500",
+							: tone === "info"
+								? "bg-sky-500"
+								: "bg-orange-500",
 				)}
 			/>
 			<span className="min-w-0">
@@ -95,7 +100,12 @@ export function WaitingRow({
 			onFocus={(event) => {
 				if (event.target === event.currentTarget && !open) onToggle?.();
 			}}
-			className="scroll-mt-4 border-border border-b outline-none last:border-b-0 focus-visible:bg-orange-500/[0.05]"
+			className={cn(
+				"scroll-mt-4 border-border border-b outline-none last:border-b-0",
+				tone === "info"
+					? "focus-visible:bg-sky-500/[0.05]"
+					: "focus-visible:bg-orange-500/[0.05]",
+			)}
 		>
 			<h3 className="m-0 text-[13px]">
 				{onToggle ? (
@@ -139,12 +149,14 @@ export function WaitingRow({
 					className="flex flex-col gap-3 px-4 pb-3.5 @[640px]:pl-10"
 				>
 					{children}
-					<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-						<div className="flex min-w-0 flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-							{meta}
+					{(meta || footAction) && (
+						<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+							<div className="flex min-w-0 flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+								{meta}
+							</div>
+							{footAction}
 						</div>
-						{footAction}
-					</div>
+					)}
 				</div>
 			)}
 		</article>

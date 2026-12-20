@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fireEvent, fn, within } from "storybook/test";
-import { AnswerOption } from "../QuestionRow/components/AnswerOption";
+import { AnswerOption } from "../AnswerOption";
 import { SelectableText } from "./SelectableText";
 
 const onPick = fn();

@@ -1,0 +1,1 @@
+export { ProposalDecisionText } from "./ProposalDecisionText";

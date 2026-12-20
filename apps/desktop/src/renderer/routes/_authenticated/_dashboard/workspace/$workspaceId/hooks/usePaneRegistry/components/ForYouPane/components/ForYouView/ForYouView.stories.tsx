@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { useState } from "react";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { focusQuestionCard, questionCardId } from "../../../QuestionCard";
 import {
 	CALENDAR_PLAN,
 	CALENDAR_QUESTIONS,
@@ -29,6 +31,12 @@ import {
 	SILENT_BOARD,
 } from "../PlannerTab/fixtures";
 import type { PlanTableEntry } from "../PlanTable";
+import { ProposalList } from "../ProposalList";
+import {
+	PROPOSALS_NOW,
+	proposalsAnswer,
+	THREE_PROPOSALS,
+} from "../ProposalList/fixtures";
 import { QuestionRow } from "../QuestionRow";
 import { ForYouView } from "./ForYouView";
 
@@ -354,6 +362,68 @@ export const ReportTabWithoutReport: Story = {
 		await expect(canvas.getByRole("tab", { name: /Planner/ })).toHaveAttribute(
 			"aria-selected",
 			"true",
+		);
+	},
+};
+
+export const ProposalsBehindTheFilter: Story = {
+	args: {
+		proposals: {
+			count: THREE_PROPOSALS.length,
+			content: (
+				<ProposalList
+					now={PROPOSALS_NOW}
+					onOpenUrl={fn()}
+					proposals={{
+						answer: proposalsAnswer(THREE_PROPOSALS),
+						notices: [],
+						choose: fn(),
+						undo: fn(),
+						retry: async () => {},
+						acknowledgeLostChoices: fn(),
+						dismissNotice: fn(),
+					}}
+				/>
+			),
+		},
+	},
+	render: function Filtered(args) {
+		const [state, setState] = useState(args.state);
+		return (
+			<ForYouView
+				{...args}
+				state={state}
+				onStateChange={(patch) => setState({ ...state, ...patch })}
+			/>
+		);
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const openRow = () =>
+			canvasElement.querySelector("#for-you-first [aria-expanded=true]")?.id;
+		const closed = canvasElement.querySelector<HTMLElement>(
+			"#for-you-first [aria-expanded=false]",
+		);
+		if (!closed) throw new Error("No closed row to open");
+		await userEvent.click(closed);
+		const opened = openRow();
+		await expect(opened).toBe(closed.id);
+
+		await userEvent.click(canvas.getByRole("button", { name: /^Proposals/ }));
+		await expect(
+			canvas.getByRole("article", { name: /A loan bike/ }),
+		).toBeVisible();
+		await userEvent.click(
+			canvas.getByRole("button", { name: /^Waiting on you/ }),
+		);
+		await expect(openRow()).toBe(opened);
+
+		await userEvent.click(canvas.getByRole("button", { name: /^Proposals/ }));
+		focusQuestionCard(CALENDAR_QUESTIONS.workspaceId);
+		await waitFor(() =>
+			expect(
+				document.getElementById(questionCardId(CALENDAR_QUESTIONS.workspaceId)),
+			).toHaveFocus(),
 		);
 	},
 };

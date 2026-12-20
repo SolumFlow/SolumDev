@@ -1,0 +1,1 @@
+export { ProposalDiscussForm } from "./ProposalDiscussForm";

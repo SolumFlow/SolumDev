@@ -231,6 +231,10 @@ msgstr "{0, plural, one {# proje seçildi.} other {# proje seçildi.}}"
 msgid "{0, plural, one {# project} other {# projects}}"
 msgstr "{0, plural, one {# proje} other {# proje}}"
 
+#. placeholder {0}: list.dropped
+msgid "{0, plural, one {# proposal could not be shown} other {# proposals could not be shown}}"
+msgstr "{0, plural, one {# proposal could not be shown} other {# proposals could not be shown}}"
+
 #. placeholder {0}: stack.layers.length
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, one {# pull request} other {# pull request}}"
@@ -2926,6 +2930,9 @@ msgstr "Yöneticiler üyeleri sahip yapamaz"
 msgid "Adopt v1 workspaces under their imported v2 project."
 msgstr "v1 çalışma alanlarını içe aktarılan v2 projelerine bağlayın."
 
+msgid "Advice"
+msgstr "Advice"
+
 msgid "After"
 msgstr "Sonra"
 
@@ -3336,6 +3343,9 @@ msgstr "Zaten başka bir kuruluşa taşındı. Bu projeyi görmek için o kurulu
 msgid "Already brought over to another organization. Switch to it to see this workspace."
 msgstr "Zaten başka bir kuruluşa taşındı. Bu çalışma alanını görmek için o kuruluşa geçin."
 
+msgid "Already decided, so your choice was not used."
+msgstr "Already decided, so your choice was not used."
+
 msgid "Already has {MAX_ADDED} added Devs"
 msgstr "Zaten {MAX_ADDED} eklenmiş Dev var"
 
@@ -3401,6 +3411,9 @@ msgstr "Bir Anthropic API anahtarı."
 
 msgid "An automation can only use a cloud workspace you created"
 msgstr "Bir otomasyon yalnızca sizin oluşturduğunuz bir bulut çalışma alanını kullanabilir"
+
+msgid "An earlier choice for this proposal may already have arrived. Wait until it is confirmed."
+msgstr "An earlier choice for this proposal may already have arrived. Wait until it is confirmed."
 
 msgid "An environment holds your repositories, variables, and region. Start as many workspaces from it as you need."
 msgstr "Bir ortam depolarınızı, değişkenlerinizi ve bölgenizi içerir. Ondan istediğiniz kadar çalışma alanı başlatın."
@@ -5344,11 +5357,20 @@ msgstr "Kontroller atlandı"
 msgid "Checks unavailable"
 msgstr "Kontroller kullanılamıyor"
 
+msgid "Choices that still waited could not be read. They were not sent, so check the proposals below."
+msgstr "Choices that still waited could not be read. They were not sent, so check the proposals below."
+
 msgid "Choose a {pluginLabel} account"
 msgstr "Bir {pluginLabel} hesabı seçin"
 
 msgid "Choose a date"
 msgstr "Bir tarih seçin"
+
+msgid "Choose a date or an event, not both."
+msgstr "Choose a date or an event, not both."
+
+msgid "Choose a date, or write what has to happen first."
+msgstr "Choose a date, or write what has to happen first."
 
 msgid "Choose a device"
 msgstr "Cihaz seçin"
@@ -5379,6 +5401,9 @@ msgstr "Bir bölüm seçin."
 
 msgid "Choose agent"
 msgstr "Ajan seçin"
+
+msgid "Choose an answer or write your own."
+msgstr "Choose an answer or write your own."
 
 msgid "Choose an existing repo folder"
 msgstr "Mevcut bir depo klasörü seçin"
@@ -5993,6 +6018,12 @@ msgstr "=> ve !== gibi dizileri birleştirir."
 
 msgid "Come build it with us."
 msgstr "Gelin birlikte geliştirelim."
+
+msgid "Comes back on {date}"
+msgstr "Comes back on {date}"
+
+msgid "Comes back when: {condition}"
+msgstr "Comes back when: {condition}"
 
 msgid "Comes in his next round"
 msgstr "Sonraki turunda gelir"
@@ -8097,6 +8128,10 @@ msgstr "Üretim yığın izleriyle hata ayıklayın"
 msgid "Decide by hand"
 msgstr "Elle karar ver"
 
+msgctxt "proposals"
+msgid "Decided"
+msgstr "Decided"
+
 msgid "Deciding rule:"
 msgstr "Belirleyici kural:"
 
@@ -8106,8 +8141,22 @@ msgstr "Karar gerekiyor"
 msgid "Decline"
 msgstr "Reddet"
 
+msgctxt "a proposal"
+msgid "Decline"
+msgstr "Decline"
+
+msgid "Decline this proposal?"
+msgstr "Decline this proposal?"
+
 msgid "Declined"
 msgstr "Reddedildi"
+
+msgctxt "a proposal"
+msgid "Declined"
+msgstr "Declined"
+
+msgid "Declined: {reason}"
+msgstr "Declined: {reason}"
 
 msgid "default"
 msgstr "varsayılan"
@@ -8769,6 +8818,9 @@ msgstr "Ağınızdaki geliştirme sunucularını bulun ve bağlanın."
 msgid "Discovery index"
 msgstr "Keşif dizini"
 
+msgid "Discuss"
+msgstr "Discuss"
+
 msgid "Disk"
 msgstr "Disk"
 
@@ -9158,6 +9210,9 @@ msgstr "Her yüzeyin kendi tipografisi vardır. Değişiklikler canlı önizleme
 
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Her çalışma alanı kendi bulut makinesini alır ve dizüstünüz kapalıyken de çalışmaya devam eder. Masaüstünden veya telefonunuzdan kontrol edin."
+
+msgid "Earlier"
+msgstr "Earlier"
 
 msgid "Earlier reports"
 msgstr "Önceki raporlar"
@@ -9662,6 +9717,9 @@ msgstr "Sesi genişlet"
 
 msgid "Expand workspace"
 msgstr "Çalışma alanını genişlet"
+
+msgid "Expected effect"
+msgstr "Expected effect"
 
 msgid "Experimental"
 msgstr "Deneysel"
@@ -10623,6 +10681,9 @@ msgstr "Bir proje için bağlamak üzere içe aktarıcıyı açın."
 
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Hata bildirimleri ve özellik istekleri için en hızlı yol <0>{githubHandle}</0> adresinde bir GitHub issue açmaktır. Topluluğumuz <1>Discord</1> üzerinde; güncellemeleri <2>X ({xHandle})</2> ve <3>LinkedIn</3> üzerinden paylaşıyoruz."
+
+msgid "For example: when the new time sheet is done"
+msgstr "For example: when the new time sheet is done"
 
 msgid "For groups"
 msgstr "Gruplar için"
@@ -11867,6 +11928,9 @@ msgstr "Geliştirilmiş fark görüntüleyici"
 msgid "in {0}"
 msgstr "{0} içinde"
 
+msgid "In a month"
+msgstr "In a month"
+
 msgid "in a terminal on this host."
 msgstr "komutunu çalıştırın."
 
@@ -11884,6 +11948,9 @@ msgstr "dev’de · kabul bekliyor"
 
 msgid "In dev, acceptance open"
 msgstr "Dev'de, kabul açık"
+
+msgid "In discussion"
+msgstr "In discussion"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "Yalnızca birkaç ayda <0>on binlerce mühendis</0> Paradev'i birincil IDE'si olarak kullanmaya başladı; Wix, DoorDash ve Netflix gibi şirketlerde."
@@ -11957,6 +12024,9 @@ msgstr "in this order"
 
 msgid "in this period"
 msgstr "bu dönemde"
+
+msgid "In three months"
+msgstr "In three months"
 
 msgid "In under a year, more than 145,000 developers across 180 countries have run {productName} and created over 1.85 million agent workspaces."
 msgstr "Bir yıldan kısa sürede 180 ülkeden 145.000'den fazla geliştirici {productName}'i çalıştırdı ve 1,85 milyondan fazla ajan çalışma alanı oluşturdu."
@@ -12211,6 +12281,9 @@ msgstr "Paradev'i kuruluşunuza getirmekle ilgileniyor musunuz? Bize ulaşın, t
 msgid "Interface"
 msgstr "Arayüz"
 
+msgid "Internal source"
+msgstr "Internal source"
+
 msgid "Internet Disconnected"
 msgstr "İnternet bağlantısı kesildi"
 
@@ -12399,6 +12472,9 @@ msgstr "Geri getirilemez."
 
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "\"{profileName}\" profilinizdeki çerezleri uygulama içi tarayıcıya kopyalar. Ajanlar böylece oturum açtığınız sitelerde işlem yapabilir."
+
+msgid "It does not come back, not under another title either. Only when there is really new evidence, or when you open it again yourself."
+msgstr "It does not come back, not under another title either. Only when there is really new evidence, or when you open it again yourself."
 
 msgid "It has not finished a first round. The order comes when it has."
 msgstr "It has not finished a first round. The order comes when it has."
@@ -12658,6 +12734,9 @@ msgstr "Klavye kısayolları"
 msgid "Keys 1 to 4 answer"
 msgstr "1-4 tuşları yanıtlar"
 
+msgid "Keys 1 to 4 choose"
+msgstr "Keys 1 to 4 choose"
+
 msgid "Kiet Ho, Satya Patel, and Avi Peltz presenting at YC"
 msgstr "YC'de sunum yapan Kiet Ho, Satya Patel ve Avi Peltz"
 
@@ -12760,6 +12839,9 @@ msgstr "Son tur {0} · sonraki {1}"
 msgid "Last round {last}"
 msgstr "Son tur {last}"
 
+msgid "Last round: {round}"
+msgstr "Last round: {round}"
+
 msgid "Last run"
 msgstr "Son çalıştırma"
 
@@ -12813,6 +12895,10 @@ msgstr "Gecikme"
 
 msgid "Later"
 msgstr "Sonra"
+
+msgctxt "put a proposal aside"
+msgid "Later"
+msgstr "Later"
 
 msgid "Later messages are removed."
 msgstr "Sonraki mesajlar kaldırılacak."
@@ -14647,6 +14733,9 @@ msgstr "Yeni terminal"
 msgid "New Terminal"
 msgstr "Yeni terminal"
 
+msgid "New version"
+msgstr "New version"
+
 msgid "New view"
 msgstr "Yeni görünüm"
 
@@ -15359,6 +15448,9 @@ msgstr "Henüz proje yok."
 msgid "No prompts found."
 msgstr "İstem bulunamadı."
 
+msgid "No proposals this time"
+msgstr "No proposals this time"
+
 msgid "No public agent configs yet. This route is ready for future agent config listings."
 msgstr "Henüz herkese açık ajan yapılandırması yok. Bu bölüm gelecekteki ajan yapılandırma listeleri için hazır."
 
@@ -15685,6 +15777,9 @@ msgstr "Atanmadı · Ayarlar → Bağlantılar bölümünden yapılandırın"
 
 msgid "Not configured"
 msgstr "Yapılandırılmadı"
+
+msgid "Not confirmed yet"
+msgstr "Not confirmed yet"
 
 msgid "Not connected"
 msgstr "Bağlı değil"
@@ -16773,6 +16868,9 @@ msgstr "Çalıştırmanın çalışma alanını aç"
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Oturum açma sayfasını açın ve bu kodu girin. Ardından Codex bu hesabı bu bilgisayarda ve bulut çalışma alanlarında kullanır."
 
+msgid "Open the task"
+msgstr "Open the task"
+
 msgid "open the task in a workspace"
 msgstr "görevi çalışma alanında açma"
 
@@ -16873,6 +16971,15 @@ msgstr "Seçenekler"
 
 msgid "Options for {groupName}"
 msgstr "{groupName} seçenekleri"
+
+msgid "Or as soon as this happens"
+msgstr "Or as soon as this happens"
+
+msgid "Or in your own words"
+msgstr "Or in your own words"
+
+msgid "Or on a date"
+msgstr "Or on a date"
 
 msgid "or paste .env contents in Key input"
 msgstr "veya .env içeriğini Anahtar alanına yapıştırın"
@@ -17004,6 +17111,9 @@ msgstr "Bize ulaşmanın diğer yolları"
 
 msgid "Other…"
 msgstr "Diğer…"
+
+msgid "Others decide on this proposal. You can react in the task."
+msgstr "Others decide on this proposal. You can react in the task."
 
 msgid "Our $11.5M seed round is led by Union Square Ventures, with Y Combinator, Paul Graham, and founders we admire."
 msgstr "11,5 milyon dolarlık tohum turumuza Union Square Ventures liderlik ediyor; Y Combinator, Paul Graham ve hayran olduğumuz kurucular da yer alıyor."
@@ -17424,6 +17534,10 @@ msgstr "Üst dizin"
 
 msgid "Parent directory on {hostName}"
 msgstr "{hostName} üzerindeki üst dizin"
+
+msgctxt "put a proposal aside"
+msgid "Park"
+msgstr "Park"
 
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Bir kısmı kayıt, bir kısmı bahis. İlk iki madde zaten gerçekleşiyor. Gerisi, yanılabileceğimiz kadar somut ifade edildi."
@@ -17847,6 +17961,9 @@ msgstr "{title} planı: {n}. aşama tamamlandı"
 
 msgid "Plan it with the voorman"
 msgstr "Voorman ile planla"
+
+msgid "Plan requested, nothing is built yet"
+msgstr "Plan requested, nothing is built yet"
 
 msgid "Plan restored"
 msgstr "Plan geri yüklendi"
@@ -18426,6 +18543,16 @@ msgstr "Gönderdiğiniz istemler burada görünecek."
 
 msgid "Properties"
 msgstr "Özellikler"
+
+#. placeholder {0}: proposal.title
+msgid "Proposal: {0}"
+msgstr "Proposal: {0}"
+
+msgid "Proposals"
+msgstr "Proposals"
+
+msgid "Proposals are on, but this version of the app has no connection for them yet."
+msgstr "Proposals are on, but this version of the app has no connection for them yet."
 
 msgid "Provide either id or slug"
 msgstr "id veya slug değerlerinden birini sağlayın"
@@ -19046,6 +19173,9 @@ msgstr "Paradev'i denemeye hazır mısınız?"
 
 msgid "Reapply all commits"
 msgstr "Tüm commit'leri yeniden uygular"
+
+msgid "Reason (may stay empty)"
+msgstr "Reason (may stay empty)"
 
 msgid "Reasoning"
 msgstr "Akıl yürütme"
@@ -19763,6 +19893,9 @@ msgstr "Gerekli"
 
 msgid "Required version: {minimumVersion}+"
 msgstr "Gerekli sürüm: {minimumVersion}+"
+
+msgid "Research of this round"
+msgstr "Research of this round"
 
 msgid "Resend invite"
 msgstr "Daveti yeniden gönder"
@@ -22250,6 +22383,13 @@ msgstr "Altı fabrika otonomi düzeyi, aralarındaki eşikler ve 2026'nın bizi 
 msgid "Size"
 msgstr "Boyut"
 
+msgctxt "how much work it is"
+msgid "Size"
+msgstr "Size"
+
+msgid "Size: {size}"
+msgstr "Size: {size}"
+
 msgid "Skeleton"
 msgstr "İskelet"
 
@@ -22478,6 +22618,9 @@ msgstr "Kaynak"
 
 msgid "Source path (not an import)"
 msgstr "Kaynak yolu (içe aktarma değil)"
+
+msgid "Source you have no access to"
+msgstr "Source you have no access to"
 
 msgid "Sources"
 msgstr "Kaynaklar"
@@ -23497,6 +23640,9 @@ msgstr "Kapatma {signal} sinyaliyle sonlandırıldı"
 msgid "Teardown timed out after {seconds}s"
 msgstr "Kapatma {seconds}sn sonra zaman aşımına uğradı"
 
+msgid "Technical choices already made"
+msgstr "Technical choices already made"
+
 msgid "Technical interview"
 msgstr "Teknik mülakat"
 
@@ -23601,6 +23747,9 @@ msgstr "Test voorman'dan istendi {0}."
 msgid "Test current version ({short})"
 msgstr "Güncel sürümü test et ({short})"
 
+msgid "Test data."
+msgstr "Test data."
+
 msgid "test the signup flow on my dev server"
 msgstr "geliştirme sunucumda kayıt akışını test et"
 
@@ -23636,6 +23785,9 @@ msgstr "Bu aracı oturumunda açılacak bir konuşma yok. Başlatıldı ama hiç
 
 msgid "That cursor could not be read. Drop it to start from the first page."
 msgstr "Bu imleç okunamadı. İlk sayfadan başlamak için imleci kaldırın."
+
+msgid "That date has passed. Choose a later one."
+msgstr "That date has passed. Choose a later one."
 
 msgid "that device"
 msgstr "o cihaz"
@@ -24024,6 +24176,9 @@ msgstr "Anahtar doğrudan 1Password'a gider. Oturum yalnızca bir op:// referans
 msgid "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
 msgstr "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
 
+msgid "The last round found nothing that is worth your time."
+msgstr "The last round found nothing that is worth your time."
+
 msgid "The latest updates, improvements, and new features in Paradev. Updated weekly. For detailed release notes, see <0>GitHub Releases<1/></0>"
 msgstr "Paradev'deki en son güncellemeler, iyileştirmeler ve yeni özellikler. Haftalık güncellenir. Ayrıntılı sürüm notları için <0>GitHub Releases<1/></0> sayfasına bakın"
 
@@ -24172,6 +24327,13 @@ msgstr "planın iki oturumu zaten var"
 msgid "The plan is not approved"
 msgstr "The plan is not approved"
 
+msgid "The plan needs your answer to one question first."
+msgstr "The plan needs your answer to one question first."
+
+#. placeholder {0}: question.recommended
+msgid "The plan starts from: <0>{0}</0>. If you want it differently, choose Discuss."
+msgstr "The plan starts from: <0>{0}</0>. If you want it differently, choose Discuss."
+
 msgid "The plan's workspace is in dev, not in main yet."
 msgstr "Planın çalışma alanı dev'de, henüz main'de değil."
 
@@ -24249,6 +24411,15 @@ msgstr "The project says it runs, but no session works on it"
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "Projenin checkout'u olduğu gibi: dosyalar ve dal paylaşılır"
+
+msgid "The proposal changed while you chose, so your choice was not used. Read it again and choose once more."
+msgstr "The proposal changed while you chose, so your choice was not used. Read it again and choose once more."
+
+msgid "The proposals cannot be reached."
+msgstr "The proposals cannot be reached."
+
+msgid "The proposals cannot be reached. You see those of {readAt}. Your choices are kept and sent once the connection is back."
+msgstr "The proposals cannot be reached. You see those of {readAt}. Your choices are kept and sent once the connection is back."
 
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
@@ -24335,6 +24506,9 @@ msgstr "Bu raporu yazan oturum artık çalışmıyor. Yanıtın, bir oturum alan
 
 msgid "The session you chose stopped. Your text stays; choose who gets it."
 msgstr "Seçtiğiniz oturum durdu. Metniniz duruyor; kimin alacağını seçin."
+
+msgid "The setting for proposals cannot be read, so proposals are off."
+msgstr "The setting for proposals cannot be read, so proposals are off."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Oturum açma bağlantısı eksikti. Lütfen yeniden deneyin."
@@ -24461,6 +24635,9 @@ msgstr "haftalık bütçe bitti"
 
 msgid "The weekly use of Claude is not known, so the planner counts with {most} places."
 msgstr "The weekly use of Claude is not known, so the planner counts with {most} places."
+
+msgid "The whole report"
+msgstr "The whole report"
 
 msgid "The work is on branch {name} and not in dev yet."
 msgstr "Çalışma {name} dalında ve henüz dev'de değil."
@@ -24901,6 +25078,12 @@ msgstr "Bu proje hâlâ eski config.json dosyasını kullanıyor. Çalışmaya d
 
 msgid "This project's host is offline"
 msgstr "Bu projenin host'u çevrimdışı"
+
+msgid "This proposal has no open question."
+msgstr "This proposal has no open question."
+
+msgid "This proposal no longer exists."
+msgstr "This proposal no longer exists."
 
 msgid "This pull request has no GitHub access to act through."
 msgstr "Bu pull request üzerinde işlem yapmak için GitHub erişimi yok."
@@ -25676,6 +25859,9 @@ msgstr "Sürüyor"
 msgid "Undo"
 msgstr "Geri al"
 
+msgid "Undo ({left})"
+msgstr "Undo ({left})"
+
 msgid "Undo changes"
 msgstr "Değişiklikleri geri al"
 
@@ -26286,6 +26472,7 @@ msgid "Version"
 msgstr "Sürüm"
 
 #. placeholder {0}: entry.version
+#. placeholder {0}: item.revision
 msgid "Version {0}"
 msgstr "Sürüm {0}"
 
@@ -26832,6 +27019,9 @@ msgstr "Sayfada ne gördünüz?"
 msgid "What do you want to do?"
 msgstr "Ne yapmak istiyorsunuz?"
 
+msgid "What do you want to know or say?"
+msgstr "What do you want to know or say?"
+
 msgid "What early users say"
 msgstr "İlk kullanıcılar ne diyor"
 
@@ -26858,6 +27048,10 @@ msgstr "Çalışma alanı nedir?"
 
 msgid "What is needed"
 msgstr "Ne gerekiyor"
+
+#. placeholder {0}: proposal.revision
+msgid "What is new in version {0}."
+msgstr "What is new in version {0}."
 
 msgid "What is Paradev Enterprise?"
 msgstr "Paradev Enterprise nedir?"
@@ -26950,6 +27144,9 @@ msgstr "What you can do: {todo}"
 msgid "What you get"
 msgstr "Neler elde edersiniz"
 
+msgid "What you see"
+msgstr "What you see"
+
 msgid "What your agent can do"
 msgstr "Ajanınız neler yapabilir"
 
@@ -26964,6 +27161,9 @@ msgstr "Sırada ne var"
 
 msgid "When a trigger fires, the Mac you picked opens a new workspace and the agent starts on your prompt. Event runs include the event, so the agent knows what to look at. Reply to the run to keep going."
 msgstr "Bir tetikleyici çalıştığında seçtiğiniz Mac yeni bir çalışma alanı açar ve ajan isteminize başlar. Olaylardan gelen çalıştırmalar olayı içerir, böylece ajan neye bakacağını bilir. Devam etmek için çalıştırmaya yanıt verin."
+
+msgid "When do you want to see this again?"
+msgstr "When do you want to see this again?"
 
 msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
 msgstr "Kapalıyken başka hiçbir şey bu cihazdaki dosya ve araçlara erişemez. Buradan uzak sandbox'lara yine de bağlanabilirsiniz. <0>Daha fazla bilgi<1/></0>"
@@ -27040,6 +27240,9 @@ msgstr "Tüm görev"
 msgid "Why"
 msgstr "Neden"
 
+msgid "Why now"
+msgstr "Why now"
+
 msgid "Why other phases wait"
 msgstr "Diğer aşamalar neden bekliyor"
 
@@ -27112,6 +27315,9 @@ msgstr "Biletlerden çalışma"
 
 msgid "Work on this phase exists already, but no session is on it"
 msgstr "Work on this phase exists already, but no session is on it"
+
+msgid "Work out a plan"
+msgstr "Work out a plan"
 
 msgid "Work the action items from a call"
 msgstr "Bir görüşmenin aksiyon maddelerini yürütün"
@@ -27335,6 +27541,9 @@ msgstr "Herkesin sorduğu bölüm için belge yaz…"
 msgid "Write once. Runs in every agent."
 msgstr "Bir kez yazın. Her ajanda çalışır."
 
+msgid "Write your message first."
+msgstr "Write your message first."
+
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "Yazılıyor"
@@ -27472,6 +27681,9 @@ msgstr "Başka üyeleri olan bir kuruluşun tek sahibisiniz. Önce sahipliği de
 msgid "You are unranked until {0} days carry usage. Scoring starts once the board can see a full picture."
 msgstr "{0} gün kullanım birikene kadar sıralama dışısın. Tablo bütün resmi gördüğünde puanlama başlar."
 
+msgid "You are up to date with the proposals"
+msgstr "You are up to date with the proposals"
+
 msgid "You are viewing version {version}, read-only"
 msgstr "Sürüm {version} görüntüleniyor, salt okunur"
 
@@ -27526,6 +27738,9 @@ msgstr "Erişimi siz kontrol edersiniz"
 msgid "You decide on cookies and ad measurement; anonymous usage statistics without cookies continue either way."
 msgstr "Çerezlere ve reklam ölçümüne siz karar verirsiniz; çerez kullanmayan anonim kullanım istatistikleri her durumda devam eder."
 
+msgid "You decide on this proposal in the task itself."
+msgstr "You decide on this proposal in the task itself."
+
 msgid "You declined the {plugin} authorization request."
 msgstr "{plugin} yetkilendirme isteğini reddettiniz."
 
@@ -27544,6 +27759,9 @@ msgstr "Bu üyeyi kaldırma izniniz yok"
 msgid "You don't own or administer an organization yet. Create one, then open this link again."
 msgstr "Henüz sahibi veya yöneticisi olduğunuz bir kuruluş yok. Bir tane oluşturun, ardından bu bağlantıyı yeniden açın."
 
+msgid "You have no access to the proposals of this team."
+msgstr "You have no access to the proposals of this team."
+
 msgid "You have not trusted this version of the project's planning script."
 msgstr "You have not trusted this version of the project's planning script."
 
@@ -27552,6 +27770,9 @@ msgstr "Kaydedilmemiş ortam değişkenleriniz var. Kapatmak istediğinizden emi
 
 msgid "You install and connect once per account."
 msgstr "Kurulumu ve bağlantıyı hesap başına bir kez yaparsınız."
+
+msgid "You may read this proposal but not decide on it. Your choice was not used."
+msgstr "You may read this proposal but not decide on it. Your choice was not used."
 
 msgid "You need to be part of an organization to connect accounts."
 msgstr "Hesap bağlamak için bir organizasyona üye olmanız gerekir."
@@ -27671,6 +27892,9 @@ msgstr "Yanıtınız"
 msgid "Your answer was not sent: {sendError} It is still here; send it again."
 msgstr "Yanıtınız gönderilmedi: {sendError} Hâlâ burada; yeniden gönderin."
 
+msgid "Your answer: {answer}"
+msgstr "Your answer: {answer}"
+
 msgid "Your answers"
 msgstr "Yanıtlarınız"
 
@@ -27685,6 +27909,15 @@ msgstr "Kaydetmezseniz değişiklikleriniz kaybolur."
 
 msgid "Your chat history stays. Only the agent restarts."
 msgstr "Sohbet geçmişiniz korunur. Yalnızca ajan yeniden başlar."
+
+msgid "Your choice may already have arrived. It is checked once the connection is back."
+msgstr "Your choice may already have arrived. It is checked once the connection is back."
+
+msgid "Your choice was already sent, so it cannot be undone here."
+msgstr "Your choice was already sent, so it cannot be undone here."
+
+msgid "Your choices stay on this computer."
+msgstr "Your choices stay on this computer."
 
 msgid "Your cloud usage"
 msgstr "Bulut kullanımınız"
@@ -27716,6 +27949,9 @@ msgstr "GitHub bağlantın oturum açtığın hesaptan gelir, bu yüzden doğrul
 
 msgid "Your last payment failed."
 msgstr "Son ödemeniz başarısız oldu."
+
+msgid "Your message"
+msgstr "Your message"
 
 msgid "Your name"
 msgstr "Adınız"

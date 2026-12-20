@@ -170,6 +170,8 @@ export interface OverviewPaneState {
 	planGroup?: PlanGrouping;
 	sessionSort?: { column: SessionSortColumn; direction: SortDirection };
 	sessionGroup?: SessionGrouping;
+	/** The proposals show in the place of what waits on the user. */
+	waitingFilter?: "proposals";
 	/** The strip of what just happened is folded open. */
 	feedOpen?: boolean;
 }

@@ -27,8 +27,8 @@ interface ForYouCardProps {
 	lead?: ForYouCardLead;
 	/** Right side of the header, such as a toggle. */
 	aside?: ReactNode;
-	/** Orange edge and header: something waits on the user. */
-	tone?: "you";
+	/** Orange edge and header: something waits on the user. Blue: a proposal to decide on. */
+	tone?: "you" | "info";
 	id?: string;
 	className?: string;
 	children: ReactNode;
@@ -57,9 +57,11 @@ export function ForYouCard({
 				<header
 					className={cn(
 						"flex min-h-10 items-center gap-2 rounded-t-xl border-b border-border px-4 text-[11.5px] font-semibold uppercase tracking-[0.06em]",
-						tone === "you"
-							? "bg-orange-500/[0.08] text-orange-700 dark:text-orange-400"
-							: "text-muted-foreground",
+						tone === "you" &&
+							"bg-orange-500/[0.08] text-orange-700 dark:text-orange-400",
+						tone === "info" &&
+							"bg-sky-500/[0.08] text-sky-700 dark:text-sky-400",
+						!tone && "text-muted-foreground",
 					)}
 				>
 					{lead && (

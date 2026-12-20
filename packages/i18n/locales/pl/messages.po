@@ -231,6 +231,10 @@ msgstr "{0, plural, one {Wybrano # projekt.} few {Wybrano # projekty.} many {Wyb
 msgid "{0, plural, one {# project} other {# projects}}"
 msgstr "{0, plural, one {# projekt} few {# projekty} many {# projektów} other {# projektu}}"
 
+#. placeholder {0}: list.dropped
+msgid "{0, plural, one {# proposal could not be shown} other {# proposals could not be shown}}"
+msgstr "{0, plural, one {# proposal could not be shown} other {# proposals could not be shown}}"
+
 #. placeholder {0}: stack.layers.length
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, one {# pull request} few {# pull requesty} many {# pull requestów} other {# pull requesta}}"
@@ -2926,6 +2930,9 @@ msgstr "Administratorzy nie mogą awansować członków na właścicieli"
 msgid "Adopt v1 workspaces under their imported v2 project."
 msgstr "Przypisz obszary robocze v1 do odpowiednich zaimportowanych projektów v2."
 
+msgid "Advice"
+msgstr "Advice"
+
 msgid "After"
 msgstr "Po"
 
@@ -3336,6 +3343,9 @@ msgstr "Już przeniesiono do innej organizacji. Przełącz się na nią, aby zob
 msgid "Already brought over to another organization. Switch to it to see this workspace."
 msgstr "Już przeniesiono do innej organizacji. Przełącz się na nią, aby zobaczyć ten obszar roboczy."
 
+msgid "Already decided, so your choice was not used."
+msgstr "Already decided, so your choice was not used."
+
 msgid "Already has {MAX_ADDED} added Devs"
 msgstr "Ma już {MAX_ADDED} dodanych Devów"
 
@@ -3401,6 +3411,9 @@ msgstr "Klucz API Anthropic."
 
 msgid "An automation can only use a cloud workspace you created"
 msgstr "Automatyzacja może używać tylko obszaru roboczego w chmurze, który utworzyłeś"
+
+msgid "An earlier choice for this proposal may already have arrived. Wait until it is confirmed."
+msgstr "An earlier choice for this proposal may already have arrived. Wait until it is confirmed."
 
 msgid "An environment holds your repositories, variables, and region. Start as many workspaces from it as you need."
 msgstr "Środowisko zawiera repozytoria, zmienne i region. Uruchom z niego tyle obszarów roboczych, ile potrzebujesz."
@@ -5344,11 +5357,20 @@ msgstr "Kontrole pominięte"
 msgid "Checks unavailable"
 msgstr "Kontrole niedostępne"
 
+msgid "Choices that still waited could not be read. They were not sent, so check the proposals below."
+msgstr "Choices that still waited could not be read. They were not sent, so check the proposals below."
+
 msgid "Choose a {pluginLabel} account"
 msgstr "Wybierz konto {pluginLabel}"
 
 msgid "Choose a date"
 msgstr "Wybierz datę"
+
+msgid "Choose a date or an event, not both."
+msgstr "Choose a date or an event, not both."
+
+msgid "Choose a date, or write what has to happen first."
+msgstr "Choose a date, or write what has to happen first."
 
 msgid "Choose a device"
 msgstr "Wybierz urządzenie"
@@ -5379,6 +5401,9 @@ msgstr "Wybierz sekcję."
 
 msgid "Choose agent"
 msgstr "Wybierz agenta"
+
+msgid "Choose an answer or write your own."
+msgstr "Choose an answer or write your own."
 
 msgid "Choose an existing repo folder"
 msgstr "Wybierz folder istniejącego repozytorium"
@@ -5993,6 +6018,12 @@ msgstr "Łącz sekwencje takie jak => i !==."
 
 msgid "Come build it with us."
 msgstr "Dołącz do nas."
+
+msgid "Comes back on {date}"
+msgstr "Comes back on {date}"
+
+msgid "Comes back when: {condition}"
+msgstr "Comes back when: {condition}"
 
 msgid "Comes in his next round"
 msgstr "Będzie w następnej rundzie"
@@ -8097,6 +8128,10 @@ msgstr "Debuguj ze śladami stosu z produkcji"
 msgid "Decide by hand"
 msgstr "Zdecyduj ręcznie"
 
+msgctxt "proposals"
+msgid "Decided"
+msgstr "Decided"
+
 msgid "Deciding rule:"
 msgstr "Reguła decydująca:"
 
@@ -8106,8 +8141,22 @@ msgstr "Decyzja dla Ciebie"
 msgid "Decline"
 msgstr "Odrzuć"
 
+msgctxt "a proposal"
+msgid "Decline"
+msgstr "Decline"
+
+msgid "Decline this proposal?"
+msgstr "Decline this proposal?"
+
 msgid "Declined"
 msgstr "Odrzucono"
+
+msgctxt "a proposal"
+msgid "Declined"
+msgstr "Declined"
+
+msgid "Declined: {reason}"
+msgstr "Declined: {reason}"
 
 msgid "default"
 msgstr "domyślna"
@@ -8769,6 +8818,9 @@ msgstr "Wykrywanie serwerów deweloperskich w sieci i łączenie się z nimi."
 msgid "Discovery index"
 msgstr "Indeks wykrywania"
 
+msgid "Discuss"
+msgstr "Discuss"
+
 msgid "Disk"
 msgstr "Dysk"
 
@@ -9158,6 +9210,9 @@ msgstr "Każda powierzchnia ma własną typografię. Zmiany widać od razu w pod
 
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Każdy obszar roboczy dostaje własną maszynę w chmurze i działa dalej, gdy laptop jest zamknięty. Sprawdzaj postępy na komputerze lub telefonie."
+
+msgid "Earlier"
+msgstr "Earlier"
 
 msgid "Earlier reports"
 msgstr "Wcześniejsze raporty"
@@ -9662,6 +9717,9 @@ msgstr "Rozwiń głos"
 
 msgid "Expand workspace"
 msgstr "Rozwiń obszar roboczy"
+
+msgid "Expected effect"
+msgstr "Expected effect"
 
 msgid "Experimental"
 msgstr "Eksperymentalne"
@@ -10623,6 +10681,9 @@ msgstr "W przypadku projektu otwórz importer, aby go połączyć."
 
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "W przypadku zgłoszeń błędów i propozycji funkcji najszybszą drogą jest issue na GitHub pod adresem <0>{githubHandle}</0>. Nasza społeczność mieszka na <1>Discordzie</1>, a aktualności publikujemy na <2>X ({xHandle})</2> i <3>LinkedIn</3>."
+
+msgid "For example: when the new time sheet is done"
+msgstr "For example: when the new time sheet is done"
 
 msgid "For groups"
 msgstr "Dla grup"
@@ -11867,6 +11928,9 @@ msgstr "Ulepszona przeglądarka różnic"
 msgid "in {0}"
 msgstr "w {0}"
 
+msgid "In a month"
+msgstr "In a month"
+
 msgid "in a terminal on this host."
 msgstr "w terminalu na tym hoście."
 
@@ -11884,6 +11948,9 @@ msgstr "W dev · akceptacja otwarta"
 
 msgid "In dev, acceptance open"
 msgstr "W dev, akceptacja otwarta"
+
+msgid "In discussion"
+msgstr "In discussion"
 
 msgid "In just a few months, <0>tens of thousands of engineers</0> run Paradev as their primary IDE, at companies like Wix, DoorDash, and Netflix."
 msgstr "W zaledwie kilka miesięcy <0>dziesiątki tysięcy inżynierów</0> zaczęło używać Paradev jako głównego IDE, w firmach takich jak Wix, DoorDash czy Netflix."
@@ -11957,6 +12024,9 @@ msgstr "in this order"
 
 msgid "in this period"
 msgstr "w tym okresie"
+
+msgid "In three months"
+msgstr "In three months"
 
 msgid "In under a year, more than 145,000 developers across 180 countries have run {productName} and created over 1.85 million agent workspaces."
 msgstr "W niecały rok ponad 145 000 programistów ze 180 krajów uruchomiło {productName} i utworzyło ponad 1,85 mln obszarów roboczych agentów."
@@ -12211,6 +12281,9 @@ msgstr "Chcesz wdrożyć Paradev w swojej organizacji? Odezwij się, a wspólnie
 msgid "Interface"
 msgstr "Interfejs"
 
+msgid "Internal source"
+msgstr "Internal source"
+
 msgid "Internet Disconnected"
 msgstr "Brak połączenia z internetem"
 
@@ -12399,6 +12472,9 @@ msgstr "Nie będzie można go przywrócić."
 
 msgid "It copies the cookies from your \"{profileName}\" profile into the in-app browser. Agents can then act on the sites you are signed in to."
 msgstr "Kopiuje pliki cookie z Twojego profilu „{profileName}” do przeglądarki w aplikacji. Agenci mogą wtedy działać na stronach, na których jesteś zalogowany."
+
+msgid "It does not come back, not under another title either. Only when there is really new evidence, or when you open it again yourself."
+msgstr "It does not come back, not under another title either. Only when there is really new evidence, or when you open it again yourself."
 
 msgid "It has not finished a first round. The order comes when it has."
 msgstr "It has not finished a first round. The order comes when it has."
@@ -12658,6 +12734,9 @@ msgstr "Skróty klawiszowe"
 msgid "Keys 1 to 4 answer"
 msgstr "Klawisze 1–4 odpowiadają"
 
+msgid "Keys 1 to 4 choose"
+msgstr "Keys 1 to 4 choose"
+
 msgid "Kiet Ho, Satya Patel, and Avi Peltz presenting at YC"
 msgstr "Kiet Ho, Satya Patel i Avi Peltz podczas prezentacji w YC"
 
@@ -12760,6 +12839,9 @@ msgstr "Ostatnia runda {0} · następna {1}"
 msgid "Last round {last}"
 msgstr "Ostatnia runda {last}"
 
+msgid "Last round: {round}"
+msgstr "Last round: {round}"
+
 msgid "Last run"
 msgstr "Ostatnie uruchomienie"
 
@@ -12813,6 +12895,10 @@ msgstr "Opóźnienie"
 
 msgid "Later"
 msgstr "Później"
+
+msgctxt "put a proposal aside"
+msgid "Later"
+msgstr "Later"
 
 msgid "Later messages are removed."
 msgstr "Późniejsze wiadomości zostaną usunięte."
@@ -14647,6 +14733,9 @@ msgstr "Nowy terminal"
 msgid "New Terminal"
 msgstr "Nowy terminal"
 
+msgid "New version"
+msgstr "New version"
+
 msgid "New view"
 msgstr "Nowy widok"
 
@@ -15359,6 +15448,9 @@ msgstr "Brak projektów."
 msgid "No prompts found."
 msgstr "Nie znaleziono promptów."
 
+msgid "No proposals this time"
+msgstr "No proposals this time"
+
 msgid "No public agent configs yet. This route is ready for future agent config listings."
 msgstr "Brak publicznych konfiguracji agentów. Ta ścieżka jest gotowa na przyszłe wpisy."
 
@@ -15685,6 +15777,9 @@ msgstr "Nieprzypisane · skonfiguruj w Ustawienia → Linki"
 
 msgid "Not configured"
 msgstr "Nieskonfigurowane"
+
+msgid "Not confirmed yet"
+msgstr "Not confirmed yet"
 
 msgid "Not connected"
 msgstr "Niepołączone"
@@ -16773,6 +16868,9 @@ msgstr "Otwórz obszar roboczy uruchomienia"
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Otwórz stronę logowania i wpisz ten kod. Codex będzie wtedy używać tego konta na tym komputerze i w obszarach roboczych w chmurze."
 
+msgid "Open the task"
+msgstr "Open the task"
+
 msgid "open the task in a workspace"
 msgstr "otworzyć zadania w obszarze roboczym"
 
@@ -16873,6 +16971,15 @@ msgstr "Opcje"
 
 msgid "Options for {groupName}"
 msgstr "Opcje dla {groupName}"
+
+msgid "Or as soon as this happens"
+msgstr "Or as soon as this happens"
+
+msgid "Or in your own words"
+msgstr "Or in your own words"
+
+msgid "Or on a date"
+msgstr "Or on a date"
 
 msgid "or paste .env contents in Key input"
 msgstr "lub wklej zawartość pliku .env w polu Klucz"
@@ -17004,6 +17111,9 @@ msgstr "Inne sposoby kontaktu"
 
 msgid "Other…"
 msgstr "Inne…"
+
+msgid "Others decide on this proposal. You can react in the task."
+msgstr "Others decide on this proposal. You can react in the task."
 
 msgid "Our $11.5M seed round is led by Union Square Ventures, with Y Combinator, Paul Graham, and founders we admire."
 msgstr "Naszą rundę seed o wartości 11,5 mln $ prowadzi Union Square Ventures, razem z Y Combinator, Paulem Grahamem i założycielami, których podziwiamy."
@@ -17424,6 +17534,10 @@ msgstr "Katalog nadrzędny"
 
 msgid "Parent directory on {hostName}"
 msgstr "Katalog nadrzędny na {hostName}"
+
+msgctxt "put a proposal aside"
+msgid "Park"
+msgstr "Park"
 
 msgid "Part record, part bet. The first two entries are already happening. The rest is stated concretely enough to be wrong about."
 msgstr "Po części zapis, po części zakład. Dwa pierwsze punkty już się dzieją. Reszta jest opisana na tyle konkretnie, że da się w niej pomylić."
@@ -17847,6 +17961,9 @@ msgstr "Plan {title}: faza {n} ukończona"
 
 msgid "Plan it with the voorman"
 msgstr "Zaplanuj z voormanem"
+
+msgid "Plan requested, nothing is built yet"
+msgstr "Plan requested, nothing is built yet"
 
 msgid "Plan restored"
 msgstr "Plan przywrócony"
@@ -18426,6 +18543,16 @@ msgstr "Przesłane prompty pojawią się tutaj."
 
 msgid "Properties"
 msgstr "Właściwości"
+
+#. placeholder {0}: proposal.title
+msgid "Proposal: {0}"
+msgstr "Proposal: {0}"
+
+msgid "Proposals"
+msgstr "Proposals"
+
+msgid "Proposals are on, but this version of the app has no connection for them yet."
+msgstr "Proposals are on, but this version of the app has no connection for them yet."
 
 msgid "Provide either id or slug"
 msgstr "Podaj id albo slug"
@@ -19046,6 +19173,9 @@ msgstr "Gotowy, aby wypróbować Paradev?"
 
 msgid "Reapply all commits"
 msgstr "Nałóż ponownie wszystkie commity"
+
+msgid "Reason (may stay empty)"
+msgstr "Reason (may stay empty)"
 
 msgid "Reasoning"
 msgstr "Rozumowanie"
@@ -19763,6 +19893,9 @@ msgstr "Wymagane"
 
 msgid "Required version: {minimumVersion}+"
 msgstr "Wymagana wersja: {minimumVersion}+"
+
+msgid "Research of this round"
+msgstr "Research of this round"
 
 msgid "Resend invite"
 msgstr "Wyślij zaproszenie ponownie"
@@ -22250,6 +22383,13 @@ msgstr "Sześć poziomów autonomii fabryki, bramki między nimi i nasza prognoz
 msgid "Size"
 msgstr "Wielkość"
 
+msgctxt "how much work it is"
+msgid "Size"
+msgstr "Size"
+
+msgid "Size: {size}"
+msgstr "Size: {size}"
+
 msgid "Skeleton"
 msgstr "Skeleton"
 
@@ -22478,6 +22618,9 @@ msgstr "Źródło"
 
 msgid "Source path (not an import)"
 msgstr "Ścieżka źródłowa (nie import)"
+
+msgid "Source you have no access to"
+msgstr "Source you have no access to"
 
 msgid "Sources"
 msgstr "Źródła"
@@ -23497,6 +23640,9 @@ msgstr "Sprzątanie przerwane sygnałem {signal}"
 msgid "Teardown timed out after {seconds}s"
 msgstr "Sprzątanie przekroczyło limit {seconds} s"
 
+msgid "Technical choices already made"
+msgstr "Technical choices already made"
+
 msgid "Technical interview"
 msgstr "Rozmowa techniczna"
 
@@ -23601,6 +23747,9 @@ msgstr "Poproszono voormana o test {0}."
 msgid "Test current version ({short})"
 msgstr "Przetestuj bieżącą wersję ({short})"
 
+msgid "Test data."
+msgstr "Test data."
+
 msgid "test the signup flow on my dev server"
 msgstr "przetestuj proces rejestracji na moim serwerze deweloperskim"
 
@@ -23636,6 +23785,9 @@ msgstr "Ta sesja agenta nie ma jeszcze rozmowy do otwarcia. Została uruchomiona
 
 msgid "That cursor could not be read. Drop it to start from the first page."
 msgstr "Nie można odczytać tego kursora. Pomiń go, aby zacząć od pierwszej strony."
+
+msgid "That date has passed. Choose a later one."
+msgstr "That date has passed. Choose a later one."
 
 msgid "that device"
 msgstr "tym urządzeniu"
@@ -24024,6 +24176,9 @@ msgstr "Klucz trafia prosto do 1Password. Sesja dostaje tylko odnośnik op://."
 msgid "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
 msgstr "The last read failed: {problem}. Until the data is fresh, no row offers a start. What runs already goes on."
 
+msgid "The last round found nothing that is worth your time."
+msgstr "The last round found nothing that is worth your time."
+
 msgid "The latest updates, improvements, and new features in Paradev. Updated weekly. For detailed release notes, see <0>GitHub Releases<1/></0>"
 msgstr "Najnowsze aktualizacje, usprawnienia i nowe funkcje w Paradev. Aktualizowane co tydzień. Szczegółowe notatki wydań znajdziesz w <0>GitHub Releases<1/></0>"
 
@@ -24172,6 +24327,13 @@ msgstr "plan ma już swoje dwie sesje"
 msgid "The plan is not approved"
 msgstr "The plan is not approved"
 
+msgid "The plan needs your answer to one question first."
+msgstr "The plan needs your answer to one question first."
+
+#. placeholder {0}: question.recommended
+msgid "The plan starts from: <0>{0}</0>. If you want it differently, choose Discuss."
+msgstr "The plan starts from: <0>{0}</0>. If you want it differently, choose Discuss."
+
 msgid "The plan's workspace is in dev, not in main yet."
 msgstr "Obszar roboczy planu jest w dev, jeszcze nie w main."
 
@@ -24249,6 +24411,15 @@ msgstr "The project says it runs, but no session works on it"
 
 msgid "The project's checkout as it is: files and branch are shared"
 msgstr "Checkout projektu bez zmian: pliki i gałąź są współdzielone"
+
+msgid "The proposal changed while you chose, so your choice was not used. Read it again and choose once more."
+msgstr "The proposal changed while you chose, so your choice was not used. Read it again and choose once more."
+
+msgid "The proposals cannot be reached."
+msgstr "The proposals cannot be reached."
+
+msgid "The proposals cannot be reached. You see those of {readAt}. Your choices are kept and sent once the connection is back."
+msgstr "The proposals cannot be reached. You see those of {readAt}. Your choices are kept and sent once the connection is back."
 
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
@@ -24335,6 +24506,9 @@ msgstr "Sesja, która napisała ten raport, już nie działa. Twoja odpowiedź z
 
 msgid "The session you chose stopped. Your text stays; choose who gets it."
 msgstr "Wybrana sesja się zatrzymała. Tekst zostaje; wybierz odbiorcę."
+
+msgid "The setting for proposals cannot be read, so proposals are off."
+msgstr "The setting for proposals cannot be read, so proposals are off."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Link logowania był niepełny. Spróbuj ponownie."
@@ -24461,6 +24635,9 @@ msgstr "tygodniowy budżet się wyczerpał"
 
 msgid "The weekly use of Claude is not known, so the planner counts with {most} places."
 msgstr "The weekly use of Claude is not known, so the planner counts with {most} places."
+
+msgid "The whole report"
+msgstr "The whole report"
 
 msgid "The work is on branch {name} and not in dev yet."
 msgstr "Praca jest na gałęzi {name} i jeszcze nie w dev."
@@ -24901,6 +25078,12 @@ msgstr "Ten projekt nadal używa starszego config.json. Nadal działa; przekonwe
 
 msgid "This project's host is offline"
 msgstr "Host tego projektu jest offline"
+
+msgid "This proposal has no open question."
+msgstr "This proposal has no open question."
+
+msgid "This proposal no longer exists."
+msgstr "This proposal no longer exists."
 
 msgid "This pull request has no GitHub access to act through."
 msgstr "Brak dostępu do GitHuba, przez który można wykonać działania na tym pull requeście."
@@ -25676,6 +25859,9 @@ msgstr "W toku"
 msgid "Undo"
 msgstr "Cofnij"
 
+msgid "Undo ({left})"
+msgstr "Undo ({left})"
+
 msgid "Undo changes"
 msgstr "Cofnij zmiany"
 
@@ -26286,6 +26472,7 @@ msgid "Version"
 msgstr "Wersja"
 
 #. placeholder {0}: entry.version
+#. placeholder {0}: item.revision
 msgid "Version {0}"
 msgstr "Wersja {0}"
 
@@ -26832,6 +27019,9 @@ msgstr "Co zobaczyłeś na tej stronie?"
 msgid "What do you want to do?"
 msgstr "Co chcesz zrobić?"
 
+msgid "What do you want to know or say?"
+msgstr "What do you want to know or say?"
+
 msgid "What early users say"
 msgstr "Co mówią pierwsi użytkownicy"
 
@@ -26858,6 +27048,10 @@ msgstr "Czym jest obszar roboczy?"
 
 msgid "What is needed"
 msgstr "Co jest potrzebne"
+
+#. placeholder {0}: proposal.revision
+msgid "What is new in version {0}."
+msgstr "What is new in version {0}."
 
 msgid "What is Paradev Enterprise?"
 msgstr "Czym jest Paradev Enterprise?"
@@ -26950,6 +27144,9 @@ msgstr "What you can do: {todo}"
 msgid "What you get"
 msgstr "Co dostajesz"
 
+msgid "What you see"
+msgstr "What you see"
+
 msgid "What your agent can do"
 msgstr "Co może Twój agent"
 
@@ -26964,6 +27161,9 @@ msgstr "Co dalej"
 
 msgid "When a trigger fires, the Mac you picked opens a new workspace and the agent starts on your prompt. Event runs include the event, so the agent knows what to look at. Reply to the run to keep going."
 msgstr "Gdy wyzwalacz zadziała, wybrany Mac otwiera nowy obszar roboczy, a agent zaczyna pracę nad Twoim promptem. Uruchomienia ze zdarzeń zawierają to zdarzenie, więc agent wie, na co spojrzeć. Odpowiedz w uruchomieniu, aby kontynuować."
+
+msgid "When do you want to see this again?"
+msgstr "When do you want to see this again?"
 
 msgid "When off, nothing else can reach the files and tools on this device. You can still connect out to remote sandboxes from here. <0>Learn more<1/></0>"
 msgstr "Gdy wyłączone, nic innego nie ma dostępu do plików i narzędzi na tym urządzeniu. Nadal możesz łączyć się stąd ze zdalnymi sandboxami. <0>Dowiedz się więcej<1/></0>"
@@ -27040,6 +27240,9 @@ msgstr "Całe zadanie"
 msgid "Why"
 msgstr "Dlaczego"
 
+msgid "Why now"
+msgstr "Why now"
+
 msgid "Why other phases wait"
 msgstr "Dlaczego inne fazy czekają"
 
@@ -27112,6 +27315,9 @@ msgstr "Praca z ticketów"
 
 msgid "Work on this phase exists already, but no session is on it"
 msgstr "Work on this phase exists already, but no session is on it"
+
+msgid "Work out a plan"
+msgstr "Work out a plan"
 
 msgid "Work the action items from a call"
 msgstr "Realizuj zadania z rozmowy"
@@ -27335,6 +27541,9 @@ msgstr "Napisz dokumentację części, o którą wszyscy pytają…"
 msgid "Write once. Runs in every agent."
 msgstr "Napisz raz. Działa w każdym agencie."
 
+msgid "Write your message first."
+msgstr "Write your message first."
+
 msgctxt "shell intent"
 msgid "Writing"
 msgstr "Zapis"
@@ -27472,6 +27681,9 @@ msgstr "Jesteś jedynym właścicielem organizacji, która ma innych członków.
 msgid "You are unranked until {0} days carry usage. Scoring starts once the board can see a full picture."
 msgstr "Nie masz rangi, dopóki nie uzbiera się dni z aktywnością: {0}. Punktacja rusza, gdy widać pełny obraz."
 
+msgid "You are up to date with the proposals"
+msgstr "You are up to date with the proposals"
+
 msgid "You are viewing version {version}, read-only"
 msgstr "Przeglądasz wersję {version}, tylko do odczytu"
 
@@ -27526,6 +27738,9 @@ msgstr "Ty kontrolujesz dostęp"
 msgid "You decide on cookies and ad measurement; anonymous usage statistics without cookies continue either way."
 msgstr "Ty decydujesz o plikach cookie i pomiarze reklam; anonimowe statystyki użycia bez plików cookie działają niezależnie od wyboru."
 
+msgid "You decide on this proposal in the task itself."
+msgstr "You decide on this proposal in the task itself."
+
 msgid "You declined the {plugin} authorization request."
 msgstr "Odrzucono żądanie autoryzacji {plugin}."
 
@@ -27544,6 +27759,9 @@ msgstr "Nie masz uprawnień, aby usunąć tego członka"
 msgid "You don't own or administer an organization yet. Create one, then open this link again."
 msgstr "Nie jesteś jeszcze właścicielem ani administratorem żadnej organizacji. Utwórz ją, a potem ponownie otwórz ten link."
 
+msgid "You have no access to the proposals of this team."
+msgstr "You have no access to the proposals of this team."
+
 msgid "You have not trusted this version of the project's planning script."
 msgstr "You have not trusted this version of the project's planning script."
 
@@ -27552,6 +27770,9 @@ msgstr "Masz niezapisane zmienne środowiskowe. Czy na pewno chcesz zamknąć?"
 
 msgid "You install and connect once per account."
 msgstr "Instalujesz i łączysz raz na konto."
+
+msgid "You may read this proposal but not decide on it. Your choice was not used."
+msgstr "You may read this proposal but not decide on it. Your choice was not used."
 
 msgid "You need to be part of an organization to connect accounts."
 msgstr "Aby łączyć konta, musisz należeć do organizacji."
@@ -27671,6 +27892,9 @@ msgstr "Twoja odpowiedź"
 msgid "Your answer was not sent: {sendError} It is still here; send it again."
 msgstr "Twoja odpowiedź nie została wysłana: {sendError} Nadal tu jest; wyślij ją ponownie."
 
+msgid "Your answer: {answer}"
+msgstr "Your answer: {answer}"
+
 msgid "Your answers"
 msgstr "Twoje odpowiedzi"
 
@@ -27685,6 +27909,15 @@ msgstr "Twoje zmiany zostaną utracone, jeśli ich nie zapiszesz."
 
 msgid "Your chat history stays. Only the agent restarts."
 msgstr "Historia czatu zostaje. Uruchamiany jest ponownie tylko agent."
+
+msgid "Your choice may already have arrived. It is checked once the connection is back."
+msgstr "Your choice may already have arrived. It is checked once the connection is back."
+
+msgid "Your choice was already sent, so it cannot be undone here."
+msgstr "Your choice was already sent, so it cannot be undone here."
+
+msgid "Your choices stay on this computer."
+msgstr "Your choices stay on this computer."
 
 msgid "Your cloud usage"
 msgstr "Twoje użycie chmury"
@@ -27716,6 +27949,9 @@ msgstr "Twój link do GitHuba pochodzi z konta, przez które się zalogowałeś,
 
 msgid "Your last payment failed."
 msgstr "Ostatnia płatność się nie powiodła."
+
+msgid "Your message"
+msgstr "Your message"
 
 msgid "Your name"
 msgstr "Twoje imię"
