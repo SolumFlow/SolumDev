@@ -51,11 +51,14 @@ export async function readAccountFile<S extends z.ZodType>(
 	}
 }
 
+/** A file over the limit could not be read back, so the old one stays instead. */
 async function writePrivate(path: string, value: unknown): Promise<void> {
+	const content = `${JSON.stringify(value, null, "\t")}\n`;
+	if (Buffer.byteLength(content) > MAX_FILE_BYTES) {
+		throw new Error(`${basename(path)} would become too large`);
+	}
 	const temporary = `${path}.${randomUUID()}.tmp`;
-	await writeFile(temporary, `${JSON.stringify(value, null, "\t")}\n`, {
-		mode: 0o600,
-	});
+	await writeFile(temporary, content, { mode: 0o600 });
 	await rename(temporary, path);
 }
 
@@ -74,13 +77,15 @@ function oneAtATime<T>(path: string, run: () => Promise<T>): Promise<T> {
 
 /**
  * Read, change and write one file, with one writer at a time here and across
- * processes. A file that cannot be read is kept under a name with the time.
+ * processes. A file that cannot be read is kept under a name with the time, or
+ * left alone with an error when an empty one would do harm.
  */
 export function updateAccountFile<S extends z.ZodType, R>(
 	path: string,
 	schema: S,
 	empty: z.output<S>,
 	change: (value: z.output<S>) => { value: z.output<S>; result: R },
+	{ whenBroken = "set-aside" }: { whenBroken?: "set-aside" | "throw" } = {},
 ): Promise<R> {
 	return oneAtATime(path, async () => {
 		await mkdir(dirname(path), { recursive: true, mode: 0o700 });
@@ -90,6 +95,9 @@ export function updateAccountFile<S extends z.ZodType, R>(
 			async () => {
 				const read = await readAccountFile(path, schema);
 				if (read.kind === "broken") {
+					if (whenBroken === "throw") {
+						throw new Error(`${basename(path)} cannot be read`);
+					}
 					await rename(path, `${path}.${Date.now()}${BROKEN}`);
 				}
 				const changed = change(read.kind === "ok" ? read.value : empty);
