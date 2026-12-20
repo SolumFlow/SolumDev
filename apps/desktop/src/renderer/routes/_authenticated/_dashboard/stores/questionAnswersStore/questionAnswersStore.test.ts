@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
 import {
 	type AnswerSendResult,
+	reachesSession,
 	useQuestionAnswersStore,
 } from "./questionAnswersStore";
 
@@ -61,4 +62,15 @@ describe("question answers store", () => {
 		expect(queued?.status).toBe("session-gone");
 		expect(queued?.answers).toEqual(["50"]);
 	});
+});
+
+test("answers that went to the foreman do not make the stopped session go on", () => {
+	expect(reachesSession({ ...entry, status: "sent" })).toBe(true);
+	expect(reachesSession({ ...entry, status: "pending" })).toBe(true);
+	expect(reachesSession({ ...entry, status: "sent", to: "voorman" })).toBe(
+		false,
+	);
+	expect(
+		reachesSession({ ...entry, status: "session-gone", message: "" }),
+	).toBe(false);
 });

@@ -23,6 +23,12 @@ export type QueuedAnswer = AnswerEntry &
 		| { status: "session-gone" | "failed"; message: string }
 	);
 
+/** True while the asking session has, or is about to get, its answers. */
+export function reachesSession(entry: QueuedAnswer): boolean {
+	if (entry.status === "sent") return entry.to === undefined;
+	return entry.status === "pending" || entry.status === "sending";
+}
+
 interface QuestionAnswersState {
 	bySetId: Readonly<Record<string, QueuedAnswer>>;
 	/** Waits `delayMs` so the answers can be taken back, then calls `send`. */

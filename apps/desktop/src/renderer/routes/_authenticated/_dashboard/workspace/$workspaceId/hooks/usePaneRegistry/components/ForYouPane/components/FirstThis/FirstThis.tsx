@@ -113,7 +113,7 @@ export function FirstThis({
 
 	useEffect(() => {
 		if (now.length === 0) {
-			if (choice.kind !== "auto") setChoice(AUTO_OPEN);
+			if (choice.kind !== "auto" && !openId) setChoice(AUTO_OPEN);
 			return;
 		}
 		if (choice.kind === "auto" && openId)

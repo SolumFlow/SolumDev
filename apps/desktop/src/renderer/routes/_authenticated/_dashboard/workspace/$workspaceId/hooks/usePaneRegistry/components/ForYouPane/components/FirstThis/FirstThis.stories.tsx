@@ -136,6 +136,12 @@ export const OnlyLater: Story = {
 		const canvas = within(canvasElement);
 		await expect(canvas.getByText("Nothing waits on you")).toBeVisible();
 		await expect(canvas.queryByText(/Waiting on you/)).toBeNull();
+		const [row] = heads(canvasElement);
+		if (!row) throw new Error("A closed row is needed");
+		await userEvent.click(row);
+		await expect(row).toHaveAttribute("aria-expanded", "true");
+		await userEvent.click(row);
+		await expect(row).toHaveAttribute("aria-expanded", "false");
 	},
 };
 

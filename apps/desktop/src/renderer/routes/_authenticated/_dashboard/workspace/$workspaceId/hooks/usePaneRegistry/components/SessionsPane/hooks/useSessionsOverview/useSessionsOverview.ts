@@ -8,7 +8,10 @@ import {
 	type SessionQuestionSet,
 	type useSessionQuestions,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
-import { useQuestionAnswersStore } from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
+import {
+	reachesSession,
+	useQuestionAnswersStore,
+} from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import {
@@ -57,10 +60,7 @@ export function useSessionsOverview(
 		() =>
 			new Set(
 				Object.values(queued)
-					.filter(
-						(entry) =>
-							entry.status !== "session-gone" && entry.status !== "failed",
-					)
+					.filter(reachesSession)
 					.map((entry) => entry.workspaceId),
 			),
 		[queued],
