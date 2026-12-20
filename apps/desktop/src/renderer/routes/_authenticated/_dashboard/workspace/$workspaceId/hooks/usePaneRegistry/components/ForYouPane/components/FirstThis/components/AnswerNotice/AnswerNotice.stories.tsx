@@ -35,6 +35,15 @@ export const CanStillBeTakenBack: Story = {};
 
 export const Sent: Story = { args: { entry: { ...ENTRY, status: "sent" } } };
 
+export const SentToTheForeman: Story = {
+	args: { entry: { ...ENTRY, status: "sent", to: "voorman" } },
+	play: async ({ canvasElement }) => {
+		await expect(
+			within(canvasElement).getByText(/The foreman got the questions/),
+		).toBeVisible();
+	},
+};
+
 export const SendingFailed: Story = {
 	args: {
 		entry: {
@@ -58,5 +67,13 @@ export const SessionHasStopped: Story = {
 			status: "session-gone",
 			message: "The terminal is closed",
 		},
+	},
+	play: async ({ canvasElement, args }) => {
+		await userEvent.click(
+			within(canvasElement).getByRole("button", {
+				name: "Back to the questions",
+			}),
+		);
+		await expect(args.onDismiss).toHaveBeenCalled();
 	},
 };

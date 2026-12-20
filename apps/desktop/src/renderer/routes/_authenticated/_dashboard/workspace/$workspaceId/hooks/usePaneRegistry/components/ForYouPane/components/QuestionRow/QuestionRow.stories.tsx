@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { useQuestionDraftsStore } from "renderer/routes/_authenticated/_dashboard/stores/questionDraftsStore";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { CALENDAR_QUESTIONS, REMINDER_QUESTIONS } from "../../fixtures";
 import { QuestionRow } from "./QuestionRow";
@@ -34,6 +36,12 @@ const meta = {
 		onToggle: fn(),
 		onSend: fn(),
 		onDismiss: async () => {},
+		onSaveDraft: fn(),
+		onPark: fn(async () => {}),
+	},
+	beforeEach: () => {
+		useQuestionDraftsStore.getState().clear(CALENDAR_QUESTIONS.id);
+		useQuestionDraftsStore.getState().clear(REMINDER_QUESTIONS.id);
 	},
 } satisfies Meta<typeof QuestionRow>;
 
@@ -122,6 +130,63 @@ export const SeveralQuestionsThenSend: Story = {
 		await expect(canvas.getByText("Ready to send")).toBeVisible();
 		await userEvent.click(canvas.getByRole("button", { name: "Send" }));
 		await expect(args.onSend).toHaveBeenCalledWith(["Under you", "Yours"]);
+	},
+};
+
+export const KeepsTheAnswerWhenTheRowGoesAway: Story = {
+	args: { set: MULTI },
+	render: function Leaving(args) {
+		const [away, setAway] = useState(false);
+		return (
+			<>
+				<button type="button" onClick={() => setAway((value) => !value)}>
+					Other page
+				</button>
+				{!away && <QuestionRow {...args} />}
+			</>
+		);
+	},
+	play: async ({ canvasElement, args }) => {
+		const canvas = within(canvasElement);
+		const other = canvas.getByRole("button", { name: "Other page" });
+		await userEvent.click(canvas.getByRole("button", { name: /^Under you/ }));
+		await expect(args.onSaveDraft).toHaveBeenCalledWith(["Under you", null]);
+		await userEvent.click(other);
+		await expect(canvas.queryByText("Question 2 of 2")).toBeNull();
+		await userEvent.click(other);
+		await expect(canvas.getByText("Question 2 of 2")).toBeVisible();
+	},
+};
+
+export const DraftFromAnEarlierRun: Story = {
+	args: { set: { ...MULTI, draft: ["Under you", "Yours"] } },
+	play: async ({ canvasElement, args }) => {
+		await userEvent.click(
+			within(canvasElement).getByRole("button", { name: "Send" }),
+		);
+		await expect(args.onSend).toHaveBeenCalledWith(["Under you", "Yours"]);
+	},
+};
+
+export const AnswerLater: Story = {
+	play: async ({ canvasElement, args }) => {
+		await userEvent.click(
+			within(canvasElement).getByRole("button", { name: "Answer later" }),
+		);
+		await expect(args.onPark).toHaveBeenCalledWith(true);
+		await expect(args.onToggle).toHaveBeenCalled();
+	},
+};
+
+export const Parked: Story = {
+	args: { set: { ...CALENDAR_QUESTIONS, parkedAt: 1 } },
+	play: async ({ canvasElement, args }) => {
+		await userEvent.click(
+			within(canvasElement).getByRole("button", {
+				name: "Put back on the list",
+			}),
+		);
+		await expect(args.onPark).toHaveBeenCalledWith(false);
 	},
 };
 

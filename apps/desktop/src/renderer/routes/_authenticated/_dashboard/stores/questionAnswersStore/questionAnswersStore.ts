@@ -4,7 +4,8 @@ export const ANSWER_UNDO_MS = 8_000;
 export const SENT_NOTICE_MS = 30_000;
 
 export type AnswerSendResult =
-	| { status: "sent" }
+	/** `to` is absent when the asking session got the answers. */
+	| { status: "sent"; to?: "voorman" }
 	| { status: "session-gone"; message: string };
 
 interface AnswerEntry {
@@ -17,7 +18,8 @@ interface AnswerEntry {
 
 export type QueuedAnswer = AnswerEntry &
 	(
-		| { status: "pending" | "sending" | "sent" }
+		| { status: "pending" | "sending" }
+		| { status: "sent"; to?: "voorman" }
 		| { status: "session-gone" | "failed"; message: string }
 	);
 
@@ -74,7 +76,7 @@ export const useQuestionAnswersStore = create<QuestionAnswersState>()(
 						try {
 							const result = await send();
 							if (result.status === "sent") {
-								put({ ...entry, status: "sent" });
+								put({ ...entry, status: "sent", to: result.to });
 								timers.set(
 									entry.setId,
 									setTimeout(() => remove(entry.setId), SENT_NOTICE_MS),

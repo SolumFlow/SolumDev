@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { LuBell } from "react-icons/lu";
 import { STROKE_WIDTH } from "renderer/screens/main/components/WorkspaceSidebar/constants";
 import { isActionReady, useForYouActions } from "../../hooks/useForYouActions";
-import { useSessionQuestions } from "../../hooks/useSessionQuestions";
+import { isParked, useSessionQuestions } from "../../hooks/useSessionQuestions";
 import { navigateToWorkspace } from "../../utils/workspace-navigation";
 import { useAccessibleWorkspaces } from "../../workspaces/hooks/useAccessibleWorkspaces";
 
@@ -22,7 +22,11 @@ export function QuestionsBell({ align = "start" }: QuestionsBellProps) {
 	const { t } = useLingui();
 	const navigate = useNavigate();
 	const [open, setOpen] = useState(false);
-	const { sets } = useSessionQuestions();
+	const questions = useSessionQuestions();
+	const sets = useMemo(
+		() => questions.sets.filter((set) => !isParked(set)),
+		[questions.sets],
+	);
 	const { actions } = useForYouActions();
 	const readyActions = useMemo(() => actions.filter(isActionReady), [actions]);
 	const { all } = useAccessibleWorkspaces({ liveState: "cached" });

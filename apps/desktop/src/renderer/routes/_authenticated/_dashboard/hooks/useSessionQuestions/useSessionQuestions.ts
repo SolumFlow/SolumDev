@@ -4,12 +4,19 @@ import type { inferRouterOutputs } from "@trpc/server";
 import { useCallback, useEffect, useMemo } from "react";
 import { getHostEventBus } from "renderer/lib/host-event-bus";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { reportRendererError } from "renderer/lib/report-renderer-error";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { useQuestionAnswersStore } from "../../stores/questionAnswersStore";
+import { useQuestionDraftsStore } from "../../stores/questionDraftsStore";
 
 type RouterOutputs = inferRouterOutputs<AppRouter>;
 export type SessionQuestionSet =
 	RouterOutputs["sessionQuestions"]["list"]["sets"][number];
+
+/** The user put these questions aside: they stay open but count nowhere as waiting. */
+export function isParked(set: { parkedAt?: number }): boolean {
+	return set.parkedAt !== undefined;
+}
 
 const SESSION_QUESTIONS_QUERY_KEY = "session-questions";
 const FALLBACK_REFETCH_MS = 30_000;
@@ -48,12 +55,13 @@ function useOpenSessionQuestionSets(): SessionQuestionSet[] {
 	);
 }
 
-/** Open questions per workspace, from the same cached list. */
+/** Open questions per workspace that are not parked, from the same cached list. */
 export function useOpenQuestionCounts(): ReadonlyMap<string, number> {
 	const sets = useOpenSessionQuestionSets();
 	return useMemo(() => {
 		const counts = new Map<string, number>();
 		for (const set of sets) {
+			if (isParked(set)) continue;
 			counts.set(
 				set.workspaceId,
 				(counts.get(set.workspaceId) ?? 0) + set.questions.length,
@@ -67,6 +75,9 @@ export function useSessionQuestions(): {
 	sets: SessionQuestionSet[];
 	answer: (set: SessionQuestionSet, answers: string[]) => void;
 	withdraw: (setId: string) => Promise<void>;
+	/** Keeps the answers chosen so far on the host. */
+	saveDraft: (setId: string, answers: (string | null)[]) => void;
+	park: (setId: string, parked: boolean) => Promise<void>;
 } {
 	const { activeHostUrl } = useLocalHostService();
 	const queryClient = useQueryClient();
@@ -99,9 +110,11 @@ export function useSessionQuestions(): {
 				},
 				async () => {
 					try {
-						return await getHostServiceClientByUrl(
+						const result = await getHostServiceClientByUrl(
 							hostUrl,
 						).sessionQuestions.answer.mutate({ id: set.id, answers });
+						useQuestionDraftsStore.getState().clear(set.id);
+						return result;
 					} finally {
 						void queryClient.invalidateQueries({
 							queryKey: sessionQuestionsQueryKey(hostUrl),
@@ -124,5 +137,26 @@ export function useSessionQuestions(): {
 		},
 		[activeHostUrl, queryClient],
 	);
-	return { sets, answer, withdraw };
+	const saveDraft = useCallback(
+		(setId: string, answers: (string | null)[]) => {
+			if (!activeHostUrl) return;
+			getHostServiceClientByUrl(activeHostUrl)
+				.sessionQuestions.saveDraft.mutate({ id: setId, answers })
+				.catch(reportRendererError);
+		},
+		[activeHostUrl],
+	);
+	const park = useCallback(
+		async (setId: string, parked: boolean) => {
+			if (!activeHostUrl) return;
+			await getHostServiceClientByUrl(
+				activeHostUrl,
+			).sessionQuestions.park.mutate({ id: setId, parked });
+			await queryClient.invalidateQueries({
+				queryKey: sessionQuestionsQueryKey(activeHostUrl),
+			});
+		},
+		[activeHostUrl, queryClient],
+	);
+	return { sets, answer, withdraw, saveDraft, park };
 }

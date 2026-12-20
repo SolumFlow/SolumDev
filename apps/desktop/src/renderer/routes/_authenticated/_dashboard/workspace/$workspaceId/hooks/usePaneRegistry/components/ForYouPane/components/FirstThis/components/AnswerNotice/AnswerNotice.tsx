@@ -38,7 +38,8 @@ export function AnswerNotice({
 				<span className="min-w-0 flex-1">
 					{entry.status === "session-gone" ? (
 						<Trans>
-							<b>{sessionName}</b> has stopped, so the answers did not arrive.
+							<b>{sessionName}</b> has stopped and no foreman runs, so the
+							answers did not arrive. They are kept with the questions.
 						</Trans>
 					) : (
 						t({ message: `Sending to ${sessionName} failed: ${entry.message}` })
@@ -52,15 +53,14 @@ export function AnswerNotice({
 				<Button size="xs" variant="outline" onClick={copy}>
 					<Trans>Copy answers</Trans>
 				</Button>
-				{entry.status === "session-gone" ? (
+				{entry.status === "session-gone" && (
 					<Button size="xs" variant="ghost" onClick={onWithdraw}>
 						<Trans>Withdraw questions</Trans>
 					</Button>
-				) : (
-					<Button size="xs" variant="ghost" onClick={onDismiss}>
-						<Trans>Back to the questions</Trans>
-					</Button>
 				)}
+				<Button size="xs" variant="ghost" onClick={onDismiss}>
+					<Trans>Back to the questions</Trans>
+				</Button>
 			</div>
 		);
 	}
@@ -68,9 +68,13 @@ export function AnswerNotice({
 		<output className="flex items-center gap-2.5 rounded-[10px] border border-green-600/40 bg-green-600/10 px-3.5 py-2.5 text-xs">
 			<LuCircleCheck className="size-3.5 shrink-0 text-green-700 dark:text-green-400" />
 			<span className="min-w-0 flex-1">
-				{t({
-					message: `Sent to ${sessionName}: ${entry.answers.length} answers. The session continues.`,
-				})}
+				{entry.status === "sent" && entry.to === "voorman"
+					? t({
+							message: `${sessionName} has stopped. The foreman got the questions with your answers and hands them out.`,
+						})
+					: t({
+							message: `Sent to ${sessionName}: ${entry.answers.length} answers. The session continues.`,
+						})}
 			</span>
 			{entry.status === "pending" && (
 				<button

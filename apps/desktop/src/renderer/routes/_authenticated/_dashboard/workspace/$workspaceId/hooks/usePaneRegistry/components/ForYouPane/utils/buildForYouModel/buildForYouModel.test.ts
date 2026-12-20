@@ -316,3 +316,25 @@ test("a phase waits for a later phase that its file calls done while its PR is o
 	});
 	expect(model?.phases[1]?.status.progress).toBe("review");
 });
+
+test("parked questions move under later and count nowhere as waiting", () => {
+	const asked = (id: string, parkedAt?: number) => ({
+		id,
+		workspaceId: "ws-a",
+		askedAt: 1,
+		questions: [{}, {}],
+		reported: { plan: "a", phase: 1 },
+		...(parkedAt === undefined ? {} : { parkedAt }),
+	});
+	const model = buildForYouModel(
+		[plan("a", ["in-progress"])],
+		[],
+		[asked("now"), asked("parked", 5)],
+	);
+	expect(model.first.map((thing) => thing.id)).toEqual(["now"]);
+	expect(model.later.map((thing) => thing.id)).toEqual(["parked"]);
+	expect(model.waitingCount).toBe(1);
+	expect(model.quickCount).toBe(2);
+	expect(model.plans[0]?.waitingCount).toBe(1);
+	expect(model.plans[0]?.questionSets).toHaveLength(2);
+});

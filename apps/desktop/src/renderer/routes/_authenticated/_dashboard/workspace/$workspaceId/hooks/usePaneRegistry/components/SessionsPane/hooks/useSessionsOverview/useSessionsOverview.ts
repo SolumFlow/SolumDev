@@ -3,9 +3,10 @@ import {
 	type DashboardSidebarPort,
 	useDashboardSidebarPortsData,
 } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/hooks/useDashboardSidebarPortsData";
-import type {
-	SessionQuestionSet,
-	useSessionQuestions,
+import {
+	isParked,
+	type SessionQuestionSet,
+	type useSessionQuestions,
 } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import { useQuestionAnswersStore } from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
 import { useAccessibleWorkspaces } from "renderer/routes/_authenticated/_dashboard/workspaces/hooks/useAccessibleWorkspaces";
@@ -22,6 +23,7 @@ const CLOCK_TICK_MS = 30_000;
 function countQuestions(sets: SessionQuestionSet[]): Map<string, number> {
 	const counts = new Map<string, number>();
 	for (const set of sets) {
+		if (isParked(set)) continue;
 		counts.set(
 			set.workspaceId,
 			(counts.get(set.workspaceId) ?? 0) + set.questions.length,

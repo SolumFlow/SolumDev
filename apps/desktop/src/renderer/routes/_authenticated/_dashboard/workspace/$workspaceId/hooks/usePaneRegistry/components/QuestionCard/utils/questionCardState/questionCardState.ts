@@ -8,8 +8,14 @@ export interface QuestionCardState {
 	answers: ReadonlyArray<string | null>;
 }
 
-export function initialCardState(questionCount: number): QuestionCardState {
-	return { index: 0, answers: Array(questionCount).fill(null) };
+/** Starts at the first question without an answer; `draft` holds the answers kept from before. */
+export function initialCardState(
+	questionCount: number,
+	draft?: ReadonlyArray<string | null>,
+): QuestionCardState {
+	const answers =
+		draft?.length === questionCount ? draft : Array(questionCount).fill(null);
+	return { index: nextOpenIndex(answers, -1), answers };
 }
 
 export function isSummary(state: QuestionCardState): boolean {

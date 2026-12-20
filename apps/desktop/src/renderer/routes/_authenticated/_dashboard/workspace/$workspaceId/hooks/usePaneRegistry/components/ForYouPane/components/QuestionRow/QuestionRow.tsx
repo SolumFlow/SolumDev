@@ -5,17 +5,20 @@ import { Button } from "@superset/ui/button";
 import { Input } from "@superset/ui/input";
 import { toast } from "@superset/ui/sonner";
 import { type KeyboardEvent, type ReactNode, useState } from "react";
-import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
+import {
+	isParked,
+	type SessionQuestionSet,
+} from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
 import {
 	chooseAnswer,
 	goTo,
-	initialCardState,
 	isComplete,
 	isSummary,
 	questionCardId,
 } from "../../../QuestionCard";
 import { WaitingRow } from "../WaitingRow";
 import { AnswerOption } from "./components/AnswerOption";
+import { useQuestionDraft } from "./hooks/useQuestionDraft";
 import { firstSentence } from "./utils/firstSentence";
 
 interface QuestionRowProps {
@@ -32,6 +35,10 @@ interface QuestionRowProps {
 	onSend: (answers: string[]) => void;
 	/** Withdraws the questions without a word to the session. */
 	onDismiss?: () => Promise<void>;
+	/** Keeps the answers chosen so far for after a restart. */
+	onSaveDraft?: (answers: (string | null)[]) => void;
+	/** Puts the questions aside under "Comes later", or back. */
+	onPark?: (parked: boolean) => Promise<void>;
 }
 
 const TEXT = "m-0 max-w-[76ch] [text-wrap:pretty]";
@@ -47,11 +54,14 @@ export function QuestionRow({
 	onToggle,
 	onSend,
 	onDismiss,
+	onSaveDraft,
+	onPark,
 }: QuestionRowProps) {
 	const { t } = useLingui();
 	const total = set.questions.length;
-	const [state, setState] = useState(() => initialCardState(total));
-	const [own, setOwn] = useState<string | null>(null);
+	const { state, setState, own, setOwn } = useQuestionDraft(set, onSaveDraft);
+	const [parking, setParking] = useState(false);
+	const parked = isParked(set);
 	const [confirmingDismiss, setConfirmingDismiss] = useState(false);
 	const [dismissing, setDismissing] = useState(false);
 	const summary = isSummary(state);
@@ -63,7 +73,6 @@ export function QuestionRow({
 			onSend([label]);
 			return;
 		}
-		setOwn(null);
 		setState((current) => chooseAnswer(current, label));
 	};
 
@@ -82,6 +91,19 @@ export function QuestionRow({
 			toast.error(errorMessage(error));
 			setDismissing(false);
 			setConfirmingDismiss(false);
+		}
+	};
+
+	const park = async () => {
+		if (!onPark || parking) return;
+		setParking(true);
+		try {
+			await onPark(!parked);
+			if (open) onToggle?.();
+		} catch (error) {
+			toast.error(errorMessage(error));
+		} finally {
+			setParking(false);
 		}
 	};
 
@@ -119,6 +141,7 @@ export function QuestionRow({
 			label={t({ message: `Questions from ${sessionName}` })}
 			onKeyDown={onKeyDown}
 			failed={failed}
+			later={parked}
 			open={open}
 			onToggle={onToggle}
 			title={title}
@@ -144,7 +167,7 @@ export function QuestionRow({
 			}
 			meta={meta}
 			footAction={
-				!onDismiss ? null : confirmingDismiss ? (
+				confirmingDismiss ? (
 					<span className="flex flex-wrap items-center gap-2 text-xs">
 						<span>
 							<Trans>Sure? The session hears nothing of it.</Trans>
@@ -167,14 +190,33 @@ export function QuestionRow({
 						</Button>
 					</span>
 				) : (
-					<Button
-						size="xs"
-						variant="ghost"
-						className="text-muted-foreground"
-						onClick={() => setConfirmingDismiss(true)}
-					>
-						<Trans>No longer needed</Trans>
-					</Button>
+					<span className="flex items-center gap-1">
+						{onPark && (
+							<Button
+								size="xs"
+								variant="ghost"
+								className="text-muted-foreground"
+								disabled={parking}
+								onClick={() => void park()}
+							>
+								{parked ? (
+									<Trans>Put back on the list</Trans>
+								) : (
+									<Trans>Answer later</Trans>
+								)}
+							</Button>
+						)}
+						{onDismiss && (
+							<Button
+								size="xs"
+								variant="ghost"
+								className="text-muted-foreground"
+								onClick={() => setConfirmingDismiss(true)}
+							>
+								<Trans>No longer needed</Trans>
+							</Button>
+						)}
+					</span>
 				)
 			}
 		>

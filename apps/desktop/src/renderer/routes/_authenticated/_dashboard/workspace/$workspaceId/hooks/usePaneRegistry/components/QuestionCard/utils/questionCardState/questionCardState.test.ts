@@ -28,6 +28,15 @@ describe("question card state", () => {
 		expect(state.answers).toEqual(["100", "No", "Later"]);
 	});
 
+	test("kept answers open at the first question without one", () => {
+		expect(initialCardState(3, ["50", null, "Now"])).toEqual({
+			index: 1,
+			answers: ["50", null, "Now"],
+		});
+		expect(isSummary(initialCardState(2, ["50", "Yes"]))).toBe(true);
+		expect(initialCardState(2, ["50"]).answers).toEqual([null, null]);
+	});
+
 	test("changing an answer from the summary returns to the summary", () => {
 		const done = { index: 3, answers: ["50", "Yes", "Now"] };
 		const changed = chooseAnswer(goTo(done, 1), "No");

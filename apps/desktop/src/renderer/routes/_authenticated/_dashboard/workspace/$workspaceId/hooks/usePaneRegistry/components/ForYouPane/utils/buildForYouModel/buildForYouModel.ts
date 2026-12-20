@@ -95,6 +95,8 @@ export interface QuestionSetInput {
 	reported?: ReportedPlan | null;
 	askedAt: number;
 	questions: unknown[];
+	/** Set when the user put the questions aside. */
+	parkedAt?: number;
 }
 
 export type PhaseState = "done" | "running" | "you" | "later";
@@ -157,7 +159,7 @@ export interface ForYouModel<
 	waitingPlanCount: number;
 	/** Every thing the user can act on now, the one that frees the most work first. */
 	first: FirstThing<A, Q>[];
-	/** Open actions that wait for something else first; they count in no number. */
+	/** Open actions that wait for something else first and parked questions; they count in no number. */
 	later: FirstThing<A, Q>[];
 }
 
@@ -308,9 +310,10 @@ export function buildForYouModel<
 			};
 		});
 		const ready = openActions.filter((action) => action.ready);
+		const waitingSets = sets.filter((set) => set.parkedAt === undefined);
 		const since = [
 			...openActions.map((action) => action.createdAt),
-			...sets.map((set) => set.askedAt),
+			...waitingSets.map((set) => set.askedAt),
 		];
 		return {
 			plan,
@@ -320,7 +323,7 @@ export function buildForYouModel<
 			openActions,
 			closedActions,
 			questionSets: sets,
-			waitingCount: ready.length + sets.length,
+			waitingCount: ready.length + waitingSets.length,
 			quietSince:
 				since.length > 0
 					? Math.min(...since)
@@ -349,7 +352,7 @@ export function buildForYouModel<
 	for (const set of questionSets) {
 		const plan = planOfSet(set);
 		if (!plan) looseQuestionSets.push(set);
-		first.push({
+		(set.parkedAt === undefined ? first : later).push({
 			kind: "questions",
 			set,
 			id: set.id,
@@ -365,10 +368,9 @@ export function buildForYouModel<
 	const readyActions = actions.filter(
 		(action) => action.status === "open" && action.ready,
 	);
-	const questionCount = questionSets.reduce(
-		(sum, set) => sum + set.questions.length,
-		0,
-	);
+	const questionCount = questionSets
+		.filter((set) => set.parkedAt === undefined)
+		.reduce((sum, set) => sum + set.questions.length, 0);
 	const sorted = [...models].sort((a, b) => {
 		const waits = Number(b.waitingCount > 0) - Number(a.waitingCount > 0);
 		if (waits !== 0) return waits;

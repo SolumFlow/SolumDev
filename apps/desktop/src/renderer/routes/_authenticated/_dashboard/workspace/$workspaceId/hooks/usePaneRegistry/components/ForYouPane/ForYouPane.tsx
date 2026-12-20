@@ -185,6 +185,8 @@ export function ForYouPane({
 					onToggle={row?.onToggle}
 					onSend={(answers) => questions.answer(set, answers)}
 					onDismiss={() => questions.withdraw(set.id)}
+					onSaveDraft={(answers) => questions.saveDraft(set.id, answers)}
+					onPark={(parked) => questions.park(set.id, parked)}
 				/>
 			);
 		},
