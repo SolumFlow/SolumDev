@@ -167,8 +167,11 @@ export const KeysAndEscape: Story = {
 			expect(canvas.getByRole("button", { name: "Decline" })).toHaveFocus(),
 		);
 		await userEvent.keyboard("4");
-		await canvas.findByRole("form", { name: /May a loan bike/ });
-		canvas.getByRole("article", { name: /A loan bike/ }).focus();
+		await waitFor(() =>
+			expect(
+				canvas.getByRole("form", { name: /May a loan bike/ }),
+			).toHaveFocus(),
+		);
 		await userEvent.keyboard("2");
 		await expect(
 			await canvas.findByText("Your answer: No, a mechanic first"),

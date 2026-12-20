@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 
 interface ProposalFormProps {
 	title: string;
@@ -22,10 +22,18 @@ export function ProposalForm({
 	onCancel,
 	children,
 }: ProposalFormProps) {
+	const formRef = useRef<HTMLFormElement>(null);
+	// The button that opened the form is gone, and the keys need the focus inside the card.
+	useEffect(() => {
+		const form = formRef.current;
+		if (form && !form.contains(document.activeElement)) form.focus();
+	}, []);
 	return (
 		<form
+			ref={formRef}
+			tabIndex={-1}
 			aria-label={title}
-			className="flex max-w-[640px] flex-col gap-2.5 rounded-[10px] border border-border bg-muted/50 p-3"
+			className="flex max-w-[640px] flex-col gap-2.5 rounded-[10px] border border-border bg-muted/50 p-3 outline-none"
 			onSubmit={(event) => {
 				event.preventDefault();
 				onSubmit();
