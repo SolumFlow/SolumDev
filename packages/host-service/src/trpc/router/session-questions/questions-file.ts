@@ -53,6 +53,12 @@ export const questionSetSchema = z.object({
 	questions: questionsSchema,
 	answers: z.array(z.string()).optional(),
 	closedAt: z.number().optional(),
+	/** Answers chosen so far and not sent; null for a question without one. */
+	draft: z.array(z.string().nullable()).optional(),
+	/** The user put the questions aside; they stay open but ask for no attention. */
+	parkedAt: z.number().optional(),
+	/** Absent: the asking session got the answers. */
+	answeredTo: z.enum(["voorman"]).optional(),
 });
 
 const questionsFileSchema = z.object({

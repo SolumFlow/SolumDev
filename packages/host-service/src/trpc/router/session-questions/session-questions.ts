@@ -17,7 +17,11 @@ import { reportedPlanOf } from "../session-progress/terminal-progress-file";
 import { resolveGitDir } from "../session-status/read-status-files";
 import { SESSION_GONE_KINDS } from "../session-status/send-session-message";
 import { toTerminalSessionError } from "../terminal/errors";
-import { formatAnswerMessage } from "./format-answer-message";
+import { findProjectVoorman } from "./find-project-voorman";
+import {
+	formatAnswerMessage,
+	formatAnswerMessageForVoorman,
+} from "./format-answer-message";
 import {
 	askedBySchema,
 	type QuestionSet,
@@ -29,7 +33,8 @@ import {
 } from "./questions-file";
 
 type AnswerResult =
-	| { status: "sent" }
+	/** `to` is absent when the asking session got the answers. */
+	| { status: "sent"; to?: "voorman" }
 	| { status: "session-gone"; message: string };
 
 function liveWorkspaces(ctx: HostServiceContext) {
@@ -116,6 +121,47 @@ function openSet(sets: QuestionSet[], id: string): QuestionSet {
 		});
 	}
 	return set;
+}
+
+/** Types the answers into the running voorman of the project; false when nobody got them. */
+async function sendToVoorman(
+	ctx: HostServiceContext,
+	set: QuestionSet,
+	answers: string[],
+): Promise<boolean> {
+	const voorman = await findProjectVoorman(ctx, set.workspaceId);
+	if (!voorman) return false;
+	const workspace = ctx.db
+		.select({ name: workspaces.name, branch: workspaces.branch })
+		.from(workspaces)
+		.where(eq(workspaces.id, set.workspaceId))
+		.get();
+	const sent = await sendToAgent({
+		terminalId: voorman.terminalId,
+		workspaceId: voorman.workspaceId,
+		text: formatAnswerMessageForVoorman(set, answers, workspace),
+		submit: true,
+		expectedAgent: expectedAgentOf(voorman),
+		db: ctx.db,
+		eventBus: ctx.eventBus,
+		terminalAgentStore: ctx.terminalAgentStore,
+		chatRuntime: () => ctx.runtime.chat?.(),
+	});
+	if (!("error" in sent)) return true;
+	if (SESSION_GONE_KINDS.has(sent.kind)) return false;
+	throw toTerminalSessionError(sent);
+}
+
+async function changeOpenSet(
+	ctx: HostServiceContext,
+	id: string,
+	change: (set: QuestionSet) => QuestionSet,
+): Promise<string> {
+	const path = await findQuestionSetPath(ctx, id);
+	return updateQuestionSets(path, async (sets) => {
+		const set = openSet(sets, id);
+		return { sets: replaceSet(sets, change(set)), result: set.workspaceId };
+	});
 }
 
 async function notifyQuestion(
@@ -207,7 +253,9 @@ export const sessionQuestionsRouter = router({
 
 	/**
 	 * Sends all answers as one message to the asking terminal. When that
-	 * session is gone the questions stay open, so the app can offer a copy.
+	 * session is gone the running voorman of the project gets them, with the
+	 * questions in full. Without a voorman the questions stay open and keep
+	 * the answers as a draft.
 	 */
 	answer: protectedProcedure
 		.input(
@@ -228,13 +276,38 @@ export const sessionQuestionsRouter = router({
 							message: `Expected ${set.questions.length} answers, got ${input.answers.length}`,
 						});
 					}
-					const gone = (message: string) => ({
-						sets,
-						result: {
-							outcome: { status: "session-gone", message } as AnswerResult,
-							workspaceId: set.workspaceId,
-						},
-					});
+					const answered = (to?: "voorman") => {
+						const { draft: _draft, parkedAt: _parkedAt, ...rest } = set;
+						const closed: QuestionSet = {
+							...rest,
+							status: "answered",
+							answers: input.answers,
+							closedAt: Date.now(),
+							...(to ? { answeredTo: to } : {}),
+						};
+						return {
+							sets: replaceSet(sets, closed),
+							result: {
+								outcome: {
+									status: "sent",
+									...(to ? { to } : {}),
+								} as AnswerResult,
+								workspaceId: set.workspaceId,
+							},
+						};
+					};
+					const gone = async (message: string) => {
+						if (await sendToVoorman(ctx, set, input.answers)) {
+							return answered("voorman");
+						}
+						return {
+							sets: replaceSet(sets, { ...set, draft: input.answers }),
+							result: {
+								outcome: { status: "session-gone", message } as AnswerResult,
+								workspaceId: set.workspaceId,
+							},
+						};
+					};
 					if (!isRecordedAgentLive(ctx.terminalAgentStore, set)) {
 						return gone("No agent is running in this terminal any more");
 					}
@@ -253,19 +326,7 @@ export const sessionQuestionsRouter = router({
 						if (SESSION_GONE_KINDS.has(sent.kind)) return gone(sent.error);
 						throw toTerminalSessionError(sent);
 					}
-					const answered: QuestionSet = {
-						...set,
-						status: "answered",
-						answers: input.answers,
-						closedAt: Date.now(),
-					};
-					return {
-						sets: replaceSet(sets, answered),
-						result: {
-							outcome: { status: "sent" } as AnswerResult,
-							workspaceId: set.workspaceId,
-						},
-					};
+					return answered();
 				},
 			);
 			if (outcome.status === "sent") {
@@ -275,6 +336,35 @@ export const sessionQuestionsRouter = router({
 				});
 			}
 			return outcome;
+		}),
+
+	/** Keeps the answers chosen so far, so leaving the tab or the app loses none. */
+	saveDraft: protectedProcedure
+		.input(
+			z.object({
+				id: z.string().min(1),
+				answers: z.array(z.string().trim().min(1).max(1000).nullable()).max(4),
+			}),
+		)
+		.mutation(async ({ ctx, input }) => {
+			await changeOpenSet(ctx, input.id, (set) => ({
+				...set,
+				draft: input.answers,
+			}));
+			return { saved: true as const };
+		}),
+
+	/** Puts open questions aside, or back among what waits on the user. The asking session hears nothing. */
+	park: protectedProcedure
+		.input(z.object({ id: z.string().min(1), parked: z.boolean() }))
+		.mutation(async ({ ctx, input }) => {
+			const now = Date.now();
+			const workspaceId = await changeOpenSet(ctx, input.id, (set) => {
+				const { parkedAt: _parkedAt, ...rest } = set;
+				return input.parked ? { ...rest, parkedAt: now } : rest;
+			});
+			ctx.eventBus.broadcastQuestionsChanged({ workspaceId, occurredAt: now });
+			return { parked: input.parked };
 		}),
 
 	/** Withdraws open questions, for an agent that no longer needs them or the foreman. */
