@@ -12,6 +12,7 @@ import { ForYouCard } from "../ForYouCard";
 import { ProposalCard, proposalCardId } from "../ProposalCard";
 import { ChoiceNoticeBanner } from "./components/ChoiceNoticeBanner";
 import { DecidedProposalRow } from "./components/DecidedProposalRow";
+import { LinkedActionList } from "./components/LinkedActionList";
 import { ProposalBanner } from "./components/ProposalBanner";
 import { splitProposals } from "./utils/splitProposals";
 
@@ -71,6 +72,16 @@ export function ProposalList({
 		focusNext.current = proposal.proposalId;
 	};
 
+	if (answer.linked) {
+		return (
+			<LinkedActionList
+				linked={answer.linked}
+				now={now}
+				onOpenUrl={onOpenUrl}
+				onRetry={() => void proposals.retry()}
+			/>
+		);
+	}
 	if (!list) {
 		return (
 			<ProposalBanner tone="warn">

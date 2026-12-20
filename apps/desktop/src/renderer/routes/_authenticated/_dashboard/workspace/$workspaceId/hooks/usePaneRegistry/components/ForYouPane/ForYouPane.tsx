@@ -437,10 +437,12 @@ export function ForYouPane({
 							proposals={
 								proposals
 									? {
-											count: splitProposals(
-												proposals.answer.list?.proposals ?? [],
-												now,
-											).open.length,
+											count:
+												proposals.answer.linked?.items.length ??
+												splitProposals(
+													proposals.answer.list?.proposals ?? [],
+													now,
+												).open.length,
 											content: (
 												<ProposalList
 													proposals={proposals}

@@ -318,6 +318,7 @@ export const NoConnectionYet: Story = {
 		proposals: state({
 			mode: "read-only",
 			problem: "source-unavailable",
+			linked: null,
 			list: null,
 		}),
 	},

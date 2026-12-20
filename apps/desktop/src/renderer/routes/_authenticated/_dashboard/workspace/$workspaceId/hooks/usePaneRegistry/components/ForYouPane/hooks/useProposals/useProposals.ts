@@ -18,6 +18,7 @@ type ProposalsOutput = inferRouterOutputs<AppRouter>["proposals"];
 type Command = inferRouterInputs<AppRouter>["proposals"]["decide"]["command"];
 
 export type ProposalsAnswer = ProposalsOutput["list"];
+export type LinkedActions = NonNullable<ProposalsAnswer["linked"]>;
 export type ListedProposal = NonNullable<
 	ProposalsAnswer["list"]
 >["proposals"][number];
@@ -193,9 +194,15 @@ export function useProposals(): ProposalsState | null {
 		},
 		[addNotices, list, run],
 	);
+	const isLinked = !!data?.linked;
 	const retry = useCallback(async () => {
-		await run((client) => client.retryPending.mutate());
-	}, [run]);
+		if (!isLinked) {
+			await run((client) => client.retryPending.mutate());
+			return;
+		}
+		const answer = await run((client) => client.list.query({ fresh: true }));
+		if (answer) queryClient.setQueryData(queryKeyOf(activeHostUrl), answer);
+	}, [activeHostUrl, isLinked, queryClient, run]);
 	const acknowledgeLostChoices = useCallback(() => {
 		void run((client) => client.acknowledgeLostChoices.mutate());
 	}, [run]);

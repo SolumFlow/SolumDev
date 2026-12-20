@@ -1,4 +1,5 @@
 export {
+	type LinkedActions,
 	type ListedProposal,
 	type Proposal,
 	type ProposalChoice,
