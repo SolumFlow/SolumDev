@@ -22,7 +22,12 @@ export class SharedShellEnv {
 	async get(): Promise<ShellEnv> {
 		if (this.value) {
 			if (this.now() - this.readAt >= MAX_AGE_MS && !this.mustWait()) {
-				this.refresh().catch(() => {});
+				this.refresh().catch((error) => {
+					console.warn(
+						"[shared-shell-env] shell environment not refreshed; the previous one stays in use",
+						error,
+					);
+				});
 			}
 			return { ...this.value };
 		}
