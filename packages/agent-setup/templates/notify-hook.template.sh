@@ -95,10 +95,7 @@ if [ "$AGENT_ID" = "claude" ]; then
   fi
 fi
 HOOK_FIELDS="$MARKER_FIELDS"
-case "$MARKER_FIELDS" in
-  *'"session_id"'*'"hook_event_name"'* | *'"hook_event_name"'*'"session_id"'*) ;;
-  *) HOOK_FIELDS="$INPUT" ;;
-esac
+[[ $MARKER_FIELDS == *'"session_id"'* && $MARKER_FIELDS == *'"hook_event_name"'* ]] || HOOK_FIELDS="$INPUT"
 read_field "$MARKER_FIELDS" agent_id agentId
 SUBAGENT_ID="$FIELD"
 read_field "$MARKER_FIELDS" agent_type agentType
