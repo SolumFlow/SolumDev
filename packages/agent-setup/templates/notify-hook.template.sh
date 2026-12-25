@@ -258,12 +258,13 @@ append_json_string() {
 #
 # Sets HOOK_ACCEPTED=1 when an owning host took the event and
 # HOOK_DELIVERED_2XX=1 when any host answered 2xx.
+HOME_DIR="${SUPERSET_HOME_DIR:-$HOME/{{APP_HOME_DIR_NAME}}}"
 dispatch_to_host() {
   DISPATCH_PAYLOAD="$1"
   HOOK_ACCEPTED="0"
   HOOK_DELIVERED_2XX="0"
   HOOK_CANDIDATE_URLS="$SUPERSET_HOST_AGENT_HOOK_URL"
-  for MANIFEST_FILE in "${SUPERSET_HOME_DIR:-$HOME/{{APP_HOME_DIR_NAME}}}"/host/*/manifest.json; do
+  for MANIFEST_FILE in "$HOME_DIR"/host/*/manifest.json; do
     [ -f "$MANIFEST_FILE" ] || continue
     { MANIFEST=$(<"$MANIFEST_FILE"); } 2>/dev/null
     read_field "$MANIFEST" endpoint
@@ -300,6 +301,66 @@ dispatch_to_host() {
   return 0
 }
 
+# A finished tool only says "still working". Within a minute of the same report
+# for the same session the host learns nothing from it, so it is not sent. The
+# minute keeps a live subagent far inside the host's ten-minute stale limit.
+# Every other event is always sent and empties the record, before and after the
+# send, so a tool that finishes beside a prompt cannot hide the next report.
+REPEAT_WINDOW_SECONDS=60
+REPORT_DIR="$HOME_DIR/agent-hook-reports"
+REPORT_FILE=""
+REPORT_KEY=""
+case "$SUPERSET_TERMINAL_ID$SUBAGENT_ID" in
+  "" | *[!A-Za-z0-9_-]*) ;;
+  *) REPORT_FILE="$REPORT_DIR/$SUPERSET_TERMINAL_ID${SUBAGENT_ID:+.$SUBAGENT_ID}" ;;
+esac
+IS_TOOL_REPORT=false
+case "$EVENT_TYPE" in
+  PostToolUse|PostToolUseFailure|postToolUse|post_tool_use|post_tool_use_failure) IS_TOOL_REPORT=true ;;
+esac
+
+forget_report() {
+  [ -n "$REPORT_FILE" ] && [ -s "$REPORT_FILE" ] && : > "$REPORT_FILE"
+}
+exit_if_repeated() {
+  [ -n "$REPORT_FILE" ] || return
+  REPORT_KEY="$EVENT_TYPE $AGENT_ID $1 $SUPERSET_AGENT_LAUNCH_ID"
+  NOW="${EPOCHSECONDS:-$(date +%s)}"
+  LAST_KEY=""
+  LAST_AT=""
+  LAST_END=""
+  [ -s "$REPORT_FILE" ] && { IFS= read -r LAST_KEY; IFS= read -r LAST_AT; IFS= read -r LAST_END; } 2>/dev/null < "$REPORT_FILE"
+  [ "$LAST_END" = "end" ] && [ "$LAST_KEY" = "$REPORT_KEY" ] || return
+  case "$LAST_AT" in "" | *[!0-9]*) return ;; esac
+  [ "$NOW" -ge "$LAST_AT" ] && [ $((NOW - LAST_AT)) -lt "$REPEAT_WINDOW_SECONDS" ] && exit 0
+}
+remember_report() {
+  [ -n "$REPORT_FILE" ] && [ "$HOOK_ACCEPTED" = "1" ] || return
+  [ -d "$REPORT_DIR" ] || mkdir -p "$REPORT_DIR" 2>/dev/null
+  { printf '%s\n%s\nend\n' "$REPORT_KEY" "$NOW" > "$REPORT_FILE"; } 2>/dev/null
+}
+# A terminal that dies without a goodbye leaves its file for a later session.
+remove_reports() {
+  case "$EVENT_TYPE" in
+    Detached|detached|SessionEnd|sessionEnd|session_end)
+      [ -n "$REPORT_FILE" ] && [ -e "$REPORT_FILE" ] && rm -f "$REPORT_FILE" "$REPORT_FILE".* 2>/dev/null
+      ;;
+    Attached|attached|SessionStart|sessionStart|session_start)
+      [ -d "$REPORT_DIR" ] && find "$REPORT_DIR" -type f -mtime +1 -delete 2>/dev/null
+      ;;
+  esac
+}
+send_report() {
+  if [ "$IS_TOOL_REPORT" = true ]; then
+    dispatch_to_host "$1"
+    remember_report
+  else
+    forget_report
+    dispatch_to_host "$1"
+    forget_report
+  fi
+}
+
 # Subagent events go to the host-service roster only: no
 # session id (a Codex child's session_id is its own thread, never the
 # terminal's resumable session), and the raw event name so the host can tell
@@ -307,6 +368,7 @@ dispatch_to_host() {
 if [ -n "$SUBAGENT_ID" ]; then
   debug_log "subagent event=$EVENT_TYPE terminalId=$SUPERSET_TERMINAL_ID agentId=$AGENT_ID subagentId=$SUBAGENT_ID subagentType=$SUBAGENT_TYPE"
   [ -n "$SUPERSET_TERMINAL_ID" ] || exit 0
+  [ "$IS_TOOL_REPORT" = true ] && exit_if_repeated "$HOOK_SESSION_ID"
   PAYLOAD='{"json":'
   append_json_string "{" terminalId "$SUPERSET_TERMINAL_ID"
   append_json_string "," eventType "$EVENT_TYPE"
@@ -316,11 +378,13 @@ if [ -n "$SUBAGENT_ID" ]; then
   append_json_string "," sessionId "$HOOK_SESSION_ID"
   append_json_string "," transcriptPath "$TRANSCRIPT_PATH"
   append_json_string "," agentTranscriptPath "$AGENT_TRANSCRIPT_PATH"
-  dispatch_to_host "$PAYLOAD}}}"
+  send_report "$PAYLOAD}}}"
   exit 0
 fi
 
 debug_log "event=$EVENT_TYPE terminalId=$SUPERSET_TERMINAL_ID agentId=$AGENT_ID sessionId=$SESSION_ID hookSessionId=$HOOK_SESSION_ID resourceId=$RESOURCE_ID tabId=$SUPERSET_TAB_ID"
+
+[ "$IS_TOOL_REPORT" = true ] && exit_if_repeated "$SESSION_ID"
 
 
 PREVIEW_FIELD=""
@@ -385,7 +449,8 @@ if [ -n "$SUPERSET_TERMINAL_ID" ]; then
   [ -n "$TRANSCRIPT_PATH" ] && append_json_string "," transcriptPath "$TRANSCRIPT_PATH"
   [ -n "$SUPERSET_AGENT_LAUNCH_ID" ] && append_json_string "," launchId "$SUPERSET_AGENT_LAUNCH_ID"
   [ -n "$SUPERSET_ACCOUNT_ATTRIBUTION_TOKEN" ] && append_json_string "," attributionToken "$SUPERSET_ACCOUNT_ATTRIBUTION_TOKEN"
-  dispatch_to_host "$PAYLOAD}}"
+  send_report "$PAYLOAD}}"
+  remove_reports
 fi
 
 exit 0
