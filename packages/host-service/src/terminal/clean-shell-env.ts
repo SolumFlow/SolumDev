@@ -3,10 +3,10 @@ import * as os from "node:os";
 import { withAppToolsOnPath } from "@superset/agent-setup/paths";
 import { signalProcessTreeAndGroups } from "@superset/pty-daemon/process-tree";
 import { getManagedEnv } from "../runtime/sandbox-managed-env/sandbox-managed-env.ts";
+import { SharedShellEnv } from "./shared-shell-env.ts";
 import { resolveConfiguredShell } from "./user-shell.ts";
 
 const SHELL_ENV_TIMEOUT_MS = 8_000;
-const CACHE_TTL_MS = 60_000;
 const DELIMITER = "__SUPERSET_SHELL_ENV__";
 
 const SHELL_BOOTSTRAP_KEYS = [
@@ -257,20 +257,10 @@ function spawnCleanShellEnv(): Promise<Record<string, string>> {
 	});
 }
 
-let cache: Record<string, string> | null = null;
-let cacheTime = 0;
+const sharedShellEnv = new SharedShellEnv(spawnCleanShellEnv);
 
-export async function getStrictShellEnvironment(): Promise<
-	Record<string, string>
-> {
-	if (cache && Date.now() - cacheTime < CACHE_TTL_MS) {
-		return { ...cache };
-	}
-
-	const env = await spawnCleanShellEnv();
-	cache = env;
-	cacheTime = Date.now();
-	return { ...cache };
+export function getStrictShellEnvironment(): Promise<Record<string, string>> {
+	return sharedShellEnv.get();
 }
 
 /**
@@ -291,6 +281,5 @@ export async function getToolEnvironment(): Promise<Record<string, string>> {
 }
 
 export function clearStrictShellEnvCache(): void {
-	cache = null;
-	cacheTime = 0;
+	sharedShellEnv.clear();
 }
