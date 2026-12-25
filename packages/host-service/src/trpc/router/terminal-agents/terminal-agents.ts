@@ -20,6 +20,7 @@ import type {
 	TerminalAgentStore,
 } from "../../../terminal-agents";
 import { resolveHostAgentConfig } from "../../../terminal-agents/agent-config";
+import { forgetAgentHookReports } from "../../../terminal-agents/forget-agent-hook-reports";
 import { terminalHarnessSession } from "../../../terminal-agents/harness-session-ref";
 import { hasHarnessSession } from "../../../terminal-agents/harness-sessions";
 import { readHarnessTranscriptOffLoop } from "../../../terminal-agents/harness-sessions/read-off-loop";
@@ -685,10 +686,17 @@ export const terminalAgentsRouter = router({
 		.input(
 			z.object({ workspaceId: z.string(), terminalId: z.string().optional() }),
 		)
-		.mutation(({ ctx, input }) => {
+		.mutation(async ({ ctx, input }) => {
 			ctx.terminalAgentStore.clearWorkspaceStatuses(
 				input.workspaceId,
 				input.terminalId,
+			);
+			await forgetAgentHookReports(
+				input.terminalId
+					? [input.terminalId]
+					: ctx.terminalAgentStore
+							.listByWorkspace(input.workspaceId)
+							.map((binding) => binding.terminalId),
 			);
 			ctx.eventBus.broadcastAgentBindingsChanged({
 				workspaceId: input.workspaceId,
