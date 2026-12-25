@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { spawnSync } from "node:child_process";
 import {
 	accessSync,
 	constants,
@@ -12,118 +13,22 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { getTemplatePath } from "./config";
 import { NOTIFY_SCRIPT_MARKER } from "./notify-hook";
+import {
+	fakeHostService,
+	hookEnv,
+	readNotifyHookTemplate,
+	renderNotifyHookScript,
+	runNotifyHook,
+	runNotifyHookAsync,
+	writeHookManifest,
+} from "./notify-hook-test-helpers";
 import { APP_HOME_DIR_NAME } from "./paths";
 
 const HOME_DIR_FALLBACK = `\${SUPERSET_HOME_DIR:-$HOME/${APP_HOME_DIR_NAME}}`;
 
-function readNotifyHookTemplate(): string {
-	return readFileSync(getTemplatePath("notify-hook.template.sh"), "utf-8");
-}
-
-// The script scans ${SUPERSET_HOME_DIR:-$HOME/.superset}/host/*/manifest.json
-// at call time. Tests must never resolve the developer's real manifests (this
-// test process can itself run inside a Superset terminal), so the default env
-// points at an empty home.
-const emptyHome = mkdtempSync(path.join(tmpdir(), "notify-hook-empty-home-"));
-
-function renderNotifyHookScript(): string {
-	return readNotifyHookTemplate()
-		.replaceAll("{{MARKER}}", NOTIFY_SCRIPT_MARKER)
-		.replaceAll("{{APP_HOME_DIR_NAME}}", APP_HOME_DIR_NAME);
-}
-
-const ambientEnvWithoutSuperset = Object.fromEntries(
-	Object.entries(process.env).filter(
-		([key]) => !key.startsWith("SUPERSET_") && !key.startsWith("PARADEV_"),
-	),
-);
-
-function hookEnv(envOverrides: Record<string, string>) {
-	return {
-		...ambientEnvWithoutSuperset,
-		SUPERSET_AGENT_ID: "grok",
-		SUPERSET_DEBUG_HOOKS: "1",
-		SUPERSET_TERMINAL_ID: "terminal-test",
-		SUPERSET_HOME_DIR: emptyHome,
-		...envOverrides,
-	};
-}
-
-function runNotifyHook(
-	input: Record<string, unknown>,
-	envOverrides: Record<string, string> = {},
-) {
-	return Bun.spawnSync({
-		cmd: ["bash", "-c", renderNotifyHookScript()],
-		env: hookEnv(envOverrides),
-		stdin: Buffer.from(JSON.stringify(input)),
-		stdout: "pipe",
-		stderr: "pipe",
-	});
-}
-
-/**
- * Async variant for tests that stand up an in-process Bun.serve fake
- * host-service: spawnSync would block the event loop and deadlock the
- * hook's curl against that server.
- */
-async function runNotifyHookAsync(
-	input: Record<string, unknown>,
-	envOverrides: Record<string, string> = {},
-	script = renderNotifyHookScript(),
-) {
-	const proc = Bun.spawn({
-		cmd: ["bash", "-c", script],
-		env: hookEnv(envOverrides),
-		stdin: Buffer.from(JSON.stringify(input)),
-		stdout: "pipe",
-		stderr: "pipe",
-	});
-	const [exitCode, stderr] = await Promise.all([
-		proc.exited,
-		new Response(proc.stderr).text(),
-	]);
-	return { exitCode, stderr };
-}
-
-/** Fake host-service answering notifications.hook like the real router. */
-function fakeHostService(ignored: boolean) {
-	const requests: Array<{ json: Record<string, unknown> }> = [];
-	const server = Bun.serve({
-		hostname: "127.0.0.1",
-		port: 0,
-		fetch: async (req) => {
-			requests.push((await req.json()) as (typeof requests)[number]);
-			return Response.json({
-				result: { data: { json: { success: true, ignored } } },
-			});
-		},
-	});
-	return {
-		requests,
-		url: `http://127.0.0.1:${server.port}`,
-		stop: () => server.stop(true),
-	};
-}
-
-function writeHookManifest(home: string, orgId: string, endpoint: string) {
-	const dir = path.join(home, "host", orgId);
-	mkdirSync(dir, { recursive: true });
-	writeFileSync(
-		path.join(dir, "manifest.json"),
-		JSON.stringify({
-			pid: 1,
-			endpoint,
-			authToken: "test-token",
-			startedAt: 0,
-			organizationId: orgId,
-		}),
-	);
-}
-
 describe("getNotifyScriptContent", () => {
 	it("bumps the notify hook marker when hook semantics change", () => {
-		expect(NOTIFY_SCRIPT_MARKER).toBe("# Superset agent notification hook v24");
+		expect(NOTIFY_SCRIPT_MARKER).toBe("# Superset agent notification hook v25");
 	});
 
 	it("forwards the main session's transcript path with its identity", async () => {
@@ -447,24 +352,89 @@ describe("getNotifyScriptContent", () => {
 		expect(result.stderr.toString()).toBe("");
 	});
 
-	it("emits the v2 host-service payload with full agent identity", () => {
-		const script = readNotifyHookTemplate();
+	it("sends the full agent identity, with quotes and backslashes escaped", async () => {
+		const host = fakeHostService(false);
+		try {
+			await runNotifyHookAsync(
+				{
+					hook_event_name: "PostToolUse",
+					session_id: "s-1",
+					transcript_path: "/tmp/sessions/s-1.jsonl",
+				},
+				{
+					SUPERSET_TERMINAL_ID: 'terminal "1" \\ a',
+					SUPERSET_AGENT_LAUNCH_ID: "launch-1",
+					SUPERSET_ACCOUNT_ATTRIBUTION_TOKEN: "token-1",
+					SUPERSET_HOST_AGENT_HOOK_URL: host.url,
+				},
+			);
+			expect(host.requests).toEqual([
+				{
+					json: {
+						terminalId: 'terminal "1" \\ a',
+						eventType: "PostToolUse",
+						agent: { agentId: "grok", sessionId: "s-1" },
+						transcriptPath: "/tmp/sessions/s-1.jsonl",
+						launchId: "launch-1",
+						attributionToken: "token-1",
+					},
+				},
+			]);
+		} finally {
+			host.stop();
+		}
+	});
 
-		expect(script).toContain(
-			"HOOK_SESSION_ID=$(json_field session_id sessionId conversationId)",
-		);
-		expect(script).toContain(
-			'dispatch_to_host "{\\"json\\":{\\"terminalId\\":\\"$(json_escape "$SUPERSET_TERMINAL_ID")\\",\\"eventType\\":\\"$(json_escape "$EVENT_TYPE")\\",\\"agent\\":{\\"agentId\\":\\"$(json_escape "$AGENT_ID")\\",\\"sessionId\\":\\"$(json_escape "$SESSION_ID")\\"}$PREVIEW_FIELD$ACCOUNT_FIELD$TRANSCRIPT_FIELD$LAUNCH_FIELD$ATTRIBUTION_FIELD}}"',
-		);
-		// One dispatcher serves both the agent and subagent payloads.
-		expect(script.split('dispatch_to_host "').length - 1).toBe(2);
-		expect(
-			script.split('HOOK_CANDIDATE_URLS="$SUPERSET_HOST_AGENT_HOOK_URL"')
-				.length - 1,
-		).toBe(1);
-		expect(script).toContain(
-			"event=$EVENT_TYPE terminalId=$SUPERSET_TERMINAL_ID agentId=$AGENT_ID subagentId=$SUBAGENT_ID sessionId=$SESSION_ID hookSessionId=$HOOK_SESSION_ID resourceId=$RESOURCE_ID paneId=$SUPERSET_PANE_ID tabId=$SUPERSET_TAB_ID workspaceId=$SUPERSET_WORKSPACE_ID",
-		);
+	it("treats a subagent as a subagent when its id comes after the first 4 KB", async () => {
+		const host = fakeHostService(false);
+		try {
+			await runNotifyHookAsync(
+				{
+					session_id: "parent-session",
+					hook_event_name: "PostToolUse",
+					cwd: `/${"long/".repeat(1000)}`,
+					agent_id: "late-child",
+					tool_input: { command: "ls" },
+				},
+				{ SUPERSET_AGENT_ID: "claude", SUPERSET_HOST_AGENT_HOOK_URL: host.url },
+			);
+			expect(host.requests[0]?.json.subagent).toMatchObject({
+				id: "late-child",
+			});
+			expect(host.requests[0]?.json.agent).toBeUndefined();
+		} finally {
+			host.stop();
+		}
+	});
+
+	it("does not take a tool input's field for the hook's own", async () => {
+		const host = fakeHostService(false);
+		try {
+			await runNotifyHookAsync(
+				{
+					session_id: "parent-session",
+					hook_event_name: "PostToolUse",
+					tool_input: { transcript_path: "/tmp/other.jsonl", resourceId: "r" },
+				},
+				{ SUPERSET_AGENT_ID: "claude", SUPERSET_HOST_AGENT_HOOK_URL: host.url },
+			);
+			expect(host.requests[0]?.json).toEqual({
+				terminalId: "terminal-test",
+				eventType: "PostToolUse",
+				agent: { agentId: "claude", sessionId: "parent-session" },
+			});
+		} finally {
+			host.stop();
+		}
+	});
+
+	it("reads a payload that arrives on a socket", async () => {
+		const result = spawnSync("bash", ["-c", renderNotifyHookScript()], {
+			env: hookEnv({}),
+			input: JSON.stringify({ hook_event_name: "Stop", session_id: "sock" }),
+			encoding: "utf-8",
+		});
+		expect(result.stderr).toContain("sessionId=sock");
 	});
 
 	it("gives the v2 host-service hook enough time to deliver", () => {
@@ -1170,10 +1140,11 @@ describe("notification content previews", () => {
 		"last-assistant-message",
 		"message",
 	]) {
-		it(`forwards ${key} with JSON escaping intact`, async () => {
+		it(`forwards a long ${key} with JSON escaping intact`, async () => {
 			const host = fakeHostService(false);
 			try {
-				const preview = 'Finished "B".\nPath: C:\\repo\nUnicode: 日本語';
+				const preview =
+					'Finished "B".\nPath: C:\\repo\nUnicode: 日本語\n'.repeat(400);
 				const result = await runNotifyHookAsync(
 					{ hook_event_name: "Stop", [key]: preview },
 					{ SUPERSET_HOST_AGENT_HOOK_URL: host.url },

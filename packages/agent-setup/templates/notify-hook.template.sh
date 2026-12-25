@@ -15,11 +15,16 @@ SUPERSET_ENV="${SUPERSET_ENV:-${PARADEV_ENV:-}}"
 CURL_BIN=/usr/bin/curl
 [ -x "$CURL_BIN" ] || CURL_BIN=$(command -v curl)
 
+# Byte matching: the pattern matching below is many times slower in a UTF-8 locale.
+LC_ALL=C
+
 # Codex passes JSON as argv; Claude/Mastra/Droid/Kimi/Grok pipe via stdin.
+# Linux cannot reopen a socket through /dev/stdin, so cat reads what that left.
 if [ -n "$1" ]; then
   INPUT="$1"
 else
-  INPUT=$(cat)
+  { INPUT=$(</dev/stdin); } 2>/dev/null
+  [ -n "$INPUT" ] || INPUT=$(cat)
 fi
 
 # Agent hook configs are global, so this can fire in sessions launched
@@ -62,36 +67,62 @@ fi
 # covers harnesses that serialize like Grok. Add an alias here, nothing
 # downstream cares which spelling arrived.
 # First match only: a key can recur in nested objects (Claude's SubagentStop
-# repeats agent_type inside background_tasks), and a multi-line value would
-# break the JSON payload built from it.
-json_field() {
+# repeats agent_type inside background_tasks). Sets FIELD instead of printing,
+# because a command substitution costs a process on every hook.
+read_field() {
+  FIELD_SOURCE="$1"
+  shift
   for KEY in "$@"; do
-    VALUE=$(echo "$INPUT" | grep -oE "\"$KEY\"[[:space:]]*:[[:space:]]*\"[^\"]*\"" | head -n 1 | grep -oE '"[^"]*"$' | tr -d '"')
-    [ -n "$VALUE" ] && { printf '%s' "$VALUE"; return; }
+    FIELD_PATTERN="\"$KEY\"[[:space:]]*:[[:space:]]*\"([^\"]*)\""
+    if [[ $FIELD_SOURCE =~ $FIELD_PATTERN ]]; then
+      FIELD="${BASH_REMATCH[1]}"
+      [ -n "$FIELD" ] && return
+    fi
   done
+  FIELD=""
 }
 # A tool's own input or result can name an agent too: Claude's Agent tool
 # result carries the child's agentId. Claude writes the hook's own fields
-# before tool_input, so its markers are read from there.
-HOOK_FIELDS="$INPUT"
-[ "$AGENT_ID" = "claude" ] && HOOK_FIELDS=${INPUT%%'"tool_input"'*}
-SUBAGENT_ID=$(INPUT=$HOOK_FIELDS json_field agent_id agentId)
-SUBAGENT_TYPE=$(INPUT=$HOOK_FIELDS json_field agent_type agentType)
+# before tool_input, so its markers are read from there. The cut is quadratic
+# when the text is absent, so it only runs on text known to contain it.
+MARKER_FIELDS="$INPUT"
+if [ "$AGENT_ID" = "claude" ]; then
+  INPUT_HEAD="${INPUT:0:4096}"
+  if [[ $INPUT_HEAD == *'"tool_input"'* ]]; then
+    MARKER_FIELDS="${INPUT_HEAD%%'"tool_input"'*}"
+  elif [[ $INPUT == *'"tool_input"'* ]]; then
+    MARKER_FIELDS="${INPUT%%'"tool_input"'*}"
+  fi
+fi
+HOOK_FIELDS="$MARKER_FIELDS"
+case "$MARKER_FIELDS" in
+  *'"session_id"'*'"hook_event_name"'* | *'"hook_event_name"'*'"session_id"'*) ;;
+  *) HOOK_FIELDS="$INPUT" ;;
+esac
+read_field "$MARKER_FIELDS" agent_id agentId
+SUBAGENT_ID="$FIELD"
+read_field "$MARKER_FIELDS" agent_type agentType
+SUBAGENT_TYPE="$FIELD"
 # transcript_path is the file the hook ran against (Claude: the parent
 # session; Codex: the child's own rollout); agent_transcript_path is the
 # child's transcript on SubagentStop. The host derives the child's file from
 # them so the subagent pane can follow it, and on a main-loop event keeps
 # transcript_path so a handoff reads the session where the harness wrote it.
-TRANSCRIPT_PATH=$(json_field transcript_path transcriptPath)
-AGENT_TRANSCRIPT_PATH=$(json_field agent_transcript_path agentTranscriptPath)
+read_field "$HOOK_FIELDS" transcript_path transcriptPath
+TRANSCRIPT_PATH="$FIELD"
+read_field "$HOOK_FIELDS" agent_transcript_path agentTranscriptPath
+AGENT_TRANSCRIPT_PATH="$FIELD"
 
-HOOK_SESSION_ID=$(json_field session_id sessionId conversationId)
-RESOURCE_ID=$(json_field resourceId resource_id)
+read_field "$HOOK_FIELDS" session_id sessionId conversationId
+HOOK_SESSION_ID="$FIELD"
+read_field "$HOOK_FIELDS" resourceId resource_id
+RESOURCE_ID="$FIELD"
 SESSION_ID=${RESOURCE_ID:-$HOOK_SESSION_ID}
 if [ -z "$SESSION_ID" ]; then
   # Codex's legacy notify callback (agent-turn-complete) carries the
   # resumable id as thread-id — the same id `codex resume` takes.
-  SESSION_ID=$(json_field thread-id thread_id)
+  read_field "$HOOK_FIELDS" thread-id thread_id
+  SESSION_ID="$FIELD"
 fi
 
 # Claude/Mastra/Droid/Kimi use "hook_event_name"; Grok uses camelCase
@@ -100,10 +131,13 @@ fi
 # SUPERSET_HOOK_EVENT. It wins over the payload, which carries the user's
 # prompt text verbatim.
 EVENT_TYPE="$SUPERSET_HOOK_EVENT"
-[ -z "$EVENT_TYPE" ] && EVENT_TYPE=$(json_field hook_event_name hookEventName)
 if [ -z "$EVENT_TYPE" ]; then
-  CODEX_TYPE=$(json_field type)
-  case "$CODEX_TYPE" in
+  read_field "$HOOK_FIELDS" hook_event_name hookEventName
+  EVENT_TYPE="$FIELD"
+fi
+if [ -z "$EVENT_TYPE" ]; then
+  read_field "$HOOK_FIELDS" type
+  case "$FIELD" in
     agent-turn-complete|task_complete) EVENT_TYPE="Stop" ;;
     task_started) EVENT_TYPE="Start" ;;
     exec_approval_request|apply_patch_approval_request|request_user_input)
@@ -119,8 +153,8 @@ fi
 # --always-approve so tool approvals rarely prompt). Keep the case pattern
 # in sync with GROK_BLOCKING_NOTIFICATION_TYPES in agent-wrappers-grok.ts.
 if [ "$EVENT_TYPE" = "notification" ]; then
-  NOTIFICATION_TYPE=$(json_field notificationType notification_type)
-  case "$NOTIFICATION_TYPE" in
+  read_field "$HOOK_FIELDS" notificationType notification_type
+  case "$FIELD" in
     permission_prompt|elicitation_dialog) EVENT_TYPE="PermissionRequest" ;;
     *) exit 0 ;;
   esac
@@ -177,7 +211,8 @@ codex_default_mode_questions_enabled() {
   esac
   codex_config_enables_default_mode_questions "${CODEX_HOME:-$HOME/.codex}/config.toml" && return 0
   codex_config_enables_default_mode_questions "${SUPERSET_CODEX_SYSTEM_CONFIG:-/etc/codex/config.toml}" && return 0
-  CODEX_DIR=$(json_field cwd)
+  read_field "$HOOK_FIELDS" cwd
+  CODEX_DIR="$FIELD"
   while [ -n "$CODEX_DIR" ]; do
     codex_config_enables_default_mode_questions "$CODEX_DIR/.codex/config.toml" && return 0
     [ "$CODEX_DIR" = "/" ] && break
@@ -185,8 +220,12 @@ codex_default_mode_questions_enabled() {
   done
   return 1
 }
-if [ "$AGENT_ID" = "codex" ] && [ "$EVENT_TYPE" = "PreToolUse" ] && [ -f "$TRANSCRIPT_PATH" ] \
-  && [ "$(json_field tool_name)" = "request_user_input" ]; then
+CODEX_TOOL_NAME=""
+if [ "$AGENT_ID" = "codex" ] && [ "$EVENT_TYPE" = "PreToolUse" ]; then
+  read_field "$HOOK_FIELDS" tool_name
+  CODEX_TOOL_NAME="$FIELD"
+fi
+if [ "$CODEX_TOOL_NAME" = "request_user_input" ] && [ -f "$TRANSCRIPT_PATH" ]; then
   COLLABORATION_MODE=$(codex_collaboration_mode '"type":"turn_context"')
   [ -n "$COLLABORATION_MODE" ] || COLLABORATION_MODE=$(codex_collaboration_mode '"type":"thread_settings_applied"')
   if [ "$COLLABORATION_MODE" = "default" ] && ! codex_default_mode_questions_enabled; then
@@ -201,8 +240,11 @@ if [ "$DEBUG_HOOKS_ENABLED" = "1" ]; then
   echo "[notify-hook] event=$EVENT_TYPE terminalId=$SUPERSET_TERMINAL_ID agentId=$AGENT_ID subagentId=$SUBAGENT_ID sessionId=$SESSION_ID hookSessionId=$HOOK_SESSION_ID resourceId=$RESOURCE_ID paneId=$SUPERSET_PANE_ID tabId=$SUPERSET_TAB_ID workspaceId=$SUPERSET_WORKSPACE_ID" >&2
 fi
 
-json_escape() {
-  printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'
+# Appends one JSON string member to PAYLOAD, with the separator it is given.
+append_json_string() {
+  ESCAPED=${3//\\/\\\\}
+  ESCAPED=${ESCAPED//\"/\\\"}
+  PAYLOAD="$PAYLOAD$1\"$2\":\"$ESCAPED\""
 }
 
 # Resolve the host-service endpoint at call time. SUPERSET_HOST_AGENT_HOOK_URL
@@ -223,9 +265,10 @@ dispatch_to_host() {
   HOOK_CANDIDATE_URLS="$SUPERSET_HOST_AGENT_HOOK_URL"
   for MANIFEST_FILE in "${SUPERSET_HOME_DIR:-$HOME/{{APP_HOME_DIR_NAME}}}"/host/*/manifest.json; do
     [ -f "$MANIFEST_FILE" ] || continue
-    MANIFEST_ENDPOINT=$(grep -oE '"endpoint"[[:space:]]*:[[:space:]]*"[^"]*"' "$MANIFEST_FILE" | head -1 | grep -oE '"[^"]*"$' | tr -d '"')
-    [ -n "$MANIFEST_ENDPOINT" ] || continue
-    HOOK_CANDIDATE_URLS="$HOOK_CANDIDATE_URLS $MANIFEST_ENDPOINT/trpc/notifications.hook"
+    { MANIFEST=$(<"$MANIFEST_FILE"); } 2>/dev/null
+    read_field "$MANIFEST" endpoint
+    [ -n "$FIELD" ] || continue
+    HOOK_CANDIDATE_URLS="$HOOK_CANDIDATE_URLS $FIELD/trpc/notifications.hook"
   done
 
   SEEN_HOOK_URLS=""
@@ -264,7 +307,16 @@ dispatch_to_host() {
 if [ -n "$SUBAGENT_ID" ]; then
   debug_log "subagent event=$EVENT_TYPE terminalId=$SUPERSET_TERMINAL_ID agentId=$AGENT_ID subagentId=$SUBAGENT_ID subagentType=$SUBAGENT_TYPE"
   [ -n "$SUPERSET_TERMINAL_ID" ] || exit 0
-  dispatch_to_host "{\"json\":{\"terminalId\":\"$(json_escape "$SUPERSET_TERMINAL_ID")\",\"eventType\":\"$(json_escape "$EVENT_TYPE")\",\"subagent\":{\"id\":\"$(json_escape "$SUBAGENT_ID")\",\"type\":\"$(json_escape "$SUBAGENT_TYPE")\",\"sessionId\":\"$(json_escape "$HOOK_SESSION_ID")\",\"transcriptPath\":\"$(json_escape "$TRANSCRIPT_PATH")\",\"agentTranscriptPath\":\"$(json_escape "$AGENT_TRANSCRIPT_PATH")\"}}}"
+  PAYLOAD='{"json":'
+  append_json_string "{" terminalId "$SUPERSET_TERMINAL_ID"
+  append_json_string "," eventType "$EVENT_TYPE"
+  PAYLOAD="$PAYLOAD,\"subagent\":"
+  append_json_string "{" id "$SUBAGENT_ID"
+  append_json_string "," type "$SUBAGENT_TYPE"
+  append_json_string "," sessionId "$HOOK_SESSION_ID"
+  append_json_string "," transcriptPath "$TRANSCRIPT_PATH"
+  append_json_string "," agentTranscriptPath "$AGENT_TRANSCRIPT_PATH"
+  dispatch_to_host "$PAYLOAD}}}"
   exit 0
 fi
 
@@ -280,22 +332,16 @@ esac
 case "$EVENT_TYPE" in
   Stop|stop|Interrupt|AfterAgent|agent-turn-complete|task_complete|post_agent|post_agent_turn|StopFailure|stop_failure|Failed|failed|PermissionRequest|Elicitation|Notification|notification|PreToolUse|preToolUse|pre_tool_use|exec_approval_request|apply_patch_approval_request|request_user_input)
     for PREVIEW_KEY in $PREVIEW_KEYS; do
-      PREVIEW_VALUE=$(printf '%s' "$INPUT" | grep -oE "\"$PREVIEW_KEY\"[[:space:]]*:[[:space:]]*\"(\\\\.|[^\"\\\\])*\"" | head -n 1 | sed -E 's/^[^:]*:[[:space:]]*//')
-      if [ -n "$PREVIEW_VALUE" ] && [ "$PREVIEW_VALUE" != '""' ]; then
-        PREVIEW_FIELD=",\"preview\":$PREVIEW_VALUE"
+      PREVIEW_PATTERN="\"$PREVIEW_KEY\""'[[:space:]]*:[[:space:]]*("[^"\]*(\\.[^"\]*)*")'
+      if [[ $INPUT =~ $PREVIEW_PATTERN ]] && [ "${BASH_REMATCH[1]}" != '""' ]; then
+        PREVIEW_FIELD=",\"preview\":${BASH_REMATCH[1]}"
         break
       fi
     done
     ;;
 esac
 
-ATTRIBUTION_FIELD=""
-[ -n "$SUPERSET_ACCOUNT_ATTRIBUTION_TOKEN" ] && ATTRIBUTION_FIELD=",\"attributionToken\":\"$(json_escape "$SUPERSET_ACCOUNT_ATTRIBUTION_TOKEN")\""
-TRANSCRIPT_FIELD=""
-[ -n "$TRANSCRIPT_PATH" ] && TRANSCRIPT_FIELD=",\"transcriptPath\":\"$(json_escape "$TRANSCRIPT_PATH")\""
-LAUNCH_FIELD=""
-[ -n "$SUPERSET_AGENT_LAUNCH_ID" ] && LAUNCH_FIELD=",\"launchId\":\"$(json_escape "$SUPERSET_AGENT_LAUNCH_ID")\""
-ACCOUNT_FIELD=""
+REPORT_ACCOUNT=false
 case "$EVENT_TYPE" in
   Attached|attached|SessionStart|sessionStart|session_start)
     ACCOUNT_PROFILE=""
@@ -319,13 +365,27 @@ case "$EVENT_TYPE" in
         ;;
     esac
     if [ "$AGENT_ID" = "claude" ] || [ "$AGENT_ID" = "codex" ]; then
-    ACCOUNT_FIELD=",\"accountProfile\":\"$(json_escape "$ACCOUNT_PROFILE")\",\"apiKey\":$ACCOUNT_API_KEY"
+      REPORT_ACCOUNT=true
     fi
     ;;
 esac
 
 if [ -n "$SUPERSET_TERMINAL_ID" ]; then
-  dispatch_to_host "{\"json\":{\"terminalId\":\"$(json_escape "$SUPERSET_TERMINAL_ID")\",\"eventType\":\"$(json_escape "$EVENT_TYPE")\",\"agent\":{\"agentId\":\"$(json_escape "$AGENT_ID")\",\"sessionId\":\"$(json_escape "$SESSION_ID")\"}$PREVIEW_FIELD$ACCOUNT_FIELD$TRANSCRIPT_FIELD$LAUNCH_FIELD$ATTRIBUTION_FIELD}}"
+  PAYLOAD='{"json":'
+  append_json_string "{" terminalId "$SUPERSET_TERMINAL_ID"
+  append_json_string "," eventType "$EVENT_TYPE"
+  PAYLOAD="$PAYLOAD,\"agent\":"
+  append_json_string "{" agentId "$AGENT_ID"
+  append_json_string "," sessionId "$SESSION_ID"
+  PAYLOAD="$PAYLOAD}$PREVIEW_FIELD"
+  if [ "$REPORT_ACCOUNT" = true ]; then
+    append_json_string "," accountProfile "$ACCOUNT_PROFILE"
+    PAYLOAD="$PAYLOAD,\"apiKey\":$ACCOUNT_API_KEY"
+  fi
+  [ -n "$TRANSCRIPT_PATH" ] && append_json_string "," transcriptPath "$TRANSCRIPT_PATH"
+  [ -n "$SUPERSET_AGENT_LAUNCH_ID" ] && append_json_string "," launchId "$SUPERSET_AGENT_LAUNCH_ID"
+  [ -n "$SUPERSET_ACCOUNT_ATTRIBUTION_TOKEN" ] && append_json_string "," attributionToken "$SUPERSET_ACCOUNT_ATTRIBUTION_TOKEN"
+  dispatch_to_host "$PAYLOAD}}"
 fi
 
 exit 0
