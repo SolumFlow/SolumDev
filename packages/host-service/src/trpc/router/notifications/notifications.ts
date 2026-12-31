@@ -8,6 +8,10 @@ import { verifyAttributionToken } from "../../../terminal-agents/attribution-tok
 import { recordTerminalAgentTranscriptPath } from "../../../terminal-agents/persistence";
 import { isTrustedTranscriptPath } from "../../../terminal-agents/transcript-path";
 import { protectedProcedure, publicProcedure, router } from "../../index";
+import {
+	cancelDialogs,
+	cancelDialogsOfEarlierAgents,
+} from "../session-questions/dialog-questions";
 import { captureSessionAccount } from "../usage/session-account/session-account";
 import { fanOutAgentLifecycle } from "./fan-out-agent-lifecycle";
 import { showDesktopNotification } from "./show-desktop-notification";
@@ -50,6 +54,17 @@ const hookInput = z.object({
 	attributionToken: z.string().max(128).optional(),
 	transcriptPath: z.string().max(4096).optional(),
 });
+
+/**
+ * After these the session no longer waits on a question window. A tool result
+ * also maps to "Start", but it can belong to a call beside the question.
+ */
+const EVENTS_AFTER_A_QUESTION = new Set([
+	"Start",
+	"UserPromptSubmit",
+	"Stop",
+	"StopFailure",
+]);
 
 function trimOrUndefined(value: string | undefined): string | undefined {
 	const trimmed = value?.trim();
@@ -202,6 +217,19 @@ export const notificationsRouter = router({
 				transcriptPath,
 			});
 		}
+
+		const target = {
+			terminalId: input.terminalId,
+			workspaceId: terminalSession.originWorkspaceId,
+		};
+		const closeWindows = EVENTS_AFTER_A_QUESTION.has(input.eventType ?? "")
+			? cancelDialogs
+			: eventType === "Attached"
+				? cancelDialogsOfEarlierAgents
+				: null;
+		await closeWindows?.(ctx, target).catch((error) => {
+			console.warn("[notifications] could not close question windows", error);
+		});
 
 		fanOutAgentLifecycle(ctx, {
 			workspaceId: terminalSession.originWorkspaceId,

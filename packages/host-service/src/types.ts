@@ -59,6 +59,8 @@ export interface HostServiceContext {
 	apiAuth?: ApiAuthProvider;
 	/** True only for a request that did not come through the relay. */
 	isLocalCaller?: boolean;
+	/** The hooks that can pass an answer to an open question window of a session. */
+	dialogWaiters?: import("./trpc/router/session-questions/dialog-waiters").DialogWaiters;
 	/** Reports changed status and plan files of the projects the app looks at. */
 	statusFileWatcher?: { touch(projectId: string): void };
 	/** The planner of this host; its mode is `off` unless planner.json or PLANNER_MODE says otherwise. */

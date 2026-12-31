@@ -64,6 +64,14 @@ export const questionSetSchema = z.object({
 	parkedAt: z.number().optional(),
 	/** Absent: the asking session got the answers. */
 	answeredTo: z.enum(["voorman"]).optional(),
+	/** A question window in the session itself. Absent: a card made with `questions ask`. */
+	source: z.enum(["dialog"]).optional(),
+	/** The question window this record follows. */
+	fingerprint: z.string().max(128).optional(),
+	/** The user closed the window without an answer. */
+	dismissedAt: z.number().optional(),
+	/** Absent: answered in the app. */
+	answeredFrom: z.enum(["session"]).optional(),
 });
 
 const questionsFileSchema = z.object({

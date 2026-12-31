@@ -134,7 +134,8 @@ export interface TerminalAgentBindingPersistence {
  * by the hook receiver, drained on terminal exit, and optionally restored
  * from host-local persistence across host-service restarts.
  *
- * Emits `"change"` with the affected workspaceId after every mutation.
+ * Emits `"change"` with the affected workspaceId after every mutation, and
+ * `"ended"` with the terminal and workspace when an agent left its terminal.
  */
 export class TerminalAgentStore extends EventEmitter {
 	private readonly byTerminal = new Map<string, TerminalAgentBinding>();
@@ -710,6 +711,9 @@ export class TerminalAgentStore extends EventEmitter {
 		}
 
 		const workspaceId = marked?.workspaceId ?? existing?.workspaceId;
-		if (workspaceId) this.emit("change", workspaceId);
+		if (workspaceId) {
+			this.emit("change", workspaceId);
+			this.emit("ended", { terminalId, workspaceId });
+		}
 	}
 }

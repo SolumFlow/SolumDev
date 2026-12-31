@@ -1,4 +1,4 @@
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { createNodeWebSocket } from "@hono/node-ws";
 import { trpcServer } from "@hono/trpc-server";
 import { Octokit } from "@octokit/rest";
@@ -75,6 +75,7 @@ import {
 	SqliteTerminalAgentBindingPersistence,
 	TerminalAgentStore,
 } from "./terminal-agents";
+import { useStoredAttributionSecret } from "./terminal-agents/attribution-token";
 import { sendToAgent } from "./terminal-agents/send-to-agent";
 import { appRouter } from "./trpc/router";
 import {
@@ -86,6 +87,9 @@ import {
 	disposeLocalMobileDevices,
 	startLocalMobileDeviceCleanup,
 } from "./trpc/router/mobile";
+import { cancelDialogs } from "./trpc/router/session-questions/dialog-questions";
+import { DialogWaiters } from "./trpc/router/session-questions/dialog-waiters";
+import { registerMockUpQuestionRoute } from "./trpc/router/session-questions/mock-up-question-route";
 import { startStatusFileWatcher } from "./trpc/router/session-status/start-status-file-watcher";
 import {
 	resumeCrashedAgentSessions,
@@ -173,6 +177,11 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		options.api ??
 		createApiClient(config.cloudApiUrl, providers.auth, config.organizationId);
 	const db = options.db ?? createDb(config.dbPath, config.migrationsFolder);
+	if (!options.db) {
+		useStoredAttributionSecret(
+			join(dirname(config.dbPath), "terminal-token-secret"),
+		);
+	}
 	void applyLegacyHomeMove(db);
 	// A sandbox is provisioned for exactly one workspace, and the env says
 	// which. Seeding it here rather than from the API keeps the schema in one
@@ -626,6 +635,24 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 	});
 	registerChatV3Routes({ app, db, mount: chatV3, upgradeWebSocket });
 
+	const dialogWaiters = new DialogWaiters();
+	const dialogContext = {
+		db,
+		runtime,
+		eventBus,
+		terminalAgentStore,
+		dialogWaiters,
+	};
+	registerMockUpQuestionRoute({ app, ctx: dialogContext });
+	terminalAgentStore.on(
+		"ended",
+		(target: { terminalId: string; workspaceId: string }) => {
+			cancelDialogs(dialogContext, target).catch((error) => {
+				console.warn("[host-service] could not close question windows", error);
+			});
+		},
+	);
+
 	// tRPC answers a streamed batch before it has read the request body, and
 	// a sandbox's ingress treats that early response as the end of the
 	// exchange and drops the upload still in flight. Hand tRPC a body it
@@ -672,6 +699,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 					browserBridge: config.browserBridge,
 					apiAuth: providers.auth,
 					isLocalCaller: c.req.header(SUPERSET_RELAYED_HEADER) === undefined,
+					dialogWaiters,
 					statusFileWatcher: statusFiles.watcher,
 					planner: planner ?? undefined,
 				} as Record<string, unknown>;
@@ -681,6 +709,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 
 	const ownsDb = options.db === undefined;
 	const dispose = async (): Promise<void> => {
+		dialogWaiters.dispose();
 		stopChatSync?.();
 		agentJobs.stopAll();
 		if (projectPurgeTimer) clearInterval(projectPurgeTimer);

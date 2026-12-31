@@ -31,11 +31,26 @@ import {
 	recommendedFirst,
 	updateQuestionSets,
 } from "./questions-file";
+import { questionsPathFor } from "./questions-path";
 
 type AnswerResult =
 	/** `to` is absent when the asking session got the answers. */
 	| { status: "sent"; to?: "voorman" }
-	| { status: "session-gone"; message: string };
+	| { status: "session-gone"; message: string }
+	/** Its question window is open, but only the session itself can answer it. */
+	| { status: "session-only"; message: string };
+
+/** What the app can do with a question window: answer it, answer by message, or only show it. */
+type DialogState = "waiting" | "dismissed" | "session-only";
+
+function dialogStateOf(
+	ctx: HostServiceContext,
+	set: QuestionSet,
+): DialogState | undefined {
+	if (set.source !== "dialog") return undefined;
+	if (set.dismissedAt !== undefined) return "dismissed";
+	return ctx.dialogWaiters?.isAttended(set.id) ? "waiting" : "session-only";
+}
 
 function liveWorkspaces(ctx: HostServiceContext) {
 	return ctx.db
@@ -46,29 +61,6 @@ function liveWorkspaces(ctx: HostServiceContext) {
 		.from(workspaces)
 		.where(isNull(workspaces.archivedAt))
 		.all();
-}
-
-async function questionsPathFor(
-	ctx: HostServiceContext,
-	workspaceId: string,
-): Promise<string> {
-	let root: string;
-	try {
-		root = ctx.runtime.filesystem.resolveWorkspaceRoot(workspaceId);
-	} catch {
-		throw new TRPCError({
-			code: "NOT_FOUND",
-			message: `Workspace not found: ${workspaceId}`,
-		});
-	}
-	const gitDir = await resolveGitDir(root);
-	if (!gitDir) {
-		throw new TRPCError({
-			code: "NOT_FOUND",
-			message: `The workspace has no git directory: ${root}`,
-		});
-	}
-	return questionsFilePath(gitDir);
 }
 
 /** Each questions file once: local workspaces share their project's git dir. */
@@ -237,14 +229,19 @@ export const sessionQuestionsRouter = router({
 
 	/** Open questions of every local workspace, oldest first. */
 	list: queryProcedure.query(async ({ ctx }) => {
-		const open: (QuestionSet & { sessionActive: boolean })[] = [];
+		const open: (QuestionSet & {
+			sessionActive: boolean;
+			dialog?: DialogState;
+		})[] = [];
 		for (const { path, workspaceIds } of await allQuestionFiles(ctx)) {
 			for (const set of (await readQuestionSets(path)) ?? []) {
 				if (set.status !== "open" || !workspaceIds.has(set.workspaceId))
 					continue;
+				const dialog = dialogStateOf(ctx, set);
 				open.push({
 					...set,
 					sessionActive: isRecordedAgentLive(ctx.terminalAgentStore, set),
+					...(dialog ? { dialog } : {}),
 				});
 			}
 		}
@@ -296,20 +293,36 @@ export const sessionQuestionsRouter = router({
 							},
 						};
 					};
+					const kept = (
+						status: "session-gone" | "session-only",
+						message: string,
+					) => ({
+						sets: replaceSet(sets, { ...set, draft: input.answers }),
+						result: {
+							outcome: { status, message } as AnswerResult,
+							workspaceId: set.workspaceId,
+						},
+					});
 					const gone = async (message: string) => {
-						if (await sendToVoorman(ctx, set, input.answers)) {
+						if (
+							set.source !== "dialog" &&
+							(await sendToVoorman(ctx, set, input.answers))
+						) {
 							return answered("voorman");
 						}
-						return {
-							sets: replaceSet(sets, { ...set, draft: input.answers }),
-							result: {
-								outcome: { status: "session-gone", message } as AnswerResult,
-								workspaceId: set.workspaceId,
-							},
-						};
+						return kept("session-gone", message);
 					};
 					if (!isRecordedAgentLive(ctx.terminalAgentStore, set)) {
 						return gone("No agent is running in this terminal any more");
+					}
+					if (set.source === "dialog" && set.dismissedAt === undefined) {
+						if (await ctx.dialogWaiters?.deliver(set.id, input.answers)) {
+							return answered();
+						}
+						return kept(
+							"session-only",
+							"The question is open in the session; answer it there",
+						);
 					}
 					const sent = await sendToAgent({
 						terminalId: set.terminalId,
@@ -381,6 +394,7 @@ export const sessionQuestionsRouter = router({
 				};
 				return { sets: replaceSet(sets, cancelled), result: set.workspaceId };
 			});
+			ctx.dialogWaiters?.release(input.id);
 			ctx.eventBus.broadcastQuestionsChanged({
 				workspaceId,
 				occurredAt: Date.now(),
