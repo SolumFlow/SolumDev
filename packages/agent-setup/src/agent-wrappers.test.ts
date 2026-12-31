@@ -2064,6 +2064,41 @@ describe("agent-wrappers claude settings.json", () => {
 		expect(commands).toContain(managedClaudeHookCommand);
 	});
 
+	it("registers the mock-up question hook once, with time to wait for an answer", () => {
+		const claudeSettingsPath = path.join(
+			TEST_HOME_DIR,
+			".claude",
+			"settings.json",
+		);
+		mkdirSync(path.dirname(claudeSettingsPath), { recursive: true });
+		const notifyPath = "/tmp/.superset/hooks/notify.sh";
+		writeFileSync(
+			claudeSettingsPath,
+			requireContent(getClaudeGlobalSettingsJsonContent(notifyPath)),
+		);
+		const parsed = JSON.parse(
+			requireContent(getClaudeGlobalSettingsJsonContent(notifyPath)),
+		) as {
+			hooks: Record<
+				string,
+				Array<{ matcher?: string; hooks: Array<{ timeout?: number }> }>
+			>;
+		};
+		const questionHooks = (event: string) =>
+			(parsed.hooks[event] ?? [])
+				.filter((def) => def.matcher === "AskUserQuestion")
+				.flatMap((def) => def.hooks);
+		expect(questionHooks("PermissionRequest")).toMatchObject([
+			{ timeout: 86_400 },
+		]);
+		expect(questionHooks("PostToolUse")).toHaveLength(1);
+
+		removeClaudeManagedHooks();
+		expect(readFileSync(claudeSettingsPath, "utf-8")).not.toContain(
+			"mock-up-question.sh",
+		);
+	});
+
 	it("does not duplicate the Artifact guard when merging over its own output", () => {
 		const claudeSettingsPath = path.join(
 			TEST_HOME_DIR,

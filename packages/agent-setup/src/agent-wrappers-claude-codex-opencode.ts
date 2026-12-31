@@ -7,9 +7,11 @@ import {
 	buildWrapperScript,
 	createWrapper,
 	getManagedArtifactGuardHookCommand,
+	getManagedMockUpQuestionHookCommand,
 	getManagedNotifyHookCommand,
 	getManagedProgressReminderHookCommand,
 	isManagedArtifactGuardCommand,
+	isManagedMockUpQuestionCommand,
 	isManagedNotifyCommand,
 	isManagedProgressReminderCommand,
 	removeOwnedFileIfMarked,
@@ -26,6 +28,7 @@ import {
 	type ManagedJsonHooksSpec,
 	removeManagedJsonHooks,
 } from "./managed-json-hooks";
+import { getMockUpQuestionScriptPath } from "./mock-up-question-hook";
 import { getNotifyScriptPath } from "./notify-hook";
 import {
 	getBinDir,
@@ -82,6 +85,9 @@ export function getClaudeManagedHookCommand(): string {
 export const CLAUDE_ARTIFACT_GUARD_EVENT = "PreToolUse";
 export const CLAUDE_ARTIFACT_GUARD_MATCHER = "Artifact";
 
+/** A question can stay open all day; Claude stops a hook at its timeout. */
+const CLAUDE_QUESTION_HOOK_TIMEOUT_SECONDS = 24 * 60 * 60;
+
 /**
  * Returns the global Claude settings path used for native hook registration.
  */
@@ -115,6 +121,7 @@ function claudeHooksSpec(
 	notifyScriptPath: string,
 	artifactGuardScriptPath: string = getArtifactGuardScriptPath(),
 	progressReminderScriptPath: string = getProgressReminderScriptPath(),
+	mockUpQuestionScriptPath: string = getMockUpQuestionScriptPath(),
 ): ManagedJsonHooksSpec<ClaudeHookDefinition> {
 	const desiredEntriesByEvent = buildNestedDesiredEntries<ClaudeHookDefinition>(
 		CLAUDE_MANAGED_EVENTS,
@@ -137,6 +144,26 @@ function claudeHooksSpec(
 			],
 		},
 	];
+	const mockUpQuestionHook = {
+		type: "command" as const,
+		command: getManagedMockUpQuestionHookCommand(),
+	};
+	desiredEntriesByEvent.PermissionRequest = [
+		...(desiredEntriesByEvent.PermissionRequest ?? []),
+		{
+			matcher: "AskUserQuestion",
+			hooks: [
+				{
+					...mockUpQuestionHook,
+					timeout: CLAUDE_QUESTION_HOOK_TIMEOUT_SECONDS,
+				},
+			],
+		},
+	];
+	desiredEntriesByEvent.PostToolUse = [
+		...(desiredEntriesByEvent.PostToolUse ?? []),
+		{ matcher: "AskUserQuestion", hooks: [mockUpQuestionHook] },
+	];
 	return {
 		fileLabel: "Claude settings.json",
 		agentLabel: "Claude",
@@ -149,7 +176,11 @@ function claudeHooksSpec(
 				(command) =>
 					isManagedNotifyCommand(command, notifyScriptPath) ||
 					isManagedArtifactGuardCommand(command, artifactGuardScriptPath) ||
-					isManagedProgressReminderCommand(command, progressReminderScriptPath),
+					isManagedProgressReminderCommand(
+						command,
+						progressReminderScriptPath,
+					) ||
+					isManagedMockUpQuestionCommand(command, mockUpQuestionScriptPath),
 			),
 		dropEmptyContainerOnRemove: true,
 	};

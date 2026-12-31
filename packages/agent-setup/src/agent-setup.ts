@@ -62,6 +62,7 @@ import {
 import { createArtifactGuardScript } from "./artifact-guard-hook";
 import { resolveDisabledSkillIds } from "./disabled-skills";
 import { createManagedSkills } from "./managed-skills";
+import { createMockUpQuestionScript } from "./mock-up-question-hook";
 import { createNotifyScript } from "./notify-hook";
 import { createProgressReminderScript } from "./progress-reminder-hook";
 
@@ -73,6 +74,7 @@ const BOOTSTRAP_SETUP: readonly LabeledAction[] = [
 	["notify-script", createNotifyScript],
 	["artifact-guard-script", createArtifactGuardScript],
 	["progress-reminder-script", createProgressReminderScript],
+	["mock-up-question-script", createMockUpQuestionScript],
 ];
 
 interface AgentSetupDefinition {

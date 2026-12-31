@@ -4,6 +4,7 @@ import { quoteSingleShell } from "@superset/shared/agent-prompt-launch";
 import { wrapperBinDirCasePattern } from "./agent-binary";
 import { SUPERSET_MANAGED_BINARIES } from "./agent-setup-targets";
 import { ARTIFACT_GUARD_SCRIPT_NAME } from "./artifact-guard-hook";
+import { MOCK_UP_QUESTION_SCRIPT_NAME } from "./mock-up-question-hook";
 import { NOTIFY_SCRIPT_NAME } from "./notify-hook";
 import { getBinDir } from "./paths";
 import { PROGRESS_REMINDER_SCRIPT_NAME } from "./progress-reminder-hook";
@@ -69,6 +70,14 @@ export const DYNAMIC_PROGRESS_REMINDER_PATH_MARKER = `$SUPERSET_HOME_DIR/${MANAG
 
 export function getManagedProgressReminderHookCommand(): string {
 	return `[ -n "$SUPERSET_HOME_DIR" ] && [ -x "$SUPERSET_HOME_DIR/${MANAGED_PROGRESS_REMINDER_RELATIVE_PATH}" ] && "$SUPERSET_HOME_DIR/${MANAGED_PROGRESS_REMINDER_RELATIVE_PATH}" || true`;
+}
+
+export const MANAGED_MOCK_UP_QUESTION_RELATIVE_PATH = `hooks/${MOCK_UP_QUESTION_SCRIPT_NAME}`;
+
+export const DYNAMIC_MOCK_UP_QUESTION_PATH_MARKER = `$SUPERSET_HOME_DIR/${MANAGED_MOCK_UP_QUESTION_RELATIVE_PATH}`;
+
+export function getManagedMockUpQuestionHookCommand(): string {
+	return `[ -n "$SUPERSET_HOME_DIR" ] && [ -x "$SUPERSET_HOME_DIR/${MANAGED_MOCK_UP_QUESTION_RELATIVE_PATH}" ] && "$SUPERSET_HOME_DIR/${MANAGED_MOCK_UP_QUESTION_RELATIVE_PATH}" || true`;
 }
 
 // Dev setup (.paradev/lib/setup/steps.sh) points SUPERSET_HOME_DIR at
@@ -146,6 +155,17 @@ export function isManagedProgressReminderCommand(
 		command?.includes(progressReminderScriptPath) ||
 			command?.includes(DYNAMIC_PROGRESS_REMINDER_PATH_MARKER) ||
 			isSupersetManagedHookCommand(command, PROGRESS_REMINDER_SCRIPT_NAME),
+	);
+}
+
+export function isManagedMockUpQuestionCommand(
+	command: string | undefined,
+	mockUpQuestionScriptPath: string,
+): boolean {
+	return Boolean(
+		command?.includes(mockUpQuestionScriptPath) ||
+			command?.includes(DYNAMIC_MOCK_UP_QUESTION_PATH_MARKER) ||
+			isSupersetManagedHookCommand(command, MOCK_UP_QUESTION_SCRIPT_NAME),
 	);
 }
 
