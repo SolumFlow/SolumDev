@@ -6,7 +6,7 @@ import { writeFileIfChanged } from "./write-file-if-changed";
 
 export const PROGRESS_REMINDER_SCRIPT_NAME = "progress-reminder.sh";
 export const PROGRESS_REMINDER_SCRIPT_MARKER =
-	"# Superset progress reminder hook v1";
+	"# Superset progress reminder hook v2";
 
 export function getProgressReminderScriptPath(): string {
 	return path.join(getHooksDir(), PROGRESS_REMINDER_SCRIPT_NAME);

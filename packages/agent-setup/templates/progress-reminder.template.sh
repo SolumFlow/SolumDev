@@ -30,7 +30,7 @@ touch "$TURN_FILE" 2>/dev/null
 printf '%s' "$INPUT" | grep -qE '"stop_hook_active"[[:space:]]*:[[:space:]]*true' && exit 0
 [ "$remind" = 1 ] || exit 0
 
-REASON='Before you stop: this terminal has not reported its state since this turn began. Run `paradev progress report` with --plan, --phase n/total and --state (working, fixing, waiting-for-check, waiting-for-merge, waiting-for-voorman, waiting-for-you or done); when it waits on something, add --ref-kind and --ref (and --repo for a PR). If nothing changed, report the same state again. Ask the user a question only with `paradev questions ask`, and put a task for the user in `paradev actions add`, not in the chat.'
+REASON='Before you stop: this terminal has not reported its state since this turn began. Run `paradev progress report` with --plan, --phase n/total and --state (working, fixing, waiting-for-check, waiting-for-merge, waiting-for-voorman, waiting-for-you or done); when it waits on something, add --ref-kind and --ref (and --repo for a PR). If nothing changed, report the same state again. Ask the user a question with AskUserQuestion, with the header Mock-up when it is about a mock-up, and put a task for the user in `paradev actions add`, not in the chat.'
 
 printf '{"decision":"block","reason":"%s"}\n' \
   "$(printf '%s' "$REASON" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')"

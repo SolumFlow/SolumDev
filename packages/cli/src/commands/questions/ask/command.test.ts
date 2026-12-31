@@ -71,6 +71,16 @@ describe("questions ask", () => {
 		expect(result.data).toMatchObject({ id: "q-1", terminalId: "term-env" });
 	});
 
+	test("points an agent to its own session, but not the foreman", async () => {
+		const input = await file(JSON.stringify({ questions }));
+		const own = await invoke({ file: input });
+		expect(own.data).toMatchObject({
+			warning: expect.stringContaining("AskUserQuestion"),
+		});
+		const foreman = await invoke({ file: input, askedBy: "voorman" });
+		expect(foreman.data).not.toHaveProperty("warning");
+	});
+
 	test("the foreman asks for another session", async () => {
 		await invoke({
 			file: await file(JSON.stringify({ questions })),

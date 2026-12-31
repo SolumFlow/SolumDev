@@ -168,11 +168,12 @@ paradev schema | jq '.commands[] | select(.path==["terminals"]) | .commands[] | 
 
 Pass `--json` for parsable output; it's on by default under agent environments.
 
-To ask the user a decision without blocking on the terminal, pipe up to four multiple-choice
-questions as JSON into `paradev questions ask` (run it without input to see an example),
-then end your turn. Give a question about a mock-up, a page or a pull request a `link` (a label and
-an https URL): the question then shows a button that opens it. The user answers in the desktop app, and all answers arrive in your terminal
-as one new message. `paradev questions cancel ID` withdraws questions you no longer need.
+Answer a question yourself when the code, the plan or an earlier choice answers it. Ask the user only
+at real doubt, in your own session: with `AskUserQuestion` in Claude Code, up to four questions at
+once. To ask about a mock-up, give the question the header `Mock-up` and put the https address of the
+page in its text. The desktop app then also shows it in the For you tab, and an answer given there
+closes the window in the session. `paradev questions ask` is deprecated; `paradev questions cancel ID`
+withdraws questions that it made.
 
 For something only the user can do (publish, add a key, try it on a phone), pipe one action as JSON
 into `paradev actions add` (run it without input to see the fields). It shows in the desktop app's
