@@ -60,6 +60,17 @@ export const SendingFailed: Story = {
 	},
 };
 
+export const OnlyInTheSession: Story = {
+	args: { entry: { ...ENTRY, status: "session-only", message: "" } },
+	play: async ({ canvasElement }) => {
+		await expect(
+			within(canvasElement).getByText(
+				/only take this answer in its own window/,
+			),
+		).toBeVisible();
+	},
+};
+
 export const SessionHasStopped: Story = {
 	args: {
 		entry: {

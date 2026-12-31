@@ -48,18 +48,17 @@ describe("question answers store", () => {
 		expect(useQuestionAnswersStore.getState().bySetId.s1).toBeUndefined();
 	});
 
-	test("keeps the answers when the session is gone", async () => {
+	test.each([
+		"session-gone",
+		"session-only",
+	] as const)("keeps the answers of a session that did not get them: %s", async (status) => {
 		useQuestionAnswersStore
 			.getState()
-			.queue(
-				entry,
-				async () => ({ status: "session-gone", message: "No agent" }),
-				0,
-			);
+			.queue(entry, async () => ({ status, message: "No agent" }), 0);
 		await flush();
 		await flush();
 		const queued = useQuestionAnswersStore.getState().bySetId.s1;
-		expect(queued?.status).toBe("session-gone");
+		expect(queued?.status).toBe(status);
 		expect(queued?.answers).toEqual(["50"]);
 	});
 });

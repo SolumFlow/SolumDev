@@ -6,7 +6,8 @@ export const SENT_NOTICE_MS = 30_000;
 export type AnswerSendResult =
 	/** `to` is absent when the asking session got the answers. */
 	| { status: "sent"; to?: "voorman" }
-	| { status: "session-gone"; message: string };
+	/** `session-only`: the question window can only be answered in the session. */
+	| { status: "session-gone" | "session-only"; message: string };
 
 interface AnswerEntry {
 	setId: string;
@@ -20,7 +21,7 @@ export type QueuedAnswer = AnswerEntry &
 	(
 		| { status: "pending" | "sending" }
 		| { status: "sent"; to?: "voorman" }
-		| { status: "session-gone" | "failed"; message: string }
+		| { status: "session-gone" | "session-only" | "failed"; message: string }
 	);
 
 /** True while the asking session has, or is about to get, its answers. */
@@ -90,7 +91,7 @@ export const useQuestionAnswersStore = create<QuestionAnswersState>()(
 							} else {
 								put({
 									...entry,
-									status: "session-gone",
+									status: result.status,
 									message: result.message,
 								});
 							}

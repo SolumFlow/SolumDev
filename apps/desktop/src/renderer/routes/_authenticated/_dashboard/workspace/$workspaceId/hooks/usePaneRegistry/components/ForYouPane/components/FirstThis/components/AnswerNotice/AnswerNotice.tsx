@@ -22,7 +22,11 @@ export function AnswerNotice({
 	onRetry,
 }: AnswerNoticeProps) {
 	const { t } = useLingui();
-	if (entry.status === "session-gone" || entry.status === "failed") {
+	if (
+		entry.status === "session-gone" ||
+		entry.status === "session-only" ||
+		entry.status === "failed"
+	) {
 		const copy = () => {
 			const lines = entry.answers.map((answer, index) =>
 				entry.headers[index] ? `${entry.headers[index]}: ${answer}` : answer,
@@ -40,6 +44,11 @@ export function AnswerNotice({
 						<Trans>
 							<b>{sessionName}</b> has stopped and no foreman runs, so the
 							answers did not arrive. They are kept with the questions.
+						</Trans>
+					) : entry.status === "session-only" ? (
+						<Trans>
+							<b>{sessionName}</b> can only take this answer in its own window.
+							Your answers are kept with the questions.
 						</Trans>
 					) : (
 						t({ message: `Sending to ${sessionName} failed: ${entry.message}` })
