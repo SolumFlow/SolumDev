@@ -129,6 +129,40 @@ describe("mock-up question hook", () => {
 		expect(owner.requests.map(({ step }) => step)).toEqual(["open", "wait"]);
 	});
 
+	it("passes over another program on the address of a stopped host", async () => {
+		const home = mkdtempSync(path.join(tmpdir(), "mock-up-question-"));
+		cleanups.push(() => rmSync(home, { recursive: true }));
+		const stranger = Bun.serve({
+			hostname: "127.0.0.1",
+			port: 0,
+			fetch: () => new Response("<html>hello</html>"),
+		});
+		cleanups.push(() => stranger.stop(true));
+		const owner = fakeHost({ open: [200], wait: [200] });
+		writeHookManifest(home, "a-org", owner.url);
+		const env = {
+			...hookUrl(`http://127.0.0.1:${stranger.port}`),
+			SUPERSET_HOME_DIR: home,
+		};
+		expect(await outputOf(start(input("PermissionRequest"), env))).toBe(OUTPUT);
+	});
+
+	it("stops when Claude is gone", async () => {
+		const host = fakeHost({ open: [200], wait: [204] });
+		const claude = Bun.spawn({
+			cmd: ["bash", "-c", '(bash -c "$SCRIPT"; echo hook-ended) & sleep 0.3'],
+			env: hookEnv({
+				...hookUrl(host.url),
+				SUPERSET_AGENT_ID: "claude",
+				SUPERSET_ACCOUNT_ATTRIBUTION_TOKEN: "token-of-terminal",
+				SCRIPT: getMockUpQuestionScriptContent(),
+			}),
+			stdin: Buffer.from(JSON.stringify(input("PermissionRequest"))),
+			stdout: "pipe",
+		});
+		expect(await new Response(claude.stdout).text()).toBe("hook-ended\n");
+	});
+
 	it("stays silent for anything but a mock-up of the session itself", async () => {
 		const host = fakeHost({ open: [200], wait: [200] });
 		const env = hookUrl(host.url);

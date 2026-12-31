@@ -14,7 +14,7 @@ const hookInputSchema = z.object({
 			.array(
 				z.looseObject({
 					header: z.string().optional(),
-					question: z.string().trim().min(1),
+					question: z.string().refine((text) => text.trim() !== ""),
 					options: z.array(optionSchema.loose()).min(2).max(4),
 				}),
 			)
@@ -74,7 +74,7 @@ function toListQuestion(source: ToolInput["questions"][number]): Question {
 			: {}),
 		options: source.options.map((option, index) => ({
 			label: shorten(
-				option.label.replace(RECOMMENDED, "") || `${index + 1}`,
+				option.label.replace(RECOMMENDED, "").trim() || `${index + 1}`,
 				100,
 			),
 			...(option.description?.trim()

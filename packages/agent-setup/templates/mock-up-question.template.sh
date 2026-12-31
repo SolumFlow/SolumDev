@@ -63,6 +63,11 @@ request() {
   STATUS=$(cat "$WORK_DIR/status")
 }
 
+# Another program can have the port of a host that stopped.
+is_our_answer() {
+  grep -qE '^\{"(id|hookSpecificOutput)":' "$WORK_DIR/output" 2>/dev/null
+}
+
 # The address in the environment dies with the host that made the terminal;
 # each host writes its current one in its manifest.
 host_addresses() {
@@ -81,17 +86,22 @@ find_host() {
   for ADDRESS in $(host_addresses); do
     request "$ADDRESS" "$1"
     case "$STATUS" in
-      200|204|410|413) HOST="$ADDRESS"; return ;;
+      200)
+        if is_our_answer; then HOST="$ADDRESS"; return; fi
+        STATUS=""
+        REFUSED=0
+        ;;
+      204|410|413) HOST="$ADDRESS"; return ;;
       401|404) ;;
       *) REFUSED=0 ;;
     esac
   done
 }
 
-# When Claude is gone, the shell that started this hook belongs to init.
+# Claude starts a shell, and that shell starts this hook.
+CLAUDE_PID=$(ps -o ppid= -p "$PPID" 2>/dev/null | tr -d ' ')
 claude_is_gone() {
-  PARENT=$(ps -o ppid= -p "$PPID" 2>/dev/null | tr -d ' ')
-  [ -z "$PARENT" ] || [ "$PARENT" = 1 ]
+  [ -n "$CLAUDE_PID" ] && ! kill -0 "$CLAUDE_PID" 2>/dev/null
 }
 
 if [ "$EVENT" = "PostToolUse" ]; then
@@ -104,7 +114,7 @@ fi
 on_stop() {
   trap '' TERM INT HUP
   [ -n "$CHILD_PID" ] && kill "$CHILD_PID" 2>/dev/null
-  [ -n "$HOST" ] && request "$HOST" dismissed
+  if [ -n "$HOST" ]; then request "$HOST" dismissed; else find_host dismissed; fi
   exit 0
 }
 trap on_stop TERM INT HUP
@@ -116,7 +126,7 @@ while [ "$FAILURES" -lt "$RETRY_LIMIT" ]; do
   if [ -n "$HOST" ]; then request "$HOST" "$STEP"; else find_host "$STEP"; fi
   case "$STEP:$STATUS" in
     open:200) STEP=wait; FAILURES=0; continue ;;
-    wait:200) cat "$WORK_DIR/output"; exit 0 ;;
+    wait:200) is_our_answer && cat "$WORK_DIR/output"; exit 0 ;;
     wait:204) FAILURES=0; continue ;;
     *:204|*:410|*:413) exit 0 ;;
   esac
