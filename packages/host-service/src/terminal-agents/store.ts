@@ -168,7 +168,7 @@ export class TerminalAgentStore extends EventEmitter {
 
 		const endReason = END_EVENT_REASONS.get(eventType);
 		if (endReason) {
-			this.endBinding(terminalId, endReason, occurredAt);
+			this.endBinding(terminalId, endReason, occurredAt, agentSessionId);
 			return;
 		}
 
@@ -689,6 +689,8 @@ export class TerminalAgentStore extends EventEmitter {
 		terminalId: string,
 		reason: TerminalAgentEndReason,
 		endedAt: number,
+		/** The session that reported its own end; absent when the terminal went away. */
+		sessionId?: string,
 	): void {
 		const existing = this.byTerminal.get(terminalId);
 		this.byTerminal.delete(terminalId);
@@ -713,7 +715,11 @@ export class TerminalAgentStore extends EventEmitter {
 		const workspaceId = marked?.workspaceId ?? existing?.workspaceId;
 		if (workspaceId) {
 			this.emit("change", workspaceId);
-			this.emit("ended", { terminalId, workspaceId });
+			this.emit("ended", {
+				terminalId,
+				workspaceId,
+				...(sessionId ? { sessionId } : {}),
+			});
 		}
 	}
 }

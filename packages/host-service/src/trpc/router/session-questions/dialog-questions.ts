@@ -109,6 +109,7 @@ export async function openDialog(
 		questions: window.questions,
 		source: "dialog",
 		fingerprint: window.fingerprint,
+		...(window.sessionId ? { sessionId: window.sessionId } : {}),
 	};
 	await updateQuestionSets(path, async (sets) => {
 		const mine = sets.filter(isOpenDialogOf(terminalId));
@@ -191,21 +192,59 @@ export async function dismissDialog(
 	);
 }
 
+interface SessionEventTarget {
+	terminalId: string;
+	workspaceId: string;
+	/** The session the event came from. */
+	sessionId?: string;
+}
+
+/**
+ * A command in a session can start a second Claude in the same terminal. Its
+ * events say nothing about a window that the first one still holds open.
+ */
+function isHeldByAnotherSession(
+	ctx: DialogContext,
+	set: QuestionSet,
+	sessionId: string | undefined,
+): boolean {
+	return (
+		sessionId !== undefined &&
+		set.sessionId !== undefined &&
+		set.sessionId !== sessionId &&
+		ctx.dialogWaiters?.isAttended(set.id) === true
+	);
+}
+
+/** True while the asking session can still get an answer. */
+export function isAskingSessionLive(
+	ctx: Pick<DialogContext, "terminalAgentStore" | "dialogWaiters">,
+	set: QuestionSet,
+): boolean {
+	return (
+		ctx.dialogWaiters?.isAttended(set.id) === true ||
+		isRecordedAgentLive(ctx.terminalAgentStore, set)
+	);
+}
+
 /** Withdraws every open window of a terminal: its session went on without an answer, or ended. */
 export function cancelDialogs(
 	ctx: DialogContext,
-	target: { terminalId: string; workspaceId: string },
+	{ sessionId, ...target }: SessionEventTarget,
 ): Promise<void> {
-	return changeDialogs(ctx, target, cancelled);
+	return changeDialogs(ctx, target, (set, now) =>
+		isHeldByAnotherSession(ctx, set, sessionId) ? null : cancelled(set, now),
+	);
 }
 
 /** Withdraws the windows of an agent that no longer runs in its terminal. */
 export function cancelDialogsOfEarlierAgents(
 	ctx: DialogContext,
-	target: { terminalId: string; workspaceId: string },
+	{ sessionId, ...target }: SessionEventTarget,
 ): Promise<void> {
 	return changeDialogs(ctx, target, (set, now) =>
-		isRecordedAgentLive(ctx.terminalAgentStore, set)
+		isRecordedAgentLive(ctx.terminalAgentStore, set) ||
+		isHeldByAnotherSession(ctx, set, sessionId)
 			? null
 			: cancelled(set, now),
 	);

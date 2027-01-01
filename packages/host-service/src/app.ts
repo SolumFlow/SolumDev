@@ -646,7 +646,11 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 	registerMockUpQuestionRoute({ app, ctx: dialogContext });
 	terminalAgentStore.on(
 		"ended",
-		(target: { terminalId: string; workspaceId: string }) => {
+		(target: {
+			terminalId: string;
+			workspaceId: string;
+			sessionId?: string;
+		}) => {
 			cancelDialogs(dialogContext, target).catch((error) => {
 				console.warn("[host-service] could not close question windows", error);
 			});

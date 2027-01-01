@@ -6,7 +6,6 @@ import { z } from "zod";
 import { workspaces } from "../../../db/schema";
 import {
 	expectedAgentOf,
-	isRecordedAgentLive,
 	liveAgentStart,
 } from "../../../terminal-agents/recorded-agent-start";
 import { sendToAgent } from "../../../terminal-agents/send-to-agent";
@@ -17,6 +16,7 @@ import { reportedPlanOf } from "../session-progress/terminal-progress-file";
 import { resolveGitDir } from "../session-status/read-status-files";
 import { SESSION_GONE_KINDS } from "../session-status/send-session-message";
 import { toTerminalSessionError } from "../terminal/errors";
+import { isAskingSessionLive } from "./dialog-questions";
 import { findProjectVoorman } from "./find-project-voorman";
 import {
 	formatAnswerMessage,
@@ -253,7 +253,7 @@ export const sessionQuestionsRouter = router({
 				const dialog = dialogStateOf(ctx, set);
 				open.push({
 					...set,
-					sessionActive: isRecordedAgentLive(ctx.terminalAgentStore, set),
+					sessionActive: isAskingSessionLive(ctx, set),
 					...(dialog ? { dialog } : {}),
 				});
 			}
@@ -325,7 +325,7 @@ export const sessionQuestionsRouter = router({
 						}
 						return kept("session-gone", message);
 					};
-					if (!isRecordedAgentLive(ctx.terminalAgentStore, set)) {
+					if (!isAskingSessionLive(ctx, set)) {
 						return gone("No agent is running in this terminal any more");
 					}
 					if (set.source === "dialog" && set.dismissedAt === undefined) {

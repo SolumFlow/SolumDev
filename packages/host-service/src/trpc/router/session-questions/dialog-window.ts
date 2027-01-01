@@ -8,6 +8,7 @@ const optionSchema = z.object({
 });
 
 const hookInputSchema = z.object({
+	session_id: z.string().max(200).optional(),
 	tool_name: z.literal("AskUserQuestion"),
 	tool_input: z.looseObject({
 		questions: z
@@ -16,6 +17,7 @@ const hookInputSchema = z.object({
 					header: z.string().optional(),
 					question: z.string().refine((text) => text.trim() !== ""),
 					options: z.array(optionSchema.loose()).min(2).max(4),
+					multiSelect: z.boolean().optional(),
 				}),
 			)
 			.min(1)
@@ -34,6 +36,10 @@ type ToolInput = z.infer<typeof hookInputSchema>["tool_input"];
 export interface DialogWindow {
 	/** Tells the windows of one terminal apart; Claude sends no id for them. */
 	fingerprint: string;
+	/** The Claude session that opened the window. */
+	sessionId?: string;
+	/** The app gives one answer to a question, so it cannot answer this window. */
+	sessionOnly: boolean;
 	/** The questions within the limits of the list. */
 	questions: Question[];
 	toolInput: ToolInput;
@@ -99,7 +105,7 @@ function withoutRecommended(
 export function parseDialogWindow(body: unknown): DialogWindow | null {
 	const parsed = hookInputSchema.safeParse(body);
 	if (!parsed.success) return null;
-	const { tool_input: toolInput, tool_response } = parsed.data;
+	const { session_id, tool_input: toolInput, tool_response } = parsed.data;
 	const { questions } = toolInput;
 	if (!questions.some((question) => isMockUpHeader(question.header)))
 		return null;
@@ -108,13 +114,18 @@ export function parseDialogWindow(body: unknown): DialogWindow | null {
 		fingerprint: createHash("sha256")
 			.update(JSON.stringify(questions.map((question) => question.question)))
 			.digest("hex"),
+		...(session_id ? { sessionId: session_id } : {}),
+		sessionOnly: questions.some((question) => question.multiSelect === true),
 		questions: questions.map(toListQuestion),
 		toolInput,
 		answers: response.success
 			? questions.map((question) =>
-					withoutRecommended(
-						question,
-						response.data.answers[question.question] ?? "",
+					shorten(
+						withoutRecommended(
+							question,
+							response.data.answers[question.question] ?? "",
+						),
+						1000,
 					),
 				)
 			: null,

@@ -28,6 +28,9 @@ EVENT="${BASH_REMATCH[1]}"
 
 RETRY_SECONDS="${SUPERSET_MOCK_UP_RETRY_SECONDS:-5}"
 RETRY_LIMIT="${SUPERSET_MOCK_UP_RETRY_LIMIT:-360}"
+# Claude stops a hook after a day, which looks the same as the user closing the
+# window. Before that the hook stops by itself and leaves the window alone.
+MAX_SECONDS="${SUPERSET_MOCK_UP_MAX_SECONDS:-85800}"
 CURL_BIN=/usr/bin/curl
 [ -x "$CURL_BIN" ] || CURL_BIN=$(command -v curl)
 [ -n "$CURL_BIN" ] || exit 0
@@ -123,6 +126,7 @@ STEP=open
 FAILURES=0
 while [ "$FAILURES" -lt "$RETRY_LIMIT" ]; do
   claude_is_gone && exit 0
+  [ "$SECONDS" -ge "$MAX_SECONDS" ] && exit 0
   if [ -n "$HOST" ]; then request "$HOST" "$STEP"; else find_host "$STEP"; fi
   case "$STEP:$STATUS" in
     open:200) STEP=wait; FAILURES=0; continue ;;

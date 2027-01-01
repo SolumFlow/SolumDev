@@ -82,6 +82,7 @@ export function registerMockUpQuestionRoute({
 			return c.body(null, 204);
 		}
 		if (step !== "wait") return c.body(null, 404);
+		if (window.sessionOnly) return c.body(null, 410);
 
 		const set = await findDialog(ctx, terminalId, window.fingerprint);
 		if (!set) return c.body(null, 410);

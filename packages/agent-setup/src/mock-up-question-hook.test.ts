@@ -107,6 +107,13 @@ describe("mock-up question hook", () => {
 		expect(host.requests.at(-1)?.step).toBe("dismissed");
 	});
 
+	it("stops in silence before Claude would stop it", async () => {
+		const host = fakeHost({ open: [200], wait: [204], dismissed: [204] });
+		const env = { ...hookUrl(host.url), SUPERSET_MOCK_UP_MAX_SECONDS: "0" };
+		expect(await outputOf(start(input("PermissionRequest"), env))).toBe("");
+		expect(host.requests).toEqual([]);
+	});
+
 	it("reports the answer given in the session", async () => {
 		const host = fakeHost({ answered: [204] });
 		const body = {

@@ -221,6 +221,7 @@ export const notificationsRouter = router({
 		const target = {
 			terminalId: input.terminalId,
 			workspaceId: terminalSession.originWorkspaceId,
+			sessionId: agent?.sessionId,
 		};
 		const closeWindows = EVENTS_AFTER_A_QUESTION.has(input.eventType ?? "")
 			? cancelDialogs

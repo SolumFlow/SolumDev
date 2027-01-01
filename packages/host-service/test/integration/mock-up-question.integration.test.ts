@@ -55,16 +55,17 @@ async function setup() {
 			id: randomUUID(),
 			originWorkspaceId: workspaceId,
 		});
-		const event = (eventType: string) =>
+		const sessionId = `session-${terminalId}`;
+		const event = (eventType: string, from = sessionId) =>
 			host.trpc.notifications.hook.mutate({
 				terminalId,
 				eventType,
-				agent: { agentId: "claude", sessionId: `session-${terminalId}` },
+				agent: { agentId: "claude", sessionId: from },
 			});
 		await event("SessionStart");
 		const post = (
 			step: string,
-			body: unknown,
+			body: object,
 			{
 				token = issueAttributionToken(terminalId),
 				signal,
@@ -73,7 +74,7 @@ async function setup() {
 				signal?: AbortSignal;
 			} = {},
 		) => {
-			const text = JSON.stringify(body);
+			const text = JSON.stringify({ ...body, session_id: sessionId });
 			return host.fetch(
 				new Request(`http://host.test/hooks/mock-up-question/${step}`, {
 					method: "POST",
@@ -214,6 +215,40 @@ describe("a mock-up question of a session", () => {
 			}
 			expect(await list()).toEqual([]);
 		}
+	});
+
+	test("a second Claude started in the same terminal leaves the window open", async () => {
+		const { host, terminal, list, attended } = await setup();
+		const { event, post } = await terminal();
+		await post("open", opened());
+		const waiting = post("wait", opened());
+		const { id } = await attended();
+		for (const step of [
+			"SessionStart",
+			"UserPromptSubmit",
+			"Stop",
+			"SessionEnd",
+		])
+			await event(step, "session-of-a-command");
+		expect(await list()).toMatchObject([
+			{ id, dialog: "waiting", sessionActive: true },
+		]);
+		expect(
+			await host.trpc.sessionQuestions.answer.mutate({
+				id,
+				answers: ["Build it"],
+			}),
+		).toEqual({ status: "sent" });
+		expect((await waiting).status).toBe(200);
+	});
+
+	test("a question with several answers can only be answered in the session", async () => {
+		const { terminal, list } = await setup();
+		const { post } = await terminal();
+		const window = opened([{ ...LAYOUT, multiSelect: true }]);
+		await post("open", window);
+		expect((await post("wait", window)).status).toBe(410);
+		expect(await list()).toMatchObject([{ dialog: "session-only" }]);
 	});
 
 	test("a dismissed window stays until the next message", async () => {

@@ -68,6 +68,8 @@ export const questionSetSchema = z.object({
 	source: z.enum(["dialog"]).optional(),
 	/** The question window this record follows. */
 	fingerprint: z.string().max(128).optional(),
+	/** The Claude session that opened the window. */
+	sessionId: z.string().max(200).optional(),
 	/** The user closed the window without an answer. */
 	dismissedAt: z.number().optional(),
 	/** Absent: answered in the app. */
