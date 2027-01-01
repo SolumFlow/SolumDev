@@ -1,0 +1,1 @@
+export { agoText } from "./agoText";

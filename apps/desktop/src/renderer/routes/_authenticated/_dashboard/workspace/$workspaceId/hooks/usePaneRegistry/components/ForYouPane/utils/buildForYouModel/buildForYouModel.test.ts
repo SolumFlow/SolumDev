@@ -40,11 +40,16 @@ function action(id: string, extra: Partial<ActionInput> = {}): ActionInput {
 	};
 }
 
-const question = (id: string, workspaceId: string): QuestionSetInput => ({
+const mockUp = (
+	id: string,
+	workspaceId: string,
+	askedAt = 50,
+): QuestionSetInput => ({
 	id,
 	workspaceId,
-	askedAt: 50,
+	askedAt,
 	questions: [{}],
+	source: "dialog",
 });
 
 describe("buildForYouModel", () => {
@@ -72,7 +77,7 @@ describe("buildForYouModel", () => {
 		expect(only?.waitingCount).toBe(1);
 		expect(model.waitingCount).toBe(1);
 		expect(model.quickCount).toBe(1);
-		expect(model.first.map((thing) => thing.id)).toEqual(["blocker"]);
+		expect(model.actions.map((item) => item.action.id)).toEqual(["blocker"]);
 	});
 
 	test("a phase a session works on runs, even while its file still says pending", () => {
@@ -158,7 +163,7 @@ describe("buildForYouModel", () => {
 				}),
 			],
 			[],
-			[question("q-1", "ws-a"), question("q-2", "ws-elsewhere")],
+			[mockUp("q-1", "ws-a"), mockUp("q-2", "ws-elsewhere")],
 		);
 		expect(model.plans[0]?.questionSets.map((set) => set.id)).toEqual(["q-1"]);
 		expect(model.plans[0]?.phases[1]?.state).toBe("you");
@@ -168,9 +173,7 @@ describe("buildForYouModel", () => {
 
 	test("one number for what waits: each ready action and each asking session once", () => {
 		const fourQuestions: QuestionSetInput = {
-			id: "q-four",
-			workspaceId: "ws-a",
-			askedAt: 50,
+			...mockUp("q-four", "ws-a"),
 			questions: [{}, {}, {}, {}],
 		};
 		const model = buildForYouModel(
@@ -186,20 +189,69 @@ describe("buildForYouModel", () => {
 				action("loose-later", { ready: false, waitsFor: "y" }),
 				action("closed", { plan: "a", status: "done" }),
 			],
-			[fourQuestions, question("q-one", "ws-elsewhere")],
+			[fourQuestions, mockUp("q-one", "ws-elsewhere")],
 		);
-		expect(model.first.map((thing) => thing.id).sort()).toEqual([
-			"loose-now",
-			"now",
+		expect(model.mockUps.map((item) => item.set.id)).toEqual([
 			"q-four",
 			"q-one",
 		]);
-		expect(model.waitingCount).toBe(model.first.length);
+		expect(model.actions.map((item) => item.action.id)).toEqual([
+			"now",
+			"loose-now",
+		]);
+		expect(model.waitingCount).toBe(4);
 		expect(model.plans[0]?.waitingCount).toBe(2);
-		expect(model.later.map((thing) => thing.id).sort()).toEqual([
+		expect(model.laterActions.map((item) => item.action.id)).toEqual([
 			"after-release",
 			"loose-later",
 		]);
+	});
+
+	test("lists the newest first, whatever its date or the phases it blocks", () => {
+		const model = buildForYouModel(
+			[plan("a", ["pending", "pending"])],
+			[
+				action("old-and-urgent", {
+					plan: "a",
+					createdAt: 1,
+					due: "2026-12-02",
+					blocksPhases: [1, 2],
+				}),
+				action("new", { createdAt: 3 }),
+				action("middle", { createdAt: 2 }),
+				action("later-old", { createdAt: 4, ready: false }),
+				action("later-new", { createdAt: 5, ready: false }),
+			],
+			[mockUp("m-old", "ws-1", 10), mockUp("m-new", "ws-2", 20)],
+		);
+		expect(model.mockUps.map((item) => item.set.id)).toEqual([
+			"m-new",
+			"m-old",
+		]);
+		expect(model.actions.map((item) => item.action.id)).toEqual([
+			"new",
+			"middle",
+			"old-and-urgent",
+		]);
+		expect(model.laterActions.map((item) => item.action.id)).toEqual([
+			"later-new",
+			"later-old",
+		]);
+	});
+
+	test("a card from before question windows is no mock-up and is not counted", () => {
+		const { source: _source, ...card } = mockUp("card", "ws-1");
+		const model = buildForYouModel(
+			[plan("a", ["in-progress"])],
+			[],
+			[{ ...card, reported: { plan: "a", phase: 1 } }],
+		);
+		expect(model.mockUps).toEqual([]);
+		expect(model.waitingCount).toBe(0);
+		expect(model.oldQuestions).toMatchObject([
+			{ set: { id: "card" }, planKey: "a", planTitle: "Plan a" },
+		]);
+		expect(model.plans[0]?.phases[0]?.state).toBe("you");
 	});
 
 	test("an action for an unknown plan is loose, and waiting plans come first", () => {
@@ -317,7 +369,7 @@ test("a phase waits for a later phase that its file calls done while its PR is o
 	expect(model?.phases[1]?.status.progress).toBe("review");
 });
 
-test("parked questions move under later and count nowhere as waiting", () => {
+test("parked questions do not count as waiting in their plan", () => {
 	const asked = (id: string, parkedAt?: number) => ({
 		id,
 		workspaceId: "ws-a",
@@ -331,9 +383,6 @@ test("parked questions move under later and count nowhere as waiting", () => {
 		[],
 		[asked("now"), asked("parked", 5)],
 	);
-	expect(model.first.map((thing) => thing.id)).toEqual(["now"]);
-	expect(model.later.map((thing) => thing.id)).toEqual(["parked"]);
-	expect(model.waitingCount).toBe(1);
 	expect(model.quickCount).toBe(2);
 	expect(model.plans[0]?.waitingCount).toBe(1);
 	expect(model.plans[0]?.questionSets).toHaveLength(2);

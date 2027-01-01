@@ -1,7 +1,11 @@
 import { type ReactNode, useMemo } from "react";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
-import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
-import type { OverviewPaneState } from "../../../../../../types";
+import type {
+	JustAnsweredSet,
+	SessionQuestionSet,
+} from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
+import { useForYouFocusStore } from "renderer/routes/_authenticated/_dashboard/stores/forYouFocusStore";
+import type { OverviewPaneState, OverviewView } from "../../../../../../types";
 import { SessionTabChip } from "../../../SessionsPane/components/SessionTabChip";
 import type { SessionActions } from "../../../SessionsPane/hooks/useSessionActions";
 import type { SessionStatusState } from "../../../SessionsPane/hooks/useSessionStatus";
@@ -17,8 +21,9 @@ import type {
 import { usePlannerOverview } from "../../hooks/usePlannerOverview";
 import type { ForYouModel } from "../../utils/buildForYouModel";
 import type { RecentChange } from "../../utils/recentChanges";
-import { FirstThis, type WaitingRowControl } from "../FirstThis";
-import { ForYouTabs, isOverviewView } from "../ForYouTabs";
+import { ActionList, type RenderAction } from "../ActionList";
+import { ForYouTabs } from "../ForYouTabs";
+import { MockUpList, type RenderQuestions } from "../MockUpList";
 import { OverviewHeader } from "../OverviewHeader";
 import { overviewCounts } from "../OverviewHeader/utils/overviewCounts";
 import { PlanList } from "../PlanList";
@@ -27,6 +32,7 @@ import type { PlanTableEntry } from "../PlanTable";
 import { RecentChanges } from "../RecentChanges";
 import { SessionTable } from "../SessionTable";
 import { VoormanStrip } from "../VoormanStrip";
+import { CheckWarnings } from "./components/CheckWarnings";
 import { HostSilentBanner } from "./components/HostSilentBanner";
 
 export interface ForYouViewProps {
@@ -42,24 +48,19 @@ export interface ForYouViewProps {
 	asOf: { ref: string; fetchedAt: number | null } | null;
 	now: number;
 	workspaceNames: ReadonlyMap<string, string>;
-	/** The view, sort and grouping this tab keeps. */
+	view: OverviewView;
+	/** The sort and grouping this tab keeps. */
 	state: OverviewPaneState;
 	onStateChange: (patch: Partial<OverviewPaneState>) => void;
-	defaultView: NonNullable<OverviewPaneState["view"]>;
 	onOpenPlan: (key: string) => void;
 	actions: SessionActions;
 	/** One row for an action; `meta` says where it comes from. */
-	renderAction: (
-		action: ForYouAction,
-		meta: ReactNode,
-		row: WaitingRowControl,
-	) => ReactNode;
-	/** One row for the questions of a session. */
-	renderQuestions: (
-		set: SessionQuestionSet,
-		meta: ReactNode,
-		row: WaitingRowControl,
-	) => ReactNode;
+	renderAction: RenderAction;
+	renderMockUp: RenderQuestions;
+	/** One row for a card from before question windows. */
+	renderQuestions: RenderQuestions;
+	/** Mock-ups the user answered in the session a moment ago. */
+	justAnswered?: ReadonlyArray<JustAnsweredSet>;
 	/** The voorman's last round and the next one, from his assessment file. */
 	voormanRound?: { at: number | null; nextAt: number | null } | null;
 	onWithdraw: (setId: string) => Promise<void>;
@@ -77,7 +78,9 @@ export interface ForYouViewProps {
 	planner: { board: PlannerBoardState; controls: PlannerBoardControls };
 }
 
-/** The For you tab: what waits on the user once, then what runs and comes next, plans or sessions. */
+const NONE_ANSWERED: ReadonlyArray<JustAnsweredSet> = [];
+
+/** The For you tab: what waits on the user in two lists, then what runs and comes next, plans or sessions. */
 export function ForYouView({
 	projectName,
 	projectId,
@@ -90,23 +93,26 @@ export function ForYouView({
 	asOf,
 	now,
 	workspaceNames,
+	view,
 	state,
 	onStateChange,
-	defaultView,
 	onOpenPlan,
 	actions,
 	renderAction,
+	renderMockUp,
 	renderQuestions,
+	justAnswered = NONE_ANSWERED,
 	voormanRound = null,
 	onWithdraw,
 	onRetryAnswers,
 	live,
 	recent = [],
 	checks,
-	checkWarnings,
+	checkWarnings = [],
 	report,
 	planner,
 }: ForYouViewProps) {
+	const requestRow = useForYouFocusStore((store) => store.focus);
 	const voorman =
 		rows.find(
 			(row) =>
@@ -153,18 +159,6 @@ export function ForYouView({
 					onReconnect={live?.reconnect}
 				/>
 			)}
-			<FirstThis
-				model={model}
-				workspaceNames={workspaceNames}
-				renderAction={renderAction}
-				renderQuestions={renderQuestions}
-				renderSessionChip={renderSessionChip}
-				onOpenPlan={onOpenPlan}
-				onWithdraw={onWithdraw}
-				onRetry={onRetryAnswers}
-				checkWarnings={checkWarnings}
-				onOpenChecks={() => onStateChange({ view: "checks" })}
-			/>
 			{voorman && (
 				<VoormanStrip
 					row={voorman}
@@ -175,8 +169,39 @@ export function ForYouView({
 				/>
 			)}
 			<ForYouTabs
-				view={isOverviewView(state.view) ? state.view : defaultView}
-				onViewChange={(view) => onStateChange({ view })}
+				view={view}
+				onViewChange={(next) => onStateChange({ view: next })}
+				mockUps={{
+					count: model.mockUps.length,
+					content: (
+						<MockUpList
+							mockUps={model.mockUps}
+							oldQuestions={model.oldQuestions}
+							justAnswered={justAnswered}
+							workspaceNames={workspaceNames}
+							now={now}
+							renderMockUp={renderMockUp}
+							renderQuestions={renderQuestions}
+							renderSessionChip={renderSessionChip}
+							onOpenPlan={onOpenPlan}
+							onWithdraw={onWithdraw}
+							onRetry={onRetryAnswers}
+						/>
+					),
+				}}
+				actions={{
+					count: model.actions.length,
+					content: (
+						<ActionList
+							actions={model.actions}
+							later={model.laterActions}
+							now={now}
+							renderAction={renderAction}
+							renderSessionChip={renderSessionChip}
+							onOpenPlan={onOpenPlan}
+						/>
+					),
+				}}
 				planner={{
 					trouble: lists
 						? lists.hold || lists.condition?.kind === "emergency-stop"
@@ -222,9 +247,22 @@ export function ForYouView({
 						sort={state.sessionSort}
 						grouping={state.sessionGroup ?? "none"}
 						onGroupingChange={(sessionGroup) => onStateChange({ sessionGroup })}
+						onAnswer={(workspaceId) => {
+							requestRow({ kind: "session", workspaceId });
+							onStateChange({ view: "mockups" });
+						}}
 					/>
 				}
-				checks={checks}
+				checks={{
+					count: checks.count,
+					trouble: checkWarnings.length > 0,
+					content: (
+						<div className="flex flex-col gap-3">
+							<CheckWarnings warnings={checkWarnings} />
+							{checks.content}
+						</div>
+					),
+				}}
 				report={report}
 			/>
 		</div>

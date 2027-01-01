@@ -2,7 +2,8 @@ import type { SessionRow } from "../../../../../SessionsPane/utils/deriveSession
 import type { PullRequestStatus } from "../../../../utils/phaseStatus";
 
 export interface OverviewCounts {
-	waiting: number;
+	mockUps: number;
+	actions: number;
 	working: number;
 	running: number;
 	queued: number;
@@ -17,7 +18,11 @@ interface CountedPlan {
 
 /** The numbers under the title; every one comes from the model and the session rows. */
 export function overviewCounts(
-	model: { waitingCount: number; plans: ReadonlyArray<CountedPlan> },
+	model: {
+		mockUps: ReadonlyArray<unknown>;
+		actions: ReadonlyArray<unknown>;
+		plans: ReadonlyArray<CountedPlan>;
+	},
 	rows: ReadonlyArray<Pick<SessionRow, "agentStatus" | "activity">>,
 ): OverviewCounts {
 	const seen = new Set<string>();
@@ -35,7 +40,8 @@ export function overviewCounts(
 		}
 	}
 	return {
-		waiting: model.waitingCount,
+		mockUps: model.mockUps.length,
+		actions: model.actions.length,
 		working: rows.filter(
 			(row) =>
 				row.agentStatus === "working" &&

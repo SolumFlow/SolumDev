@@ -21,6 +21,7 @@ const meta = {
 		sort: undefined,
 		grouping: "none",
 		onGroupingChange: fn(),
+		onAnswer: fn(),
 	},
 } satisfies Meta<typeof SessionTable>;
 
@@ -28,9 +29,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Flat: Story = {
-	play: async ({ canvasElement }) => {
+	play: async ({ canvasElement, args }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.getByText("all plans")).toBeVisible();
+		await userEvent.click(canvas.getByRole("button", { name: "Answer" }));
+		await expect(args.onAnswer).toHaveBeenCalledWith("ws-calendar");
 		await expect(canvas.getByText("Waiting on you")).toBeVisible();
 		await expect(canvas.getByText("Waiting for a check")).toBeVisible();
 		await expect(canvas.getByText("phase 6")).toBeVisible();

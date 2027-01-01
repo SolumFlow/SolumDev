@@ -147,6 +147,8 @@ export interface ReviewPaneData {
 }
 
 export type OverviewView =
+	| "mockups"
+	| "actions"
 	| "planner"
 	| "plans"
 	| "sessions"

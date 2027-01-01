@@ -2,7 +2,6 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatCompactRelativeTime } from "@superset/i18n/format";
 import type { ReactNode } from "react";
-import { focusQuestionCard } from "../../../../../QuestionCard";
 import { useDescribeCheck } from "../../../../../SessionsPane/hooks/useDescribeCheck";
 import type { SessionRow } from "../../../../../SessionsPane/utils/deriveSessionRows";
 import {
@@ -14,6 +13,7 @@ interface SessionStatusCellProps {
 	row: SessionRow;
 	now: number;
 	statusReady: boolean;
+	onAnswer: () => void;
 }
 
 function Chip({
@@ -45,6 +45,7 @@ export function SessionStatusCell({
 	row,
 	now,
 	statusReady,
+	onAnswer,
 }: SessionStatusCellProps) {
 	const { t } = useLingui();
 	const describeCheck = useDescribeCheck(now);
@@ -77,7 +78,7 @@ export function SessionStatusCell({
 						type="button"
 						onClick={(event) => {
 							event.stopPropagation();
-							focusQuestionCard(row.workspaceId);
+							onAnswer();
 						}}
 						className="rounded font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 					>

@@ -36,7 +36,8 @@ local trial.
 
 ## The Planner tab
 
-For you opens on the Planner tab. It answers two questions.
+For you opens on the Planner tab when no mock-up and no action waits on the user. The tab answers two
+questions.
 
 - **Running now** comes from the app itself: the sessions that work and the checks that run.
   It does not come from the planner, so it stays right when the planner is off, stands still

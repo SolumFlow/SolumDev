@@ -42,6 +42,7 @@ interface ForYouActionCardProps {
 	open?: boolean;
 	/** Absent in a plan, where the row stays open. */
 	onToggle?: () => void;
+	onOpenSession?: () => void;
 }
 
 /** An action card, or a row when `meta` is given, with its controls: run, key, done. */
@@ -54,6 +55,7 @@ export function ForYouActionCard({
 	chip,
 	open = true,
 	onToggle,
+	onOpenSession,
 }: ForYouActionCardProps) {
 	const { t } = useLingui();
 	const openUrl = electronTrpc.external.openUrl.useMutation();
@@ -158,6 +160,7 @@ export function ForYouActionCard({
 	return (
 		<ActionRow
 			action={action}
+			now={now}
 			meta={meta}
 			chip={chip}
 			open={open}
@@ -171,6 +174,7 @@ export function ForYouActionCard({
 			}
 			onReadyNow={() => void attempt(() => mutations.ready(action.id))}
 			onOpenSource={(url) => openUrl.mutate(url)}
+			onOpenSession={onOpenSession}
 		>
 			{runBlock}
 			{secretField}

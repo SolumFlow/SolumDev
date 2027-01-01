@@ -1,49 +1,56 @@
 import { type ReactNode, useCallback, useMemo } from "react";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
-import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
+import {
+	isMockUp,
+	type SessionQuestionSet,
+} from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
+import { useQuestionAnswersStore } from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
 import type { OverviewPaneState, OverviewView } from "../../../../types";
 import { useLiveAgents } from "../SessionsPane/hooks/useLiveAgents";
 import { useSessionActions } from "../SessionsPane/hooks/useSessionActions";
 import { ChecksTab } from "./components/ChecksTab";
-import type { WaitingRowControl } from "./components/FirstThis";
 import {
 	type ActionMutations,
 	ForYouActionCard,
 } from "./components/ForYouActionCard";
 import { isOverviewView } from "./components/ForYouTabs";
 import { ForYouView } from "./components/ForYouView";
+import { MockUpRow } from "./components/MockUpRow";
 import { MorningReport } from "./components/MorningReport";
 import { PlanDetail } from "./components/PlanDetail";
 import type { PlanTableEntry } from "./components/PlanTable";
 import { QuestionRow } from "./components/QuestionRow";
 import { SelectableText } from "./components/SelectableText";
 import { WaitingMeta } from "./components/WaitingMeta";
+import type { WaitingRowControl } from "./components/WaitingRow";
 import { useCheckQueue } from "./hooks/useCheckQueue";
 import { useOverviewData } from "./hooks/useOverviewData";
 import { usePlanCommands } from "./hooks/usePlanCommands";
 import { usePlannerBoard } from "./hooks/usePlannerBoard";
 import { useRecentChanges } from "./hooks/useRecentChanges";
 import { useSessionReports } from "./hooks/useSessionReports";
+import { useStartView } from "./hooks/useStartView";
 import { useVoormanBoard } from "./hooks/useVoormanBoard";
 import { OverviewPullRequestActions } from "./providers/OverviewPullRequestActions";
 import { chooseRunWorkspace } from "./utils/chooseRunWorkspace";
 import { mergeState } from "./utils/mergeState";
 import { planStatus } from "./utils/planStatus";
+import type { QuestionLink } from "./utils/questionLinks";
 import { snapshotOf } from "./utils/recentChanges";
 import { repairSessionsOf, repairState } from "./utils/repairState";
 
 interface ForYouPaneProps {
 	workspaceId: string;
 	state: OverviewPaneState;
-	/** The view of a pane that never chose one: an older Sessions tab opens on sessions. */
+	/** Where a pane that never chose a view starts when nothing waits on the user. */
 	defaultView: OverviewView;
 	onStateChange: (state: OverviewPaneState) => void;
 	/** Opens a page in a tab of this workspace. */
 	onOpenPage: (slug: string) => void;
 }
 
-/** What waits on the user in this project, then its plans or its sessions. */
+/** What waits on the user in this project, its plans and its sessions. */
 export function ForYouPane({
 	workspaceId,
 	state,
@@ -169,37 +176,69 @@ export function ForYouPane({
 					chip={row?.chip}
 					open={row?.open ?? true}
 					onToggle={row?.onToggle}
+					onOpenSession={
+						action.sessionActive
+							? () =>
+									actions.openTerminal(action.workspaceId, action.terminalId)
+							: undefined
+					}
 				/>
 			) : null,
-		[now, mutations, forYou.workspaces],
+		[now, mutations, forYou.workspaces, actions],
+	);
+	const sessionNameOf = useCallback(
+		(workspaceId: string) =>
+			rowById.get(workspaceId)?.name ??
+			forYou.workspaceNames.get(workspaceId) ??
+			workspaceId,
+		[rowById, forYou.workspaceNames],
+	);
+	const openLink = useCallback(
+		({ slug, url }: QuestionLink) => (slug ? onOpenPage(slug) : openUrl(url)),
+		[onOpenPage, openUrl],
+	);
+	const sentAnswers = useQuestionAnswersStore((store) => store.bySetId);
+	const dropAnswer = useQuestionAnswersStore((store) => store.dismiss);
+	const renderMockUpRow = useCallback(
+		(set: SessionQuestionSet, meta: ReactNode, row?: WaitingRowControl) => (
+			<MockUpRow
+				set={set}
+				sessionName={sessionNameOf(set.workspaceId)}
+				now={now}
+				undelivered={sentAnswers[set.id]}
+				meta={meta}
+				chip={row?.chip}
+				open={row?.open ?? true}
+				onToggle={row?.onToggle}
+				onSend={(answers) => questions.answer(set, answers)}
+				onChooseAgain={() => dropAnswer(set.id)}
+				onOpenLink={openLink}
+				onOpenSession={() =>
+					actions.openTerminal(set.workspaceId, set.terminalId)
+				}
+				onWithdraw={() => questions.withdraw(set.id)}
+				onSaveDraft={(answers) => questions.saveDraft(set.id, answers)}
+			/>
+		),
+		[now, sentAnswers, dropAnswer, questions, sessionNameOf, openLink, actions],
 	);
 	const renderQuestionRow = useCallback(
-		(set: SessionQuestionSet, meta: ReactNode, row?: WaitingRowControl) => {
-			const session = rowById.get(set.workspaceId);
-			return (
-				<QuestionRow
-					set={set}
-					sessionName={
-						session?.name ??
-						forYou.workspaceNames.get(set.workspaceId) ??
-						set.workspaceId
-					}
-					failed={session?.waitingOn.kind === "failed"}
-					meta={meta}
-					chip={row?.chip}
-					open={row?.open ?? true}
-					onToggle={row?.onToggle}
-					onSend={(answers) => questions.answer(set, answers)}
-					onOpenLink={({ slug, url }) =>
-						slug ? onOpenPage(slug) : openUrl(url)
-					}
-					onDismiss={() => questions.withdraw(set.id)}
-					onSaveDraft={(answers) => questions.saveDraft(set.id, answers)}
-					onPark={(parked) => questions.park(set.id, parked)}
-				/>
-			);
-		},
-		[questions, rowById, forYou.workspaceNames, onOpenPage, openUrl],
+		(set: SessionQuestionSet, meta: ReactNode, row?: WaitingRowControl) => (
+			<QuestionRow
+				set={set}
+				sessionName={sessionNameOf(set.workspaceId)}
+				failed={rowById.get(set.workspaceId)?.waitingOn.kind === "failed"}
+				meta={meta}
+				chip={row?.chip}
+				open={row?.open ?? true}
+				onToggle={row?.onToggle}
+				onSend={(answers) => questions.answer(set, answers)}
+				onOpenLink={openLink}
+				onDismiss={() => questions.withdraw(set.id)}
+				onSaveDraft={(answers) => questions.saveDraft(set.id, answers)}
+			/>
+		),
+		[questions, rowById, sessionNameOf, openLink],
 	);
 	const renderPlanAction = useCallback(
 		(action: ForYouAction) =>
@@ -211,6 +250,7 @@ export function ForYouPane({
 							planTitle={null}
 							phase={action.reported?.phase ?? action.blocksPhases?.[0] ?? null}
 							at={action.createdAt}
+							now={now}
 						/>,
 					)
 				: mutations && (
@@ -225,16 +265,17 @@ export function ForYouPane({
 	);
 	const renderPlanQuestions = useCallback(
 		(set: SessionQuestionSet) =>
-			renderQuestionRow(
+			(isMockUp(set) ? renderMockUpRow : renderQuestionRow)(
 				set,
 				<WaitingMeta
 					chip={null}
 					planTitle={null}
 					phase={set.reported?.phase ?? null}
 					at={set.askedAt}
+					now={now}
 				/>,
 			),
-		[renderQuestionRow],
+		[renderMockUpRow, renderQuestionRow, now],
 	);
 	const assessment = voorman.data?.assessment ?? null;
 	const voormanRound = useMemo(() => {
@@ -249,7 +290,14 @@ export function ForYouPane({
 		};
 	}, [assessment]);
 	const selected = findSelected(planEntries);
-	const view = isOverviewView(state.view) ? state.view : defaultView;
+	const startView = useStartView({
+		ready:
+			forYou.projectId !== null && questions.loaded && forYou.actions.loaded,
+		mockUps: model.mockUps.length,
+		actions: model.actions.length,
+		fallback: defaultView,
+	});
+	const view = isOverviewView(state.view) ? state.view : startView;
 	const showingChecks = !selected && view === "checks";
 	const checkQueue = useCheckQueue(
 		forYou.projectId,
@@ -316,7 +364,7 @@ export function ForYouPane({
 				content: (
 					<MorningReport
 						reports={sessionReports.reports}
-						waitingCount={model.first.length}
+						waitingCount={model.waitingCount}
 						pullRequests={reportPullRequests}
 						toMerge={{
 							numbers: greenToMerge.map((pr) => pr.number),
@@ -338,9 +386,10 @@ export function ForYouPane({
 						onShowChecks={() => onStateChange({ ...state, view: "checks" })}
 						onOpenPlan={(key) => openPlan(key)}
 						onShowWaiting={() =>
-							document
-								.getElementById("for-you-first")
-								?.scrollIntoView({ behavior: "smooth", block: "start" })
+							onStateChange({
+								...state,
+								view: model.mockUps.length > 0 ? "mockups" : "actions",
+							})
 						}
 						onMarkRead={sessionReports.markRead}
 						onReply={sessionReports.reply}
@@ -411,13 +460,15 @@ export function ForYouPane({
 							asOf={forYou.asOf}
 							now={sessions.now}
 							workspaceNames={projectNames}
+							view={view}
 							state={state}
 							onStateChange={(patch) => onStateChange({ ...state, ...patch })}
-							defaultView={defaultView}
 							onOpenPlan={openPlan}
 							actions={actions}
 							renderAction={renderActionRow}
+							renderMockUp={renderMockUpRow}
 							renderQuestions={renderQuestionRow}
+							justAnswered={questions.justAnswered}
 							voormanRound={voormanRound}
 							onWithdraw={questions.withdraw}
 							onRetryAnswers={questions.answer}

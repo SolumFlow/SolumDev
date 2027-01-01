@@ -117,6 +117,11 @@ msgstr "{0, plural, one {# porta ativa: mostrar detalhes} other {# portas ativas
 msgid "{0, plural, one {# agent} other {# agents}}"
 msgstr "{0, plural, one {# agente} other {# agentes}}"
 
+#. placeholder {0}: entry.answers.length
+#. placeholder {0}: question?.options.length ?? 0
+msgid "{0, plural, one {# answer} other {# answers}}"
+msgstr "{0, plural, one {# answer} other {# answers}}"
+
 #. placeholder {0}: rejected.length
 msgid "{0, plural, one {# automation couldn't be started} other {# automations couldn't be started}}"
 msgstr "{0, plural, one {Não foi possível iniciar # automação} other {Não foi possível iniciar # automações}}"
@@ -152,6 +157,10 @@ msgstr "{0, plural, one {# comentário} other {# comentários}}"
 #. placeholder {0}: commits.length
 msgid "{0, plural, one {# Commit} other {# Commits}}"
 msgstr "{0, plural, one {# commit} other {# commits}}"
+
+#. placeholder {0}: -days
+msgid "{0, plural, one {# day late} other {# days late}}"
+msgstr "{0, plural, one {# day late} other {# days late}}"
 
 #. placeholder {0}: model.closedActions.length
 msgid "{0, plural, one {# done} other {# done}}"
@@ -208,6 +217,10 @@ msgstr "{0, plural, one {# login} other {# logins}}"
 #. placeholder {0}: action.minutes
 msgid "{0, plural, one {# minute} other {# minutes}}"
 msgstr "{0, plural, one {# minuto} other {# minutos}}"
+
+#. placeholder {0}: oldQuestions.length
+msgid "{0, plural, one {# old question} other {# old questions}}"
+msgstr "{0, plural, one {# old question} other {# old questions}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -644,11 +657,6 @@ msgstr "{0} está trabalhando nisso"
 msgid "{0} memory free, load {1} on {2} cores"
 msgstr "{0} de memória livre, carga {1} em {2} núcleos"
 
-#. placeholder {0}: hidden.length
-#. placeholder {1}: hidden.map(rowTitle).join(" · ")
-msgid "{0} more: {1}"
-msgstr "Mais {0}: {1}"
-
 #. placeholder {0}: matches.length - VISIBLE_LIMIT
 msgid "{0} more. Refine your search"
 msgstr "mais {0}. Refine sua busca"
@@ -822,6 +830,9 @@ msgstr "{0}% do custo total · {1} tokens · * a preços de tabela da API"
 msgid "{account} no longer accepts the saved sign-in. Reconnect it so the agent can keep going."
 msgstr "{account} não aceita mais o login salvo. Reconecte para que o agente possa continuar."
 
+msgid "{actions, plural, one {# action} other {# actions}}"
+msgstr "{actions, plural, one {# action} other {# actions}}"
+
 msgid "{actor} added the label {label}"
 msgstr "{actor} adicionou o rótulo {label}"
 
@@ -949,9 +960,6 @@ msgstr "O {agentLabel} precisa de uma conta para ser executado na nuvem."
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "As sessões de {agents} são retomadas quando você abre o workspace delas."
 
-msgid "{answerCount, plural, one {# answer} other {# answers}}"
-msgstr "{answerCount, plural, one {# resposta} other {# respostas}}"
-
 msgid "{appName} may be closed"
 msgstr "O {appName} pode estar fechado"
 
@@ -1048,9 +1056,6 @@ msgstr "{count, plural, one {mais # item} other {mais # itens}}"
 
 msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
 msgstr "{count, plural, one {# plano sem notícias há mais de dois dias, oculto} other {# planos sem notícias há mais de dois dias, ocultos}}"
-
-msgid "{count, plural, one {# question} other {# questions}}"
-msgstr "{count, plural, one {# pergunta} other {# perguntas}}"
 
 msgid "{count, plural, one {# repository the Paradev GitHub app can see} other {# repositories the Paradev GitHub app can see}}"
 msgstr "{count, plural, one {# repositório que o app do GitHub do Paradev consegue ver} other {# repositórios que o app do GitHub do Paradev consegue ver}}"
@@ -1291,6 +1296,9 @@ msgstr "{hidden, plural, one {# linha oculta} other {# linhas ocultas}}"
 msgid "{hidden, plural, one {Show # hidden line} other {Show # hidden lines}}"
 msgstr "{hidden, plural, one {Mostrar # linha oculta} other {Mostrar # linhas ocultas}}"
 
+msgid "{hidden, plural, one {Show # older action} other {Show # older actions}}"
+msgstr "{hidden, plural, one {Show # older action} other {Show # older actions}}"
+
 msgid "{hidden, plural, one {Show # reply} other {Show # replies}}"
 msgstr "{hidden, plural, one {Mostrar # resposta} other {Mostrar # respostas}}"
 
@@ -1397,14 +1405,17 @@ msgstr "{met} de {0} objetivos fazendo a sua parte para {nextLabel} — {lagging
 msgid "{minimumContrast}:1 contrast"
 msgstr "contraste {minimumContrast}:1"
 
-msgid "{minutes, plural, one {# minute} other {# minutes}}"
-msgstr "{minutes, plural, one {# minuto} other {# minutos}}"
+msgid "{minutes, plural, one {about # minute} other {about # minutes}}"
+msgstr "{minutes, plural, one {about # minute} other {about # minutes}}"
 
 msgid "{minutes}m"
 msgstr "{minutes}m"
 
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} min {rest} s"
+
+msgid "{mockUps, plural, one {# mock-up} other {# mock-ups}}"
+msgstr "{mockUps, plural, one {# mock-up} other {# mock-ups}}"
 
 msgid "{movingList}."
 msgstr "{movingList}."
@@ -1844,14 +1855,14 @@ msgstr "{tools} ainda não estão configurados. Você pode configurá-los depois
 msgid "{total, plural, one {# thing for you} other {# things for you}}"
 msgstr "{total, plural, one {# coisa para você} other {# coisas para você}}"
 
+msgid "{total, plural, one {# thing waits on you} other {# things wait on you}}"
+msgstr "{total, plural, one {# thing waits on you} other {# things wait on you}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {A verificação passou} other {Todas as # verificações passaram}}"
 
 msgid "{total} answers go to the session in one message"
 msgstr "{total} respostas vão para a sessão em uma única mensagem"
-
-msgid "{total} open questions"
-msgstr "{total} perguntas abertas"
 
 msgid "{totalCount, plural, one {GitHub issue} other {GitHub issues}}"
 msgstr "{totalCount, plural, one {issue do GitHub} other {issues do GitHub}}"
@@ -1910,8 +1921,8 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} está limitando downloads agora. Aguarde um minuto e tente novamente."
 
-msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
-msgstr "{waiting, plural, one {# coisa aguarda você.} other {# coisas aguardam você.}}"
+msgid "{waiting, plural, one {{waitingList} waits on you.} other {{waitingList} wait on you.}}"
+msgstr "{waiting, plural, one {{waitingList} waits on you.} other {{waitingList} wait on you.}}"
 
 msgid "{waiting} Waiting"
 msgstr "{waiting} aguardando"
@@ -2069,6 +2080,9 @@ msgstr "<0>{displayName}</0> está pedindo acesso à sua conta do Paradev"
 
 msgid "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 msgstr "<0>{primaryFont}</0> não está instalada neste sistema. Usando a próxima fonte disponível."
+
+msgid "<0>{sessionName}</0> can only take this answer in its own window. Your answers are kept with the questions."
+msgstr "<0>{sessionName}</0> can only take this answer in its own window. Your answers are kept with the questions."
 
 msgid "<0>{sessionName}</0> has stopped and no foreman runs, so the answers did not arrive. They are kept with the questions."
 msgstr "<0>{sessionName}</0> has stopped and no foreman runs, so the answers did not arrive. They are kept with the questions."
@@ -2416,6 +2430,9 @@ msgstr "Uma chave de tarefa tem de 1 a 5 letras ou números e começa com uma le
 msgid "a teammate"
 msgstr "um colega de equipe"
 
+msgid "a test computer needs attention"
+msgstr "a test computer needs attention"
+
 msgid "A unique identifier for your organization (auto-generated from name)"
 msgstr "Um identificador único para sua organização (gerado a partir do nome)"
 
@@ -2534,6 +2551,10 @@ msgstr "Ação"
 
 msgid "Actions"
 msgstr "Ações"
+
+msgctxt "the tab with what only the user can do"
+msgid "Actions"
+msgstr "Actions"
 
 #. placeholder {0}: page.title
 msgid "Actions for {0}"
@@ -3481,8 +3502,8 @@ msgstr "Aceitar todas as recomendadas"
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Responda às perguntas no terminal abaixo, como uma senha."
 
-msgid "Answer later"
-msgstr "Answer later"
+msgid "Answer in the session"
+msgstr "Answer in the session"
 
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
@@ -3490,6 +3511,12 @@ msgstr "Resposta: {0}"
 
 msgid "Answered"
 msgstr "Respondido"
+
+msgid "Answered in the session"
+msgstr "Answered in the session"
+
+msgid "Answered in the session: “{answer}”"
+msgstr "Answered in the session: “{answer}”"
 
 msgid "Answers"
 msgstr "Respostas"
@@ -3844,6 +3871,9 @@ msgstr "Argumentos"
 msgid "Argv used to launch the agent."
 msgstr "Argv usado para iniciar o agente."
 
+msgid "Arrived at {sessionName}: {answer}."
+msgstr "Arrived at {sessionName}: {answer}."
+
 msgid "Articles and coverage about {productName}."
 msgstr "Artigos e cobertura sobre o {productName}."
 
@@ -3997,9 +4027,6 @@ msgstr "No máximo {MAX_PREVIEW_PORTS} portas podem ter prévia."
 
 msgid "at once"
 msgstr "ao mesmo tempo"
-
-msgid "At the top, with the answers next to each one."
-msgstr "No topo, com as respostas ao lado de cada um."
 
 msgid "Attach files"
 msgstr "Anexar arquivos"
@@ -5376,6 +5403,9 @@ msgstr "Escolha um provedor."
 
 msgid "Choose a section."
 msgstr "Escolha uma seção."
+
+msgid "Choose again"
+msgstr "Choose again"
 
 msgid "Choose agent"
 msgstr "Escolher agente"
@@ -9084,11 +9114,21 @@ msgstr "Menu suspenso"
 msgid "Dropdown, context, and application menus"
 msgstr "Menus suspensos, de contexto e de aplicativo"
 
+#. placeholder {0}: formatDate(date, { day: "numeric", month: "long" })
+msgid "due {0}"
+msgstr "due {0}"
+
 msgid "Due date"
 msgstr "Prazo"
 
+msgid "due today"
+msgstr "due today"
+
 msgid "Due today"
 msgstr "A pagar hoje"
+
+msgid "due tomorrow"
+msgstr "due tomorrow"
 
 msgid "Duplicate"
 msgstr "Duplicar"
@@ -9161,6 +9201,9 @@ msgstr "Cada área de trabalho tem sua própria máquina na nuvem e continua tra
 
 msgid "Earlier reports"
 msgstr "Relatórios anteriores"
+
+msgid "Earlier this week"
+msgstr "Earlier this week"
 
 msgid "Early 2024"
 msgstr "Início de 2024"
@@ -9510,9 +9553,6 @@ msgstr "Todo plano pago inclui o Paradev Mobile, automações e workspaces na nu
 
 msgid "Every publish is a version"
 msgstr "Cada publicação é uma versão"
-
-msgid "Every session can go on without you."
-msgstr "Cada sessão pode continuar sem você."
 
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "Cada estrela em <0>{repoSlug}</0>, no gráfico desde o lançamento."
@@ -11145,6 +11185,9 @@ msgstr "Vá em Configurações e depois em Acesso remoto"
 msgid "Go to Slack integration settings"
 msgstr "Ir para as configurações da integração com o Slack"
 
+msgid "Go to the session"
+msgstr "Go to the session"
+
 msgid "Go to workspace"
 msgstr "Ir para a área de trabalho"
 
@@ -11952,6 +11995,9 @@ msgctxt "plan status"
 msgid "In the queue"
 msgstr "Na fila"
 
+msgid "In the tabs Mock-ups and Actions."
+msgstr "In the tabs Mock-ups and Actions."
+
 msgid "in this order"
 msgstr "in this order"
 
@@ -12654,9 +12700,6 @@ msgstr "Atalhos de teclado"
 
 msgid "Keyboard Shortcuts"
 msgstr "Atalhos de teclado"
-
-msgid "Keys 1 to 4 answer"
-msgstr "As teclas 1 a 4 respondem"
 
 msgid "Kiet Ho, Satya Patel, and Avi Peltz presenting at YC"
 msgstr "Kiet Ho, Satya Patel e Avi Peltz apresentando na YC"
@@ -13564,6 +13607,9 @@ msgstr "Veja a sessão {0} no branch {1}. Ela diz que precisa de: {2}. Você pod
 msgid "Look at session {0} on branch {1}. What does it need to go on, and can you take care of it?"
 msgstr "Veja a sessão {0} no branch {1}. Do que ela precisa para continuar, e você pode cuidar disso?"
 
+msgid "Look in the session"
+msgstr "Look in the session"
+
 msgid "Looking at {what}"
 msgstr "Consultando {what}"
 
@@ -14102,6 +14148,15 @@ msgstr "App para celular"
 
 msgid "Mobile, Cloud, or bring your own fleet"
 msgstr "Mobile, nuvem ou sua própria frota"
+
+msgid "Mock-up"
+msgstr "Mock-up"
+
+msgid "Mock-up from {sessionName}"
+msgstr "Mock-up from {sessionName}"
+
+msgid "Mock-ups"
+msgstr "Mock-ups"
 
 msgid "Mode"
 msgstr "Modo"
@@ -15214,6 +15269,9 @@ msgstr "Nenhuma mensagem ainda"
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "Nenhum simulador móvel disponível aqui. É necessário um simulador do EAS em um sandbox na nuvem ou um toolchain local de iOS/Android."
 
+msgid "No mock-up waits on you."
+msgstr "No mock-up waits on you."
+
 msgid "No name on file"
 msgstr "Nenhum nome cadastrado"
 
@@ -15899,9 +15957,6 @@ msgstr "Nada a fazer. Adicione uma tarefa pelo menu de mais de qualquer chat."
 msgid "Nothing to open yet. Send a message first."
 msgstr "Ainda não há nada para abrir. Envie uma mensagem primeiro."
 
-msgid "Nothing waits on you"
-msgstr "Nada aguarda você"
-
 msgid "Nothing waits on you in this plan."
 msgstr "Nada aguarda você neste plano."
 
@@ -16015,6 +16070,9 @@ msgstr "offline, visto {0}"
 msgid "OK"
 msgstr "OK"
 
+msgid "Older"
+msgstr "Older"
+
 msgid "On"
 msgstr "Ligado"
 
@@ -16035,6 +16093,9 @@ msgstr "No GitHub, tem mais de 15 mil estrelas, mais de 1.000 forks e mais de 10
 
 msgid "On iPhone and iPad, requires iOS 26 or iPadOS 26 or later. Included with Paradev Pro."
 msgstr "No iPhone e no iPad, requer iOS 26 ou iPadOS 26 ou posterior. Incluído no Paradev Pro."
+
+msgid "On its way to {sessionName}: {answer}."
+msgstr "On its way to {sessionName}: {answer}."
 
 msgid "On our radar. Order and scope may change."
 msgstr "No nosso radar. Ordem e escopo podem mudar."
@@ -16304,6 +16365,10 @@ msgstr "aberta"
 msgid "Open"
 msgstr "Abrir"
 
+msgctxt "button that opens a mock-up"
+msgid "Open"
+msgstr "Open"
+
 msgctxt "pull request or issue state"
 msgid "Open"
 msgstr "Aberto"
@@ -16407,9 +16472,6 @@ msgstr "Abrir configurações do ChatGPT"
 
 msgid "Open ChatGPT to sign in"
 msgstr "Abrir o ChatGPT para entrar"
-
-msgid "Open checks"
-msgstr "Abrir verificações"
 
 msgid "Open Claude Code, Codex, OpenCode, and Pi sessions as chats"
 msgstr "Abrir sessões do Claude Code, do Codex, do OpenCode e do Pi como chats"
@@ -16752,6 +16814,12 @@ msgstr "Abra o arquivo para vê-lo inteiro ou editá-lo."
 msgid "Open the global command palette"
 msgstr "Abrir a paleta de comandos global"
 
+msgid "Open the mock-up"
+msgstr "Open the mock-up"
+
+msgid "Open the mock-up: {title}"
+msgstr "Open the mock-up: {title}"
+
 msgid "Open the new workspace modal"
 msgstr "Abrir a janela de nova área de trabalho"
 
@@ -16769,6 +16837,9 @@ msgstr "Abrir a visualização de uso de recursos na paleta de comandos"
 
 msgid "Open the run's workspace"
 msgstr "Abrir a área de trabalho da execução"
+
+msgid "Open the session"
+msgstr "Open the session"
 
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Abra a página de login e digite este código. Depois, o Codex usará esta conta nesta máquina e nas áreas de trabalho na nuvem."
@@ -18565,9 +18636,6 @@ msgstr "Push realizado"
 msgid "Pushing..."
 msgstr "Fazendo push…"
 
-msgid "Put back on the list"
-msgstr "Put back on the list"
-
 msgid "Put plan {title} ({key}) in the queue and start it as soon as there is room."
 msgstr "Coloque o plano {title} ({key}) na fila e inicie-o assim que houver espaço."
 
@@ -18597,6 +18665,8 @@ msgstr "Consultar eventos e feature flags"
 msgid "Question"
 msgstr "Pergunta"
 
+#. placeholder {0}: form.index + 1
+#. placeholder {0}: index + 1
 #. placeholder {0}: state.index + 1
 msgid "Question {0} of {total}"
 msgstr "Pergunta {0} de {total}"
@@ -21285,6 +21355,9 @@ msgstr "Auto-hospedado"
 msgid "Send"
 msgstr "Enviar"
 
+msgid "Send again"
+msgstr "Send again"
+
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "Envie um convite para entrar em {organizationName}. Expira em 48 horas."
 
@@ -21406,10 +21479,6 @@ msgstr "Convite reenviado para {0}"
 #. placeholder {0}: target.name
 msgid "Sent to {0}"
 msgstr "Enviado para {0}"
-
-#. placeholder {0}: entry.answers.length
-msgid "Sent to {sessionName}: {0} answers. The session continues."
-msgstr "Enviado para {sessionName}: {0} respostas. A sessão continua."
 
 msgid "Sent to agent"
 msgstr "Enviado ao agente"
@@ -21773,10 +21842,6 @@ msgstr "Mostrar um microfone no campo do chat. A fala é transcrita pelo ChatGPT
 
 msgid "Show all"
 msgstr "Mostrar tudo"
-
-#. placeholder {0}: now.length
-msgid "Show all {0}"
-msgstr "Mostrar todos os {0}"
 
 msgid "Show all {count}"
 msgstr "Mostrar todos os {count}"
@@ -23135,6 +23200,12 @@ msgstr "Apoie o projeto com uma estrela no GitHub"
 msgid "Supported agents"
 msgstr "Agentes compatíveis"
 
+msgid "Sure? It goes off the list. The session hears nothing of it and its window stays open."
+msgstr "Sure? It goes off the list. The session hears nothing of it and its window stays open."
+
+msgid "Sure? The question goes off the list."
+msgstr "Sure? The question goes off the list."
+
 msgid "Sure? The session hears nothing of it."
 msgstr "Tem certeza? A sessão não vai saber de nada."
 
@@ -24462,6 +24533,9 @@ msgstr "o orçamento da semana acabou"
 msgid "The weekly use of Claude is not known, so the planner counts with {most} places."
 msgstr "The weekly use of Claude is not known, so the planner counts with {most} places."
 
+msgid "The window in the session is closed. If you answer here, the session gets your answer as a message."
+msgstr "The window in the session is closed. If you answer here, the session gets your answer as a message."
+
 msgid "The work is on branch {name} and not in dev yet."
 msgstr "O trabalho está no branch {name} e ainda não em dev."
 
@@ -24812,6 +24886,9 @@ msgstr "Este tenant da Microsoft já está conectado por {detail}. Peça para es
 msgid "This Microsoft tenant is already connected by another Paradev organization."
 msgstr "Este tenant da Microsoft já está conectado a outra organização do Paradev."
 
+msgid "This mock-up has no link."
+msgstr "This mock-up has no link."
+
 msgid "This model isn't available"
 msgstr "Este modelo não está disponível"
 
@@ -24946,6 +25023,9 @@ msgstr "Esta tela não existe"
 
 msgid "This session has not reported a plan."
 msgstr "Esta sessão não informou um plano."
+
+msgid "This session has stopped. Resume it to answer."
+msgstr "This session has stopped. Resume it to answer."
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Este workspace do Slack já está conectado por {owner}. Peça para essa pessoa desconectar primeiro."
@@ -26962,6 +27042,12 @@ msgstr "Novidades"
 msgid "What's next"
 msgstr "O que vem a seguir"
 
+msgid "When a session needs you for something it cannot do itself, it shows here."
+msgstr "When a session needs you for something it cannot do itself, it shows here."
+
+msgid "When a session proposes a mock-up, it shows here at once."
+msgstr "When a session proposes a mock-up, it shows here at once."
+
 msgid "When a trigger fires, the Mac you picked opens a new workspace and the agent starts on your prompt. Event runs include the event, so the agent knows what to look at. Reply to the run to keep going."
 msgstr "Quando um gatilho dispara, o Mac escolhido abre uma nova área de trabalho e o agente começa pelo seu prompt. Execuções por evento incluem o evento, então o agente sabe o que olhar. Responda na execução para continuar."
 
@@ -27487,6 +27573,9 @@ msgstr "Você pode mudar isso depois em Configurações."
 msgid "You can close this tab."
 msgstr "Você pode fechar esta aba."
 
+msgid "You can only answer this question in the session. Its window is still open there."
+msgstr "You can only answer this question in the session. Its window is still open there."
+
 msgid "You can only delete your own messages"
 msgstr "Você só pode excluir suas próprias mensagens"
 
@@ -27558,6 +27647,9 @@ msgstr "Você precisa fazer parte de uma organização para conectar contas."
 
 msgid "You need to be part of an organization to use integrations."
 msgstr "Você precisa fazer parte de uma organização para usar integrações."
+
+msgid "You need to do nothing now."
+msgstr "You need to do nothing now."
 
 msgid "You need to do nothing until then."
 msgstr "Até lá você não precisa fazer nada."
@@ -27667,6 +27759,9 @@ msgstr "Suas assinaturas e chaves de agentes"
 
 msgid "Your answer"
 msgstr "Sua resposta"
+
+msgid "Your answer “{sent}” did not reach the session."
+msgstr "Your answer “{sent}” did not reach the session."
 
 msgid "Your answer was not sent: {sendError} It is still here; send it again."
 msgstr "Sua resposta não foi enviada: {sendError} Ela continua aqui; envie novamente."

@@ -1,7 +1,9 @@
 export {
+	isMockUp,
 	isParked,
+	type JustAnsweredSet,
 	type SessionQuestionSet,
 	sessionQuestionsQueryKey,
-	useOpenQuestionCounts,
+	useOpenSessionQuestionSets,
 	useSessionQuestions,
 } from "./useSessionQuestions";

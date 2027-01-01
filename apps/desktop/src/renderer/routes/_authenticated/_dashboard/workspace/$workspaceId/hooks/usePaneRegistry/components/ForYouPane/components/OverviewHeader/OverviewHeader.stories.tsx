@@ -16,7 +16,14 @@ const meta = {
 	args: {
 		projectName: "invoices",
 		now: NOW,
-		counts: { waiting: 6, working: 2, running: 2, queued: 2, red: 1 },
+		counts: {
+			mockUps: 2,
+			actions: 4,
+			working: 2,
+			running: 2,
+			queued: 2,
+			red: 1,
+		},
 	},
 } satisfies Meta<typeof OverviewHeader>;
 
@@ -26,7 +33,9 @@ type Story = StoryObj<typeof meta>;
 export const ThingsWaitRunAndAreRed: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await expect(canvas.getByText("6 things wait on you.")).toBeVisible();
+		await expect(
+			canvas.getByText("2 mock-ups and 4 actions wait on you."),
+		).toBeVisible();
 		await expect(
 			canvas.getByText(
 				"2 sessions work, 2 checks run, 2 checks wait their turn.",
@@ -38,7 +47,14 @@ export const ThingsWaitRunAndAreRed: Story = {
 
 export const NothingWaitsNothingRuns: Story = {
 	args: {
-		counts: { waiting: 0, working: 0, running: 0, queued: 0, red: 0 },
+		counts: {
+			mockUps: 0,
+			actions: 0,
+			working: 0,
+			running: 0,
+			queued: 0,
+			red: 0,
+		},
 	},
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
@@ -49,11 +65,18 @@ export const NothingWaitsNothingRuns: Story = {
 
 export const ZeroIsLeftOut: Story = {
 	args: {
-		counts: { waiting: 1, working: 1, running: 0, queued: 0, red: 0 },
+		counts: {
+			mockUps: 1,
+			actions: 0,
+			working: 1,
+			running: 0,
+			queued: 0,
+			red: 0,
+		},
 	},
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await expect(canvas.getByText("1 thing waits on you.")).toBeVisible();
+		await expect(canvas.getByText("1 mock-up waits on you.")).toBeVisible();
 		await expect(canvas.getByText("1 session works.")).toBeVisible();
 		await expect(canvas.queryByText(/check/)).toBeNull();
 	},

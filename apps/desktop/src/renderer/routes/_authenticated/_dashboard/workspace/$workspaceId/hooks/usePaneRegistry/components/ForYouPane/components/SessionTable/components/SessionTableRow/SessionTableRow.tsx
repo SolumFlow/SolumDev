@@ -23,6 +23,7 @@ interface SessionTableRowProps {
 	open: boolean;
 	onToggle: () => void;
 	actions: SessionActions;
+	onAnswer: () => void;
 	look: TabLook | null;
 }
 
@@ -36,6 +37,7 @@ export function SessionTableRow({
 	open,
 	onToggle,
 	actions,
+	onAnswer,
 	look,
 }: SessionTableRowProps) {
 	const { t } = useLingui();
@@ -130,7 +132,12 @@ export function SessionTableRow({
 							)}
 						</span>
 					) : (
-						<SessionStatusCell row={row} now={now} statusReady={statusReady} />
+						<SessionStatusCell
+							row={row}
+							now={now}
+							statusReady={statusReady}
+							onAnswer={onAnswer}
+						/>
 					)}
 				</span>
 				<span className="order-2 flex items-center justify-end gap-0.5 @3xl:order-none">

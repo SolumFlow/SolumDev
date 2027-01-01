@@ -38,7 +38,6 @@ const meta = {
 		onOpenLink: fn(),
 		onDismiss: async () => {},
 		onSaveDraft: fn(),
-		onPark: fn(async () => {}),
 	},
 	beforeEach: () => {
 		useQuestionDraftsStore.getState().clear(CALENDAR_QUESTIONS.id);
@@ -199,28 +198,6 @@ export const DraftFromAnEarlierRun: Story = {
 			within(canvasElement).getByRole("button", { name: "Send" }),
 		);
 		await expect(args.onSend).toHaveBeenCalledWith(["Under you", "Yours"]);
-	},
-};
-
-export const AnswerLater: Story = {
-	play: async ({ canvasElement, args }) => {
-		await userEvent.click(
-			within(canvasElement).getByRole("button", { name: "Answer later" }),
-		);
-		await expect(args.onPark).toHaveBeenCalledWith(true);
-		await expect(args.onToggle).toHaveBeenCalled();
-	},
-};
-
-export const Parked: Story = {
-	args: { set: { ...CALENDAR_QUESTIONS, parkedAt: 1 } },
-	play: async ({ canvasElement, args }) => {
-		await userEvent.click(
-			within(canvasElement).getByRole("button", {
-				name: "Put back on the list",
-			}),
-		);
-		await expect(args.onPark).toHaveBeenCalledWith(false);
 	},
 };
 

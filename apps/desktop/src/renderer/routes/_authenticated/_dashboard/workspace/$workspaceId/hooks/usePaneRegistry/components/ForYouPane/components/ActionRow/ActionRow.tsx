@@ -5,11 +5,14 @@ import { Input } from "@superset/ui/input";
 import { type ReactNode, useState } from "react";
 import { LuCheck, LuExternalLink } from "react-icons/lu";
 import type { ForYouAction } from "renderer/routes/_authenticated/_dashboard/hooks/useForYouActions";
+import { agoText } from "../../utils/agoText";
 import { actionCardId } from "../ActionCard";
 import { WaitingRow } from "../WaitingRow";
+import { DueBadge } from "./components/DueBadge";
 
 interface ActionRowProps {
 	action: ForYouAction;
+	now: number;
 	/** Where it comes from: tab, plan, phase and time. */
 	meta: ReactNode;
 	/** The session's tab chip, for the closed row. */
@@ -25,6 +28,8 @@ interface ActionRowProps {
 	/** Says that what it waited for has happened. */
 	onReadyNow: () => void;
 	onOpenSource: (url: string) => void;
+	/** Goes to the session that asks; absent where there is none to go to. */
+	onOpenSession?: () => void;
 }
 
 const TEXT = "m-0 max-w-[76ch] [text-wrap:pretty]";
@@ -32,6 +37,7 @@ const TEXT = "m-0 max-w-[76ch] [text-wrap:pretty]";
 /** Something only the user can do, as a row that opens: why, what it takes, the steps and Done. */
 export function ActionRow({
 	action,
+	now,
 	meta,
 	chip,
 	open,
@@ -42,6 +48,7 @@ export function ActionRow({
 	onCancel,
 	onReadyNow,
 	onOpenSource,
+	onOpenSession,
 }: ActionRowProps) {
 	const { t } = useLingui();
 	const [note, setNote] = useState<string | null>(null);
@@ -60,7 +67,10 @@ export function ActionRow({
 			? t({ message: "run a command" })
 			: minutes !== null && minutes !== undefined
 				? t({
-						message: plural(minutes, { one: "# minute", other: "# minutes" }),
+						message: plural(minutes, {
+							one: "about # minute",
+							other: "about # minutes",
+						}),
 					})
 				: null;
 	return (
@@ -69,16 +79,17 @@ export function ActionRow({
 			title={action.title}
 			preview={action.need ?? action.why}
 			chip={chip}
-			later={later}
+			tone={later ? "later" : "now"}
+			badge={action.due && <DueBadge due={action.due} now={now} />}
 			open={open}
 			onToggle={onToggle}
-			hint={
+			hint={<span>{later ? waitsFor : agoText(action.createdAt, now)}</span>}
+			meta={
 				<>
-					{later && <span>{waitsFor}</span>}
-					{task && <span>{task}</span>}
+					{meta}
+					{task && <span>· {task}</span>}
 				</>
 			}
-			meta={meta}
 			footAction={
 				<Button
 					size="xs"
@@ -149,7 +160,7 @@ export function ActionRow({
 					className="h-8 max-w-[76ch] text-xs"
 				/>
 			)}
-			{(!later || source) && (
+			{(!later || source || onOpenSession) && (
 				<div className="flex flex-wrap items-center gap-2">
 					{!later && (
 						<Button
@@ -183,6 +194,16 @@ export function ActionRow({
 							}
 						>
 							<Trans>Add a note</Trans>
+						</Button>
+					)}
+					{onOpenSession && (
+						<Button
+							size="sm"
+							variant="ghost"
+							className="text-muted-foreground"
+							onClick={onOpenSession}
+						>
+							<Trans>Go to the session</Trans>
 						</Button>
 					)}
 				</div>

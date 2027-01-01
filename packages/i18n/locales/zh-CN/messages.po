@@ -117,6 +117,11 @@ msgstr "{0, plural, one {#个活动端口：显示详情} other {#个活动端�
 msgid "{0, plural, one {# agent} other {# agents}}"
 msgstr "{0, plural, other {# 个智能体}}"
 
+#. placeholder {0}: entry.answers.length
+#. placeholder {0}: question?.options.length ?? 0
+msgid "{0, plural, one {# answer} other {# answers}}"
+msgstr "{0, plural, one {# answer} other {# answers}}"
+
 #. placeholder {0}: rejected.length
 msgid "{0, plural, one {# automation couldn't be started} other {# automations couldn't be started}}"
 msgstr "{0, plural, one {无法启动 # 个自动化} other {无法启动 # 个自动化}}"
@@ -152,6 +157,10 @@ msgstr "{0, plural, one {#条评论} other {#条评论}}"
 #. placeholder {0}: commits.length
 msgid "{0, plural, one {# Commit} other {# Commits}}"
 msgstr "{0, plural, one {#个提交} other {#个提交}}"
+
+#. placeholder {0}: -days
+msgid "{0, plural, one {# day late} other {# days late}}"
+msgstr "{0, plural, one {# day late} other {# days late}}"
 
 #. placeholder {0}: model.closedActions.length
 msgid "{0, plural, one {# done} other {# done}}"
@@ -208,6 +217,10 @@ msgstr "{0, plural, one {#项登录信息} other {#项登录信息}}"
 #. placeholder {0}: action.minutes
 msgid "{0, plural, one {# minute} other {# minutes}}"
 msgstr "{0, plural, one {#分钟} other {#分钟}}"
+
+#. placeholder {0}: oldQuestions.length
+msgid "{0, plural, one {# old question} other {# old questions}}"
+msgstr "{0, plural, one {# old question} other {# old questions}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -644,11 +657,6 @@ msgstr "{0} 正在处理"
 msgid "{0} memory free, load {1} on {2} cores"
 msgstr "可用内存 {0}，{2} 个核心上的负载为 {1}"
 
-#. placeholder {0}: hidden.length
-#. placeholder {1}: hidden.map(rowTitle).join(" · ")
-msgid "{0} more: {1}"
-msgstr "还有 {0} 项：{1}"
-
 #. placeholder {0}: matches.length - VISIBLE_LIMIT
 msgid "{0} more. Refine your search"
 msgstr "还有{0}个。请细化搜索"
@@ -822,6 +830,9 @@ msgstr "占总费用的{0}% · {1}个token · * 按API标价计算"
 msgid "{account} no longer accepts the saved sign-in. Reconnect it so the agent can keep going."
 msgstr "{account} 不再接受已保存的登录。请重新连接，以便智能体继续。"
 
+msgid "{actions, plural, one {# action} other {# actions}}"
+msgstr "{actions, plural, one {# action} other {# actions}}"
+
 msgid "{actor} added the label {label}"
 msgstr "{actor} 添加了标签 {label}"
 
@@ -949,9 +960,6 @@ msgstr "{agentLabel} 需要账号才能在云端运行。"
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "打开对应工作区时，{agents} 会话会恢复。"
 
-msgid "{answerCount, plural, one {# answer} other {# answers}}"
-msgstr "{answerCount, plural, one {# 个回答} other {# 个回答}}"
-
 msgid "{appName} may be closed"
 msgstr "{appName}可能已关闭"
 
@@ -1048,9 +1056,6 @@ msgstr "{count, plural, other {另外 # 项}}"
 
 msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
 msgstr "{count, plural, other {已隐藏 # 个超过两天没有消息的计划}}"
-
-msgid "{count, plural, one {# question} other {# questions}}"
-msgstr "{count, plural, one {# 个问题} other {# 个问题}}"
 
 msgid "{count, plural, one {# repository the Paradev GitHub app can see} other {# repositories the Paradev GitHub app can see}}"
 msgstr "{count, plural, other {Paradev GitHub 应用可以看到 # 个仓库}}"
@@ -1291,6 +1296,9 @@ msgstr "{hidden, plural, one {#行已隐藏} other {#行已隐藏}}"
 msgid "{hidden, plural, one {Show # hidden line} other {Show # hidden lines}}"
 msgstr "{hidden, plural, one {显示#行隐藏内容} other {显示#行隐藏内容}}"
 
+msgid "{hidden, plural, one {Show # older action} other {Show # older actions}}"
+msgstr "{hidden, plural, one {Show # older action} other {Show # older actions}}"
+
 msgid "{hidden, plural, one {Show # reply} other {Show # replies}}"
 msgstr "{hidden, plural, one {显示 # 条回复} other {显示 # 条回复}}"
 
@@ -1397,14 +1405,17 @@ msgstr "{0} 项目标中有 {met} 项在为 {nextLabel} 出力 —— {laggingLa
 msgid "{minimumContrast}:1 contrast"
 msgstr "{minimumContrast}:1对比度"
 
-msgid "{minutes, plural, one {# minute} other {# minutes}}"
-msgstr "{minutes, plural, one {#分钟} other {#分钟}}"
+msgid "{minutes, plural, one {about # minute} other {about # minutes}}"
+msgstr "{minutes, plural, one {about # minute} other {about # minutes}}"
 
 msgid "{minutes}m"
 msgstr "{minutes}分"
 
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} 分 {rest} 秒"
+
+msgid "{mockUps, plural, one {# mock-up} other {# mock-ups}}"
+msgstr "{mockUps, plural, one {# mock-up} other {# mock-ups}}"
 
 msgid "{movingList}."
 msgstr "{movingList}。"
@@ -1844,14 +1855,14 @@ msgstr "{tools} 尚未设置。你可以稍后在设置中设置。"
 msgid "{total, plural, one {# thing for you} other {# things for you}}"
 msgstr "{total, plural, one {#项适用于你} other {#项适用于你}}"
 
+msgid "{total, plural, one {# thing waits on you} other {# things wait on you}}"
+msgstr "{total, plural, one {# thing waits on you} other {# things wait on you}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {#项检查全部通过} other {#项检查全部通过}}"
 
 msgid "{total} answers go to the session in one message"
 msgstr "{total} 个回答将以一条消息发送给会话"
-
-msgid "{total} open questions"
-msgstr "{total} 个未回答的问题"
 
 msgid "{totalCount, plural, one {GitHub issue} other {GitHub issues}}"
 msgstr "{totalCount, plural, one {GitHub议题} other {GitHub议题}}"
@@ -1910,8 +1921,8 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} 当前正在限制下载。请稍等片刻后重试。"
 
-msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
-msgstr "{waiting, plural, one {# 件事在等你。} other {# 件事在等你。}}"
+msgid "{waiting, plural, one {{waitingList} waits on you.} other {{waitingList} wait on you.}}"
+msgstr "{waiting, plural, one {{waitingList} waits on you.} other {{waitingList} wait on you.}}"
 
 msgid "{waiting} Waiting"
 msgstr "{waiting}人等待"
@@ -2069,6 +2080,9 @@ msgstr "<0>{displayName}</0>请求访问你的Paradev账户"
 
 msgid "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 msgstr "此系统未安装<0>{primaryFont}</0>。将回退到下一个可用字体。"
+
+msgid "<0>{sessionName}</0> can only take this answer in its own window. Your answers are kept with the questions."
+msgstr "<0>{sessionName}</0> can only take this answer in its own window. Your answers are kept with the questions."
 
 msgid "<0>{sessionName}</0> has stopped and no foreman runs, so the answers did not arrive. They are kept with the questions."
 msgstr "<0>{sessionName}</0> has stopped and no foreman runs, so the answers did not arrive. They are kept with the questions."
@@ -2416,6 +2430,9 @@ msgstr "任务键为 1 到 5 个字母或数字，且以字母开头。"
 msgid "a teammate"
 msgstr "某位队友"
 
+msgid "a test computer needs attention"
+msgstr "a test computer needs attention"
+
 msgid "A unique identifier for your organization (auto-generated from name)"
 msgstr "组织的唯一标识符（根据名称自动生成）"
 
@@ -2534,6 +2551,10 @@ msgstr "操作"
 
 msgid "Actions"
 msgstr "操作"
+
+msgctxt "the tab with what only the user can do"
+msgid "Actions"
+msgstr "Actions"
 
 #. placeholder {0}: page.title
 msgid "Actions for {0}"
@@ -3481,8 +3502,8 @@ msgstr "全部采用推荐"
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "请在下方终端中回答提问，例如输入密码。"
 
-msgid "Answer later"
-msgstr "Answer later"
+msgid "Answer in the session"
+msgstr "Answer in the session"
 
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
@@ -3490,6 +3511,12 @@ msgstr "回答：{0}"
 
 msgid "Answered"
 msgstr "已回答"
+
+msgid "Answered in the session"
+msgstr "Answered in the session"
+
+msgid "Answered in the session: “{answer}”"
+msgstr "Answered in the session: “{answer}”"
 
 msgid "Answers"
 msgstr "回答"
@@ -3844,6 +3871,9 @@ msgstr "参数"
 msgid "Argv used to launch the agent."
 msgstr "用于启动智能体的argv。"
 
+msgid "Arrived at {sessionName}: {answer}."
+msgstr "Arrived at {sessionName}: {answer}."
+
 msgid "Articles and coverage about {productName}."
 msgstr "关于 {productName} 的文章与报道。"
 
@@ -3997,9 +4027,6 @@ msgstr "最多 {MAX_PREVIEW_PORTS} 个端口可以有预览。"
 
 msgid "at once"
 msgstr "同时"
-
-msgid "At the top, with the answers next to each one."
-msgstr "在顶部，每一项旁边都有答案。"
 
 msgid "Attach files"
 msgstr "附加文件"
@@ -5376,6 +5403,9 @@ msgstr "选择提供商。"
 
 msgid "Choose a section."
 msgstr "选择一个分区。"
+
+msgid "Choose again"
+msgstr "Choose again"
 
 msgid "Choose agent"
 msgstr "选择智能体"
@@ -9084,11 +9114,21 @@ msgstr "下拉菜单"
 msgid "Dropdown, context, and application menus"
 msgstr "下拉菜单、右键菜单和应用菜单"
 
+#. placeholder {0}: formatDate(date, { day: "numeric", month: "long" })
+msgid "due {0}"
+msgstr "due {0}"
+
 msgid "Due date"
 msgstr "截止日期"
 
+msgid "due today"
+msgstr "due today"
+
 msgid "Due today"
 msgstr "今日应付"
+
+msgid "due tomorrow"
+msgstr "due tomorrow"
 
 msgid "Duplicate"
 msgstr "复制"
@@ -9161,6 +9201,9 @@ msgstr "每个工作区都有独立的云端机器，笔记本合上也能继续
 
 msgid "Earlier reports"
 msgstr "更早的报告"
+
+msgid "Earlier this week"
+msgstr "Earlier this week"
 
 msgid "Early 2024"
 msgstr "2024年初"
@@ -9510,9 +9553,6 @@ msgstr "每个付费套餐都包含 Paradev Mobile、自动化和云端工作区
 
 msgid "Every publish is a version"
 msgstr "每次发布都是一个版本"
-
-msgid "Every session can go on without you."
-msgstr "每个会话都可以在没有你的情况下继续。"
 
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "<0>{repoSlug}</0>的每一个星标，自发布起绘制。"
@@ -11145,6 +11185,9 @@ msgstr "前往“设置”，然后打开“远程访问”"
 msgid "Go to Slack integration settings"
 msgstr "前往Slack集成设置"
 
+msgid "Go to the session"
+msgstr "Go to the session"
+
 msgid "Go to workspace"
 msgstr "前往工作区"
 
@@ -11952,6 +11995,9 @@ msgctxt "plan status"
 msgid "In the queue"
 msgstr "排队中"
 
+msgid "In the tabs Mock-ups and Actions."
+msgstr "In the tabs Mock-ups and Actions."
+
 msgid "in this order"
 msgstr "in this order"
 
@@ -12654,9 +12700,6 @@ msgstr "键盘快捷键"
 
 msgid "Keyboard Shortcuts"
 msgstr "键盘快捷键"
-
-msgid "Keys 1 to 4 answer"
-msgstr "按 1 到 4 键回答"
 
 msgid "Kiet Ho, Satya Patel, and Avi Peltz presenting at YC"
 msgstr "Kiet Ho、Satya Patel 和 Avi Peltz 在 YC 演讲"
@@ -13564,6 +13607,9 @@ msgstr "请查看分支 {1} 上的会话 {0}。它说需要：{2}。你能处理
 msgid "Look at session {0} on branch {1}. What does it need to go on, and can you take care of it?"
 msgstr "请查看分支 {1} 上的会话 {0}。它需要什么才能继续，你能处理吗？"
 
+msgid "Look in the session"
+msgstr "Look in the session"
+
 msgid "Looking at {what}"
 msgstr "正在查看 {what}"
 
@@ -14102,6 +14148,15 @@ msgstr "移动应用"
 
 msgid "Mobile, Cloud, or bring your own fleet"
 msgstr "移动端、云端，或使用你自己的机群"
+
+msgid "Mock-up"
+msgstr "Mock-up"
+
+msgid "Mock-up from {sessionName}"
+msgstr "Mock-up from {sessionName}"
+
+msgid "Mock-ups"
+msgstr "Mock-ups"
 
 msgid "Mode"
 msgstr "模式"
@@ -15214,6 +15269,9 @@ msgstr "还没有消息"
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "此处没有可用的移动模拟器。需要云沙箱上的 EAS 模拟器，或本地 iOS/Android 工具链。"
 
+msgid "No mock-up waits on you."
+msgstr "No mock-up waits on you."
+
 msgid "No name on file"
 msgstr "未登记姓名"
 
@@ -15899,9 +15957,6 @@ msgstr "没有待办事项。可从任意聊天的加号菜单添加任务。"
 msgid "Nothing to open yet. Send a message first."
 msgstr "暂无可打开的内容。请先发送一条消息。"
 
-msgid "Nothing waits on you"
-msgstr "没有什么在等你"
-
 msgid "Nothing waits on you in this plan."
 msgstr "这个计划中没有在等你的事项。"
 
@@ -16015,6 +16070,9 @@ msgstr "离线，上次在线 {0}"
 msgid "OK"
 msgstr "确定"
 
+msgid "Older"
+msgstr "Older"
+
 msgid "On"
 msgstr "开启"
 
@@ -16035,6 +16093,9 @@ msgstr "Paradev 在 GitHub 上拥有 15k+ 星标、1,000+ 次 fork 和 100+ 位�
 
 msgid "On iPhone and iPad, requires iOS 26 or iPadOS 26 or later. Included with Paradev Pro."
 msgstr "在 iPhone 和 iPad 上需要 iOS 26 或 iPadOS 26 或更高版本。包含在 Paradev Pro 中。"
+
+msgid "On its way to {sessionName}: {answer}."
+msgstr "On its way to {sessionName}: {answer}."
 
 msgid "On our radar. Order and scope may change."
 msgstr "在我们的视野内。顺序和范围可能会变。"
@@ -16304,6 +16365,10 @@ msgstr "开放"
 msgid "Open"
 msgstr "打开"
 
+msgctxt "button that opens a mock-up"
+msgid "Open"
+msgstr "Open"
+
 msgctxt "pull request or issue state"
 msgid "Open"
 msgstr "开放"
@@ -16407,9 +16472,6 @@ msgstr "打开 ChatGPT 设置"
 
 msgid "Open ChatGPT to sign in"
 msgstr "打开 ChatGPT 登录"
-
-msgid "Open checks"
-msgstr "打开检查"
 
 msgid "Open Claude Code, Codex, OpenCode, and Pi sessions as chats"
 msgstr "以聊天形式打开 Claude Code、Codex、OpenCode 和 Pi 会话"
@@ -16752,6 +16814,12 @@ msgstr "打开文件以查看全部内容或进行编辑。"
 msgid "Open the global command palette"
 msgstr "打开全局命令面板"
 
+msgid "Open the mock-up"
+msgstr "Open the mock-up"
+
+msgid "Open the mock-up: {title}"
+msgstr "Open the mock-up: {title}"
+
 msgid "Open the new workspace modal"
 msgstr "打开新建工作区弹窗"
 
@@ -16769,6 +16837,9 @@ msgstr "在命令面板中打开资源用量视图"
 
 msgid "Open the run's workspace"
 msgstr "打开这次运行的工作区"
+
+msgid "Open the session"
+msgstr "Open the session"
 
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "打开登录页面并输入此代码。之后 Codex 将在本机和云端工作区中使用此账户。"
@@ -18565,9 +18636,6 @@ msgstr "已推送"
 msgid "Pushing..."
 msgstr "正在推送…"
 
-msgid "Put back on the list"
-msgstr "Put back on the list"
-
 msgid "Put plan {title} ({key}) in the queue and start it as soon as there is room."
 msgstr "把计划 {title} ({key}) 放入队列，一有空位就启动。"
 
@@ -18597,6 +18665,8 @@ msgstr "查询事件和功能开关"
 msgid "Question"
 msgstr "问题"
 
+#. placeholder {0}: form.index + 1
+#. placeholder {0}: index + 1
 #. placeholder {0}: state.index + 1
 msgid "Question {0} of {total}"
 msgstr "第 {0} 个问题，共 {total} 个"
@@ -21285,6 +21355,9 @@ msgstr "自托管"
 msgid "Send"
 msgstr "发送"
 
+msgid "Send again"
+msgstr "Send again"
+
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "发送加入{organizationName}的邀请。48小时后过期。"
 
@@ -21406,10 +21479,6 @@ msgstr "已再次向 {0} 发送邀请"
 #. placeholder {0}: target.name
 msgid "Sent to {0}"
 msgstr "已发送给 {0}"
-
-#. placeholder {0}: entry.answers.length
-msgid "Sent to {sessionName}: {0} answers. The session continues."
-msgstr "已发送到 {sessionName}：{0} 个回答。会话继续。"
 
 msgid "Sent to agent"
 msgstr "已发送给智能体"
@@ -21773,10 +21842,6 @@ msgstr "在聊天输入框中显示麦克风。如果 Codex 已登录 ChatGPT，
 
 msgid "Show all"
 msgstr "显示全部"
-
-#. placeholder {0}: now.length
-msgid "Show all {0}"
-msgstr "显示全部 {0} 项"
 
 msgid "Show all {count}"
 msgstr "显示全部{count}条"
@@ -23135,6 +23200,12 @@ msgstr "在GitHub上点个star来支持这个项目"
 msgid "Supported agents"
 msgstr "支持的智能体"
 
+msgid "Sure? It goes off the list. The session hears nothing of it and its window stays open."
+msgstr "Sure? It goes off the list. The session hears nothing of it and its window stays open."
+
+msgid "Sure? The question goes off the list."
+msgstr "Sure? The question goes off the list."
+
 msgid "Sure? The session hears nothing of it."
 msgstr "确定吗？会话不会收到任何消息。"
 
@@ -24462,6 +24533,9 @@ msgstr "本周预算已用完"
 msgid "The weekly use of Claude is not known, so the planner counts with {most} places."
 msgstr "The weekly use of Claude is not known, so the planner counts with {most} places."
 
+msgid "The window in the session is closed. If you answer here, the session gets your answer as a message."
+msgstr "The window in the session is closed. If you answer here, the session gets your answer as a message."
+
 msgid "The work is on branch {name} and not in dev yet."
 msgstr "工作在分支 {name} 上，尚未进入 dev。"
 
@@ -24812,6 +24886,9 @@ msgstr "这个Microsoft租户已被{detail}连接。请让对方先断开连接�
 msgid "This Microsoft tenant is already connected by another Paradev organization."
 msgstr "这个Microsoft租户已被另一个Paradev组织连接。"
 
+msgid "This mock-up has no link."
+msgstr "This mock-up has no link."
+
 msgid "This model isn't available"
 msgstr "此模型不可用"
 
@@ -24946,6 +25023,9 @@ msgstr "此页面不存在"
 
 msgid "This session has not reported a plan."
 msgstr "此会话尚未报告计划。"
+
+msgid "This session has stopped. Resume it to answer."
+msgstr "This session has stopped. Resume it to answer."
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "这个Slack工作区已被{owner}连接。请让对方先断开连接。"
@@ -26962,6 +27042,12 @@ msgstr "最新动态"
 msgid "What's next"
 msgstr "接下来"
 
+msgid "When a session needs you for something it cannot do itself, it shows here."
+msgstr "When a session needs you for something it cannot do itself, it shows here."
+
+msgid "When a session proposes a mock-up, it shows here at once."
+msgstr "When a session proposes a mock-up, it shows here at once."
+
 msgid "When a trigger fires, the Mac you picked opens a new workspace and the agent starts on your prompt. Event runs include the event, so the agent knows what to look at. Reply to the run to keep going."
 msgstr "触发器触发时，你选的 Mac 会打开一个新工作区，智能体开始执行你的提示词。由事件触发的运行会带上该事件，所以智能体知道要看什么。在运行中回复即可继续。"
 
@@ -27487,6 +27573,9 @@ msgstr "之后可以在设置中更改。"
 msgid "You can close this tab."
 msgstr "你可以关闭此标签页。"
 
+msgid "You can only answer this question in the session. Its window is still open there."
+msgstr "You can only answer this question in the session. Its window is still open there."
+
 msgid "You can only delete your own messages"
 msgstr "你只能删除自己的消息"
 
@@ -27558,6 +27647,9 @@ msgstr "您需要加入一个组织才能连接账户。"
 
 msgid "You need to be part of an organization to use integrations."
 msgstr "你需要加入一个组织才能使用集成。"
+
+msgid "You need to do nothing now."
+msgstr "You need to do nothing now."
 
 msgid "You need to do nothing until then."
 msgstr "在那之前你无需做任何事。"
@@ -27667,6 +27759,9 @@ msgstr "你的智能体订阅和密钥"
 
 msgid "Your answer"
 msgstr "你的回答"
+
+msgid "Your answer “{sent}” did not reach the session."
+msgstr "Your answer “{sent}” did not reach the session."
 
 msgid "Your answer was not sent: {sendError} It is still here; send it again."
 msgstr "你的回答未发送：{sendError} 它还在这里；请再发送一次。"

@@ -1,1 +1,5 @@
-export { WaitingRow, waitingRowHeadId } from "./WaitingRow";
+export {
+	WaitingRow,
+	type WaitingRowControl,
+	waitingRowHeadId,
+} from "./WaitingRow";

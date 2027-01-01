@@ -252,6 +252,86 @@ export const SEARCH_QUESTIONS: SessionQuestionSet = {
 	],
 };
 
+function mockUp(
+	id: string,
+	workspaceId: string,
+	minutesAgo: number,
+	question: string,
+	options: SessionQuestionSet["questions"][number]["options"],
+	extra: Partial<SessionQuestionSet> = {},
+): SessionQuestionSet {
+	return {
+		id,
+		workspaceId,
+		terminalId: `terminal-${workspaceId}`,
+		askedAt: NOW - minutesAgo * 60 * 1000,
+		askedBy: "agent",
+		status: "open",
+		sessionActive: true,
+		source: "dialog",
+		dialog: "waiting",
+		questions: [{ header: "Mock-up", question, options }],
+		...extra,
+	};
+}
+
+export const PAYMENT_MOCK_UP = mockUp(
+	"mock-up-payment",
+	"ws-invoices",
+	4,
+	"Invoice with a partial payment. The paid part stands above the open amount. Can I build it like this? https://app.example.com/page/partial-payment",
+	[
+		{
+			label: "Build it",
+			description: "The session starts with the page.",
+			recommended: true,
+		},
+		{
+			label: "Change it",
+			description: "The session asks what has to change.",
+		},
+	],
+	{ reported: { plan: INVOICE_PLAN.key, phase: 4 } },
+);
+
+export const WEEK_MOCK_UP = mockUp(
+	"mock-up-week",
+	"ws-calendar",
+	180,
+	"Week view with shared calendars. Each owner gets one column, and an event of two owners spans both. Variant 1 keeps the hours in a fixed column, variant 2 puts them under the name. Which one do you want? https://app.example.com/page/week-view",
+	[
+		{ label: "Variant 1: fixed column", recommended: true },
+		{ label: "Variant 2: under the name" },
+		{ label: "Not yet" },
+	],
+	{ reported: { plan: CALENDAR_PLAN.key, phase: 6 } },
+);
+
+export const SEARCH_MOCK_UP = mockUp(
+	"mock-up-search",
+	"ws-search",
+	60 * 26,
+	"Search with a preview beside the results. Keep the preview? https://app.example.com/page/search-preview",
+	[{ label: "Keep it" }, { label: "Only the list" }],
+);
+
+/** Fifty small actions over the last weeks, as a busy project has them. */
+export const MANY_ACTIONS: ForYouAction[] = Array.from(
+	{ length: 50 },
+	(_, index) =>
+		action(`action-many-${index}`, {
+			title: [
+				"Check the copy of the reminder",
+				"Try the calendar on a phone",
+				"Approve the terms",
+				"Connect the test bank account",
+			][index % 4] as string,
+			why: "The session cannot do this itself.",
+			minutes: [2, 5, 10, 15][index % 4],
+			createdAt: NOW - index * 7 * HOUR,
+		}),
+);
+
 export const MAIL_SECRET_ACTION = action("action-mail-secret", {
 	title: "Add the sending key of the mail provider",
 	need: "A key with permission to send only.",

@@ -16,7 +16,22 @@ export function OverviewSentence({
 	startable = 0,
 }: OverviewSentenceProps) {
 	const { t } = useLingui();
-	const { waiting, working, running, queued, red } = counts;
+	const { mockUps, actions, working, running, queued, red } = counts;
+	const waiting = mockUps + actions;
+	const waitingList = formatList(
+		[
+			mockUps > 0
+				? t({
+						message: plural(mockUps, { one: "# mock-up", other: "# mock-ups" }),
+					})
+				: null,
+			actions > 0
+				? t({
+						message: plural(actions, { one: "# action", other: "# actions" }),
+					})
+				: null,
+		].filter((part): part is string => part !== null),
+	);
 	const moving = [
 		working > 0
 			? t({
@@ -54,8 +69,8 @@ export function OverviewSentence({
 				{waiting > 0
 					? t({
 							message: plural(waiting, {
-								one: "# thing waits on you.",
-								other: "# things wait on you.",
+								one: `${waitingList} waits on you.`,
+								other: `${waitingList} wait on you.`,
 							}),
 						})
 					: t({ message: "Nothing waits on you." })}

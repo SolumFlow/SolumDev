@@ -21,16 +21,18 @@ export function isActionReady(action: ForYouAction): boolean {
 	return action.status === "open" && action.ready;
 }
 
-/**
- * Actions of every project on this host, open and recently closed. New ones
- * arrive through the `actions:changed` event; the interval is a fallback.
- */
-export function useForYouActions() {
+const NO_ACTIONS: ForYouAction[] = [];
+
+/** Actions of every project on this host, open and recently closed. */
+export function useForYouActionList({
+	poll = true,
+}: {
+	/** False for a reader that lives beside one that polls. */
+	poll?: boolean;
+} = {}) {
 	const { activeHostUrl } = useLocalHostService();
-	const queryClient = useQueryClient();
-	const queryKey = forYouActionsQueryKey(activeHostUrl);
 	const { data, isError } = useQuery({
-		queryKey,
+		queryKey: forYouActionsQueryKey(activeHostUrl),
 		enabled: !!activeHostUrl,
 		queryFn: async () => {
 			if (!activeHostUrl) return { actions: [] as ForYouAction[] };
@@ -44,9 +46,23 @@ export function useForYouActions() {
 				throw error;
 			}
 		},
-		refetchInterval: FALLBACK_REFETCH_MS,
+		refetchInterval: poll ? FALLBACK_REFETCH_MS : false,
+		staleTime: poll ? 0 : FALLBACK_REFETCH_MS,
 		placeholderData: (previous) => previous,
 	});
+	return {
+		actions: data?.actions ?? NO_ACTIONS,
+		unavailable: isError,
+		/** The list was read once, or could not be read. */
+		loaded: data !== undefined || isError,
+	};
+}
+
+/** The actions with their mutations. New ones arrive through the `actions:changed` event; the interval is a fallback. */
+export function useForYouActions() {
+	const { activeHostUrl } = useLocalHostService();
+	const queryClient = useQueryClient();
+	const { actions, unavailable, loaded } = useForYouActionList();
 
 	useEffect(() => {
 		if (!activeHostUrl) return;
@@ -79,8 +95,9 @@ export function useForYouActions() {
 	);
 
 	return {
-		actions: data?.actions ?? [],
-		unavailable: isError,
+		actions,
+		unavailable,
+		loaded,
 		client,
 		refresh,
 	};

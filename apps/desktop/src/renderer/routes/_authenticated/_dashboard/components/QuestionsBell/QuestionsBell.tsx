@@ -7,8 +7,16 @@ import { useMemo, useState } from "react";
 import { LuBell } from "react-icons/lu";
 import { STROKE_WIDTH } from "renderer/screens/main/components/WorkspaceSidebar/constants";
 import { isActionReady, useForYouActions } from "../../hooks/useForYouActions";
-import { isParked, useSessionQuestions } from "../../hooks/useSessionQuestions";
-import { navigateToWorkspace } from "../../utils/workspace-navigation";
+import { isMockUp, useSessionQuestions } from "../../hooks/useSessionQuestions";
+import {
+	type ForYouFocusTarget,
+	useForYouFocusStore,
+} from "../../stores/forYouFocusStore";
+import { mockUpText } from "../../utils/mockUpText";
+import {
+	type ForYouLinkTab,
+	navigateToWorkspace,
+} from "../../utils/workspace-navigation";
 import { useAccessibleWorkspaces } from "../../workspaces/hooks/useAccessibleWorkspaces";
 
 const MAX_BADGE_COUNT = 9;
@@ -17,30 +25,42 @@ interface QuestionsBellProps {
 	align?: "start" | "end";
 }
 
-/** Open questions and ready actions of every project. Hidden while nothing waits. */
+/** Mock-ups and ready actions of every project, the newest first. Hidden while nothing waits. */
 export function QuestionsBell({ align = "start" }: QuestionsBellProps) {
 	const { t } = useLingui();
 	const navigate = useNavigate();
 	const [open, setOpen] = useState(false);
 	const questions = useSessionQuestions();
 	const sets = useMemo(
-		() => questions.sets.filter((set) => !isParked(set)),
+		() => questions.sets.filter(isMockUp).sort((a, b) => b.askedAt - a.askedAt),
 		[questions.sets],
 	);
 	const { actions } = useForYouActions();
-	const readyActions = useMemo(() => actions.filter(isActionReady), [actions]);
+	const readyActions = useMemo(
+		() =>
+			actions.filter(isActionReady).sort((a, b) => b.createdAt - a.createdAt),
+		[actions],
+	);
+	const requestRow = useForYouFocusStore((state) => state.focus);
 	const { all } = useAccessibleWorkspaces({ liveState: "cached" });
 	const workspaceById = useMemo(
 		() => new Map(all.map((workspace) => [workspace.id, workspace])),
 		[all],
 	);
-	const questionCount = sets.reduce(
-		(sum, set) => sum + set.questions.length,
-		0,
-	);
-	const total = questionCount + readyActions.length;
+	const total = sets.length + readyActions.length;
 	if (total === 0) return null;
 	const now = Date.now();
+	const openRow = (
+		workspaceId: string,
+		tab: ForYouLinkTab,
+		target: ForYouFocusTarget,
+	) => {
+		setOpen(false);
+		requestRow(target);
+		void navigateToWorkspace(workspaceId, navigate, {
+			search: { openForYouRequestId: crypto.randomUUID(), forYouTab: tab },
+		});
+	};
 
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
@@ -71,33 +91,32 @@ export function QuestionsBell({ align = "start" }: QuestionsBellProps) {
 				<ul className="m-0 max-h-80 list-none overflow-y-auto p-1">
 					{sets.map((set) => {
 						const workspace = workspaceById.get(set.workspaceId);
-						const count = set.questions.length;
 						return (
 							<li key={set.id}>
 								<button
 									type="button"
-									onClick={() => {
-										setOpen(false);
-										void navigateToWorkspace(set.workspaceId, navigate, {
-											search: { openSessionsRequestId: crypto.randomUUID() },
-										});
-									}}
+									onClick={() =>
+										openRow(set.workspaceId, "mockups", {
+											kind: "item",
+											id: set.id,
+										})
+									}
 									className="grid w-full grid-cols-[1fr_auto] items-center gap-x-2 rounded-md px-2 py-1.5 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 								>
 									<span className="truncate text-xs font-medium">
-										{workspace?.name ?? set.workspaceId}
+										{mockUpText(set.questions[0]?.question ?? "").title}
 									</span>
 									<span className="text-[11px] text-muted-foreground tabular-nums">
 										{formatCompactRelativeTime(set.askedAt, now)}
 									</span>
 									<span className="truncate text-[11px] text-muted-foreground">
-										{workspace?.projectName ?? ""}
-										{workspace?.projectName ? " · " : ""}
-										<Plural
-											value={count}
-											one="# question"
-											other="# questions"
-										/>
+										{[
+											t({ message: "Mock-up" }),
+											workspace?.projectName,
+											workspace?.name,
+										]
+											.filter(Boolean)
+											.join(" · ")}
 									</span>
 								</button>
 							</li>
@@ -116,12 +135,9 @@ export function QuestionsBell({ align = "start" }: QuestionsBellProps) {
 									disabled={!workspace}
 									onClick={() => {
 										if (!workspace) return;
-										setOpen(false);
-										void navigateToWorkspace(workspace.id, navigate, {
-											search: {
-												openForYouRequestId: crypto.randomUUID(),
-												...(action.plan ? { forYouPlan: action.plan } : {}),
-											},
+										openRow(workspace.id, "actions", {
+											kind: "item",
+											id: action.id,
 										});
 									}}
 									className="grid w-full grid-cols-[1fr_auto] items-center gap-x-2 rounded-md px-2 py-1.5 text-left hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"

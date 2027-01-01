@@ -1,0 +1,1 @@
+export { useStartView } from "./useStartView";

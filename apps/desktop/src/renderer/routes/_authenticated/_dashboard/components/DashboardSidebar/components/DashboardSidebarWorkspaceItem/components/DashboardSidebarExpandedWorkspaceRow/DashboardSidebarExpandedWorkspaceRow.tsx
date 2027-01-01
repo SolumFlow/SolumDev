@@ -32,7 +32,7 @@ import type {
 	DashboardSidebarWorkspace,
 	DashboardSidebarWorkspaceIndentation,
 } from "../../../../types";
-import { DashboardSidebarQuestionCount } from "../../../DashboardSidebarQuestionCount";
+import { DashboardSidebarWaitingCount } from "../../../DashboardSidebarWaitingCount";
 import { DashboardSidebarWorkspaceQueuedBadge } from "../DashboardSidebarWorkspaceQueuedBadge";
 import { DashboardSidebarOpenCloudHostGlyph } from "./components/DashboardSidebarOpenCloudHostGlyph";
 import { DashboardSidebarPortsChip } from "./components/DashboardSidebarPortsChip";
@@ -363,7 +363,7 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 									workspaceId={workspace.id}
 								/>
 							)}
-							<DashboardSidebarQuestionCount workspaceIds={[workspace.id]} />
+							<DashboardSidebarWaitingCount workspaceIds={[workspace.id]} />
 							<div className="grid items-center justify-items-end [&>*]:col-start-1 [&>*]:row-start-1">
 								{/* Not plain focus-within: a clicked row keeps focus, and the open cloud row's glyph must stay in view while it connects. */}
 								<span

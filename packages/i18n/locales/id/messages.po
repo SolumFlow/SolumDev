@@ -117,6 +117,11 @@ msgstr "{0, plural, one {# port aktif: tampilkan detail} other {# port aktif: ta
 msgid "{0, plural, one {# agent} other {# agents}}"
 msgstr "{0, plural, other {# agen}}"
 
+#. placeholder {0}: entry.answers.length
+#. placeholder {0}: question?.options.length ?? 0
+msgid "{0, plural, one {# answer} other {# answers}}"
+msgstr "{0, plural, one {# answer} other {# answers}}"
+
 #. placeholder {0}: rejected.length
 msgid "{0, plural, one {# automation couldn't be started} other {# automations couldn't be started}}"
 msgstr "{0, plural, one {# otomatisasi tidak dapat dimulai} other {# otomatisasi tidak dapat dimulai}}"
@@ -152,6 +157,10 @@ msgstr "{0, plural, one {# komentar} other {# komentar}}"
 #. placeholder {0}: commits.length
 msgid "{0, plural, one {# Commit} other {# Commits}}"
 msgstr "{0, plural, one {# Commit} other {# Commit}}"
+
+#. placeholder {0}: -days
+msgid "{0, plural, one {# day late} other {# days late}}"
+msgstr "{0, plural, one {# day late} other {# days late}}"
 
 #. placeholder {0}: model.closedActions.length
 msgid "{0, plural, one {# done} other {# done}}"
@@ -208,6 +217,10 @@ msgstr "{0, plural, one {# login} other {# login}}"
 #. placeholder {0}: action.minutes
 msgid "{0, plural, one {# minute} other {# minutes}}"
 msgstr "{0, plural, one {# menit} other {# menit}}"
+
+#. placeholder {0}: oldQuestions.length
+msgid "{0, plural, one {# old question} other {# old questions}}"
+msgstr "{0, plural, one {# old question} other {# old questions}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -644,11 +657,6 @@ msgstr "{0} sedang mengerjakannya"
 msgid "{0} memory free, load {1} on {2} cores"
 msgstr "{0} memori kosong, beban {1} pada {2} inti"
 
-#. placeholder {0}: hidden.length
-#. placeholder {1}: hidden.map(rowTitle).join(" · ")
-msgid "{0} more: {1}"
-msgstr "{0} lagi: {1}"
-
 #. placeholder {0}: matches.length - VISIBLE_LIMIT
 msgid "{0} more. Refine your search"
 msgstr "{0} lagi. Persempit pencarian Anda"
@@ -822,6 +830,9 @@ msgstr "{0}% dari total biaya · {1} token · * pada tarif daftar API"
 msgid "{account} no longer accepts the saved sign-in. Reconnect it so the agent can keep going."
 msgstr "{account} tidak lagi menerima login yang tersimpan. Hubungkan ulang agar agen bisa melanjutkan."
 
+msgid "{actions, plural, one {# action} other {# actions}}"
+msgstr "{actions, plural, one {# action} other {# actions}}"
+
 msgid "{actor} added the label {label}"
 msgstr "{actor} menambahkan label {label}"
 
@@ -949,9 +960,6 @@ msgstr "{agentLabel} memerlukan akun sebelum dapat berjalan di cloud."
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "Sesi {agents} dilanjutkan saat Anda membuka workspace-nya."
 
-msgid "{answerCount, plural, one {# answer} other {# answers}}"
-msgstr "{answerCount, plural, one {# jawaban} other {# jawaban}}"
-
 msgid "{appName} may be closed"
 msgstr "{appName} mungkin ditutup"
 
@@ -1048,9 +1056,6 @@ msgstr "{count, plural, other {# item lainnya}}"
 
 msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
 msgstr "{count, plural, other {# rencana tanpa kabar lebih dari dua hari, disembunyikan}}"
-
-msgid "{count, plural, one {# question} other {# questions}}"
-msgstr "{count, plural, one {# pertanyaan} other {# pertanyaan}}"
 
 msgid "{count, plural, one {# repository the Paradev GitHub app can see} other {# repositories the Paradev GitHub app can see}}"
 msgstr "{count, plural, one {# repositori yang dapat dilihat aplikasi GitHub Paradev} other {# repositori yang dapat dilihat aplikasi GitHub Paradev}}"
@@ -1291,6 +1296,9 @@ msgstr "{hidden, plural, one {# baris tersembunyi} other {# baris tersembunyi}}"
 msgid "{hidden, plural, one {Show # hidden line} other {Show # hidden lines}}"
 msgstr "{hidden, plural, one {Tampilkan # baris tersembunyi} other {Tampilkan # baris tersembunyi}}"
 
+msgid "{hidden, plural, one {Show # older action} other {Show # older actions}}"
+msgstr "{hidden, plural, one {Show # older action} other {Show # older actions}}"
+
 msgid "{hidden, plural, one {Show # reply} other {Show # replies}}"
 msgstr "{hidden, plural, one {Tampilkan # balasan} other {Tampilkan # balasan}}"
 
@@ -1397,14 +1405,17 @@ msgstr "{met} dari {0} sasaran menopang untuk {nextLabel} — {laggingLabels} pa
 msgid "{minimumContrast}:1 contrast"
 msgstr "kontras {minimumContrast}:1"
 
-msgid "{minutes, plural, one {# minute} other {# minutes}}"
-msgstr "{minutes, plural, one {# menit} other {# menit}}"
+msgid "{minutes, plural, one {about # minute} other {about # minutes}}"
+msgstr "{minutes, plural, one {about # minute} other {about # minutes}}"
 
 msgid "{minutes}m"
 msgstr "{minutes}m"
 
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} mnt {rest} dtk"
+
+msgid "{mockUps, plural, one {# mock-up} other {# mock-ups}}"
+msgstr "{mockUps, plural, one {# mock-up} other {# mock-ups}}"
 
 msgid "{movingList}."
 msgstr "{movingList}."
@@ -1844,14 +1855,14 @@ msgstr "{tools} belum diatur. Anda bisa mengaturnya nanti di Pengaturan."
 msgid "{total, plural, one {# thing for you} other {# things for you}}"
 msgstr "{total, plural, one {# hal untuk Anda} other {# hal untuk Anda}}"
 
+msgid "{total, plural, one {# thing waits on you} other {# things wait on you}}"
+msgstr "{total, plural, one {# thing waits on you} other {# things wait on you}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {Semua # check lulus} other {Semua # check lulus}}"
 
 msgid "{total} answers go to the session in one message"
 msgstr "{total} jawaban dikirim ke sesi dalam satu pesan"
-
-msgid "{total} open questions"
-msgstr "{total} pertanyaan terbuka"
 
 msgid "{totalCount, plural, one {GitHub issue} other {GitHub issues}}"
 msgstr "{totalCount, plural, one {issue GitHub} other {issue GitHub}}"
@@ -1910,8 +1921,8 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} sedang membatasi unduhan. Tunggu sebentar, lalu coba lagi."
 
-msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
-msgstr "{waiting, plural, one {# hal menunggu Anda.} other {# hal menunggu Anda.}}"
+msgid "{waiting, plural, one {{waitingList} waits on you.} other {{waitingList} wait on you.}}"
+msgstr "{waiting, plural, one {{waitingList} waits on you.} other {{waitingList} wait on you.}}"
 
 msgid "{waiting} Waiting"
 msgstr "{waiting} Menunggu"
@@ -2069,6 +2080,9 @@ msgstr "<0>{displayName}</0> meminta akses ke akun Paradev Anda"
 
 msgid "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 msgstr "<0>{primaryFont}</0> tidak terpasang di sistem ini. Beralih ke font berikutnya yang tersedia."
+
+msgid "<0>{sessionName}</0> can only take this answer in its own window. Your answers are kept with the questions."
+msgstr "<0>{sessionName}</0> can only take this answer in its own window. Your answers are kept with the questions."
 
 msgid "<0>{sessionName}</0> has stopped and no foreman runs, so the answers did not arrive. They are kept with the questions."
 msgstr "<0>{sessionName}</0> has stopped and no foreman runs, so the answers did not arrive. They are kept with the questions."
@@ -2416,6 +2430,9 @@ msgstr "Kunci tugas terdiri dari 1 hingga 5 huruf atau angka dan diawali huruf."
 msgid "a teammate"
 msgstr "rekan tim"
 
+msgid "a test computer needs attention"
+msgstr "a test computer needs attention"
+
 msgid "A unique identifier for your organization (auto-generated from name)"
 msgstr "Pengenal unik untuk organisasi Anda (dibuat otomatis dari nama)"
 
@@ -2534,6 +2551,10 @@ msgstr "Aksi"
 
 msgid "Actions"
 msgstr "Aksi"
+
+msgctxt "the tab with what only the user can do"
+msgid "Actions"
+msgstr "Actions"
 
 #. placeholder {0}: page.title
 msgid "Actions for {0}"
@@ -3481,8 +3502,8 @@ msgstr "Terima semua saran"
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Jawab pertanyaan di terminal di bawah, misalnya kata sandi."
 
-msgid "Answer later"
-msgstr "Answer later"
+msgid "Answer in the session"
+msgstr "Answer in the session"
 
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
@@ -3490,6 +3511,12 @@ msgstr "Jawaban: {0}"
 
 msgid "Answered"
 msgstr "Dijawab"
+
+msgid "Answered in the session"
+msgstr "Answered in the session"
+
+msgid "Answered in the session: “{answer}”"
+msgstr "Answered in the session: “{answer}”"
 
 msgid "Answers"
 msgstr "Jawaban"
@@ -3844,6 +3871,9 @@ msgstr "Argumen"
 msgid "Argv used to launch the agent."
 msgstr "Argv yang dipakai untuk menjalankan agen."
 
+msgid "Arrived at {sessionName}: {answer}."
+msgstr "Arrived at {sessionName}: {answer}."
+
 msgid "Articles and coverage about {productName}."
 msgstr "Artikel dan liputan tentang {productName}."
 
@@ -3997,9 +4027,6 @@ msgstr "Paling banyak {MAX_PREVIEW_PORTS} port dapat memiliki pratinjau."
 
 msgid "at once"
 msgstr "sekaligus"
-
-msgid "At the top, with the answers next to each one."
-msgstr "Di bagian atas, dengan jawaban di samping masing-masing."
 
 msgid "Attach files"
 msgstr "Lampirkan file"
@@ -5376,6 +5403,9 @@ msgstr "Pilih penyedia."
 
 msgid "Choose a section."
 msgstr "Pilih sebuah bagian."
+
+msgid "Choose again"
+msgstr "Choose again"
 
 msgid "Choose agent"
 msgstr "Pilih agen"
@@ -9084,11 +9114,21 @@ msgstr "Menu Dropdown"
 msgid "Dropdown, context, and application menus"
 msgstr "Menu dropdown, konteks, dan aplikasi"
 
+#. placeholder {0}: formatDate(date, { day: "numeric", month: "long" })
+msgid "due {0}"
+msgstr "due {0}"
+
 msgid "Due date"
 msgstr "Tenggat"
 
+msgid "due today"
+msgstr "due today"
+
 msgid "Due today"
 msgstr "Jatuh tempo hari ini"
+
+msgid "due tomorrow"
+msgstr "due tomorrow"
 
 msgid "Duplicate"
 msgstr "Duplikat"
@@ -9161,6 +9201,9 @@ msgstr "Setiap workspace mendapat mesin cloud sendiri dan tetap bekerja saat lap
 
 msgid "Earlier reports"
 msgstr "Laporan sebelumnya"
+
+msgid "Earlier this week"
+msgstr "Earlier this week"
 
 msgid "Early 2024"
 msgstr "Awal 2024"
@@ -9510,9 +9553,6 @@ msgstr "Setiap paket berbayar mencakup Paradev Mobile, otomatisasi, dan ruang ke
 
 msgid "Every publish is a version"
 msgstr "Setiap publikasi adalah satu versi"
-
-msgid "Every session can go on without you."
-msgstr "Setiap sesi bisa lanjut tanpa kamu."
 
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "Tiap star di <0>{repoSlug}</0>, diplot sejak peluncuran."
@@ -11145,6 +11185,9 @@ msgstr "Buka Pengaturan, lalu Akses Jarak Jauh"
 msgid "Go to Slack integration settings"
 msgstr "Ke pengaturan integrasi Slack"
 
+msgid "Go to the session"
+msgstr "Go to the session"
+
 msgid "Go to workspace"
 msgstr "Ke workspace"
 
@@ -11952,6 +11995,9 @@ msgctxt "plan status"
 msgid "In the queue"
 msgstr "Dalam antrean"
 
+msgid "In the tabs Mock-ups and Actions."
+msgstr "In the tabs Mock-ups and Actions."
+
 msgid "in this order"
 msgstr "in this order"
 
@@ -12654,9 +12700,6 @@ msgstr "Pintasan keyboard"
 
 msgid "Keyboard Shortcuts"
 msgstr "Pintasan Keyboard"
-
-msgid "Keys 1 to 4 answer"
-msgstr "Tombol 1 sampai 4 menjawab"
 
 msgid "Kiet Ho, Satya Patel, and Avi Peltz presenting at YC"
 msgstr "Kiet Ho, Satya Patel, dan Avi Peltz presentasi di YC"
@@ -13564,6 +13607,9 @@ msgstr "Lihat sesi {0} di branch {1}. Sesi itu bilang butuh: {2}. Bisakah kamu m
 msgid "Look at session {0} on branch {1}. What does it need to go on, and can you take care of it?"
 msgstr "Lihat sesi {0} di branch {1}. Apa yang dibutuhkan agar bisa lanjut, dan bisakah kamu menanganinya?"
 
+msgid "Look in the session"
+msgstr "Look in the session"
+
 msgid "Looking at {what}"
 msgstr "Melihat {what}"
 
@@ -14102,6 +14148,15 @@ msgstr "Aplikasi Mobile"
 
 msgid "Mobile, Cloud, or bring your own fleet"
 msgstr "Seluler, Cloud, atau armada Anda sendiri"
+
+msgid "Mock-up"
+msgstr "Mock-up"
+
+msgid "Mock-up from {sessionName}"
+msgstr "Mock-up from {sessionName}"
+
+msgid "Mock-ups"
+msgstr "Mock-ups"
 
 msgid "Mode"
 msgstr "Mode"
@@ -15214,6 +15269,9 @@ msgstr "Belum ada pesan"
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "Tidak ada simulator seluler yang tersedia di sini. Diperlukan simulator EAS di sandbox cloud atau toolchain iOS/Android lokal."
 
+msgid "No mock-up waits on you."
+msgstr "No mock-up waits on you."
+
 msgid "No name on file"
 msgstr "Tidak ada nama tersimpan"
 
@@ -15899,9 +15957,6 @@ msgstr "Tidak ada yang perlu dikerjakan. Tambahkan tugas dari menu plus di chat 
 msgid "Nothing to open yet. Send a message first."
 msgstr "Belum ada yang bisa dibuka. Kirim pesan dulu."
 
-msgid "Nothing waits on you"
-msgstr "Tidak ada yang menunggu Anda"
-
 msgid "Nothing waits on you in this plan."
 msgstr "Tidak ada yang menunggu Anda dalam rencana ini."
 
@@ -16015,6 +16070,9 @@ msgstr "offline, terlihat {0}"
 msgid "OK"
 msgstr "OK"
 
+msgid "Older"
+msgstr "Older"
+
 msgid "On"
 msgstr "Nyala"
 
@@ -16035,6 +16093,9 @@ msgstr "Di GitHub, Paradev memiliki lebih dari 15k bintang, lebih dari 1.000 for
 
 msgid "On iPhone and iPad, requires iOS 26 or iPadOS 26 or later. Included with Paradev Pro."
 msgstr "Di iPhone dan iPad, memerlukan iOS 26 atau iPadOS 26 atau lebih baru. Termasuk dalam Paradev Pro."
+
+msgid "On its way to {sessionName}: {answer}."
+msgstr "On its way to {sessionName}: {answer}."
 
 msgid "On our radar. Order and scope may change."
 msgstr "Ada di radar kami. Urutan dan cakupannya bisa berubah."
@@ -16304,6 +16365,10 @@ msgstr "terbuka"
 msgid "Open"
 msgstr "Buka"
 
+msgctxt "button that opens a mock-up"
+msgid "Open"
+msgstr "Open"
+
 msgctxt "pull request or issue state"
 msgid "Open"
 msgstr "Terbuka"
@@ -16407,9 +16472,6 @@ msgstr "Buka pengaturan ChatGPT"
 
 msgid "Open ChatGPT to sign in"
 msgstr "Buka ChatGPT untuk masuk"
-
-msgid "Open checks"
-msgstr "Buka pemeriksaan"
 
 msgid "Open Claude Code, Codex, OpenCode, and Pi sessions as chats"
 msgstr "Buka sesi Claude Code, Codex, OpenCode, dan Pi sebagai obrolan"
@@ -16752,6 +16814,12 @@ msgstr "Buka file untuk melihat seluruhnya atau mengeditnya."
 msgid "Open the global command palette"
 msgstr "Buka command palette global"
 
+msgid "Open the mock-up"
+msgstr "Open the mock-up"
+
+msgid "Open the mock-up: {title}"
+msgstr "Open the mock-up: {title}"
+
 msgid "Open the new workspace modal"
 msgstr "Buka modal workspace baru"
 
@@ -16769,6 +16837,9 @@ msgstr "Buka tampilan penggunaan sumber daya di command palette"
 
 msgid "Open the run's workspace"
 msgstr "Buka workspace run ini"
+
+msgid "Open the session"
+msgstr "Open the session"
 
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Buka halaman masuk dan masukkan kode ini. Codex lalu menggunakan akun ini di mesin ini dan di workspace cloud."
@@ -18565,9 +18636,6 @@ msgstr "Di-push"
 msgid "Pushing..."
 msgstr "Melakukan push…"
 
-msgid "Put back on the list"
-msgstr "Put back on the list"
-
 msgid "Put plan {title} ({key}) in the queue and start it as soon as there is room."
 msgstr "Masukkan rencana {title} ({key}) ke antrean dan mulai begitu ada tempat."
 
@@ -18597,6 +18665,8 @@ msgstr "Kueri event dan feature flag"
 msgid "Question"
 msgstr "Pertanyaan"
 
+#. placeholder {0}: form.index + 1
+#. placeholder {0}: index + 1
 #. placeholder {0}: state.index + 1
 msgid "Question {0} of {total}"
 msgstr "Pertanyaan {0} dari {total}"
@@ -21285,6 +21355,9 @@ msgstr "Hosting mandiri"
 msgid "Send"
 msgstr "Kirim"
 
+msgid "Send again"
+msgstr "Send again"
+
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "Kirim undangan untuk bergabung ke {organizationName}. Kedaluwarsa dalam 48 jam."
 
@@ -21406,10 +21479,6 @@ msgstr "Undangan dikirim ulang ke {0}"
 #. placeholder {0}: target.name
 msgid "Sent to {0}"
 msgstr "Terkirim ke {0}"
-
-#. placeholder {0}: entry.answers.length
-msgid "Sent to {sessionName}: {0} answers. The session continues."
-msgstr "Terkirim ke {sessionName}: {0} jawaban. Sesi berlanjut."
 
 msgid "Sent to agent"
 msgstr "Dikirim ke agen"
@@ -21773,10 +21842,6 @@ msgstr "Tampilkan mikrofon di kolom chat. Ucapan ditranskripsi oleh ChatGPT jika
 
 msgid "Show all"
 msgstr "Tampilkan semua"
-
-#. placeholder {0}: now.length
-msgid "Show all {0}"
-msgstr "Tampilkan semua {0}"
 
 msgid "Show all {count}"
 msgstr "Tampilkan semua {count}"
@@ -23135,6 +23200,12 @@ msgstr "Dukung proyek ini dengan star GitHub"
 msgid "Supported agents"
 msgstr "Agen yang didukung"
 
+msgid "Sure? It goes off the list. The session hears nothing of it and its window stays open."
+msgstr "Sure? It goes off the list. The session hears nothing of it and its window stays open."
+
+msgid "Sure? The question goes off the list."
+msgstr "Sure? The question goes off the list."
+
 msgid "Sure? The session hears nothing of it."
 msgstr "Yakin? Sesi tidak akan mengetahuinya."
 
@@ -24462,6 +24533,9 @@ msgstr "anggaran mingguan habis"
 msgid "The weekly use of Claude is not known, so the planner counts with {most} places."
 msgstr "The weekly use of Claude is not known, so the planner counts with {most} places."
 
+msgid "The window in the session is closed. If you answer here, the session gets your answer as a message."
+msgstr "The window in the session is closed. If you answer here, the session gets your answer as a message."
+
 msgid "The work is on branch {name} and not in dev yet."
 msgstr "Pekerjaan ada di branch {name} dan belum di dev."
 
@@ -24812,6 +24886,9 @@ msgstr "Tenant Microsoft ini sudah terhubung oleh {detail}. Minta mereka memutus
 msgid "This Microsoft tenant is already connected by another Paradev organization."
 msgstr "Tenant Microsoft ini sudah terhubung oleh organisasi Paradev lain."
 
+msgid "This mock-up has no link."
+msgstr "This mock-up has no link."
+
 msgid "This model isn't available"
 msgstr "Model ini tidak tersedia"
 
@@ -24946,6 +25023,9 @@ msgstr "Layar ini tidak ada"
 
 msgid "This session has not reported a plan."
 msgstr "Sesi ini belum melaporkan rencana."
+
+msgid "This session has stopped. Resume it to answer."
+msgstr "This session has stopped. Resume it to answer."
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Workspace Slack ini sudah terhubung oleh {owner}. Minta mereka memutuskannya dulu."
@@ -26962,6 +27042,12 @@ msgstr "Apa yang Baru"
 msgid "What's next"
 msgstr "Selanjutnya"
 
+msgid "When a session needs you for something it cannot do itself, it shows here."
+msgstr "When a session needs you for something it cannot do itself, it shows here."
+
+msgid "When a session proposes a mock-up, it shows here at once."
+msgstr "When a session proposes a mock-up, it shows here at once."
+
 msgid "When a trigger fires, the Mac you picked opens a new workspace and the agent starts on your prompt. Event runs include the event, so the agent knows what to look at. Reply to the run to keep going."
 msgstr "Saat pemicu aktif, Mac yang Anda pilih membuka workspace baru dan agen mulai mengerjakan prompt Anda. Run dari peristiwa menyertakan peristiwanya, jadi agen tahu apa yang perlu dilihat. Balas di run untuk melanjutkan."
 
@@ -27487,6 +27573,9 @@ msgstr "Anda dapat mengubahnya nanti di Pengaturan."
 msgid "You can close this tab."
 msgstr "Anda dapat menutup tab ini."
 
+msgid "You can only answer this question in the session. Its window is still open there."
+msgstr "You can only answer this question in the session. Its window is still open there."
+
 msgid "You can only delete your own messages"
 msgstr "Anda hanya dapat menghapus pesan Anda sendiri"
 
@@ -27558,6 +27647,9 @@ msgstr "Anda harus menjadi bagian dari organisasi untuk menghubungkan akun."
 
 msgid "You need to be part of an organization to use integrations."
 msgstr "Anda harus menjadi bagian dari sebuah organisasi untuk memakai integrasi."
+
+msgid "You need to do nothing now."
+msgstr "You need to do nothing now."
 
 msgid "You need to do nothing until then."
 msgstr "Sampai saat itu Anda tidak perlu melakukan apa pun."
@@ -27667,6 +27759,9 @@ msgstr "Langganan dan kunci agen Anda"
 
 msgid "Your answer"
 msgstr "Jawaban Anda"
+
+msgid "Your answer “{sent}” did not reach the session."
+msgstr "Your answer “{sent}” did not reach the session."
 
 msgid "Your answer was not sent: {sendError} It is still here; send it again."
 msgstr "Jawaban Anda tidak terkirim: {sendError} Jawaban masih ada di sini; kirim lagi."

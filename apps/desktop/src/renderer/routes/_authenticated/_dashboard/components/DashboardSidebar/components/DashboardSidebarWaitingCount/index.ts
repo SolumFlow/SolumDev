@@ -1,1 +1,1 @@
-export { DashboardSidebarQuestionCount } from "./DashboardSidebarQuestionCount";
+export { DashboardSidebarWaitingCount } from "./DashboardSidebarWaitingCount";

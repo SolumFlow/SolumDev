@@ -30,6 +30,8 @@ interface SessionTableProps {
 	sort: SessionSort | undefined;
 	grouping: SessionGrouping;
 	onGroupingChange: (grouping: SessionGrouping) => void;
+	/** Goes to what the session in this workspace asks. */
+	onAnswer: (workspaceId: string) => void;
 }
 
 /** Every session of the project as one table, the voorman first. */
@@ -42,6 +44,7 @@ export function SessionTable({
 	sort,
 	grouping,
 	onGroupingChange,
+	onAnswer,
 }: SessionTableProps) {
 	const { t } = useLingui();
 	const tabLook = useTabAppearances();
@@ -101,6 +104,7 @@ export function SessionTable({
 				open={openIds.has(key)}
 				onToggle={() => toggle(key)}
 				actions={actions}
+				onAnswer={() => onAnswer(row.workspaceId)}
 				look={tabLook(
 					row.workspaceId,
 					row.agentSessions[0]?.terminalId ?? row.agentTerminalId,

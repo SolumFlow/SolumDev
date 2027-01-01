@@ -11,6 +11,7 @@ import {
 	NOOP_SESSION_ACTIONS,
 	NOTES_PLAN,
 	NOW,
+	PAYMENT_MOCK_UP,
 	SEARCH_PLAN,
 	SESSION_ROWS,
 } from "../../fixtures";
@@ -22,6 +23,7 @@ import { planStatus } from "../../utils/planStatus";
 import { ActionRow } from "../ActionRow";
 import { CheckQueue } from "../CheckQueue";
 import { ALLOWED_STATUS, FULL_QUEUE, QUEUE_NOW } from "../CheckQueue/fixtures";
+import { MockUpRow } from "../MockUpRow";
 import {
 	HOST_PROJECT,
 	NOOP_PLANNER_CONTROLS,
@@ -35,7 +37,7 @@ import { ForYouView } from "./ForYouView";
 const MODEL = buildForYouModel(
 	[INVOICE_PLAN, CALENDAR_PLAN, SEARCH_PLAN, NOTES_PLAN, FINISHED_PLAN],
 	[MAIL_KEY_ACTION, DNS_ACTION],
-	[CALENDAR_QUESTIONS],
+	[PAYMENT_MOCK_UP, CALENDAR_QUESTIONS],
 );
 
 function entriesOf(
@@ -99,12 +101,13 @@ const meta = {
 		state: {},
 		checks: CHECKS_WITHOUT_QUEUE,
 		onStateChange: fn(),
-		defaultView: "planner",
+		view: "planner",
 		onOpenPlan: fn(),
 		actions: NOOP_SESSION_ACTIONS,
 		renderAction: (action, meta, row) => (
 			<ActionRow
 				action={action}
+				now={NOW}
 				meta={meta}
 				chip={row.chip}
 				open={row.open}
@@ -114,6 +117,22 @@ const meta = {
 				onCancel={() => {}}
 				onReadyNow={() => {}}
 				onOpenSource={() => {}}
+			/>
+		),
+		renderMockUp: (set, meta, row) => (
+			<MockUpRow
+				set={set}
+				sessionName="invoice-reminders"
+				now={NOW}
+				meta={meta}
+				chip={row.chip}
+				open={row.open}
+				onToggle={row.onToggle}
+				onSend={() => {}}
+				onChooseAgain={() => {}}
+				onOpenLink={() => {}}
+				onOpenSession={() => {}}
+				onWithdraw={async () => {}}
 			/>
 		),
 		renderQuestions: (set, meta, row) => (
@@ -140,6 +159,32 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const MockUps: Story = {
+	args: { view: "mockups" },
+	play: async ({ canvasElement, args }) => {
+		const canvas = within(canvasElement);
+		await expect(
+			canvas.getByText("1 mock-up and 2 actions wait on you."),
+		).toBeVisible();
+		await expect(
+			canvas.getByRole("button", { name: "Open the mock-up" }),
+		).toBeVisible();
+		await userEvent.click(canvas.getByRole("tab", { name: /Actions/ }));
+		await expect(args.onStateChange).toHaveBeenCalledWith({ view: "actions" });
+	},
+};
+
+export const Actions: Story = {
+	args: { view: "actions" },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.getByText(MAIL_KEY_ACTION.title)).toBeVisible();
+		await expect(
+			canvas.queryByRole("button", { name: "Open the mock-up" }),
+		).toBeNull();
+	},
+};
+
 export const Planner: Story = {
 	play: async ({ canvasElement, args }) => {
 		const canvas = within(canvasElement);
@@ -148,7 +193,7 @@ export const Planner: Story = {
 			"true",
 		);
 		await expect(canvas.getByText("Running now · 0")).toBeVisible();
-		await expect(canvas.getByText("Next · 3")).toBeVisible();
+		await expect(canvas.getByText("Next · 2")).toBeVisible();
 		await expect(canvas.getByText(/1 phase can start\./)).toBeVisible();
 		await expect(canvas.queryByRole("img", { name: /wrong/ })).toBeNull();
 		await userEvent.click(canvas.getByRole("tab", { name: /Plans/ }));
@@ -174,29 +219,25 @@ export const PlannerStandsStill: Story = {
 };
 
 export const Plans: Story = {
-	args: { state: { view: "plans" } },
+	args: { view: "plans" },
 	play: async ({ canvasElement, args }) => {
 		const canvas = within(canvasElement);
-		const question = CALENDAR_QUESTIONS.questions[0]?.question ?? "";
-		await expect(canvas.getAllByText(question)).toHaveLength(1);
 		await expect(canvas.getByText(/Last round/)).toBeVisible();
-		await expect(canvas.getAllByText(MAIL_KEY_ACTION.title).length).toBe(1);
+		await expect(canvas.queryByText(MAIL_KEY_ACTION.title)).toBeNull();
 		await userEvent.click(canvas.getByRole("tab", { name: /Sessions/ }));
 		await expect(args.onStateChange).toHaveBeenCalledWith({ view: "sessions" });
 	},
 };
 
 export const Sessions: Story = {
-	args: { state: { view: "sessions" } },
+	args: { view: "sessions" },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.getByRole("tab", { name: /Sessions/ })).toHaveAttribute(
 			"aria-selected",
 			"true",
 		);
-		await expect(
-			canvas.getAllByText("invoice-reminders").length,
-		).toBeGreaterThan(1);
+		await expect(canvas.getByText("invoice-reminders")).toBeVisible();
 	},
 };
 
@@ -206,10 +247,10 @@ export const NothingWaits: Story = {
 	args: { model: CALM, planEntries: entriesOf(CALM), rows: [] },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await expect(canvas.getByText("Nothing waits on you")).toBeVisible();
+		await expect(canvas.getByText("Nothing waits on you.")).toBeVisible();
 		await expect(
-			canvas.getByText("Every session can go on without you."),
-		).toBeVisible();
+			canvas.getByRole("tab", { name: /Mock-ups/ }),
+		).toHaveTextContent("0");
 	},
 };
 
@@ -254,7 +295,7 @@ const CHECKS = {
 
 export const ChecksWithWarnings: Story = {
 	args: {
-		state: { view: "checks" },
+		view: "checks",
 		checks: CHECKS,
 		checkWarnings: [
 			{
@@ -266,7 +307,7 @@ export const ChecksWithWarnings: Story = {
 			{ kind: "dev-red", commit: "fedcba9876543", since: null },
 		],
 	},
-	play: async ({ canvasElement, args }) => {
+	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.getByRole("tab", { name: /Checks/ })).toHaveAttribute(
 			"aria-selected",
@@ -280,16 +321,16 @@ export const ChecksWithWarnings: Story = {
 		).toBeVisible();
 		await expect(canvas.getByText(/has not answered since/)).toBeVisible();
 		await expect(canvas.getByText(/dev is red at fedcba9876/)).toBeVisible();
-		await expect(canvas.queryByText("Nothing waits on you")).toBeNull();
-		await userEvent.click(
-			canvas.getAllByRole("button", { name: "Open checks" })[0] as HTMLElement,
-		);
-		await expect(args.onStateChange).toHaveBeenCalledWith({ view: "checks" });
+		await expect(
+			within(canvas.getByRole("tab", { name: /Checks/ })).getByRole("img", {
+				name: "a test computer needs attention",
+			}),
+		).toBeVisible();
 	},
 };
 
 export const ChecksTabWithoutQueue: Story = {
-	args: { state: { view: "checks" } },
+	args: { view: "checks" },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.getByRole("tab", { name: /Checks/ })).toHaveAttribute(
@@ -302,36 +343,9 @@ export const ChecksTabWithoutQueue: Story = {
 	},
 };
 
-export const UnknownSavedView: Story = {
-	args: {
-		state: { view: "a-view-from-a-newer-build" } as unknown as {
-			view: "plans";
-		},
-		defaultView: "sessions",
-	},
-	play: async ({ canvasElement }) => {
-		await expect(
-			within(canvasElement).getByRole("tab", { name: /Sessions/ }),
-		).toHaveAttribute("aria-selected", "true");
-	},
-};
-
-export const UnknownSavedViewOpensTheFirstTab: Story = {
-	args: {
-		state: { view: "a-view-from-a-newer-build" } as unknown as {
-			view: "plans";
-		},
-	},
-	play: async ({ canvasElement }) => {
-		await expect(
-			within(canvasElement).getByRole("tab", { name: /Planner/ }),
-		).toHaveAttribute("aria-selected", "true");
-	},
-};
-
 export const ReportTabUnread: Story = {
 	args: {
-		state: { view: "report" },
+		view: "report",
 		report: {
 			unread: true,
 			content: <p>Morning report 10 March</p>,
@@ -347,7 +361,7 @@ export const ReportTabUnread: Story = {
 };
 
 export const ReportTabWithoutReport: Story = {
-	args: { state: { view: "report" } },
+	args: { view: "report" },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.queryByRole("tab", { name: /Report/ })).toBeNull();

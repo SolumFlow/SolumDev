@@ -28,6 +28,8 @@ import {
 	useTitleBarMainSlot,
 } from "renderer/routes/_authenticated/_dashboard/providers/TitleBarSlotsProvider";
 import {
+	type ForYouLinkTab,
+	parseForYouLinkTab,
 	parseSubagentSearch,
 	readSubagentSearch,
 } from "renderer/routes/_authenticated/_dashboard/utils/workspace-navigation";
@@ -144,12 +146,12 @@ interface WorkspaceSearch {
 	openUrl?: string;
 	openUrlTarget?: WorkspaceUrlOpenTarget;
 	openUrlRequestId?: string;
-	/** A question notification or the questions bell asks for the Sessions tab. */
+	/** A question notification asks for the For you tab, on what this session asks. */
 	openSessionsRequestId?: string;
-	/** An action notification or the bell asks for the For you tab, on a plan. */
+	/** An action notification or the bell asks for the For you tab, on a plan or a tab. */
 	openForYouRequestId?: string;
 	forYouPlan?: string;
-	forYouTab?: "report";
+	forYouTab?: ForYouLinkTab;
 }
 
 function parseOpenUrlTarget(
@@ -178,7 +180,7 @@ export const Route = createFileRoute(
 		openSessionsRequestId: parseNonEmptyString(raw.openSessionsRequestId),
 		openForYouRequestId: parseNonEmptyString(raw.openForYouRequestId),
 		forYouPlan: parseNonEmptyString(raw.forYouPlan),
-		forYouTab: raw.forYouTab === "report" ? "report" : undefined,
+		forYouTab: parseForYouLinkTab(raw.forYouTab),
 	}),
 });
 

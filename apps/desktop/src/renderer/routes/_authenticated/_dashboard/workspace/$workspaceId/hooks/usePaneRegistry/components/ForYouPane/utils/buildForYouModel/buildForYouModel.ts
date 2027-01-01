@@ -7,7 +7,6 @@ import {
 	phaseStatus,
 	pullRequestStatus,
 } from "../phaseStatus";
-import { type FirstThingCandidate, rankFirstThings } from "../rankFirstThings";
 
 export interface PlanSessionInput {
 	workspaceId: string;
@@ -97,6 +96,8 @@ export interface QuestionSetInput {
 	questions: unknown[];
 	/** Set when the user put the questions aside. */
 	parkedAt?: number;
+	/** A question window of the session. Absent: a card from before those. */
+	source?: "dialog";
 }
 
 export type PhaseState = "done" | "running" | "you" | "later";
@@ -129,21 +130,18 @@ export interface ModelPlan<A extends ActionInput, Q extends QuestionSetInput> {
 	workspaceId: string | null;
 }
 
-export type FirstThing<A, Q> = FirstThingCandidate &
-	(
-		| {
-				kind: "action";
-				action: A;
-				planKey: string | null;
-				planTitle: string | null;
-		  }
-		| {
-				kind: "questions";
-				set: Q;
-				planKey: string | null;
-				planTitle: string | null;
-		  }
-	);
+interface PlanRef {
+	planKey: string | null;
+	planTitle: string | null;
+}
+
+export interface ListedAction<A> extends PlanRef {
+	action: A;
+}
+
+export interface ListedQuestions<Q> extends PlanRef {
+	set: Q;
+}
 
 export interface ForYouModel<
 	A extends ActionInput,
@@ -152,15 +150,19 @@ export interface ForYouModel<
 	plans: ModelPlan<A, Q>[];
 	looseActions: A[];
 	looseQuestionSets: Q[];
-	/** The length of `first`: the one number every view shows. */
+	/** Mock-ups plus actions: the one number every view shows. */
 	waitingCount: number;
 	/** Things that take ten minutes or less; a question counts as one click. */
 	quickCount: number;
 	waitingPlanCount: number;
-	/** Every thing the user can act on now, the one that frees the most work first. */
-	first: FirstThing<A, Q>[];
-	/** Open actions that wait for something else first and parked questions; they count in no number. */
-	later: FirstThing<A, Q>[];
+	/** Mock-ups a session asks about, newest first. */
+	mockUps: ListedQuestions<Q>[];
+	/** Actions the user can do now, newest first. */
+	actions: ListedAction<A>[];
+	/** Open actions that wait for something else first, newest first; they count in no number. */
+	laterActions: ListedAction<A>[];
+	/** Cards from before question windows, newest first; they count in no number. */
+	oldQuestions: ListedQuestions<Q>[];
 }
 
 export const FINISHED_STATUSES: ReadonlySet<string> = new Set([
@@ -196,6 +198,10 @@ function parseDate(value: string | null): number | null {
 	if (!value) return null;
 	const time = Date.parse(value);
 	return Number.isNaN(time) ? null : time;
+}
+
+function planRef(plan: PlanInput | undefined): PlanRef {
+	return { planKey: plan?.key ?? null, planTitle: plan?.title ?? null };
 }
 
 /** Plans with their phases, actions and questions, ready for the For you tab. */
@@ -236,8 +242,6 @@ export function buildForYouModel<
 				: undefined;
 	const looseActions: A[] = [];
 	const looseQuestionSets: Q[] = [];
-	const first: FirstThing<A, Q>[] = [];
-	const later: FirstThing<A, Q>[] = [];
 
 	const models = plans.map((plan): ModelPlan<A, Q> => {
 		const own = actions.filter((action) => planOfAction(action) === plan);
@@ -333,37 +337,23 @@ export function buildForYouModel<
 		};
 	});
 
+	const everyAction: ListedAction<A>[] = [];
 	for (const action of actions) {
 		if (action.status !== "open") continue;
 		const plan = planOfAction(action);
 		if (!plan) looseActions.push(action);
-		(action.ready ? first : later).push({
-			kind: "action",
-			action,
-			id: action.id,
-			due: action.due ?? null,
-			blocks: action.blocksPhases?.length ?? 0,
-			minutes: action.minutes ?? null,
-			createdAt: action.createdAt,
-			planKey: plan?.key ?? null,
-			planTitle: plan?.title ?? null,
-		});
+		everyAction.push({ action, ...planRef(plan) });
 	}
+	everyAction.sort((a, b) => b.action.createdAt - a.action.createdAt);
+	const listedQuestions: ListedQuestions<Q>[] = [];
 	for (const set of questionSets) {
 		const plan = planOfSet(set);
 		if (!plan) looseQuestionSets.push(set);
-		(set.parkedAt === undefined ? first : later).push({
-			kind: "questions",
-			set,
-			id: set.id,
-			due: null,
-			blocks: 1,
-			minutes: 1,
-			createdAt: set.askedAt,
-			planKey: plan?.key ?? null,
-			planTitle: plan?.title ?? null,
-		});
+		listedQuestions.push({ set, ...planRef(plan) });
 	}
+	listedQuestions.sort((a, b) => b.set.askedAt - a.set.askedAt);
+	const mockUps = listedQuestions.filter(({ set }) => set.source === "dialog");
+	const readyListed = everyAction.filter(({ action }) => action.ready);
 
 	const readyActions = actions.filter(
 		(action) => action.status === "open" && action.ready,
@@ -385,7 +375,7 @@ export function buildForYouModel<
 		plans: sorted,
 		looseActions,
 		looseQuestionSets,
-		waitingCount: first.length,
+		waitingCount: mockUps.length + readyListed.length,
 		quickCount:
 			readyActions.filter(
 				(action) =>
@@ -394,7 +384,9 @@ export function buildForYouModel<
 					action.minutes <= QUICK_MINUTES,
 			).length + questionCount,
 		waitingPlanCount: models.filter((model) => model.waitingCount > 0).length,
-		first: rankFirstThings(first),
-		later: rankFirstThings(later),
+		mockUps,
+		actions: readyListed,
+		laterActions: everyAction.filter(({ action }) => !action.ready),
+		oldQuestions: listedQuestions.filter(({ set }) => set.source !== "dialog"),
 	};
 }

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { formatClockTime } from "@superset/i18n/format";
 import type { ReactNode } from "react";
+import { agoText } from "../../utils/agoText";
 
 interface WaitingMetaProps {
 	/** The session's tab chip. */
@@ -9,6 +9,7 @@ interface WaitingMetaProps {
 	onOpenPlan?: () => void;
 	phase: number | null;
 	at: number;
+	now: number;
 }
 
 /** Where a thing that waits comes from: the session, the plan, the phase and the time. */
@@ -18,9 +19,10 @@ export function WaitingMeta({
 	onOpenPlan,
 	phase,
 	at,
+	now,
 }: WaitingMetaProps) {
 	const { t } = useLingui();
-	const time = formatClockTime(at);
+	const time = agoText(at, now);
 	return (
 		<>
 			{chip}

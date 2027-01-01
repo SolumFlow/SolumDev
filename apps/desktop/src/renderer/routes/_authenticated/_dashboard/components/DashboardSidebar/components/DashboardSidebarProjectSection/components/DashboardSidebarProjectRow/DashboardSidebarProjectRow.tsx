@@ -5,7 +5,7 @@ import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { HiChevronRight, HiMiniPlus } from "react-icons/hi2";
 import { ProjectThumbnail } from "renderer/routes/_authenticated/components/ProjectThumbnail";
 import { RenameInput } from "renderer/screens/main/components/WorkspaceSidebar/RenameInput";
-import { DashboardSidebarQuestionCount } from "../../../DashboardSidebarQuestionCount";
+import { DashboardSidebarWaitingCount } from "../../../DashboardSidebarWaitingCount";
 
 interface DashboardSidebarProjectRowProps
 	extends ComponentPropsWithoutRef<"div"> {
@@ -109,7 +109,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 						<span className="truncate">{projectName}</span>
 					)}
 					{!isRenaming && workspaceIds && (
-						<DashboardSidebarQuestionCount workspaceIds={workspaceIds} />
+						<DashboardSidebarWaitingCount workspaceIds={workspaceIds} />
 					)}
 				</div>
 

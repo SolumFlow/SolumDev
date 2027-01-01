@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import { LuCircleAlert, LuCircleCheck } from "react-icons/lu";
@@ -73,6 +74,16 @@ export function AnswerNotice({
 			</div>
 		);
 	}
+	const [only] = entry.answers;
+	const answer =
+		entry.answers.length === 1
+			? `“${only}”`
+			: t({
+					message: plural(entry.answers.length, {
+						one: "# answer",
+						other: "# answers",
+					}),
+				});
 	return (
 		<output className="flex items-center gap-2.5 rounded-[10px] border border-green-600/40 bg-green-600/10 px-3.5 py-2.5 text-xs">
 			<LuCircleCheck className="size-3.5 shrink-0 text-green-700 dark:text-green-400" />
@@ -81,9 +92,11 @@ export function AnswerNotice({
 					? t({
 							message: `${sessionName} has stopped. The foreman got the questions with your answers and hands them out.`,
 						})
-					: t({
-							message: `Sent to ${sessionName}: ${entry.answers.length} answers. The session continues.`,
-						})}
+					: entry.status === "sent"
+						? t({
+								message: `Arrived at ${sessionName}: ${answer}.`,
+							})
+						: t({ message: `On its way to ${sessionName}: ${answer}.` })}
 			</span>
 			{entry.status === "pending" && (
 				<button

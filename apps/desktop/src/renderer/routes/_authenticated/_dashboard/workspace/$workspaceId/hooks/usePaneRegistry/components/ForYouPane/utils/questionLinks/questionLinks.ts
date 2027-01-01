@@ -1,6 +1,6 @@
 import { parseSupersetPageUrl } from "renderer/lib/parseSupersetPageUrl";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
-import { urlsInText } from "../../../../../../utils/pageLinks";
+import { urlsInText } from "../../../../utils/pageLinks";
 
 export interface QuestionLink {
 	url: string;

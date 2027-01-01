@@ -117,6 +117,11 @@ msgstr "{0, plural, one {# cổng đang hoạt động: hiện chi tiết} other
 msgid "{0, plural, one {# agent} other {# agents}}"
 msgstr "{0, plural, other {# agent}}"
 
+#. placeholder {0}: entry.answers.length
+#. placeholder {0}: question?.options.length ?? 0
+msgid "{0, plural, one {# answer} other {# answers}}"
+msgstr "{0, plural, one {# answer} other {# answers}}"
+
 #. placeholder {0}: rejected.length
 msgid "{0, plural, one {# automation couldn't be started} other {# automations couldn't be started}}"
 msgstr "{0, plural, one {Không thể khởi chạy # tự động hóa} other {Không thể khởi chạy # tự động hóa}}"
@@ -152,6 +157,10 @@ msgstr "{0, plural, one {# bình luận} other {# bình luận}}"
 #. placeholder {0}: commits.length
 msgid "{0, plural, one {# Commit} other {# Commits}}"
 msgstr "{0, plural, one {# commit} other {# commit}}"
+
+#. placeholder {0}: -days
+msgid "{0, plural, one {# day late} other {# days late}}"
+msgstr "{0, plural, one {# day late} other {# days late}}"
 
 #. placeholder {0}: model.closedActions.length
 msgid "{0, plural, one {# done} other {# done}}"
@@ -208,6 +217,10 @@ msgstr "{0, plural, one {# đăng nhập} other {# đăng nhập}}"
 #. placeholder {0}: action.minutes
 msgid "{0, plural, one {# minute} other {# minutes}}"
 msgstr "{0, plural, one {# phút} other {# phút}}"
+
+#. placeholder {0}: oldQuestions.length
+msgid "{0, plural, one {# old question} other {# old questions}}"
+msgstr "{0, plural, one {# old question} other {# old questions}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -644,11 +657,6 @@ msgstr "{0} đang làm việc này"
 msgid "{0} memory free, load {1} on {2} cores"
 msgstr "{0} bộ nhớ trống, tải {1} trên {2} lõi"
 
-#. placeholder {0}: hidden.length
-#. placeholder {1}: hidden.map(rowTitle).join(" · ")
-msgid "{0} more: {1}"
-msgstr "Còn {0}: {1}"
-
 #. placeholder {0}: matches.length - VISIBLE_LIMIT
 msgid "{0} more. Refine your search"
 msgstr "còn {0} nữa. Hãy thu hẹp tìm kiếm"
@@ -822,6 +830,9 @@ msgstr "{0}% tổng chi phí · {1} token · * theo bảng giá API"
 msgid "{account} no longer accepts the saved sign-in. Reconnect it so the agent can keep going."
 msgstr "{account} không còn chấp nhận phiên đăng nhập đã lưu. Hãy kết nối lại để agent có thể tiếp tục."
 
+msgid "{actions, plural, one {# action} other {# actions}}"
+msgstr "{actions, plural, one {# action} other {# actions}}"
+
 msgid "{actor} added the label {label}"
 msgstr "{actor} đã thêm nhãn {label}"
 
@@ -949,9 +960,6 @@ msgstr "{agentLabel} cần một tài khoản để có thể chạy trên cloud
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "Các phiên {agents} sẽ tiếp tục khi bạn mở workspace của chúng."
 
-msgid "{answerCount, plural, one {# answer} other {# answers}}"
-msgstr "{answerCount, plural, one {# câu trả lời} other {# câu trả lời}}"
-
 msgid "{appName} may be closed"
 msgstr "{appName} có thể đã đóng"
 
@@ -1048,9 +1056,6 @@ msgstr "{count, plural, other {# mục khác}}"
 
 msgid "{count, plural, one {# plan without word for more than two days, hidden} other {# plans without word for more than two days, hidden}}"
 msgstr "{count, plural, other {Đã ẩn # kế hoạch không có tin hơn hai ngày}}"
-
-msgid "{count, plural, one {# question} other {# questions}}"
-msgstr "{count, plural, one {# câu hỏi} other {# câu hỏi}}"
 
 msgid "{count, plural, one {# repository the Paradev GitHub app can see} other {# repositories the Paradev GitHub app can see}}"
 msgstr "{count, plural, one {# repository mà ứng dụng GitHub của Paradev thấy được} other {# repository mà ứng dụng GitHub của Paradev thấy được}}"
@@ -1291,6 +1296,9 @@ msgstr "{hidden, plural, one {# dòng ẩn} other {# dòng ẩn}}"
 msgid "{hidden, plural, one {Show # hidden line} other {Show # hidden lines}}"
 msgstr "{hidden, plural, one {Hiện # dòng ẩn} other {Hiện # dòng ẩn}}"
 
+msgid "{hidden, plural, one {Show # older action} other {Show # older actions}}"
+msgstr "{hidden, plural, one {Show # older action} other {Show # older actions}}"
+
 msgid "{hidden, plural, one {Show # reply} other {Show # replies}}"
 msgstr "{hidden, plural, one {Hiển thị # phản hồi} other {Hiển thị # phản hồi}}"
 
@@ -1397,14 +1405,17 @@ msgstr "{met} trên {0} mục tiêu đang góp sức cho {nextLabel} — {laggin
 msgid "{minimumContrast}:1 contrast"
 msgstr "độ tương phản {minimumContrast}:1"
 
-msgid "{minutes, plural, one {# minute} other {# minutes}}"
-msgstr "{minutes, plural, one {# phút} other {# phút}}"
+msgid "{minutes, plural, one {about # minute} other {about # minutes}}"
+msgstr "{minutes, plural, one {about # minute} other {about # minutes}}"
 
 msgid "{minutes}m"
 msgstr "{minutes} phút"
 
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} phút {rest} giây"
+
+msgid "{mockUps, plural, one {# mock-up} other {# mock-ups}}"
+msgstr "{mockUps, plural, one {# mock-up} other {# mock-ups}}"
 
 msgid "{movingList}."
 msgstr "{movingList}."
@@ -1844,14 +1855,14 @@ msgstr "{tools} chưa được thiết lập. Bạn có thể thiết lập sau 
 msgid "{total, plural, one {# thing for you} other {# things for you}}"
 msgstr "{total, plural, one {# việc cho bạn} other {# việc cho bạn}}"
 
+msgid "{total, plural, one {# thing waits on you} other {# things wait on you}}"
+msgstr "{total, plural, one {# thing waits on you} other {# things wait on you}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {Cả # check đều đạt} other {Cả # check đều đạt}}"
 
 msgid "{total} answers go to the session in one message"
 msgstr "{total} câu trả lời được gửi tới phiên trong một tin nhắn"
-
-msgid "{total} open questions"
-msgstr "{total} câu hỏi đang mở"
 
 msgid "{totalCount, plural, one {GitHub issue} other {GitHub issues}}"
 msgstr "{totalCount, plural, one {issue GitHub} other {issue GitHub}}"
@@ -1910,8 +1921,8 @@ msgstr "{vcpuCount} vCPU · {memory} GB"
 msgid "{vendor} is limiting downloads right now. Wait a minute and try again."
 msgstr "{vendor} đang giới hạn lượt tải xuống. Hãy chờ một phút rồi thử lại."
 
-msgid "{waiting, plural, one {# thing waits on you.} other {# things wait on you.}}"
-msgstr "{waiting, plural, one {# việc đang chờ bạn.} other {# việc đang chờ bạn.}}"
+msgid "{waiting, plural, one {{waitingList} waits on you.} other {{waitingList} wait on you.}}"
+msgstr "{waiting, plural, one {{waitingList} waits on you.} other {{waitingList} wait on you.}}"
 
 msgid "{waiting} Waiting"
 msgstr "{waiting} đang chờ"
@@ -2069,6 +2080,9 @@ msgstr "<0>{displayName}</0> đang yêu cầu truy cập tài khoản Paradev c�
 
 msgid "<0>{primaryFont}</0> is not installed on this system. Falling back to the next available font."
 msgstr "<0>{primaryFont}</0> chưa được cài trên hệ thống này. Đang dùng font khả dụng kế tiếp."
+
+msgid "<0>{sessionName}</0> can only take this answer in its own window. Your answers are kept with the questions."
+msgstr "<0>{sessionName}</0> can only take this answer in its own window. Your answers are kept with the questions."
 
 msgid "<0>{sessionName}</0> has stopped and no foreman runs, so the answers did not arrive. They are kept with the questions."
 msgstr "<0>{sessionName}</0> has stopped and no foreman runs, so the answers did not arrive. They are kept with the questions."
@@ -2416,6 +2430,9 @@ msgstr "Khóa nhiệm vụ gồm 1 đến 5 chữ cái hoặc chữ số và b�
 msgid "a teammate"
 msgstr "một đồng đội"
 
+msgid "a test computer needs attention"
+msgstr "a test computer needs attention"
+
 msgid "A unique identifier for your organization (auto-generated from name)"
 msgstr "Định danh duy nhất cho tổ chức của bạn (tự tạo từ tên)"
 
@@ -2534,6 +2551,10 @@ msgstr "Hành động"
 
 msgid "Actions"
 msgstr "Hành động"
+
+msgctxt "the tab with what only the user can do"
+msgid "Actions"
+msgstr "Actions"
 
 #. placeholder {0}: page.title
 msgid "Actions for {0}"
@@ -3481,8 +3502,8 @@ msgstr "Chọn tất cả đề xuất"
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Trả lời các câu hỏi trong terminal bên dưới, chẳng hạn mật khẩu."
 
-msgid "Answer later"
-msgstr "Answer later"
+msgid "Answer in the session"
+msgstr "Answer in the session"
 
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
@@ -3490,6 +3511,12 @@ msgstr "Trả lời: {0}"
 
 msgid "Answered"
 msgstr "Đã trả lời"
+
+msgid "Answered in the session"
+msgstr "Answered in the session"
+
+msgid "Answered in the session: “{answer}”"
+msgstr "Answered in the session: “{answer}”"
 
 msgid "Answers"
 msgstr "Câu trả lời"
@@ -3844,6 +3871,9 @@ msgstr "Đối số"
 msgid "Argv used to launch the agent."
 msgstr "Argv dùng để khởi chạy agent."
 
+msgid "Arrived at {sessionName}: {answer}."
+msgstr "Arrived at {sessionName}: {answer}."
+
 msgid "Articles and coverage about {productName}."
 msgstr "Các bài viết và tin tức về {productName}."
 
@@ -3997,9 +4027,6 @@ msgstr "Tối đa {MAX_PREVIEW_PORTS} cổng có thể có bản xem trước."
 
 msgid "at once"
 msgstr "cùng lúc"
-
-msgid "At the top, with the answers next to each one."
-msgstr "Ở trên cùng, kèm câu trả lời bên cạnh từng việc."
 
 msgid "Attach files"
 msgstr "Đính kèm tệp"
@@ -5376,6 +5403,9 @@ msgstr "Chọn một nhà cung cấp."
 
 msgid "Choose a section."
 msgstr "Chọn một mục."
+
+msgid "Choose again"
+msgstr "Choose again"
 
 msgid "Choose agent"
 msgstr "Chọn agent"
@@ -9084,11 +9114,21 @@ msgstr "Dropdown Menu"
 msgid "Dropdown, context, and application menus"
 msgstr "Menu thả xuống, menu ngữ cảnh và menu ứng dụng"
 
+#. placeholder {0}: formatDate(date, { day: "numeric", month: "long" })
+msgid "due {0}"
+msgstr "due {0}"
+
 msgid "Due date"
 msgstr "Hạn chót"
 
+msgid "due today"
+msgstr "due today"
+
 msgid "Due today"
 msgstr "Phải trả hôm nay"
+
+msgid "due tomorrow"
+msgstr "due tomorrow"
 
 msgid "Duplicate"
 msgstr "Nhân bản"
@@ -9161,6 +9201,9 @@ msgstr "Mỗi không gian làm việc có một máy đám mây riêng và vẫn
 
 msgid "Earlier reports"
 msgstr "Báo cáo trước"
+
+msgid "Earlier this week"
+msgstr "Earlier this week"
 
 msgid "Early 2024"
 msgstr "Đầu 2024"
@@ -9510,9 +9553,6 @@ msgstr "Mọi gói trả phí đều có Paradev Mobile, tự động hóa và k
 
 msgid "Every publish is a version"
 msgstr "Mỗi lần xuất bản là một phiên bản"
-
-msgid "Every session can go on without you."
-msgstr "Mọi phiên đều có thể tiếp tục mà không cần bạn."
 
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "Mọi star trên <0>{repoSlug}</0>, vẽ từ ngày ra mắt."
@@ -11145,6 +11185,9 @@ msgstr "Vào Cài đặt, rồi Truy cập từ xa"
 msgid "Go to Slack integration settings"
 msgstr "Tới cài đặt tích hợp Slack"
 
+msgid "Go to the session"
+msgstr "Go to the session"
+
 msgid "Go to workspace"
 msgstr "Đi tới workspace"
 
@@ -11952,6 +11995,9 @@ msgctxt "plan status"
 msgid "In the queue"
 msgstr "Trong hàng đợi"
 
+msgid "In the tabs Mock-ups and Actions."
+msgstr "In the tabs Mock-ups and Actions."
+
 msgid "in this order"
 msgstr "in this order"
 
@@ -12654,9 +12700,6 @@ msgstr "Phím tắt"
 
 msgid "Keyboard Shortcuts"
 msgstr "Phím tắt"
-
-msgid "Keys 1 to 4 answer"
-msgstr "Phím 1 đến 4 để trả lời"
 
 msgid "Kiet Ho, Satya Patel, and Avi Peltz presenting at YC"
 msgstr "Kiet Ho, Satya Patel và Avi Peltz thuyết trình tại YC"
@@ -13564,6 +13607,9 @@ msgstr "Hãy xem phiên {0} trên nhánh {1}. Phiên cho biết cần: {2}. Bạ
 msgid "Look at session {0} on branch {1}. What does it need to go on, and can you take care of it?"
 msgstr "Hãy xem phiên {0} trên nhánh {1}. Phiên cần gì để tiếp tục, và bạn xử lý được không?"
 
+msgid "Look in the session"
+msgstr "Look in the session"
+
 msgid "Looking at {what}"
 msgstr "Đang xem {what}"
 
@@ -14102,6 +14148,15 @@ msgstr "Ứng dụng di động"
 
 msgid "Mobile, Cloud, or bring your own fleet"
 msgstr "Di động, đám mây hoặc dàn máy của riêng bạn"
+
+msgid "Mock-up"
+msgstr "Mock-up"
+
+msgid "Mock-up from {sessionName}"
+msgstr "Mock-up from {sessionName}"
+
+msgid "Mock-ups"
+msgstr "Mock-ups"
 
 msgid "Mode"
 msgstr "Chế độ"
@@ -15214,6 +15269,9 @@ msgstr "Chưa có tin nhắn nào"
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "Không có trình giả lập di động nào khả dụng ở đây. Cần có trình mô phỏng EAS trên hộp cát đám mây hoặc bộ công cụ iOS/Android cục bộ."
 
+msgid "No mock-up waits on you."
+msgstr "No mock-up waits on you."
+
 msgid "No name on file"
 msgstr "Chưa có tên nào được lưu"
 
@@ -15899,9 +15957,6 @@ msgstr "Không có việc gì cần làm. Thêm nhiệm vụ từ menu dấu c�
 msgid "Nothing to open yet. Send a message first."
 msgstr "Chưa có gì để mở. Hãy gửi tin nhắn trước."
 
-msgid "Nothing waits on you"
-msgstr "Không có gì đang chờ bạn"
-
 msgid "Nothing waits on you in this plan."
 msgstr "Không có gì đang chờ bạn trong kế hoạch này."
 
@@ -16015,6 +16070,9 @@ msgstr "ngoại tuyến, thấy lần cuối {0}"
 msgid "OK"
 msgstr "OK"
 
+msgid "Older"
+msgstr "Older"
+
 msgid "On"
 msgstr "Bật"
 
@@ -16035,6 +16093,9 @@ msgstr "Trên GitHub, Paradev có hơn 15k sao, hơn 1.000 fork và hơn 100 ng�
 
 msgid "On iPhone and iPad, requires iOS 26 or iPadOS 26 or later. Included with Paradev Pro."
 msgstr "Trên iPhone và iPad, yêu cầu iOS 26 hoặc iPadOS 26 trở lên. Đã bao gồm trong Paradev Pro."
+
+msgid "On its way to {sessionName}: {answer}."
+msgstr "On its way to {sessionName}: {answer}."
 
 msgid "On our radar. Order and scope may change."
 msgstr "Đang trong tầm ngắm. Thứ tự và phạm vi có thể thay đổi."
@@ -16304,6 +16365,10 @@ msgstr "mở"
 msgid "Open"
 msgstr "Mở"
 
+msgctxt "button that opens a mock-up"
+msgid "Open"
+msgstr "Open"
+
 msgctxt "pull request or issue state"
 msgid "Open"
 msgstr "Đang mở"
@@ -16407,9 +16472,6 @@ msgstr "Mở cài đặt ChatGPT"
 
 msgid "Open ChatGPT to sign in"
 msgstr "Mở ChatGPT để đăng nhập"
-
-msgid "Open checks"
-msgstr "Mở kiểm tra"
 
 msgid "Open Claude Code, Codex, OpenCode, and Pi sessions as chats"
 msgstr "Mở phiên Claude Code, Codex, OpenCode và Pi dưới dạng trò chuyện"
@@ -16752,6 +16814,12 @@ msgstr "Mở tệp để xem toàn bộ hoặc chỉnh sửa."
 msgid "Open the global command palette"
 msgstr "Mở bảng lệnh toàn cục"
 
+msgid "Open the mock-up"
+msgstr "Open the mock-up"
+
+msgid "Open the mock-up: {title}"
+msgstr "Open the mock-up: {title}"
+
 msgid "Open the new workspace modal"
 msgstr "Mở hộp thoại tạo workspace mới"
 
@@ -16769,6 +16837,9 @@ msgstr "Mở khung tài nguyên trong bảng lệnh"
 
 msgid "Open the run's workspace"
 msgstr "Mở workspace của lần chạy"
+
+msgid "Open the session"
+msgstr "Open the session"
 
 msgid "Open the sign-in page and enter this code. Codex then uses this account on this machine and in cloud workspaces."
 msgstr "Mở trang đăng nhập và nhập mã này. Sau đó Codex dùng tài khoản này trên máy này và trong workspace cloud."
@@ -18565,9 +18636,6 @@ msgstr "Đã push"
 msgid "Pushing..."
 msgstr "Đang push…"
 
-msgid "Put back on the list"
-msgstr "Put back on the list"
-
 msgid "Put plan {title} ({key}) in the queue and start it as soon as there is room."
 msgstr "Đưa kế hoạch {title} ({key}) vào hàng đợi và bắt đầu ngay khi có chỗ."
 
@@ -18597,6 +18665,8 @@ msgstr "Truy vấn event và feature flag"
 msgid "Question"
 msgstr "Câu hỏi"
 
+#. placeholder {0}: form.index + 1
+#. placeholder {0}: index + 1
 #. placeholder {0}: state.index + 1
 msgid "Question {0} of {total}"
 msgstr "Câu hỏi {0} trên {total}"
@@ -21285,6 +21355,9 @@ msgstr "Tự lưu trữ"
 msgid "Send"
 msgstr "Gửi"
 
+msgid "Send again"
+msgstr "Send again"
+
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "Gửi lời mời tham gia {organizationName}. Hết hạn sau 48 giờ."
 
@@ -21406,10 +21479,6 @@ msgstr "Đã gửi lại lời mời đến {0}"
 #. placeholder {0}: target.name
 msgid "Sent to {0}"
 msgstr "Đã gửi tới {0}"
-
-#. placeholder {0}: entry.answers.length
-msgid "Sent to {sessionName}: {0} answers. The session continues."
-msgstr "Đã gửi tới {sessionName}: {0} câu trả lời. Phiên tiếp tục."
 
 msgid "Sent to agent"
 msgstr "Đã gửi cho agent"
@@ -21773,10 +21842,6 @@ msgstr "Hiển thị micrô trong ô soạn chat. Giọng nói được ChatGPT 
 
 msgid "Show all"
 msgstr "Hiện tất cả"
-
-#. placeholder {0}: now.length
-msgid "Show all {0}"
-msgstr "Hiện tất cả {0}"
 
 msgid "Show all {count}"
 msgstr "Hiện tất cả {count}"
@@ -23135,6 +23200,12 @@ msgstr "Ủng hộ dự án bằng một sao trên GitHub"
 msgid "Supported agents"
 msgstr "Agent được hỗ trợ"
 
+msgid "Sure? It goes off the list. The session hears nothing of it and its window stays open."
+msgstr "Sure? It goes off the list. The session hears nothing of it and its window stays open."
+
+msgid "Sure? The question goes off the list."
+msgstr "Sure? The question goes off the list."
+
 msgid "Sure? The session hears nothing of it."
 msgstr "Chắc chưa? Phiên sẽ không biết gì về việc này."
 
@@ -24462,6 +24533,9 @@ msgstr "ngân sách tuần đã hết"
 msgid "The weekly use of Claude is not known, so the planner counts with {most} places."
 msgstr "The weekly use of Claude is not known, so the planner counts with {most} places."
 
+msgid "The window in the session is closed. If you answer here, the session gets your answer as a message."
+msgstr "The window in the session is closed. If you answer here, the session gets your answer as a message."
+
 msgid "The work is on branch {name} and not in dev yet."
 msgstr "Công việc nằm trên nhánh {name} và chưa ở dev."
 
@@ -24812,6 +24886,9 @@ msgstr "Tenant Microsoft này đã được {detail} kết nối. Hãy nhờ h�
 msgid "This Microsoft tenant is already connected by another Paradev organization."
 msgstr "Tenant Microsoft này đã được một tổ chức Paradev khác kết nối."
 
+msgid "This mock-up has no link."
+msgstr "This mock-up has no link."
+
 msgid "This model isn't available"
 msgstr "Mô hình này không khả dụng"
 
@@ -24946,6 +25023,9 @@ msgstr "Màn hình này không tồn tại"
 
 msgid "This session has not reported a plan."
 msgstr "Phiên này chưa báo cáo kế hoạch."
+
+msgid "This session has stopped. Resume it to answer."
+msgstr "This session has stopped. Resume it to answer."
 
 msgid "This Slack workspace is already connected by {owner}. Ask them to disconnect first."
 msgstr "Workspace Slack này đã được {owner} kết nối. Hãy nhờ họ ngắt kết nối trước."
@@ -26962,6 +27042,12 @@ msgstr "Có gì mới"
 msgid "What's next"
 msgstr "Tiếp theo"
 
+msgid "When a session needs you for something it cannot do itself, it shows here."
+msgstr "When a session needs you for something it cannot do itself, it shows here."
+
+msgid "When a session proposes a mock-up, it shows here at once."
+msgstr "When a session proposes a mock-up, it shows here at once."
+
 msgid "When a trigger fires, the Mac you picked opens a new workspace and the agent starts on your prompt. Event runs include the event, so the agent knows what to look at. Reply to the run to keep going."
 msgstr "Khi trigger kích hoạt, chiếc Mac bạn chọn mở một workspace mới và agent bắt đầu với prompt của bạn. Lượt chạy do sự kiện có kèm sự kiện đó, nên agent biết cần xem gì. Trả lời trong lượt chạy để tiếp tục."
 
@@ -27487,6 +27573,9 @@ msgstr "Bạn có thể đổi lại sau trong Cài đặt."
 msgid "You can close this tab."
 msgstr "Bạn có thể đóng tab này."
 
+msgid "You can only answer this question in the session. Its window is still open there."
+msgstr "You can only answer this question in the session. Its window is still open there."
+
 msgid "You can only delete your own messages"
 msgstr "Bạn chỉ có thể xóa tin nhắn của chính mình"
 
@@ -27558,6 +27647,9 @@ msgstr "Bạn cần thuộc về một tổ chức để kết nối tài khoả
 
 msgid "You need to be part of an organization to use integrations."
 msgstr "Bạn cần thuộc một tổ chức để dùng tích hợp."
+
+msgid "You need to do nothing now."
+msgstr "You need to do nothing now."
 
 msgid "You need to do nothing until then."
 msgstr "Cho đến lúc đó bạn không cần làm gì."
@@ -27667,6 +27759,9 @@ msgstr "Gói đăng ký và khóa agent của bạn"
 
 msgid "Your answer"
 msgstr "Câu trả lời của bạn"
+
+msgid "Your answer “{sent}” did not reach the session."
+msgstr "Your answer “{sent}” did not reach the session."
 
 msgid "Your answer was not sent: {sendError} It is still here; send it again."
 msgstr "Câu trả lời của bạn chưa được gửi: {sendError} Nó vẫn còn ở đây; hãy gửi lại."

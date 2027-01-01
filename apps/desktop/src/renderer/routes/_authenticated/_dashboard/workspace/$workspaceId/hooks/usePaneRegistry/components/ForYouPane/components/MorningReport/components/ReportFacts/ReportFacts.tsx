@@ -203,7 +203,7 @@ export function ReportFacts({
 					other: "Yours: # things.",
 				}),
 			}),
-			text: t({ message: "At the top, with the answers next to each one." }),
+			text: t({ message: "In the tabs Mock-ups and Actions." }),
 			action: (
 				<Button variant="ghost" size="xs" onClick={onShowWaiting}>
 					<Trans>Go there</Trans>

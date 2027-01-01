@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import { LuExternalLink, LuFileText } from "react-icons/lu";
-import type { QuestionLink } from "../../utils/questionLinks";
+import type { QuestionLink } from "../../../../utils/questionLinks";
 
 interface QuestionLinksProps {
 	links: QuestionLink[];

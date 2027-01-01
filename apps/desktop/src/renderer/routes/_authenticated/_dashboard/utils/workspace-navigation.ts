@@ -76,6 +76,15 @@ export function parseSubagentSearch(
 	};
 }
 
+/** The For you tabs that a link can open. */
+export type ForYouLinkTab = "mockups" | "actions" | "report";
+
+export function parseForYouLinkTab(value: unknown): ForYouLinkTab | undefined {
+	return value === "mockups" || value === "actions" || value === "report"
+		? value
+		: undefined;
+}
+
 export interface WorkspaceSearchParams extends SubagentLinkSearchParams {
 	sessionId?: string;
 	terminalId?: string;
@@ -86,7 +95,7 @@ export interface WorkspaceSearchParams extends SubagentLinkSearchParams {
 	openSessionsRequestId?: string;
 	openForYouRequestId?: string;
 	forYouPlan?: string;
-	forYouTab?: "report";
+	forYouTab?: ForYouLinkTab;
 }
 
 type WorkspaceNavigationOptions = Omit<

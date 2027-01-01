@@ -15,6 +15,8 @@ interface AnswerEntry {
 	/** The question headers, so undelivered answers can still be copied with context. */
 	headers: string[];
 	answers: string[];
+	/** Answers to a question window; its row says when they did not arrive. */
+	fromWindow?: boolean;
 }
 
 export type QueuedAnswer = AnswerEntry &

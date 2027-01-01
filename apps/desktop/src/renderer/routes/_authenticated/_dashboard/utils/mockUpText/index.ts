@@ -1,0 +1,1 @@
+export { mockUpText } from "./mockUpText";
