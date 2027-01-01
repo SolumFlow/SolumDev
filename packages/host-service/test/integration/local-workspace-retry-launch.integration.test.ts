@@ -17,6 +17,7 @@ import { createProjectScenario } from "../helpers/scenarios";
 
 describe("Local workspace launch retries", () => {
 	let dispose: (() => Promise<void>) | undefined;
+	const priorHomeDir = process.env.SUPERSET_HOME_DIR;
 
 	afterEach(async () => {
 		__resetSessionsForTesting();
@@ -28,7 +29,7 @@ describe("Local workspace launch retries", () => {
 			dispose = undefined;
 		}
 		delete process.env.SUPERSET_PTY_DAEMON_SOCKET;
-		delete process.env.SUPERSET_HOME_DIR;
+		process.env.SUPERSET_HOME_DIR = priorHomeDir;
 	});
 
 	test("replaying Local creation does not launch another command or agent", async () => {
