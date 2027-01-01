@@ -89,7 +89,8 @@ async function setup() {
 		};
 		return { terminalId, event, post };
 	};
-	const list = async () => (await host.trpc.sessionQuestions.list.query()).sets;
+	const read = () => host.trpc.sessionQuestions.list.query();
+	const list = async () => (await read()).sets;
 	/** Resolves once the app shows that a hook waits for the answer. */
 	const attended = async () => {
 		for (;;) {
@@ -98,12 +99,12 @@ async function setup() {
 			await Bun.sleep(5);
 		}
 	};
-	return { host, terminal, list, attended };
+	return { host, terminal, read, list, attended };
 }
 
 describe("a mock-up question of a session", () => {
 	test("shows in the list until the user answers in the session", async () => {
-		const { terminal, list } = await setup();
+		const { terminal, read, list } = await setup();
 		const { terminalId, post } = await terminal();
 		expect((await post("open", opened())).status).toBe(200);
 		expect(await list()).toMatchObject([
@@ -128,7 +129,10 @@ describe("a mock-up question of a session", () => {
 			"answered",
 			answered({ [LAYOUT.question]: "Build it (Recommended)" }),
 		);
-		expect(await list()).toEqual([]);
+		expect(await read()).toMatchObject({
+			sets: [],
+			justAnswered: [{ terminalId, answers: ["Build it"] }],
+		});
 		expect((await post("wait", opened())).status).toBe(410);
 	});
 

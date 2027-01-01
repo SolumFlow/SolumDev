@@ -40,6 +40,8 @@ type AnswerResult =
 	/** Its question window is open, but only the session itself can answer it. */
 	| { status: "session-only"; message: string };
 
+const JUST_ANSWERED_MS = 30_000;
+
 /** What the app can do with a question window: answer it, answer by message, or only show it. */
 type DialogState = "waiting" | "dismissed" | "session-only";
 
@@ -227,16 +229,27 @@ export const sessionQuestionsRouter = router({
 			return { id: set.id, notified };
 		}),
 
-	/** Open questions of every local workspace, oldest first. */
+	/**
+	 * Open questions of every local workspace, oldest first, and the question
+	 * windows the user answered in the session a moment ago.
+	 */
 	list: queryProcedure.query(async ({ ctx }) => {
+		const justAnswered: QuestionSet[] = [];
+		const answeredAfter = Date.now() - JUST_ANSWERED_MS;
 		const open: (QuestionSet & {
 			sessionActive: boolean;
 			dialog?: DialogState;
 		})[] = [];
 		for (const { path, workspaceIds } of await allQuestionFiles(ctx)) {
 			for (const set of (await readQuestionSets(path)) ?? []) {
-				if (set.status !== "open" || !workspaceIds.has(set.workspaceId))
-					continue;
+				if (!workspaceIds.has(set.workspaceId)) continue;
+				if (
+					set.answeredFrom === "session" &&
+					(set.closedAt ?? 0) > answeredAfter
+				) {
+					justAnswered.push(set);
+				}
+				if (set.status !== "open") continue;
 				const dialog = dialogStateOf(ctx, set);
 				open.push({
 					...set,
@@ -245,7 +258,7 @@ export const sessionQuestionsRouter = router({
 				});
 			}
 		}
-		return { sets: open.sort((a, b) => a.askedAt - b.askedAt) };
+		return { sets: open.sort((a, b) => a.askedAt - b.askedAt), justAnswered };
 	}),
 
 	/**

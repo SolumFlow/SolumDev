@@ -85,6 +85,16 @@ function toListQuestion(source: ToolInput["questions"][number]): Question {
 	};
 }
 
+/** A chosen answer as the list names it. */
+function withoutRecommended(
+	question: ToolInput["questions"][number],
+	answer: string,
+): string {
+	return question.options.some((option) => option.label === answer)
+		? answer.replace(RECOMMENDED, "")
+		: answer;
+}
+
 /** Null for anything but a window with a mock-up question in it. */
 export function parseDialogWindow(body: unknown): DialogWindow | null {
 	const parsed = hookInputSchema.safeParse(body);
@@ -101,8 +111,11 @@ export function parseDialogWindow(body: unknown): DialogWindow | null {
 		questions: questions.map(toListQuestion),
 		toolInput,
 		answers: response.success
-			? questions.map(
-					(question) => response.data.answers[question.question] ?? "",
+			? questions.map((question) =>
+					withoutRecommended(
+						question,
+						response.data.answers[question.question] ?? "",
+					),
 				)
 			: null,
 	};
