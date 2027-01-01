@@ -8,6 +8,7 @@ import type { ListedAction } from "../../utils/buildForYouModel";
 import { actionCardId } from "../ActionCard";
 import { EmptyList } from "../EmptyList";
 import { ForYouCard } from "../ForYouCard";
+import { LoadingList } from "../LoadingList";
 import { WaitingMeta } from "../WaitingMeta";
 import type { WaitingRowControl } from "../WaitingRow";
 import { type DayGroup, groupByDay } from "./utils/groupByDay";
@@ -20,6 +21,8 @@ export type RenderAction = (
 ) => ReactNode;
 
 interface ActionListProps {
+	/** False until the host answered once. */
+	loaded: boolean;
 	/** What can be done now, newest first. */
 	actions: ReadonlyArray<Listed>;
 	/** What waits for something else first. */
@@ -35,6 +38,7 @@ const SHOWN_AT_FIRST = 15;
 
 /** Everything only the user can do, by the day it came in, the newest on top. */
 export function ActionList({
+	loaded,
 	actions,
 	later,
 	now,
@@ -98,7 +102,8 @@ export function ActionList({
 
 	return (
 		<div className="flex flex-col gap-3">
-			{actions.length === 0 && (
+			{actions.length === 0 && !loaded && <LoadingList />}
+			{actions.length === 0 && loaded && (
 				<EmptyList title={<Trans>You need to do nothing now.</Trans>}>
 					<Trans>
 						When a session needs you for something it cannot do itself, it shows

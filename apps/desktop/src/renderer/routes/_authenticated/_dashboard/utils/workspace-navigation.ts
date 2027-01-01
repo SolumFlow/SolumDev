@@ -96,6 +96,8 @@ export interface WorkspaceSearchParams extends SubagentLinkSearchParams {
 	openForYouRequestId?: string;
 	forYouPlan?: string;
 	forYouTab?: ForYouLinkTab;
+	/** The mock-up or action to open in that tab. */
+	forYouItem?: string;
 }
 
 type WorkspaceNavigationOptions = Omit<

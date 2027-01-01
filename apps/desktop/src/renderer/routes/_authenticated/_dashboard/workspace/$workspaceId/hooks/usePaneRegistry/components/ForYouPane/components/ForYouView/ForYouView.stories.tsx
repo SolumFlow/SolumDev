@@ -88,6 +88,7 @@ const meta = {
 			controls: NOOP_PLANNER_CONTROLS,
 		},
 		model: MODEL,
+		loaded: { mockUps: true, actions: true },
 		planEntries: entriesOf(MODEL, [NOTES_PLAN.key]),
 		commands: NOOP_PLAN_COMMANDS,
 		rows: SESSION_ROWS,

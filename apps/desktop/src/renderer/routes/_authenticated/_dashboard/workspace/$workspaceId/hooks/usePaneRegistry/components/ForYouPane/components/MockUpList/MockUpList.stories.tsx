@@ -62,6 +62,7 @@ const meta = {
 		),
 	],
 	args: {
+		loaded: true,
 		...listOf(THREE),
 		justAnswered: NONE_ANSWERED,
 		workspaceNames: NAMES,
@@ -254,6 +255,16 @@ export const OpenedFromALink: Story = {
 			).toHaveAttribute("aria-expanded", "true"),
 		);
 		await expect(useForYouFocusStore.getState().request).toBeNull();
+	},
+};
+
+/** The host has not answered yet, so the list does not say that nothing waits. */
+export const Loading: Story = {
+	args: { ...listOf([]), loaded: false },
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await expect(canvas.getByRole("status", { name: "Loading" })).toBeVisible();
+		await expect(canvas.queryByText("No mock-up waits on you.")).toBeNull();
 	},
 };
 

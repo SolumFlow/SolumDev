@@ -4,7 +4,10 @@ import type { ReactNode } from "react";
 import { LuExternalLink } from "react-icons/lu";
 import { env } from "renderer/env.renderer";
 import type { SessionQuestionSet } from "renderer/routes/_authenticated/_dashboard/hooks/useSessionQuestions";
-import type { QueuedAnswer } from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
+import {
+	type QueuedAnswer,
+	reachesSession,
+} from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
 import { mockUpText } from "renderer/routes/_authenticated/_dashboard/utils/mockUpText";
 import { questionCardId } from "../../../QuestionCard";
 import { agoText } from "../../utils/agoText";
@@ -70,7 +73,7 @@ export function MockUpRow({
 		: links;
 	const state = mockUpState(set, {
 		hasLink: mockUp !== undefined,
-		sendFailed: undelivered?.status === "failed",
+		sendFailed: undelivered !== undefined && !reachesSession(undelivered),
 	});
 	const answerable = canAnswerHere(state);
 	const { title, rest } = mockUpText(set.questions[0]?.question ?? "");
@@ -80,7 +83,7 @@ export function MockUpRow({
 	const sent = undelivered?.answers.join(" · ");
 	const notArrived =
 		sent && t({ message: `Your answer “${sent}” did not reach the session.` });
-	const sessionFirst = !answerable && state !== "not-arrived";
+	const sessionFirst = state === "session-only" || state === "no-link";
 
 	return (
 		<WaitingRow
@@ -127,7 +130,9 @@ export function MockUpRow({
 			{state === "stopped" && (
 				<RowMessage tone="problem">
 					{notArrived}{" "}
-					<Trans>This session has stopped. Resume it to answer.</Trans>
+					<Trans>
+						This session has stopped. Resume it and give your answer there.
+					</Trans>
 				</RowMessage>
 			)}
 			{state === "session-only" && (
@@ -205,7 +210,7 @@ export function MockUpRow({
 					</Button>
 				))}
 				<Button
-					variant={sessionFirst && state !== "stopped" ? "default" : "outline"}
+					variant={sessionFirst ? "default" : "outline"}
 					onClick={onOpenSession}
 				>
 					{state === "stopped" ? (

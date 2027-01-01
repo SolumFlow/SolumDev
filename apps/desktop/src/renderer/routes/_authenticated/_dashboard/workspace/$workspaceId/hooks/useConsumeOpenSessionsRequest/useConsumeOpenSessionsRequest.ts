@@ -5,6 +5,8 @@ import { showOverviewTab } from "../../utils/showOverviewTab";
 
 interface UseConsumeOpenSessionsRequestArgs {
 	viewer: PaneTarget;
+	/** False until the saved layout of the workspace is there; it replaces a tab opened before. */
+	isLayoutReady: boolean;
 	workspaceId: string;
 	requestId: string | undefined;
 	consumeSearch: ConsumeSearch;
@@ -16,6 +18,7 @@ interface UseConsumeOpenSessionsRequestArgs {
  */
 export function useConsumeOpenSessionsRequest({
 	viewer,
+	isLayoutReady,
 	workspaceId,
 	requestId,
 	consumeSearch,
@@ -23,7 +26,8 @@ export function useConsumeOpenSessionsRequest({
 	const consumedRef = useRef<Set<string>>(new Set());
 
 	useEffect(() => {
-		if (!requestId || consumedRef.current.has(requestId)) return;
+		if (!isLayoutReady || !requestId || consumedRef.current.has(requestId))
+			return;
 		consumedRef.current.add(requestId);
 		viewer.reveal();
 		useForYouFocusStore.getState().focus({ kind: "session", workspaceId });
@@ -32,5 +36,5 @@ export function useConsumeOpenSessionsRequest({
 			view: "mockups",
 		}));
 		consumeSearch(["openSessionsRequestId"]);
-	}, [viewer, workspaceId, requestId, consumeSearch]);
+	}, [viewer, isLayoutReady, workspaceId, requestId, consumeSearch]);
 }

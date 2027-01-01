@@ -39,7 +39,7 @@ export function DueBadge({ due, now }: DueBadgeProps) {
 				"shrink-0 rounded-full border px-2 py-px text-[11.5px] font-medium",
 				late
 					? "border-red-600/40 bg-red-600/10 text-red-700 dark:text-red-400"
-					: "border-border bg-muted text-foreground",
+					: "border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-400",
 			)}
 		>
 			{text}

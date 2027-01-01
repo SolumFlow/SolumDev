@@ -40,6 +40,8 @@ export interface ForYouViewProps {
 	/** The app's own id of the project; the planner knows it under another name. */
 	projectId: string | null;
 	model: ForYouModel<ForYouAction, SessionQuestionSet>;
+	/** What the host answered at least once; until then its list is not empty but unknown. */
+	loaded: { mockUps: boolean; actions: boolean };
 	planEntries: PlanTableEntry[];
 	commands: PlanCommands;
 	rows: SessionRow[];
@@ -85,6 +87,7 @@ export function ForYouView({
 	projectName,
 	projectId,
 	model,
+	loaded,
 	planEntries,
 	commands,
 	rows,
@@ -175,6 +178,7 @@ export function ForYouView({
 					count: model.mockUps.length,
 					content: (
 						<MockUpList
+							loaded={loaded.mockUps}
 							mockUps={model.mockUps}
 							oldQuestions={model.oldQuestions}
 							justAnswered={justAnswered}
@@ -193,6 +197,7 @@ export function ForYouView({
 					count: model.actions.length,
 					content: (
 						<ActionList
+							loaded={loaded.actions}
 							actions={model.actions}
 							later={model.laterActions}
 							now={now}

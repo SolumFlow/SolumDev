@@ -61,10 +61,10 @@ export function ForYouPane({
 	const { mutate: openUrl } = electronTrpc.external.openUrl.useMutation();
 	const { questions, sessions, forYou, marks, live } =
 		useOverviewData(workspaceId);
-	const { model, now } = forYou;
+	const { model } = forYou;
 	const voorman = useVoormanBoard(forYou.projectId);
 	const planner = usePlannerBoard();
-	const { rows } = sessions;
+	const { rows, now } = sessions;
 	const actions = useSessionActions();
 	const agents = useLiveAgents();
 	const commands = usePlanCommands({
@@ -409,7 +409,7 @@ export function ForYouPane({
 				projectId={forYou.projectId}
 				plans={model.plans}
 				voormanAlive={commands.voormanAlive}
-				now={sessions.now}
+				now={now}
 				sessionOf={sessionOf}
 				onOpenPlan={(key) => openPlan(key)}
 			/>
@@ -429,7 +429,7 @@ export function ForYouPane({
 						entry={selected}
 						commands={commands}
 						actions={actions}
-						now={sessions.now}
+						now={now}
 						onBack={() => openPlan(undefined)}
 						onShowQueue={() => {
 							const { plan: _closed, ...rest } = state;
@@ -446,19 +446,23 @@ export function ForYouPane({
 						voorman={voorman}
 						rows={rows}
 						voormanAlive={commands.voormanAlive}
-						now={sessions.now}
+						now={now}
 					>
 						<ForYouView
 							projectName={forYou.projectName ?? sessions.projectName}
 							projectId={forYou.projectId}
 							model={model}
+							loaded={{
+								mockUps: questions.loaded,
+								actions: forYou.actions.loaded,
+							}}
 							planEntries={planEntries}
 							commands={commands}
 							rows={rows}
 							statusState={sessions.statusState}
 							plansState={forYou.plansState}
 							asOf={forYou.asOf}
-							now={sessions.now}
+							now={now}
 							workspaceNames={projectNames}
 							view={view}
 							state={state}

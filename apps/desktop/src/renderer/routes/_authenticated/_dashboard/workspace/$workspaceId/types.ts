@@ -223,7 +223,8 @@ export type WorkspaceSearchKey =
 	| "openSessionsRequestId"
 	| "openForYouRequestId"
 	| "forYouPlan"
-	| "forYouTab";
+	| "forYouTab"
+	| "forYouItem";
 
 /**
  * Drops the search params a deep link arrived with, once the hook that owns

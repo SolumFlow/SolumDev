@@ -35,6 +35,7 @@ const meta = {
 		),
 	],
 	args: {
+		loaded: true,
 		...listOf([DNS_ACTION, MAIL_KEY_ACTION, CALENDAR_ACTION, PUBLISH_ACTION]),
 		now: NOW,
 		renderAction: (action, meta, row) => (

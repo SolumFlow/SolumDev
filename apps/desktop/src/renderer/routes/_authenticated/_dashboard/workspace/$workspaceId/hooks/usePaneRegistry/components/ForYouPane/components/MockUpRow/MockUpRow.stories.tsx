@@ -150,6 +150,25 @@ export const AnswerDidNotArrive: Story = {
 	},
 };
 
+export const SessionGoneAtTheLastMoment: Story = {
+	args: {
+		undelivered: {
+			setId: PAYMENT_MOCK_UP.id,
+			workspaceId: PAYMENT_MOCK_UP.workspaceId,
+			headers: ["Mock-up"],
+			answers: ["Build it"],
+			status: "session-gone",
+			message: "The session does not take messages",
+		},
+	},
+	play: async ({ canvasElement }) => {
+		await noAnswers(canvasElement);
+		await expect(
+			within(canvasElement).getByRole("button", { name: "Send again" }),
+		).toBeVisible();
+	},
+};
+
 export const WithoutALink: Story = {
 	args: {
 		set: {

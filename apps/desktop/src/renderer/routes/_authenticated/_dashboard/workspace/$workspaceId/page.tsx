@@ -152,6 +152,8 @@ interface WorkspaceSearch {
 	openForYouRequestId?: string;
 	forYouPlan?: string;
 	forYouTab?: ForYouLinkTab;
+	/** The mock-up or action to open in that tab. */
+	forYouItem?: string;
 }
 
 function parseOpenUrlTarget(
@@ -181,6 +183,7 @@ export const Route = createFileRoute(
 		openForYouRequestId: parseNonEmptyString(raw.openForYouRequestId),
 		forYouPlan: parseNonEmptyString(raw.forYouPlan),
 		forYouTab: parseForYouLinkTab(raw.forYouTab),
+		forYouItem: parseNonEmptyString(raw.forYouItem),
 	}),
 });
 
@@ -234,6 +237,7 @@ function WorkspaceContent() {
 		openForYouRequestId,
 		forYouPlan,
 		forYouTab,
+		forYouItem,
 	} = Route.useSearch();
 	const { workspace } = useWorkspace();
 	const workspaceId = workspace.id;
@@ -265,7 +269,7 @@ function WorkspaceContent() {
 		setShowPresetsBar,
 	} = useUserPreferences();
 	const showPresetsBar = userPreferences.showPresetsBar;
-	const { store, isLayoutReady } = useWorkspacePaneLayout();
+	const { store, isLayoutReady, hasRow } = useWorkspacePaneLayout();
 	const isRightPaneAreaEnabled = useRightPaneAreaEnabled();
 	const {
 		isOpen: sidebarOpen,
@@ -406,15 +410,18 @@ function WorkspaceContent() {
 	});
 	useConsumeOpenSessionsRequest({
 		viewer: viewerTarget,
+		isLayoutReady: isLayoutReady && hasRow,
 		workspaceId,
 		requestId: openSessionsRequestId,
 		consumeSearch,
 	});
 	useConsumeOpenForYouRequest({
 		viewer: viewerTarget,
+		isLayoutReady: isLayoutReady && hasRow,
 		requestId: openForYouRequestId,
 		plan: forYouPlan,
 		tab: forYouTab,
+		item: forYouItem,
 		consumeSearch,
 	});
 

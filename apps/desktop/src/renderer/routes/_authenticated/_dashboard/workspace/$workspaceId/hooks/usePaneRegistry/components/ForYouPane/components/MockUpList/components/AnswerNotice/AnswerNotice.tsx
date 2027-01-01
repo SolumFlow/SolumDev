@@ -1,7 +1,8 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
-import { LuCircleAlert, LuCircleCheck } from "react-icons/lu";
+import { cn } from "@superset/ui/utils";
+import { LuCircleAlert, LuCircleCheck, LuSend } from "react-icons/lu";
 import type { QueuedAnswer } from "renderer/routes/_authenticated/_dashboard/stores/questionAnswersStore";
 
 interface AnswerNoticeProps {
@@ -84,9 +85,19 @@ export function AnswerNotice({
 						other: "# answers",
 					}),
 				});
+	const sent = entry.status === "sent";
 	return (
-		<output className="flex items-center gap-2.5 rounded-[10px] border border-green-600/40 bg-green-600/10 px-3.5 py-2.5 text-xs">
-			<LuCircleCheck className="size-3.5 shrink-0 text-green-700 dark:text-green-400" />
+		<output
+			className={cn(
+				"flex items-center gap-2.5 rounded-[10px] border px-3.5 py-2.5 text-xs",
+				sent ? "border-green-600/40 bg-green-600/10" : "border-border bg-card",
+			)}
+		>
+			{sent ? (
+				<LuCircleCheck className="size-3.5 shrink-0 text-green-700 dark:text-green-400" />
+			) : (
+				<LuSend className="size-3.5 shrink-0 text-muted-foreground" />
+			)}
 			<span className="min-w-0 flex-1">
 				{entry.status === "sent" && entry.to === "voorman"
 					? t({

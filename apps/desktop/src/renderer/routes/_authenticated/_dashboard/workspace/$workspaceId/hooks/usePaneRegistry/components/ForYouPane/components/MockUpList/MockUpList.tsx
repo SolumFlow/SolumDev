@@ -22,6 +22,7 @@ import { useRequestedRow } from "../../hooks/useRequestedRow";
 import type { ListedQuestions } from "../../utils/buildForYouModel";
 import { EmptyList } from "../EmptyList";
 import { ForYouCard } from "../ForYouCard";
+import { LoadingList } from "../LoadingList";
 import { WaitingMeta } from "../WaitingMeta";
 import { type WaitingRowControl, waitingRowHeadId } from "../WaitingRow";
 import { AnsweredRow } from "./components/AnsweredRow";
@@ -36,6 +37,8 @@ export type RenderQuestions = (
 ) => ReactNode;
 
 interface MockUpListProps {
+	/** False until the host answered once. */
+	loaded: boolean;
 	/** Newest first. */
 	mockUps: ReadonlyArray<Listed>;
 	/** Cards from before question windows. */
@@ -56,6 +59,7 @@ interface MockUpListProps {
 
 /** Every mock-up that waits on the user, the newest on top, and the old question cards under one line. */
 export function MockUpList({
+	loaded,
 	mockUps,
 	oldQuestions,
 	justAnswered,
@@ -194,6 +198,8 @@ export function MockUpList({
 				<ForYouCard className="overflow-hidden">
 					{rows.map((item) => item.row)}
 				</ForYouCard>
+			) : !loaded ? (
+				<LoadingList />
 			) : (
 				<EmptyList title={<Trans>No mock-up waits on you.</Trans>}>
 					<Trans>
